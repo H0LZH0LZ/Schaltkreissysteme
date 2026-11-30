@@ -5,7 +5,7 @@ Text und Tabellen als HTML, Schaltungen, Diagramme, Kennlinien und Maßbilder al
 Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`).
 
 ## Verbindliche Vorgaben
-- Gestaltung und Technik: `docs/STIL.md` (Stil-Prompt). Akzentfarbe `#009999` (hell und dunkel), Schrift auf Akzentflächen (`--accfg`) schwarz.
+- Gestaltung und Technik: `docs/STIL.md` (Stil-Prompt). Akzentfarbe `#009999` (hell und dunkel), Schrift auf Akzentflächen (`--accfg`) weiß.
 - Muster für Aufbau, CSS-Klassen, SVG-Klassen (`svg.sch`, `.ln`, `.bx`, `.blk`, `.gt`, `.ds`, `.dd`, `.bub`, `.sig`, `.hi`),
   Funktionsdiagramme (Daten in `TD`, Zeiten 0…100 aus dem Scan abgegriffen), Zoom-Ansicht und „Ausprobieren“:
   die fertige Pilotseite 3/18–3/19. Neue Seiten sehen genauso aus und verwenden dieselben Bausteine.
