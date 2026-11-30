@@ -2,37 +2,51 @@
 
 Ziel: Den Siemens-Katalog ST 11 (1981) vollständig als zweisprachige Webseite (DE/EN) nachbauen.
 Text und Tabellen als HTML, Schaltungen, Diagramme, Kennlinien und Maßbilder als neu gezeichnete SVGs.
-Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`).
+Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scans werden **nicht** veröffentlicht.
 
 ## Verbindliche Vorgaben
 - Gestaltung und Technik: `docs/STIL.md` (Stil-Prompt). Akzentfarbe `#009999` (hell und dunkel), Schrift auf Akzentflächen (`--accfg`) weiß.
 - Muster für Aufbau, CSS-Klassen, SVG-Klassen (`svg.sch`, `.ln`, `.bx`, `.blk`, `.gt`, `.ds`, `.dd`, `.bub`, `.sig`, `.hi`),
   Funktionsdiagramme (Daten in `TD`, Zeiten 0…100 aus dem Scan abgegriffen), Zoom-Ansicht und „Ausprobieren“:
-  die fertige Pilotseite 3/18–3/19. Neue Seiten sehen genauso aus und verwenden dieselben Bausteine.
+  `kapitel-3.html` (Seiten 3/18–3/19). Neue Seiten sehen genauso aus und verwenden dieselben Bausteine.
+  Wiederkehrende Zeichnungsteile als kleine JS-Generatoren mit Daten (wie die Schaltung 6EC1 230), nicht jedes Mal neu von Hand.
 - Originaltext wörtlich übernehmen, Rechtschreibung von 1981 bleibt (daß, Erdschluß). Englisch ist eine Übersetzung.
 - Negationen mit Überstrich (`<span class="ov">Q</span>`, im SVG Linie über dem Buchstaben). Nie weglassen.
+- Bildnummern der Vorlage (z. B. 32139a) als Bildunterschrift übernehmen.
+- „Ausprobieren“ (Schalter-Test) nur, wo es das Verhalten wirklich zeigt: Speicherglieder, Zähler, Zeitglieder, Schieberegister.
 - Keine Links zu anderen Projekten von Christian Holz (z. B. Oscilloscope Clock, Mini CPU). Diese Seiten sind nur
   Stilvorbilder in `docs/STIL.md`. „Links & Dokumente“ enthält nur Themenbezogenes (Siemens-Quellen, dieses Repo).
-- Reihenfolge auf jeder Seite: Einstieg, „Links & Dokumente“, „Zur Digitalisierung“, dann die Katalogkapitel,
-  am Ende „Original-Scan“. Im Menü dieselbe Reihenfolge.
-- Bildnummern der Vorlage (z. B. 32139a) als Bildunterschrift übernehmen.
 - Unleserliche Stellen nicht raten: im Text `<span class="unklar">[?]</span>` und in `fortschritt.json` unter `offen` notieren.
 
 ## Dateien
-- `index.html` – Übersicht und (vorerst) Kapitel 3. Sobald ein zweites Kapitel dazukommt:
-  je Kapitel eine Datei `kapitel-N.html`, `index.html` wird zur Übersicht mit Kacheln zu den Kapiteln.
-  Gemeinsames CSS/JS bleibt inline (Stilvorgabe: eine Datei je Seite).
-- `scans/` – verkleinerte Scans der bearbeiteten Doppelseiten (JPEG, ca. 150 dpi, Graustufen) für die Ansicht „Original-Scan“.
-- `quelle/` – die Original-PDFs (Katalog und Betriebsanleitung).
-- `fortschritt.json` – welche PDF-Seiten fertig sind und was als Nächstes kommt.
+- `index.html` – Übersicht: Einstieg, „Links & Dokumente“, „Zur Digitalisierung“, „Inhalt“ (Kacheln der Kapitel 1–9).
+  Im Menü dieselbe Reihenfolge. Fertige oder begonnene Kapitel als Link-Kachel, die übrigen als `.tile.off` („Folgt“).
+- `kapitel-N.html` – je Kapitel eine Seite. Menü: „← Übersicht“, dann die Produktgruppen (h2, z. B. „Speicherglieder“)
+  mit den Katalogseiten als Unterpunkte (`.subnav`, Anker `#sKK-SS` / `#sKK-SS-en`). CSS/JS inline wie in `kapitel-3.html`.
+- `bilder/` – Fotos aus dem Katalog (JPEG, zugeschnitten).
+- `quelle/` – Original-PDFs und `QUELLEN.md`. Nur zum Lesen, nicht verlinken außer über die Siemens-Quelle.
+- `fortschritt.json` – Stand, nächster Abschnitt, offene Stellen.
 
-## Ablauf je Arbeitsrunde (geplante Aufgabe)
-1. `fortschritt.json` lesen, die nächsten **2–3 Katalogseiten** (≈ 1–2 PDF-Seiten, meist A3-Doppelseiten) nehmen.
-2. Seite mit `pdftoppm -r 300 -gray -f N -l N` rendern und jeden Bereich in Ausschnitten genau lesen.
-3. Inhalt im Stil der Pilotseite einbauen (DE und EN, Menü-Einträge, Anker `#sKK-SS` / `#sKK-SS-en`).
-4. Prüfen: Seite headless rendern (Chrome/Playwright), hell/dunkel, 390 px und 1400 px, keine Konsolenfehler.
-   Jede Zeichnung gegen den Scan vergleichen: Stiftnummern, Belastungswerte, Negationen, Werte, Einheiten.
-5. `fortschritt.json` aktualisieren, Commit „Katalog: Seiten X–Y“ und auf `main` pushen.
-6. Kurz melden: welche Seiten fertig sind, was offen ist.
+## Zwei Runden
+**Runde 1 – Inhalt (alle Seiten):** Text, Überschriften, Bestellnummern und Tabellen vollständig als HTML (DE und EN).
+Jede Grafik vorläufig als Bildausschnitt aus dem Scan: `<figure class="fig raster" data-todo="svg">` mit
+`<img src="bilder/sKK-SS_n.png">` (Schwarzweiß-PNG, 200 dpi, eng zugeschnitten, mit `pngquant`/`optipng` verkleinert),
+Bildnummer der Vorlage als Bildunterschrift. Zoom funktioniert auch für diese Bilder.
+**Runde 2 – Grafiken:** Alle `data-todo="svg"`-Abbildungen kapitelweise als SVG nachzeichnen (Bausteine wie in
+`kapitel-3.html`), danach das PNG löschen und `data-todo` entfernen. „Ausprobieren“ kommt in Runde 2 dazu.
+Fotos bleiben in beiden Runden Rasterbilder (`bilder/`, JPEG), ohne `data-todo`.
 
-Nicht mehr als 3 Katalogseiten pro Runde, damit eine Runde wenig Nutzung verbraucht.
+## Ablauf je Lauf (geplante Aufgabe, werktags nachts)
+Arbeitseinheit ist **ein ganzes Kapitel** (Runde 1) bzw. die Grafiken eines ganzen Kapitels (Runde 2).
+1. `fortschritt.json` lesen, den ersten Eintrag in `plan` mit `"status"` ungleich `"fertig"` nehmen
+   (bei `"begonnen"` ab `naechste_pdf_seite` weitermachen).
+2. Je PDF-Seite: `pdftoppm -r 300 -gray -f N -l N quelle/ST11_Katalog_1981.pdf` rendern, Bereiche als Ausschnitte genau lesen.
+   Nur die gerade bearbeitete Kapiteldatei lesen und ändern.
+3. Inhalt im Stil von `kapitel-3.html` einbauen (DE und EN, Menü-Einträge).
+4. Nach **jeder** PDF-Seite committen und pushen („Katalog: Seiten X–Y“), `fortschritt.json` mitführen
+   (`fertig`, `naechste_pdf_seite`, Status `"begonnen"`). So geht nichts verloren, wenn ein Lauf abbricht;
+   der nächste Lauf macht dort weiter.
+5. Am Kapitelende: einmal headless rendern (Chrome/Playwright) hell und dunkel, keine Konsolenfehler; Stichproben
+   der Werte gegen den Scan (Bestellnummern, Stiftnummern, Negationen, Zahlen, Einheiten).
+6. Kachel in `index.html` aktualisieren, Eintrag in `plan` auf `"fertig"`, pushen.
+7. Kurz melden: was fertig ist, was offen ist.

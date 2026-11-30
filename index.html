@@ -189,6 +189,7 @@ svg.sch .hi{fill:var(--hi);stroke:none}
 .tile{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);
   text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
 .tile:hover{background:var(--hov)}
+.tile.off{border-left-color:var(--line);color:var(--mute)}.tile.off:hover{background:var(--card)}.tile.off b::after{content:""}
 .tile b{display:flex;justify-content:space-between;gap:8px}
 .tile b::after{content:"→";color:var(--acc)}
 .tile span.n{font-size:13px;color:var(--mute)}
@@ -227,12 +228,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <div class="nh"><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></div>
   <a href="#links"><span data-l="de">Links &amp; Dokumente</span><span data-l="en">Links &amp; documents</span></a>
   <a href="#about"><span data-l="de">Zur Digitalisierung</span><span data-l="en">About this edition</span></a>
-  <a href="#kap3"><span data-l="de">3 · Speicherglieder</span><span data-l="en">3 · Memory elements</span></a>
-  <a class="subnav" href="#s318" data-l="de">3/18 · 6EC1 221</a>
-  <a class="subnav" href="#s318-en" data-l="en">3/18 · 6EC1 221</a>
-  <a class="subnav" href="#s319" data-l="de">3/19 · 6EC1 230</a>
-  <a class="subnav" href="#s319-en" data-l="en">3/19 · 6EC1 230</a>
-  <a href="#scan"><span data-l="de">Original-Scan</span><span data-l="en">Original scan</span></a>
+  <a href="#inhalt"><span data-l="de">Inhalt</span><span data-l="en">Contents</span></a>
 </nav>
 
 <main><div class="wrap">
@@ -249,8 +245,8 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
     </g>
   </svg>
   <div class="lead"><span data-l="de">Katalog ST 11 · 1981, digital neu aufgebaut</span><span data-l="en">Catalog ST 11 · 1981, digitally rebuilt</span></div>
-  <p data-l="de">Siemens-Katalog der integrierten Schaltkreissysteme SIMATIC C1 und C2. Texte und Tabellen sind echtes HTML, Schaltungen und Funktionsdiagramme sind neu gezeichnete Vektorgrafiken. Jede Abbildung lässt sich über <b>⤢</b> stufenlos vergrößern. Diese Pilotfassung enthält die Doppelseite 3/18–3/19.</p>
-  <p data-l="en">Siemens catalog of the SIMATIC C1 and C2 integrated circuit systems. Text and tables are real HTML; circuit and function diagrams are redrawn as vector graphics. Every figure can be zoomed freely via <b>⤢</b>. This pilot edition contains the spread 3/18–3/19. The English text is a translation of the German original.</p>
+  <p data-l="de">Siemens-Katalog der integrierten Schaltkreissysteme SIMATIC C1 und C2. Texte und Tabellen sind echtes HTML, Schaltungen und Funktionsdiagramme sind neu gezeichnete Vektorgrafiken. Jede Abbildung lässt sich über <b>⤢</b> stufenlos vergrößern. Die Kapitel entstehen nach und nach; fertig ist bisher die Doppelseite 3/18–3/19.</p>
+  <p data-l="en">Siemens catalog of the SIMATIC C1 and C2 integrated circuit systems. Text and tables are real HTML; circuit and function diagrams are redrawn as vector graphics. Every figure can be zoomed freely via <b>⤢</b>. The chapters are added step by step; so far the spread 3/18–3/19 is done. The English text is a translation of the German original.</p>
 </div>
 
 <div class="tools"><button class="tbtn" id="allBtn" type="button">
@@ -298,255 +294,21 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 </section>
 </div>
 
-<!-- ============ Kapitel 3 ============ -->
-<div class="grp" id="kap3">
-<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">3 · Speicherglieder, Blöcke, Großblöcke</span><span data-l="en">3 · Memory elements, blocks, large blocks</span></h2>
+<!-- ============ Inhalt ============ -->
+<div class="grp" id="inhalt">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Inhalt</span><span data-l="en">Contents</span></h2>
 <section class="card doc">
-
-<!-- ---------- 3/18 ---------- -->
-<h3 class="mod" id="s318" data-l="de">1 RS-Speicherglied mit Remanenz · 6EC1 221</h3>
-<h3 class="mod" id="s318-en" data-l="en">1 RS memory element with retentivity · 6EC1 221</h3>
-<div class="src"><span data-l="de">SIMATIC C1 · Katalogseite 3/18</span><span data-l="en">SIMATIC C1 · catalog page 3/18</span></div>
-<div class="ord">
-  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 221-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
-  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 221-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+<div class="tiles" style="margin-top:12px">
+  <div class="tile off"><b><span data-l="de">1 · Systembeschreibung</span><span data-l="en">1 · System description</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
+  <div class="tile off"><b><span data-l="de">2 · Projektierungshinweise</span><span data-l="en">2 · Configuration notes</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
+  <a class="tile" href="kapitel-3.html"><b><span data-l="de">3 · Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 · Data sheets: blocks, large blocks</span></b><span class="n" data-l="de">In Arbeit: Seiten 3/18–3/19</span><span class="n" data-l="en">In progress: pages 3/18–3/19</span></a>
+  <div class="tile off"><b><span data-l="de">4 · Datenblätter Flachbaugruppen</span><span data-l="en">4 · Data sheets: printed-circuit modules</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
+  <div class="tile off"><b><span data-l="de">5 · Datenblätter Kleinblöcke</span><span data-l="en">5 · Data sheets: small blocks</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
+  <div class="tile off"><b><span data-l="de">6 · Sicherheitsgerichtete SIMATIC-Steuerungen</span><span data-l="en">6 · Fail-safe SIMATIC controls</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
+  <div class="tile off"><b><span data-l="de">7 · Zubehör</span><span data-l="en">7 · Accessories</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
+  <div class="tile off"><b><span data-l="de">8 · Signalgeber</span><span data-l="en">8 · Signal transmitters</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
+  <div class="tile off"><b><span data-l="de">9 · Bestelldaten</span><span data-l="en">9 · Ordering data</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
 </div>
-
-<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
-<div class="figrow">
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic">
-<svg class="sch" viewBox="0 0 330 384" role="img" aria-label="Schaltung 6EC1 221">
-  <!-- Zeilenbeschriftung oben -->
-  <text class="lb" x="6" y="28"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
-  <text class="lb" x="6" y="42"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
-  <text class="lb" x="6" y="58"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
-  <!-- Eingänge: RI(8) R(1) R(2) R(3) S(11) S(12) -->
-  <g>
-    <rect class="bx" x="101" y="16" width="22" height="31"/><text x="112" y="28" text-anchor="middle">RI</text><text x="112" y="42" text-anchor="middle">1</text>
-    <rect class="bx" x="131" y="16" width="22" height="31"/><text x="142" y="28" text-anchor="middle">R</text><text x="142" y="42" text-anchor="middle">1</text>
-    <rect class="bx" x="161" y="16" width="22" height="31"/><text x="172" y="28" text-anchor="middle">R</text><text x="172" y="42" text-anchor="middle">1</text>
-    <rect class="bx" x="191" y="16" width="22" height="31"/><text x="202" y="28" text-anchor="middle">R</text><text x="202" y="42" text-anchor="middle">1</text>
-    <rect class="bx" x="251" y="16" width="22" height="31"/><text x="262" y="28" text-anchor="middle">S</text><text x="262" y="42" text-anchor="middle">1</text>
-    <rect class="bx" x="281" y="16" width="22" height="31"/><text x="292" y="28" text-anchor="middle">S</text><text x="292" y="42" text-anchor="middle">1</text>
-    <path class="ln" d="M112 47V170M142 47V170M172 47V170M202 47V170M262 47V170M292 47V170"/>
-    <text x="115" y="59" class="m">8</text><text x="145" y="59" class="m">1</text><text x="175" y="59" class="m">2</text>
-    <text x="205" y="59" class="m">3</text><text x="265" y="59" class="m">11</text><text x="295" y="59" class="m">12</text>
-  </g>
-  <!-- Baustein -->
-  <rect class="blk" x="96" y="170" width="216" height="100"/>
-  <text x="101" y="184">RI</text>
-  <rect class="gt" x="128" y="170" width="90" height="26"/><text x="173" y="187" text-anchor="middle">≥1</text>
-  <text x="173" y="211" text-anchor="middle">R</text>
-  <line class="ds" x1="238" y1="170" x2="238" y2="270"/>
-  <rect class="gt" x="248" y="170" width="58" height="26"/><text x="277" y="187" text-anchor="middle">≥1</text>
-  <text x="277" y="211" text-anchor="middle">S</text>
-  <!-- Remanenzrelais (Haftrelais) -->
-  <rect class="gt" x="200" y="224" width="76" height="28" style="fill:var(--card)"/>
-  <rect class="bx" x="200" y="224" width="22" height="28"/><line class="ln" x1="203" y1="249" x2="219" y2="227"/>
-  <!-- Ausgänge -->
-  <path class="ln" d="M172 270V342M262 270V342M262 316H290V342"/>
-  <circle class="dot" cx="262" cy="316" r="2.6"/>
-  <text class="m" x="175" y="338">7</text><text class="m" x="265" y="338">5</text><text class="m" x="293" y="338">6</text>
-  <rect class="bx" x="161" y="342" width="22" height="34"/><text x="172" y="355" text-anchor="middle">9</text>
-  <text x="172" y="371" text-anchor="middle">Q</text><line class="ln" x1="167.5" y1="361.5" x2="176.5" y2="361.5" style="stroke-width:1"/>
-  <rect class="bx" x="251" y="342" width="50" height="34"/><line class="ds" x1="276" y1="342" x2="276" y2="348"/>
-  <text x="276" y="358" text-anchor="middle">9</text><text x="276" y="372" text-anchor="middle">Q</text>
-  <text class="lb" x="6" y="342"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
-  <text class="lb" x="6" y="357"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
-  <text class="lb" x="6" y="372"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
-  <text class="m" transform="translate(150 322) rotate(-90)">32139a</text>
-</svg></div>
-<figcaption><span data-l="de">Bild 32139a · Kasten mit Schrägstrich: Remanenzrelais (Haftrelais)</span><span data-l="en">Figure 32139a · box with diagonal: retentive (latching) relay</span></figcaption>
-</figure>
-
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic">
-<svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung">
-  <rect class="dd" x="56" y="10" width="118" height="54"/>
-  <text x="8" y="29">P</text><line class="ln" x1="18" y1="25" x2="96" y2="25"/><text class="m" x="60" y="21">13</text><text x="100" y="29">+24 V</text>
-  <text x="6" y="49">M</text><line class="ln" x1="18" y1="45" x2="96" y2="45"/><text class="m" x="60" y="41">14</text><text x="100" y="49">0 V</text>
-  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
-</svg></div>
-<figcaption><span data-l="de">Stromversorgung · Bild 37089a</span><span data-l="en">Power supply · figure 37089a</span></figcaption>
-</figure>
-</div>
-
-<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
-<div data-l="de">
-<p>Speicherglied mit ODER-Eingängen für statisches Setzen und Rücksetzen und Speichern der Information. Die gespeicherte Information bleibt auch beim Ausschalten der Stromversorgung erhalten.</p>
-<p>Der an den Ausgängen des RS-Speicherglieds anstehende Signalzustand wird mit einem Haftrelais gespeichert. Dadurch bleibt der zuletzt anstehende Signalzustand bei Spannungsausfall erhalten. Mit der wiederkehrenden Versorgungsspannung wird mit dem Richtimpuls an den Ausgängen Q und <span class="ov">Q</span> der alte Signalzustand wiederhergestellt. Während dieser Zeit sind alle Eingänge gesperrt.</p>
-<p>Mechanische Lebensdauer des eingebauten Remanenzrelais 10<sup>9</sup> Schaltspiele.</p>
-</div>
-<div data-l="en">
-<p>Memory element with OR inputs for static setting and resetting and for storing the information. The stored information is retained even when the power supply is switched off.</p>
-<p>The signal state present at the outputs of the RS memory element is stored by a latching relay, so the last signal state is retained in the event of a power failure. When the supply voltage returns, the alignment pulse restores the previous signal state at outputs Q and <span class="ov">Q</span>. All inputs are disabled during this time.</p>
-<p>Mechanical service life of the built-in retentive relay: 10<sup>9</sup> operations.</p>
-</div>
-<div class="warn">
-  <span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
-  <div data-l="de">
-  <p><b>6EC1 221-3A: 2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)</p>
-  <p>Die Eingänge RI der Speicherglieder mit Remanenz dürfen nur direkt mit dem Ausgang RI des Richtimpulsgebers verbunden werden (keine Signalverstärker zwischen Richtimpulsgeber und Eingang RI schalten!). Mindestabstand von induktiven Geräten (z. B. Transformer, Luftschütz usw.) ≧ 140 mm.</p>
-  </div>
-  <div data-l="en">
-  <p><b>6EC1 221-3A: double mounting width</b> = 20.32 mm (double block)</p>
-  <p>The RI inputs of retentive memory elements may only be connected directly to the RI output of the alignment pulse generator (do not insert signal amplifiers between the pulse generator and input RI!). Minimum distance from inductive equipment (e.g. transformers, air-break contactors etc.) ≧ 140 mm.</p>
-  </div>
-</div>
-<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">40 mA</span></p>
-
-<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
-<div class="tw"><table>
-<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead>
-<tbody>
-<tr><td class="k">RI</td><td><span data-l="de">Richtimpulseingang</span><span data-l="en">Alignment pulse input</span></td></tr>
-<tr><td class="k">R</td><td><span data-l="de">statischer Rücksetzeingang</span><span data-l="en">Static reset input</span></td></tr>
-<tr><td class="k">S</td><td><span data-l="de">statischer Setzeingang</span><span data-l="en">Static set input</span></td></tr>
-<tr><td class="k">Q, <span class="ov">Q</span></td><td><span data-l="de">Ausgänge</span><span data-l="en">Outputs</span></td></tr>
-</tbody></table></div>
-
-<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
-<div class="tw"><table>
-<thead><tr><th data-l="de">Signal</th><th data-l="en">Signal</th><th data-l="de">Wirkung</th><th data-l="en">Effect</th></tr></thead>
-<tbody>
-<tr><td class="k">RI</td><td><span data-l="de">Beim Einschalten der Stromversorgung wird mit dem Richtimpuls RI der in einem Haftrelais gespeicherte Signalzustand in das Speicherglied gesetzt.</span><span data-l="en">When the power supply is switched on, the alignment pulse RI loads the signal state stored in a latching relay into the memory element.</span></td></tr>
-<tr><td class="k">R, Q, <span class="ov">Q</span></td><td><span data-l="de">Signal „1“ am Eingang R erzwingt am Ausgang Q Signal „0“ bzw. am Ausgang <span class="ov">Q</span> Signal „1“. Führen die Eingänge R und S gleichzeitig Signal „1“, wird das Speicherglied zurückgesetzt (Q hat Signal „0“).</span><span data-l="en">Signal “1” at input R forces signal “0” at output Q and signal “1” at output <span class="ov">Q</span>. If inputs R and S carry signal “1” simultaneously, the memory element is reset (Q has signal “0”).</span></td></tr>
-<tr><td class="k">S, Q, <span class="ov">Q</span></td><td><span data-l="de">Signal „1“ erzwingt am Ausgang Q Signal „1“ bzw. am Ausgang <span class="ov">Q</span> Signal „0“.</span><span data-l="en">Signal “1” forces signal “1” at output Q and signal “0” at output <span class="ov">Q</span>.</span></td></tr>
-</tbody></table></div>
-
-<h4><span data-l="de">Signalzeiten</span><span data-l="en">Signal times</span></h4>
-<div class="tw"><table>
-<tbody>
-<tr><td class="k" rowspan="3"><span data-l="de">Signallaufzeit</span><span data-l="en">Propagation delay</span></td><td>t<sub>P min</sub></td><td class="num">1,8 ms</td></tr>
-<tr><td>t<sub>P typ</sub></td><td class="num">3,0 ms</td></tr>
-<tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td></tr>
-<tr><td class="k"><span data-l="de">Mindestdauer der Signale</span><span data-l="en">Minimum signal duration</span></td><td></td><td class="num">5 ms</td></tr>
-</tbody></table></div>
-
-<h4><span data-l="de">Funktionsdiagramm</span><span data-l="en">Function diagram</span></h4>
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><svg class="sch td" data-td="d318" role="img" aria-label="Funktionsdiagramm 6EC1 221"></svg></div>
-<figcaption><span data-l="de">Bild 31317 · schattiert = Signal „1“</span><span data-l="en">Figure 31317 · shaded = signal “1”</span></figcaption>
-</figure>
-
-<h4><span data-l="de">Ausprobieren</span><span data-l="en">Try it</span></h4>
-<div class="sim" data-sim="221">
-  <div class="row">
-    <button class="sw" data-k="pwr" aria-pressed="true"><span data-l="de">24 V ein</span><span data-l="en">24 V on</span></button>
-    <span class="sep"></span>
-    <button class="sw" data-k="S" aria-pressed="false">S</button>
-    <button class="sw" data-k="R" aria-pressed="false">R</button>
-  </div>
-  <div class="out"><span class="lamp" data-o="Q"><i></i>Q</span><span class="lamp" data-o="Qn"><i></i><span class="ov">Q</span></span></div>
-  <div class="st" aria-live="polite"></div>
-</div>
-
-<!-- ---------- 3/19 ---------- -->
-<h3 class="mod" id="s319" data-l="de">2 RS-Speicherglieder · 6EC1 230</h3>
-<h3 class="mod" id="s319-en" data-l="en">2 RS memory elements · 6EC1 230</h3>
-<div class="src"><span data-l="de">SIMATIC C1 · Katalogseite 3/19</span><span data-l="en">SIMATIC C1 · catalog page 3/19</span></div>
-<div class="ord">
-  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 230-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
-  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 230-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
-</div>
-
-<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
-<div class="figrow">
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic">
-<svg class="sch" viewBox="0 0 500 384" role="img" aria-label="Schaltung 6EC1 230" id="sch230">
-  <text class="lb" x="6" y="28"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
-  <text class="lb" x="6" y="42"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
-  <text class="lb" x="6" y="58"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
-  <text class="lb" x="6" y="342"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
-  <text class="lb" x="6" y="357"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
-  <text class="lb" x="6" y="372"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
-  <!-- Speicherglied 1 und 2 werden per Skript gezeichnet (gleiche Geometrie, andere Stifte) -->
-  <text class="m" transform="translate(484 300) rotate(-90)">36025</text>
-</svg></div>
-<figcaption><span data-l="de">Bild 36025 · Kreis am Eingang: Negation (<span class="ov">R</span>)</span><span data-l="en">Figure 36025 · circle at input: negation (<span class="ov">R</span>)</span></figcaption>
-</figure>
-
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic">
-<svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung">
-  <rect class="dd" x="56" y="10" width="118" height="54"/>
-  <text x="8" y="29">P</text><line class="ln" x1="18" y1="25" x2="96" y2="25"/><text class="m" x="60" y="21">13</text><text x="100" y="29">+24 V</text>
-  <text x="6" y="49">M</text><line class="ln" x1="18" y1="45" x2="96" y2="45"/><text class="m" x="60" y="41">14</text><text x="100" y="49">0 V</text>
-  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
-</svg></div>
-<figcaption><span data-l="de">Stromversorgung · Bild 37089a</span><span data-l="en">Power supply · figure 37089a</span></figcaption>
-</figure>
-</div>
-
-<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
-<p data-l="de">Speicherglied mit ODER-Eingängen für statisches Setzen und Rücksetzen. Einer der ODER-Eingänge für statisches Rücksetzen ist negiert. Die Ausgangssignale sind immer antivalent. Das Speicherglied kann nur gesetzt werden, wenn am negierten Rücksetzeingang Signal „1“ liegt. Es wird sofort zurückgesetzt, wenn z. B. durch Drahtbruch oder Erdschluß an diesem Eingang das Signal „1“ nicht mehr ansteht. Auf den negierten Rücksetzeingang werden daher vorzugsweise Verriegelungssignale in Ruhestromschaltung gelegt (z. B. Aus, Not-Aus usw.).</p>
-<p data-l="en">Memory element with OR inputs for static setting and resetting. One of the OR inputs for static resetting is negated. The output signals are always complementary. The memory element can only be set when signal “1” is present at the negated reset input. It is reset immediately if signal “1” is no longer present at this input, e.g. due to a wire break or earth fault. Interlocking signals in closed-circuit (fail-safe) connection are therefore preferably applied to the negated reset input (e.g. Off, Emergency Off etc.).</p>
-<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">30 mA</span></p>
-
-<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
-<div class="tw"><table>
-<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead>
-<tbody>
-<tr><td class="k">RI</td><td><span data-l="de">Richtimpulseingang</span><span data-l="en">Alignment pulse input</span></td></tr>
-<tr><td class="k">R</td><td><span data-l="de">statischer Rücksetzeingang</span><span data-l="en">Static reset input</span></td></tr>
-<tr><td class="k"><span class="ov">R</span></td><td><span data-l="de">statischer Rücksetzeingang mit Negation</span><span data-l="en">Static reset input, negated</span></td></tr>
-<tr><td class="k">S</td><td><span data-l="de">statischer Setzeingang</span><span data-l="en">Static set input</span></td></tr>
-<tr><td class="k">Q</td><td><span data-l="de">Ausgang</span><span data-l="en">Output</span></td></tr>
-</tbody></table></div>
-
-<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
-<div class="tw"><table>
-<thead><tr><th data-l="de">Signal</th><th data-l="en">Signal</th><th data-l="de">Wirkung</th><th data-l="en">Effect</th></tr></thead>
-<tbody>
-<tr><td class="k">RI</td><td><span data-l="de">Beim Einschalten der Stromversorgung müssen die Speicherglieder durch den Richtimpuls in die Ausgangslage gesetzt werden (Q Signal „0“).</span><span data-l="en">When the power supply is switched on, the memory elements must be put into their initial state by the alignment pulse (Q signal “0”).</span></td></tr>
-<tr><td class="k">R, Q</td><td><span data-l="de">Signal „1“ am Rücksetzeingang R erzwingt am Ausgang Q Signal „0“.</span><span data-l="en">Signal “1” at reset input R forces signal “0” at output Q.</span></td></tr>
-<tr><td class="k"><span class="ov">R</span>, Q</td><td><span data-l="de">Der unbeschaltete oder mit Signal „0“ angesteuerte statische Eingang <span class="ov">R</span> erzwingt am Ausgang Q immer Signal „0“. Das RS-Speicherglied kann nur dann gesetzt werden, wenn am Eingang <span class="ov">R</span> Signal „1“ ansteht.</span><span data-l="en">Static input <span class="ov">R</span>, when unconnected or driven with signal “0”, always forces signal “0” at output Q. The RS memory element can only be set when signal “1” is present at input <span class="ov">R</span>.</span></td></tr>
-<tr><td class="k">S, Q</td><td><span data-l="de">Vorausgesetzt, daß der Eingang <span class="ov">R</span> Signal „1“ führt, wird mit Signal „1“ an einem der Setzeingänge S das Speicherglied gesetzt (Q hat Signal „1“).<br>Der Ausgang Q hat Signal „0“, wenn bei Signal „1“ an den Eingängen S die Eingänge R, RI Signal „1“ oder der Eingang <span class="ov">R</span> Signal „0“ haben.</span><span data-l="en">Provided that input <span class="ov">R</span> carries signal “1”, signal “1” at one of the set inputs S sets the memory element (Q has signal “1”).<br>Output Q has signal “0” if, with signal “1” at the S inputs, inputs R, RI have signal “1” or input <span class="ov">R</span> has signal “0”.</span></td></tr>
-</tbody></table></div>
-
-<h4><span data-l="de">Signalzeiten</span><span data-l="en">Signal times</span></h4>
-<div class="tw"><table>
-<tbody>
-<tr><td class="k" rowspan="3"><span data-l="de">Signallaufzeit</span><span data-l="en">Propagation delay</span></td><td>t<sub>P min</sub></td><td class="num">1,8 ms</td></tr>
-<tr><td>t<sub>P typ</sub></td><td class="num">3,0 ms</td></tr>
-<tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td></tr>
-<tr><td class="k"><span data-l="de">Mindestdauer der Signale</span><span data-l="en">Minimum signal duration</span></td><td></td><td class="num">5 ms</td></tr>
-</tbody></table></div>
-
-<h4><span data-l="de">Funktionsdiagramm</span><span data-l="en">Function diagram</span></h4>
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><svg class="sch td" data-td="d319" role="img" aria-label="Funktionsdiagramm 6EC1 230"></svg></div>
-<figcaption><span data-l="de">Bild 36026 · schattiert = Signal „1“</span><span data-l="en">Figure 36026 · shaded = signal “1”</span></figcaption>
-</figure>
-
-<h4><span data-l="de">Ausprobieren</span><span data-l="en">Try it</span></h4>
-<div class="sim" data-sim="230">
-  <div class="row">
-    <button class="sw" data-k="pwr" aria-pressed="true"><span data-l="de">24 V ein</span><span data-l="en">24 V on</span></button>
-    <span class="sep"></span>
-    <button class="sw" data-k="S" aria-pressed="false">S</button>
-    <button class="sw" data-k="R" aria-pressed="false">R</button>
-    <button class="sw" data-k="Rn" aria-pressed="false"><span class="ov">R</span></button>
-  </div>
-  <div class="out"><span class="lamp" data-o="Q"><i></i>Q</span></div>
-  <div class="st" aria-live="polite"></div>
-</div>
-
-</section>
-</div>
-
-<!-- ============ Original-Scan ============ -->
-<div class="grp" id="scan">
-<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Original-Scan</span><span data-l="en">Original scan</span></h2>
-<section class="card doc">
-<p data-l="de">Zum Vergleich die gescannte Doppelseite 3/18–3/19. Mit <b>⤢</b> lässt sie sich vergrößern und verschieben.</p>
-<p data-l="en">For comparison, the scanned spread 3/18–3/19. Use <b>⤢</b> to zoom and pan.</p>
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><img src="scans/st11-1981_3-18_3-19.jpg" width="2250" height="1685" loading="lazy" alt="Scan Katalogseiten 3/18 und 3/19"></div>
-<figcaption>Siemens ST 11 · 1981 · 3/18–3/19</figcaption>
-</figure>
 </section>
 </div>
 
