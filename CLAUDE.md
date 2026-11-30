@@ -26,6 +26,8 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
 - `bilder/` – Fotos aus dem Katalog (JPEG, zugeschnitten).
 - `quelle/` – Original-PDFs und `QUELLEN.md`. Nur zum Lesen, nicht verlinken außer über die Siemens-Quelle.
 - `fortschritt.json` – Stand, nächster Abschnitt, offene Stellen.
+- `.github/workflows/pages.yml` – veröffentlicht bei jedem Push auf `main` nur `*.html` und `bilder/` nach
+  https://h0lzh0lz.github.io/Schaltkreissysteme/ (großes S). Alles, was die Seite braucht, muss dort liegen.
 
 ## Zwei Runden
 **Runde 1 – Inhalt (alle Seiten):** Text, Überschriften, Bestellnummern und Tabellen vollständig als HTML (DE und EN).
