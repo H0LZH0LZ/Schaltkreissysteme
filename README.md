@@ -1,6 +1,6 @@
 # Schaltkreissysteme SIMATIC C1, C2 – Katalog ST 11 · 1981
 
-**Zur Webseite: [h0lzh0lz.github.io/schaltkreissysteme](https://h0lzh0lz.github.io/schaltkreissysteme/)**
+**Zur Webseite: [h0lzh0lz.github.io/Schaltkreissysteme](https://h0lzh0lz.github.io/Schaltkreissysteme/)**
 
 Digitaler Nachbau des Siemens-Katalogs ST 11 (1981): Text und Tabellen als HTML, Schaltungen und Diagramme als Vektorgrafiken (SVG), zweisprachig (DE/EN), hell und dunkel, alle Abbildungen zoombar.
 
