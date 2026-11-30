@@ -1,0 +1,32 @@
+# Quellen der Original-PDFs
+
+Stand der Recherche: 01.12.2026
+
+## Katalog ST 11 · 1981 – `ST11_Katalog_1981.pdf`
+
+„Schaltkreissysteme SIMATIC C1, C2 – Katalog ST 11“, Siemens AG, 1981 (108 PDF-Seiten).
+
+- Siemens Industry Online Support, Beitrags-ID **43713687**:
+  https://support.industry.siemens.com/cs/document/43713687/schaltkreissysteme-simatic-c1-c2-katalog-st11?dti=0&lc=de-WW
+- Direkter PDF-Download (Siemens):
+  https://support.industry.siemens.com/cs/attachments/43713687/ST11_Katalog_1981.pdf
+- Spiegel auf dem Siemens-Cache-Server:
+  https://cache.industry.siemens.com/dl/files/687/43713687/att_94620/v1/ST11_Katalog_1981.pdf
+
+## Betriebsanleitung – `Betriebsanleitung_Schaltkreissysteme.pdf`
+
+„Betriebsanleitung Schaltkreissysteme SIMATIC C1, C2“, Siemens AG (166 PDF-Seiten).
+
+- Ursprünglich vom Siemens-Server cache.automation.siemens.com verteilt. Ein aktueller Link im
+  Siemens Industry Online Support wurde bei der Recherche nicht gefunden.
+- Kopie auf Yumpu (166 Seiten, eingestellt 16.12.2013, Herkunft laut Schlagworten cache.automation.siemens.com):
+  https://www.yumpu.com/de/document/view/21912174/betriebsanleitung-schaltkreissysteme-simatic-c1-c2-siemens
+- Kopie auf Scribd („Siemens C1 & C2“, 166 Seiten):
+  https://www.scribd.com/document/620206707/Siemens-C1-C2
+
+## Verwandte Dokumente bei Siemens
+
+- „Ausgabeglieder des Schaltkreissystems SIMATIC C1“, Beitrags-ID 43714546:
+  https://support.industry.siemens.com/cs/document/43714546/ausgabeglieder-des-schaltkreissystems-simatic-c1?dti=0&lc=de-WW
+
+Rechte an den Originalen: Siemens AG.
