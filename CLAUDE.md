@@ -11,6 +11,8 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`).
   die fertige Pilotseite 3/18–3/19. Neue Seiten sehen genauso aus und verwenden dieselben Bausteine.
 - Originaltext wörtlich übernehmen, Rechtschreibung von 1981 bleibt (daß, Erdschluß). Englisch ist eine Übersetzung.
 - Negationen mit Überstrich (`<span class="ov">Q</span>`, im SVG Linie über dem Buchstaben). Nie weglassen.
+- Keine Links zu anderen Projekten von Christian Holz (z. B. Oscilloscope Clock, Mini CPU). Diese Seiten sind nur
+  Stilvorbilder in `docs/STIL.md`. „Links & Dokumente“ enthält nur Themenbezogenes (Siemens-Quellen, dieses Repo).
 - Bildnummern der Vorlage (z. B. 32139a) als Bildunterschrift übernehmen.
 - Unleserliche Stellen nicht raten: im Text `<span class="unklar">[?]</span>` und in `fortschritt.json` unter `offen` notieren.
 
