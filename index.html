@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schaltkreissysteme SIMATIC C1, C2 – Katalog ST 11 · 1981</title>
+<script>
+// Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen
+(function(){
+  var d=document.documentElement;
+  try{
+    var t=localStorage.getItem('theme')||'dark';
+    if(t!=='auto'){d.setAttribute('data-theme',t);d.style.colorScheme=t;}
+  }catch(e){d.setAttribute('data-theme','dark');d.style.colorScheme='dark';}
+  try{
+    var q=new URLSearchParams(location.search).get('lang'),l;
+    if(q==='de'||q==='en')l=q;
+    else{l=null;try{l=localStorage.getItem('lang');}catch(e){}
+      if(l!=='de'&&l!=='en')l=(navigator.language||'de').toLowerCase().indexOf('de')===0?'de':(navigator.language?'en':'de');}
+    d.lang=l;
+  }catch(e){d.lang='de';}
+  try{if(localStorage.getItem('navoff')==='1')d.classList.add('navoff');}catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;
+  --acc:#00707a;--accfg:#fff;--rad:4px;--hh:64px;--warn:#b45309;
+  --hi:color-mix(in srgb,var(--acc) 22%,transparent);
+}
+:root[data-theme="dark"]{
+  --bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;
+  --acc:#2fc8bd;--accfg:#000;--warn:#f59e0b;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;
+    --acc:#2fc8bd;--accfg:#000;--warn:#f59e0b;
+  }
+}
+html[lang="de"] [data-l="en"],html[lang="en"] [data-l="de"]{display:none !important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.45 Raleway,system-ui,sans-serif;letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:lining-nums}
+b,strong{font-weight:600}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button,select{font:inherit;color:inherit}
+
+/* Fortschrittsbalken */
+#prog{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;height:3px;background:var(--acc);transform:scaleX(0);
+  transform-origin:left;z-index:60;pointer-events:none}
+
+/* Kopfleiste */
+header{position:fixed;top:0;left:0;right:0;height:calc(var(--hh) + env(safe-area-inset-top,0));padding-top:env(safe-area-inset-top,0);
+  background:var(--card);border-bottom:1px solid var(--line);z-index:50;display:flex;align-items:center}
+header h1{margin:0;padding:0 16px 0 calc(64px + env(safe-area-inset-left,0));font-weight:600;font-size:clamp(14px,4vw,17px);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
+.badge{background:var(--acc);color:var(--accfg);font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--rad);flex:none}
+#menuBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0));left:calc(10px + env(safe-area-inset-left,0));width:44px;height:44px;
+  border:0;background:transparent;border-radius:var(--rad);font-size:22px;cursor:pointer;z-index:55;line-height:1}
+#menuBtn:hover{background:var(--hov)}
+
+/* Seitenmenü */
+#nav{position:fixed;top:0;bottom:0;left:0;width:min(78vw,280px);background:var(--card);border-right:1px solid var(--line);z-index:45;
+  padding:calc(var(--hh) + env(safe-area-inset-top,0) + 12px) 12px calc(16px + env(safe-area-inset-bottom,0)) calc(12px + env(safe-area-inset-left,0));
+  overflow-y:auto;transform:translateX(-100%);transition:transform .25s}
+html.navopen #nav{transform:none}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:44;opacity:0;pointer-events:none;transition:opacity .25s}
+html.navopen #shade{opacity:1;pointer-events:auto}
+#nav label{display:block;font-size:13px;color:var(--mute);margin:4px 4px 4px}
+#nav select{width:100%;min-height:44px;margin-bottom:10px;padding:0 10px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad)}
+#nav .nh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-top:1px solid var(--line);margin:8px 0 6px;padding:14px 4px 0}
+#nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--rad);color:var(--fg);text-decoration:none;font-weight:400}
+#nav a:hover{background:var(--hov)}
+#nav a.subnav{min-height:34px;padding-left:28px;font-size:14px;color:var(--mute)}
+#nav a.cur{background:var(--hov);color:var(--acc)}
+@media (min-width:1100px){
+  #nav{top:calc(var(--hh) + env(safe-area-inset-top,0));width:280px;padding-top:12px;transform:none}
+  html.navoff #nav{transform:translateX(-100%)}
+  #shade{display:none}
+  main,footer{margin-left:280px;transition:margin-left .25s}
+  html.navoff main,html.navoff footer{margin-left:0}
+}
+
+/* Inhalt */
+main{padding:calc(var(--hh) + env(safe-area-inset-top,0) + 16px) max(12px,env(safe-area-inset-right,0)) 24px max(12px,env(safe-area-inset-left,0));transition:margin-left .25s}
+.wrap{max-width:640px;margin:0 auto}
+@media (min-width:1000px){.wrap{max-width:760px}}
+@media (min-width:1100px){main{padding-top:calc(var(--hh) + 80px)}.wrap{max-width:900px}}
+section.card,.intro{background:var(--card);border:1px solid var(--line);border-radius:var(--rad)}
+.intro{border-top:4px solid var(--acc);padding:20px;margin-bottom:16px}
+.intro .lead{font-weight:600;font-size:18px;margin:14px 0 6px}
+.intro p{color:var(--mute);margin:0}
+.tools{display:flex;justify-content:flex-end;margin:4px 0 8px}
+.tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);
+  border-radius:var(--rad);cursor:pointer;font-weight:600;font-size:14px}
+.tbtn:hover{background:var(--hov)}
+.tbtn svg{width:16px;height:16px;stroke:var(--acc);fill:none;stroke-width:2}
+.grp{margin-bottom:12px}
+.grp>h2{margin:0;font-weight:700;font-size:18px;min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;
+  padding:0 4px;scroll-margin-top:calc(var(--hh) + env(safe-area-inset-top,0));user-select:none;border-radius:var(--rad)}
+.grp>h2::before{content:"";width:8px;height:8px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);
+  transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 4px;flex:none}
+.grp.closed>h2::before{transform:rotate(-45deg);margin-bottom:0}
+.grp.closed>section{display:none}
+.grp>section{padding:4px 18px 18px}
+
+/* Inhaltstypografie */
+.doc{font-size:15px}
+.doc h3{font-weight:700;font-size:16px;margin:26px 0 10px;padding-left:10px;border-left:3px solid var(--acc);
+  scroll-margin-top:calc(var(--hh) + env(safe-area-inset-top,0) + 8px)}
+.doc h3.mod{font-size:18px;margin-top:22px;border-left-width:4px}
+.doc h4{font-weight:600;font-size:15px;margin:20px 0 8px}
+.doc p{margin:0 0 10px}
+.doc .tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:var(--rad)}
+.doc table{border-collapse:collapse;width:100%;font-size:14px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.doc tr:last-child td{border-bottom:0}
+.doc th{background:var(--card2);font-weight:600}
+.doc td.k{font-weight:600;white-space:nowrap;width:1%}
+.doc .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card2);border-radius:var(--rad);font-size:13px}
+code{padding:1px 5px}
+.note,.warn{border-left:3px solid var(--acc);background:var(--card2);padding:10px 14px;border-radius:var(--rad);margin:0 0 12px}
+.warn{border-left-color:var(--warn)}
+.warn .wt{color:var(--warn);font-weight:700;display:block;margin-bottom:4px}
+.step{display:flex;gap:12px;margin:0 0 10px}
+.step::before{counter-increment:st;content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accfg);
+  font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.steps{counter-reset:st}
+kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--rad);padding:1px 6px;background:var(--card2)}
+.ov{text-decoration:overline;text-decoration-thickness:1px;text-underline-offset:0}
+.src{font-size:12px;color:var(--mute);margin:-2px 0 12px}
+.ord{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px;margin:0 0 6px}
+.ord .num{font-size:14px;font-weight:600}
+
+/* Abbildungen */
+figure.fig{margin:0 0 14px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);position:relative}
+figure.fig .zb{position:absolute;bottom:6px;right:6px;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--rad);
+  background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center}
+figure.fig .zb:hover{background:var(--hov)}
+figure.fig .zb svg{width:18px;height:18px;stroke:var(--acc);fill:none;stroke-width:2}
+figure.fig>.pic{padding:12px 12px 6px;overflow-x:auto}
+figure.fig>.pic>svg{display:block;width:100%;height:auto;min-width:300px}
+figure.fig>.pic>img{display:block;width:100%;height:auto}
+figure.fig figcaption{font-size:12px;color:var(--mute);padding:0 60px 10px 12px;min-height:50px;display:flex;align-items:center}
+.figrow{display:grid;grid-template-columns:1fr;gap:0 14px}
+@media (min-width:700px){.figrow{grid-template-columns:2fr 1fr}}
+
+/* Zeichnungen: Farben aus den Variablen */
+svg.sch{font-family:Raleway,system-ui,sans-serif;font-size:11px;font-weight:400;font-variant-numeric:lining-nums}
+svg.sch text{fill:var(--fg)}
+svg.sch .m{fill:var(--mute);font-size:9px}
+svg.sch .lb{fill:var(--mute)}
+svg.sch .ln{stroke:var(--fg);stroke-width:1.3;fill:none}
+svg.sch .bx{stroke:var(--fg);stroke-width:1;fill:none}
+svg.sch .blk{stroke:var(--fg);stroke-width:1.5;fill:none}
+svg.sch .gt{stroke:var(--fg);stroke-width:1.2;fill:none}
+svg.sch .ds{stroke:var(--fg);stroke-width:1;stroke-dasharray:5 3;fill:none}
+svg.sch .dd{stroke:var(--fg);stroke-width:1;stroke-dasharray:9 3 2 3;fill:none}
+svg.sch .dot{fill:var(--fg)}
+svg.sch .bub{stroke:var(--fg);stroke-width:1.2;fill:var(--card)}
+svg.sch .ref{stroke:var(--mute);stroke-width:.6;fill:none}
+svg.sch .grid{stroke:var(--mute);stroke-width:.5;stroke-dasharray:2 2;fill:none;opacity:.7}
+svg.sch .sig{stroke:var(--fg);stroke-width:2;fill:none;stroke-linejoin:miter}
+svg.sch .hi{fill:var(--hi);stroke:none}
+
+/* Ausprobieren */
+.sim{border:1px solid var(--line);border-radius:var(--rad);padding:12px;margin:0 0 12px;background:var(--card2)}
+.sim .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sim .sw{min-height:44px;min-width:56px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);
+  cursor:pointer;font-weight:600}
+.sim .sw[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.sim .sw:hover{filter:brightness(.97)}
+.sim .out{display:flex;gap:14px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.lamp{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.lamp i{width:18px;height:18px;border-radius:50%;border:2px solid var(--mute);display:inline-block}
+.lamp.on i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 8px var(--acc)}
+.sim .st{font-size:13px;color:var(--mute);margin-top:8px;min-height:1.45em}
+.sim .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+
+/* Kacheln */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);
+  text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+.tile:hover{background:var(--hov)}
+.tile b{display:flex;justify-content:space-between;gap:8px}
+.tile b::after{content:"→";color:var(--acc)}
+.tile span.n{font-size:13px;color:var(--mute)}
+
+/* Zoom-Ansicht */
+#zv{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;touch-action:none}
+#zv.open{display:block}
+#zvStage{position:absolute;inset:0;overflow:hidden;cursor:grab}
+#zvStage.drag{cursor:grabbing}
+#zvInner{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#zvInner svg,#zvInner img{display:block}
+#zvBar{position:absolute;top:calc(10px + env(safe-area-inset-top,0));right:calc(10px + env(safe-area-inset-right,0));display:flex;gap:6px;z-index:2}
+#zvBar button{width:44px;height:44px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);cursor:pointer;font-size:18px;font-weight:600}
+#zvBar button:hover{background:var(--hov)}
+#zvHint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0));transform:translateX(-50%);font-size:12px;color:var(--mute);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:6px 10px;white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+
+footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24px 12px calc(24px + env(safe-area-inset-bottom,0))}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><h1><span data-l="de">Schaltkreissysteme SIMATIC C1, C2</span><span data-l="en">SIMATIC C1, C2 Circuit Systems</span><span class="badge">Pilot 0.1</span></h1></header>
+<button id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Menü">☰</button>
+<div id="shade"></div>
+
+<nav id="nav" aria-hidden="true">
+  <label for="selLang"><span data-l="de">Sprache</span><span data-l="en">Language</span></label>
+  <select id="selLang"><option value="de">Deutsch</option><option value="en">English</option></select>
+  <label for="selTheme"><span data-l="de">Darstellung</span><span data-l="en">Appearance</span></label>
+  <select id="selTheme">
+    <option value="auto" data-de="Automatisch" data-en="Automatic">Automatisch</option>
+    <option value="light" data-de="Hell" data-en="Light">Hell</option>
+    <option value="dark" data-de="Dunkel" data-en="Dark">Dunkel</option>
+  </select>
+  <div class="nh"><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></div>
+  <a href="#kap3"><span data-l="de">3 · Speicherglieder</span><span data-l="en">3 · Memory elements</span></a>
+  <a class="subnav" href="#s318" data-l="de">3/18 · 6EC1 221</a>
+  <a class="subnav" href="#s318-en" data-l="en">3/18 · 6EC1 221</a>
+  <a class="subnav" href="#s319" data-l="de">3/19 · 6EC1 230</a>
+  <a class="subnav" href="#s319-en" data-l="en">3/19 · 6EC1 230</a>
+  <a href="#scan"><span data-l="de">Original-Scan</span><span data-l="en">Original scan</span></a>
+  <a href="#about"><span data-l="de">Zur Digitalisierung</span><span data-l="en">About this edition</span></a>
+  <a href="#links"><span data-l="de">Links &amp; Dokumente</span><span data-l="en">Links &amp; documents</span></a>
+</nav>
+
+<main><div class="wrap">
+
+<div class="intro">
+  <svg class="sch" viewBox="0 0 560 120" role="img" aria-label="RS-Speicherglied" style="width:100%;height:auto;display:block">
+    <!-- Kleines Titelbild: Funktionsdiagramm-Motiv -->
+    <g transform="translate(10,10)">
+      <rect class="hi" x="60" y="6" width="90" height="22"/><rect class="hi" x="230" y="6" width="120" height="22"/>
+      <polyline class="sig" points="0,28 60,28 60,6 150,6 150,28 230,28 230,6 350,6 350,28 540,28"/>
+      <rect class="hi" x="60" y="62" width="130" height="22"/><rect class="hi" x="230" y="62" width="70" height="22"/><rect class="hi" x="420" y="62" width="120" height="22"/>
+      <polyline class="sig" points="0,84 60,84 60,62 190,62 190,84 230,84 230,62 300,62 300,84 420,84 420,62 540,62"/>
+      <line class="grid" x1="60" y1="0" x2="60" y2="96"/><line class="grid" x1="230" y1="0" x2="230" y2="96"/>
+    </g>
+  </svg>
+  <div class="lead"><span data-l="de">Katalog ST 11 · 1981, digital neu aufgebaut</span><span data-l="en">Catalog ST 11 · 1981, digitally rebuilt</span></div>
+  <p data-l="de">Siemens-Katalog der integrierten Schaltkreissysteme SIMATIC C1 und C2. Texte und Tabellen sind echtes HTML, Schaltungen und Funktionsdiagramme sind neu gezeichnete Vektorgrafiken. Jede Abbildung lässt sich über <b>⤢</b> stufenlos vergrößern. Diese Pilotfassung enthält die Doppelseite 3/18–3/19.</p>
+  <p data-l="en">Siemens catalog of the SIMATIC C1 and C2 integrated circuit systems. Text and tables are real HTML; circuit and function diagrams are redrawn as vector graphics. Every figure can be zoomed freely via <b>⤢</b>. This pilot edition contains the spread 3/18–3/19. The English text is a translation of the German original.</p>
+</div>
+
+<div class="tools"><button class="tbtn" id="allBtn" type="button">
+  <svg viewBox="0 0 24 24"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>
+  <span class="lbl"></span></button></div>
+
+<!-- ============ Kapitel 3 ============ -->
+<div class="grp" id="kap3">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">3 · Speicherglieder, Blöcke, Großblöcke</span><span data-l="en">3 · Memory elements, blocks, large blocks</span></h2>
+<section class="card doc">
+
+<!-- ---------- 3/18 ---------- -->
+<h3 class="mod" id="s318" data-l="de">1 RS-Speicherglied mit Remanenz · 6EC1 221</h3>
+<h3 class="mod" id="s318-en" data-l="en">1 RS memory element with retentivity · 6EC1 221</h3>
+<div class="src"><span data-l="de">SIMATIC C1 · Katalogseite 3/18</span><span data-l="en">SIMATIC C1 · catalog page 3/18</span></div>
+<div class="ord">
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 221-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 221-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+</div>
+
+<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic">
+<svg class="sch" viewBox="0 0 330 384" role="img" aria-label="Schaltung 6EC1 221">
+  <!-- Zeilenbeschriftung oben -->
+  <text class="lb" x="6" y="28"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text class="lb" x="6" y="42"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text class="lb" x="6" y="58"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <!-- Eingänge: RI(8) R(1) R(2) R(3) S(11) S(12) -->
+  <g>
+    <rect class="bx" x="101" y="16" width="22" height="31"/><text x="112" y="28" text-anchor="middle">RI</text><text x="112" y="42" text-anchor="middle">1</text>
+    <rect class="bx" x="131" y="16" width="22" height="31"/><text x="142" y="28" text-anchor="middle">R</text><text x="142" y="42" text-anchor="middle">1</text>
+    <rect class="bx" x="161" y="16" width="22" height="31"/><text x="172" y="28" text-anchor="middle">R</text><text x="172" y="42" text-anchor="middle">1</text>
+    <rect class="bx" x="191" y="16" width="22" height="31"/><text x="202" y="28" text-anchor="middle">R</text><text x="202" y="42" text-anchor="middle">1</text>
+    <rect class="bx" x="251" y="16" width="22" height="31"/><text x="262" y="28" text-anchor="middle">S</text><text x="262" y="42" text-anchor="middle">1</text>
+    <rect class="bx" x="281" y="16" width="22" height="31"/><text x="292" y="28" text-anchor="middle">S</text><text x="292" y="42" text-anchor="middle">1</text>
+    <path class="ln" d="M112 47V170M142 47V170M172 47V170M202 47V170M262 47V170M292 47V170"/>
+    <text x="115" y="59" class="m">8</text><text x="145" y="59" class="m">1</text><text x="175" y="59" class="m">2</text>
+    <text x="205" y="59" class="m">3</text><text x="265" y="59" class="m">11</text><text x="295" y="59" class="m">12</text>
+  </g>
+  <!-- Baustein -->
+  <rect class="blk" x="96" y="170" width="216" height="100"/>
+  <text x="101" y="184">RI</text>
+  <rect class="gt" x="128" y="170" width="90" height="26"/><text x="173" y="187" text-anchor="middle">≥1</text>
+  <text x="173" y="211" text-anchor="middle">R</text>
+  <line class="ds" x1="238" y1="170" x2="238" y2="270"/>
+  <rect class="gt" x="248" y="170" width="58" height="26"/><text x="277" y="187" text-anchor="middle">≥1</text>
+  <text x="277" y="211" text-anchor="middle">S</text>
+  <!-- Remanenzrelais (Haftrelais) -->
+  <rect class="gt" x="200" y="224" width="76" height="28" style="fill:var(--card)"/>
+  <rect class="bx" x="200" y="224" width="22" height="28"/><line class="ln" x1="203" y1="249" x2="219" y2="227"/>
+  <!-- Ausgänge -->
+  <path class="ln" d="M172 270V342M262 270V342M262 316H290V342"/>
+  <circle class="dot" cx="262" cy="316" r="2.6"/>
+  <text class="m" x="175" y="338">7</text><text class="m" x="265" y="338">5</text><text class="m" x="293" y="338">6</text>
+  <rect class="bx" x="161" y="342" width="22" height="34"/><text x="172" y="355" text-anchor="middle">9</text>
+  <text x="172" y="371" text-anchor="middle">Q</text><line class="ln" x1="167.5" y1="361.5" x2="176.5" y2="361.5" style="stroke-width:1"/>
+  <rect class="bx" x="251" y="342" width="50" height="34"/><line class="ds" x1="276" y1="342" x2="276" y2="348"/>
+  <text x="276" y="358" text-anchor="middle">9</text><text x="276" y="372" text-anchor="middle">Q</text>
+  <text class="lb" x="6" y="342"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text class="lb" x="6" y="357"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text class="lb" x="6" y="372"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
+  <text class="m" transform="translate(150 322) rotate(-90)">32139a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32139a · Kasten mit Schrägstrich: Remanenzrelais (Haftrelais)</span><span data-l="en">Figure 32139a · box with diagonal: retentive (latching) relay</span></figcaption>
+</figure>
+
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic">
+<svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung">
+  <rect class="dd" x="56" y="10" width="118" height="54"/>
+  <text x="8" y="29">P</text><line class="ln" x1="18" y1="25" x2="96" y2="25"/><text class="m" x="60" y="21">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><line class="ln" x1="18" y1="45" x2="96" y2="45"/><text class="m" x="60" y="41">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Stromversorgung · Bild 37089a</span><span data-l="en">Power supply · figure 37089a</span></figcaption>
+</figure>
+</div>
+
+<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
+<div data-l="de">
+<p>Speicherglied mit ODER-Eingängen für statisches Setzen und Rücksetzen und Speichern der Information. Die gespeicherte Information bleibt auch beim Ausschalten der Stromversorgung erhalten.</p>
+<p>Der an den Ausgängen des RS-Speicherglieds anstehende Signalzustand wird mit einem Haftrelais gespeichert. Dadurch bleibt der zuletzt anstehende Signalzustand bei Spannungsausfall erhalten. Mit der wiederkehrenden Versorgungsspannung wird mit dem Richtimpuls an den Ausgängen Q und <span class="ov">Q</span> der alte Signalzustand wiederhergestellt. Während dieser Zeit sind alle Eingänge gesperrt.</p>
+<p>Mechanische Lebensdauer des eingebauten Remanenzrelais 10<sup>9</sup> Schaltspiele.</p>
+</div>
+<div data-l="en">
+<p>Memory element with OR inputs for static setting and resetting and for storing the information. The stored information is retained even when the power supply is switched off.</p>
+<p>The signal state present at the outputs of the RS memory element is stored by a latching relay, so the last signal state is retained in the event of a power failure. When the supply voltage returns, the alignment pulse restores the previous signal state at outputs Q and <span class="ov">Q</span>. All inputs are disabled during this time.</p>
+<p>Mechanical service life of the built-in retentive relay: 10<sup>9</sup> operations.</p>
+</div>
+<div class="warn">
+  <span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
+  <div data-l="de">
+  <p><b>6EC1 221-3A: 2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)</p>
+  <p>Die Eingänge RI der Speicherglieder mit Remanenz dürfen nur direkt mit dem Ausgang RI des Richtimpulsgebers verbunden werden (keine Signalverstärker zwischen Richtimpulsgeber und Eingang RI schalten!). Mindestabstand von induktiven Geräten (z. B. Transformer, Luftschütz usw.) ≧ 140 mm.</p>
+  </div>
+  <div data-l="en">
+  <p><b>6EC1 221-3A: double mounting width</b> = 20.32 mm (double block)</p>
+  <p>The RI inputs of retentive memory elements may only be connected directly to the RI output of the alignment pulse generator (do not insert signal amplifiers between the pulse generator and input RI!). Minimum distance from inductive equipment (e.g. transformers, air-break contactors etc.) ≧ 140 mm.</p>
+  </div>
+</div>
+<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">40 mA</span></p>
+
+<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead>
+<tbody>
+<tr><td class="k">RI</td><td><span data-l="de">Richtimpulseingang</span><span data-l="en">Alignment pulse input</span></td></tr>
+<tr><td class="k">R</td><td><span data-l="de">statischer Rücksetzeingang</span><span data-l="en">Static reset input</span></td></tr>
+<tr><td class="k">S</td><td><span data-l="de">statischer Setzeingang</span><span data-l="en">Static set input</span></td></tr>
+<tr><td class="k">Q, <span class="ov">Q</span></td><td><span data-l="de">Ausgänge</span><span data-l="en">Outputs</span></td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Signal</th><th data-l="en">Signal</th><th data-l="de">Wirkung</th><th data-l="en">Effect</th></tr></thead>
+<tbody>
+<tr><td class="k">RI</td><td><span data-l="de">Beim Einschalten der Stromversorgung wird mit dem Richtimpuls RI der in einem Haftrelais gespeicherte Signalzustand in das Speicherglied gesetzt.</span><span data-l="en">When the power supply is switched on, the alignment pulse RI loads the signal state stored in a latching relay into the memory element.</span></td></tr>
+<tr><td class="k">R, Q, <span class="ov">Q</span></td><td><span data-l="de">Signal „1“ am Eingang R erzwingt am Ausgang Q Signal „0“ bzw. am Ausgang <span class="ov">Q</span> Signal „1“. Führen die Eingänge R und S gleichzeitig Signal „1“, wird das Speicherglied zurückgesetzt (Q hat Signal „0“).</span><span data-l="en">Signal “1” at input R forces signal “0” at output Q and signal “1” at output <span class="ov">Q</span>. If inputs R and S carry signal “1” simultaneously, the memory element is reset (Q has signal “0”).</span></td></tr>
+<tr><td class="k">S, Q, <span class="ov">Q</span></td><td><span data-l="de">Signal „1“ erzwingt am Ausgang Q Signal „1“ bzw. am Ausgang <span class="ov">Q</span> Signal „0“.</span><span data-l="en">Signal “1” forces signal “1” at output Q and signal “0” at output <span class="ov">Q</span>.</span></td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Signalzeiten</span><span data-l="en">Signal times</span></h4>
+<div class="tw"><table>
+<tbody>
+<tr><td class="k" rowspan="3"><span data-l="de">Signallaufzeit</span><span data-l="en">Propagation delay</span></td><td>t<sub>P min</sub></td><td class="num">1,8 ms</td></tr>
+<tr><td>t<sub>P typ</sub></td><td class="num">3,0 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td></tr>
+<tr><td class="k"><span data-l="de">Mindestdauer der Signale</span><span data-l="en">Minimum signal duration</span></td><td></td><td class="num">5 ms</td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Funktionsdiagramm</span><span data-l="en">Function diagram</span></h4>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch td" data-td="d318" role="img" aria-label="Funktionsdiagramm 6EC1 221"></svg></div>
+<figcaption><span data-l="de">Bild 31317 · schattiert = Signal „1“</span><span data-l="en">Figure 31317 · shaded = signal “1”</span></figcaption>
+</figure>
+
+<h4><span data-l="de">Ausprobieren</span><span data-l="en">Try it</span></h4>
+<div class="sim" data-sim="221">
+  <div class="row">
+    <button class="sw" data-k="pwr" aria-pressed="true"><span data-l="de">24 V ein</span><span data-l="en">24 V on</span></button>
+    <span class="sep"></span>
+    <button class="sw" data-k="S" aria-pressed="false">S</button>
+    <button class="sw" data-k="R" aria-pressed="false">R</button>
+  </div>
+  <div class="out"><span class="lamp" data-o="Q"><i></i>Q</span><span class="lamp" data-o="Qn"><i></i><span class="ov">Q</span></span></div>
+  <div class="st" aria-live="polite"></div>
+</div>
+
+<!-- ---------- 3/19 ---------- -->
+<h3 class="mod" id="s319" data-l="de">2 RS-Speicherglieder · 6EC1 230</h3>
+<h3 class="mod" id="s319-en" data-l="en">2 RS memory elements · 6EC1 230</h3>
+<div class="src"><span data-l="de">SIMATIC C1 · Katalogseite 3/19</span><span data-l="en">SIMATIC C1 · catalog page 3/19</span></div>
+<div class="ord">
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 230-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 230-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+</div>
+
+<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic">
+<svg class="sch" viewBox="0 0 500 384" role="img" aria-label="Schaltung 6EC1 230" id="sch230">
+  <text class="lb" x="6" y="28"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text class="lb" x="6" y="42"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text class="lb" x="6" y="58"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text class="lb" x="6" y="342"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text class="lb" x="6" y="357"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text class="lb" x="6" y="372"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
+  <!-- Speicherglied 1 und 2 werden per Skript gezeichnet (gleiche Geometrie, andere Stifte) -->
+  <text class="m" transform="translate(484 300) rotate(-90)">36025</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36025 · Kreis am Eingang: Negation (<span class="ov">R</span>)</span><span data-l="en">Figure 36025 · circle at input: negation (<span class="ov">R</span>)</span></figcaption>
+</figure>
+
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic">
+<svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung">
+  <rect class="dd" x="56" y="10" width="118" height="54"/>
+  <text x="8" y="29">P</text><line class="ln" x1="18" y1="25" x2="96" y2="25"/><text class="m" x="60" y="21">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><line class="ln" x1="18" y1="45" x2="96" y2="45"/><text class="m" x="60" y="41">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Stromversorgung · Bild 37089a</span><span data-l="en">Power supply · figure 37089a</span></figcaption>
+</figure>
+</div>
+
+<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
+<p data-l="de">Speicherglied mit ODER-Eingängen für statisches Setzen und Rücksetzen. Einer der ODER-Eingänge für statisches Rücksetzen ist negiert. Die Ausgangssignale sind immer antivalent. Das Speicherglied kann nur gesetzt werden, wenn am negierten Rücksetzeingang Signal „1“ liegt. Es wird sofort zurückgesetzt, wenn z. B. durch Drahtbruch oder Erdschluß an diesem Eingang das Signal „1“ nicht mehr ansteht. Auf den negierten Rücksetzeingang werden daher vorzugsweise Verriegelungssignale in Ruhestromschaltung gelegt (z. B. Aus, Not-Aus usw.).</p>
+<p data-l="en">Memory element with OR inputs for static setting and resetting. One of the OR inputs for static resetting is negated. The output signals are always complementary. The memory element can only be set when signal “1” is present at the negated reset input. It is reset immediately if signal “1” is no longer present at this input, e.g. due to a wire break or earth fault. Interlocking signals in closed-circuit (fail-safe) connection are therefore preferably applied to the negated reset input (e.g. Off, Emergency Off etc.).</p>
+<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">30 mA</span></p>
+
+<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead>
+<tbody>
+<tr><td class="k">RI</td><td><span data-l="de">Richtimpulseingang</span><span data-l="en">Alignment pulse input</span></td></tr>
+<tr><td class="k">R</td><td><span data-l="de">statischer Rücksetzeingang</span><span data-l="en">Static reset input</span></td></tr>
+<tr><td class="k"><span class="ov">R</span></td><td><span data-l="de">statischer Rücksetzeingang mit Negation</span><span data-l="en">Static reset input, negated</span></td></tr>
+<tr><td class="k">S</td><td><span data-l="de">statischer Setzeingang</span><span data-l="en">Static set input</span></td></tr>
+<tr><td class="k">Q</td><td><span data-l="de">Ausgang</span><span data-l="en">Output</span></td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Signal</th><th data-l="en">Signal</th><th data-l="de">Wirkung</th><th data-l="en">Effect</th></tr></thead>
+<tbody>
+<tr><td class="k">RI</td><td><span data-l="de">Beim Einschalten der Stromversorgung müssen die Speicherglieder durch den Richtimpuls in die Ausgangslage gesetzt werden (Q Signal „0“).</span><span data-l="en">When the power supply is switched on, the memory elements must be put into their initial state by the alignment pulse (Q signal “0”).</span></td></tr>
+<tr><td class="k">R, Q</td><td><span data-l="de">Signal „1“ am Rücksetzeingang R erzwingt am Ausgang Q Signal „0“.</span><span data-l="en">Signal “1” at reset input R forces signal “0” at output Q.</span></td></tr>
+<tr><td class="k"><span class="ov">R</span>, Q</td><td><span data-l="de">Der unbeschaltete oder mit Signal „0“ angesteuerte statische Eingang <span class="ov">R</span> erzwingt am Ausgang Q immer Signal „0“. Das RS-Speicherglied kann nur dann gesetzt werden, wenn am Eingang <span class="ov">R</span> Signal „1“ ansteht.</span><span data-l="en">Static input <span class="ov">R</span>, when unconnected or driven with signal “0”, always forces signal “0” at output Q. The RS memory element can only be set when signal “1” is present at input <span class="ov">R</span>.</span></td></tr>
+<tr><td class="k">S, Q</td><td><span data-l="de">Vorausgesetzt, daß der Eingang <span class="ov">R</span> Signal „1“ führt, wird mit Signal „1“ an einem der Setzeingänge S das Speicherglied gesetzt (Q hat Signal „1“).<br>Der Ausgang Q hat Signal „0“, wenn bei Signal „1“ an den Eingängen S die Eingänge R, RI Signal „1“ oder der Eingang <span class="ov">R</span> Signal „0“ haben.</span><span data-l="en">Provided that input <span class="ov">R</span> carries signal “1”, signal “1” at one of the set inputs S sets the memory element (Q has signal “1”).<br>Output Q has signal “0” if, with signal “1” at the S inputs, inputs R, RI have signal “1” or input <span class="ov">R</span> has signal “0”.</span></td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Signalzeiten</span><span data-l="en">Signal times</span></h4>
+<div class="tw"><table>
+<tbody>
+<tr><td class="k" rowspan="3"><span data-l="de">Signallaufzeit</span><span data-l="en">Propagation delay</span></td><td>t<sub>P min</sub></td><td class="num">1,8 ms</td></tr>
+<tr><td>t<sub>P typ</sub></td><td class="num">3,0 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td></tr>
+<tr><td class="k"><span data-l="de">Mindestdauer der Signale</span><span data-l="en">Minimum signal duration</span></td><td></td><td class="num">5 ms</td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Funktionsdiagramm</span><span data-l="en">Function diagram</span></h4>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch td" data-td="d319" role="img" aria-label="Funktionsdiagramm 6EC1 230"></svg></div>
+<figcaption><span data-l="de">Bild 36026 · schattiert = Signal „1“</span><span data-l="en">Figure 36026 · shaded = signal “1”</span></figcaption>
+</figure>
+
+<h4><span data-l="de">Ausprobieren</span><span data-l="en">Try it</span></h4>
+<div class="sim" data-sim="230">
+  <div class="row">
+    <button class="sw" data-k="pwr" aria-pressed="true"><span data-l="de">24 V ein</span><span data-l="en">24 V on</span></button>
+    <span class="sep"></span>
+    <button class="sw" data-k="S" aria-pressed="false">S</button>
+    <button class="sw" data-k="R" aria-pressed="false">R</button>
+    <button class="sw" data-k="Rn" aria-pressed="false"><span class="ov">R</span></button>
+  </div>
+  <div class="out"><span class="lamp" data-o="Q"><i></i>Q</span></div>
+  <div class="st" aria-live="polite"></div>
+</div>
+
+</section>
+</div>
+
+<!-- ============ Original-Scan ============ -->
+<div class="grp" id="scan">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Original-Scan</span><span data-l="en">Original scan</span></h2>
+<section class="card doc">
+<p data-l="de">Zum Vergleich die gescannte Doppelseite 3/18–3/19. Mit <b>⤢</b> lässt sie sich vergrößern und verschieben.</p>
+<p data-l="en">For comparison, the scanned spread 3/18–3/19. Use <b>⤢</b> to zoom and pan.</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="scans/st11-1981_3-18_3-19.jpg" width="2250" height="1685" loading="lazy" alt="Scan Katalogseiten 3/18 und 3/19"></div>
+<figcaption>Siemens ST 11 · 1981 · 3/18–3/19</figcaption>
+</figure>
+</section>
+</div>
+
+<!-- ============ Zur Digitalisierung ============ -->
+<div class="grp" id="about">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Zur Digitalisierung</span><span data-l="en">About this edition</span></h2>
+<section class="card doc">
+<div data-l="de">
+<h3>Vorgehen</h3>
+<div class="steps">
+<div class="step"><div>Text aus dem Scan übernommen und Zeile für Zeile gegen das Original geprüft. Rechtschreibung von 1981 bleibt erhalten (z. B. „daß“, „Erdschluß“).</div></div>
+<div class="step"><div>Tabellen als echte HTML-Tabellen, Werte mit Einheit unverändert.</div></div>
+<div class="step"><div>Schaltungen und Funktionsdiagramme als SVG neu gezeichnet. Stiftnummern, Belastungswerte und Bildnummern stammen aus der Vorlage.</div></div>
+</div>
+<h3>Schreibweisen</h3>
+<p>Negierte Signale stehen wie im Original mit Überstrich, z. B. <span class="ov">Q</span>. „S-Bel.“ ist die Signalbelastung: Eingänge belasten mit 1, Ausgänge sind mit 9 bzw. 10 belastbar.</p>
+<div class="note">Die englische Fassung ist eine Übersetzung des deutschen Originals. Maßgeblich ist der deutsche Text.</div>
+</div>
+<div data-l="en">
+<h3>Method</h3>
+<div class="steps">
+<div class="step"><div>Text taken from the scan and checked line by line against the original. The 1981 German spelling is kept in the German edition.</div></div>
+<div class="step"><div>Tables as real HTML tables; values and units unchanged.</div></div>
+<div class="step"><div>Circuit and function diagrams redrawn as SVG. Pin numbers, load values and figure numbers are taken from the original.</div></div>
+</div>
+<h3>Notation</h3>
+<p>Negated signals carry an overbar as in the original, e.g. <span class="ov">Q</span>. “Load” (German “S-Bel.”, signal load) gives the load units: inputs present a load of 1, outputs can drive 9 or 10.</p>
+<div class="note">The English edition is a translation of the German original, which remains authoritative.</div>
+</div>
+</section>
+</div>
+
+<!-- ============ Links ============ -->
+<div class="grp" id="links">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Links &amp; Dokumente</span><span data-l="en">Links &amp; documents</span></h2>
+<section class="card doc">
+<div class="tiles" style="margin-top:12px">
+  <a class="tile" href="https://github.com/H0LZH0LZ/schaltkreissysteme"><b>GitHub</b><span class="n" data-l="de">Quelltext dieser Seite</span><span class="n" data-l="en">Source of this page</span></a>
+  <a class="tile" href="https://h0lzh0lz.github.io/ESP32_OscilloscopeClock"><b>ESP32 Oscilloscope Clock</b><span class="n" data-l="de">Weiteres Projekt</span><span class="n" data-l="en">Another project</span></a>
+  <a class="tile" href="https://h0lzh0lz.github.io/esp32-mini-cpu"><b>ESP32 Mini CPU</b><span class="n" data-l="de">Weiteres Projekt</span><span class="n" data-l="en">Another project</span></a>
+</div>
+</section>
+</div>
+
+</div></main>
+<footer>© Christian Holz</footer>
+
+<!-- Zoom-Ansicht -->
+<div id="zv" role="dialog" aria-modal="true" aria-hidden="true">
+  <div id="zvStage"><div id="zvInner"></div></div>
+  <div id="zvBar">
+    <button type="button" id="zvIn" data-de="Vergrößern" data-en="Zoom in" aria-label="Vergrößern">+</button>
+    <button type="button" id="zvOut" data-de="Verkleinern" data-en="Zoom out" aria-label="Verkleinern">−</button>
+    <button type="button" id="zvFit" data-de="Einpassen" data-en="Fit" aria-label="Einpassen">⤢</button>
+    <button type="button" id="zvX" data-de="Schließen" data-en="Close" aria-label="Schließen">✕</button>
+  </div>
+  <div id="zvHint"><span data-l="de">Ziehen zum Verschieben · Mausrad oder zwei Finger zum Zoomen · Doppelklick: einpassen</span><span data-l="en">Drag to pan · wheel or pinch to zoom · double-click: fit</span></div>
+</div>
+
+<script>
+(function(){
+var D=document,H=D.documentElement,$=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))};
+var wide=matchMedia('(min-width:1100px)');
+function L(){return H.lang==='en'?'en':'de'}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* ---------- Menü ---------- */
+var nav=$('#nav'),btn=$('#menuBtn'),shade=$('#shade');
+function navOpen(){return wide.matches?!H.classList.contains('navoff'):H.classList.contains('navopen')}
+function navSync(){
+  var o=navOpen();
+  btn.setAttribute('aria-expanded',o);nav.setAttribute('aria-hidden',!o);
+  btn.textContent=(!wide.matches&&o)?'✕':'☰';
+  btn.setAttribute('aria-label',L()==='de'?(o?'Menü schließen':'Menü öffnen'):(o?'Close menu':'Open menu'));
+}
+function navSet(o){
+  if(wide.matches){H.classList.toggle('navoff',!o);store('navoff',o?'0':'1')}
+  else H.classList.toggle('navopen',o);
+  navSync();
+}
+btn.addEventListener('click',function(){navSet(!navOpen())});
+shade.addEventListener('click',function(){navSet(false)});
+D.addEventListener('keydown',function(e){if(e.key==='Escape'&&!wide.matches&&navOpen()&&!zv.classList.contains('open'))navSet(false)});
+wide.addEventListener('change',function(){H.classList.remove('navopen');navSync()});
+$$('#nav a').forEach(function(a){a.addEventListener('click',function(){
+  openFor(a.getAttribute('href'));hold=a;holdT=Date.now();
+  if(!wide.matches)navSet(false);setTimeout(spy,350);
+})});
+
+/* ---------- Abschnitte auf/zu ---------- */
+var grps=$$('.grp'),allBtn=$('#allBtn');
+function grpSet(g,o){g.classList.toggle('closed',!o);$('h2',g).setAttribute('aria-expanded',o)}
+function allSync(){
+  var anyOpen=grps.some(function(g){return !g.classList.contains('closed')});
+  $('.lbl',allBtn).textContent=anyOpen?(L()==='de'?'Alle einklappen':'Collapse all'):(L()==='de'?'Alle aufklappen':'Expand all');
+  allBtn.dataset.st=anyOpen?'1':'0';
+}
+grps.forEach(function(g){var h=$('h2',g);
+  function t(){grpSet(g,g.classList.contains('closed'));allSync();setTimeout(spy,350)}
+  h.addEventListener('click',t);
+  h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+});
+allBtn.addEventListener('click',function(){var o=allBtn.dataset.st!=='1';grps.forEach(function(g){grpSet(g,o)});allSync();setTimeout(spy,350)});
+function openFor(hash){
+  if(!hash||hash.length<2)return;var el=D.getElementById(hash.slice(1));if(!el)return;
+  var g=el.closest('.grp');if(g&&g.classList.contains('closed')){grpSet(g,true);allSync()}
+}
+
+/* ---------- spy(): Fortschritt und Menümarkierung ---------- */
+var prog=$('#prog'),hold=null,holdT=0;
+function scroller(){var b=D.body;return (b.scrollHeight>b.clientHeight&&getComputedStyle(b).overflowY!=='visible')?b:(D.scrollingElement||H)}
+function spy(){
+  var s=scroller(),max=s.scrollHeight-s.clientHeight;
+  prog.style.transform='scaleX('+(max>0?Math.min(1,s.scrollTop/max):0)+')';
+  var links=$$('#nav a').filter(function(a){return a.offsetParent!==null}),cur=null;
+  var lim=$('header').getBoundingClientRect().bottom+100;
+  if(Date.now()-holdT<800&&hold&&hold.offsetParent!==null)cur=hold;
+  else{
+    links.forEach(function(a){var t=D.getElementById(a.getAttribute('href').slice(1));
+      if(t&&t.offsetParent!==null&&t.getBoundingClientRect().top<=lim)cur=a});
+    if(max>0&&s.scrollTop>=max-2){for(var i=links.length-1;i>=0;i--){var t=D.getElementById(links[i].getAttribute('href').slice(1));if(t&&t.offsetParent!==null){cur=links[i];break}}}
+  }
+  links.forEach(function(a){a.classList.toggle('cur',a===cur)});
+}
+D.addEventListener('scroll',function(e){if(nav.contains(e.target))return;spy()},{capture:true,passive:true});
+addEventListener('resize',spy);
+D.addEventListener('click',function(){setTimeout(spy,350)});
+
+/* ---------- Sprache und Darstellung ---------- */
+var selL=$('#selLang'),selT=$('#selTheme');
+function themeNow(){try{return localStorage.getItem('theme')||'dark'}catch(e){return 'dark'}}
+function langApply(l,save){
+  H.lang=l;if(save)store('lang',l);selL.value=l;
+  $$('option[data-de]').forEach(function(o){o.textContent=o.dataset[l]});
+  $$('[data-de][aria-label]').forEach(function(b){b.setAttribute('aria-label',b.dataset[l])});
+  $$('[data-de][title]').forEach(function(b){b.title=b.dataset[l]});
+  D.title=l==='de'?'Schaltkreissysteme SIMATIC C1, C2 – Katalog ST 11 · 1981':'SIMATIC C1, C2 Circuit Systems – Catalog ST 11 · 1981';
+  navSync();allSync();sims.forEach(function(f){f()});spy();
+}
+selL.addEventListener('change',function(){langApply(selL.value,true)});
+selT.value=themeNow();
+selT.addEventListener('change',function(){var t=selT.value;store('theme',t);
+  if(t==='auto'){H.removeAttribute('data-theme');H.style.colorScheme=''}else{H.setAttribute('data-theme',t);H.style.colorScheme=t}});
+
+/* ---------- Inhalte: Schaltung 6EC1 230 (zwei gleiche Speicherglieder) ---------- */
+var NS='http://www.w3.org/2000/svg';
+function el(tag,at,par,txt){var e=D.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+function ovText(par,x,y,t,cls){ // Text mit Überstrich
+  el('text',{x:x,y:y,'text-anchor':'middle','class':cls||''},par,t);
+  el('line',{x1:x-4.5,y1:y-10.5,x2:x+4.5,y2:y-10.5,'class':'ln',style:'stroke-width:1'},par);
+}
+(function(){
+  var s=$('#sch230');if(!s)return;
+  [{ox:118,n:'1',pin:[2,3,1,4,5],out:6},{ox:318,n:'2',pin:[10,11,12,8,9],out:7}].forEach(function(u){
+    var g=el('g',{},s),ox=u.ox,xs=[0,30,60,100,130],nm=['RI','R','R','S','S'];
+    xs.forEach(function(dx,i){var x=ox+dx;
+      el('rect',{'class':'bx',x:x-11,y:16,width:22,height:31},g);
+      if(i===2)ovText(g,x,28,'R');else el('text',{x:x,y:28,'text-anchor':'middle'},g,nm[i]);
+      el('text',{x:x,y:42,'text-anchor':'middle'},g,'1');
+      el('line',{'class':'ln',x1:x,y1:47,x2:x,y2:i===2?163:170},g);
+      el('text',{'class':'m',x:x+3,y:59},g,String(u.pin[i]));
+    });
+    el('rect',{'class':'blk',x:ox-20,y:170,width:172,height:100},g);
+    el('text',{x:ox-30,y:182},g,u.n);
+    el('rect',{'class':'gt',x:ox-12,y:170,width:84,height:26},g);
+    el('text',{x:ox+30,y:187,'text-anchor':'middle'},g,'≥1');
+    el('text',{x:ox+30,y:211,'text-anchor':'middle'},g,'R');
+    el('circle',{'class':'bub',cx:ox+60,cy:166.5,r:3.5},g);
+    el('line',{'class':'ds',x1:ox+86,y1:170,x2:ox+86,y2:270},g);
+    el('rect',{'class':'gt',x:ox+92,y:170,width:50,height:26},g);
+    el('text',{x:ox+117,y:187,'text-anchor':'middle'},g,'≥1');
+    el('text',{x:ox+117,y:211,'text-anchor':'middle'},g,'S');
+    el('line',{'class':'ln',x1:ox+117,y1:270,x2:ox+117,y2:342},g);
+    el('text',{'class':'m',x:ox+120,y:338},g,String(u.out));
+    el('rect',{'class':'bx',x:ox+106,y:342,width:22,height:34},g);
+    el('text',{x:ox+117,y:356,'text-anchor':'middle'},g,'10');
+    el('text',{x:ox+117,y:372,'text-anchor':'middle'},g,'Q');
+  });
+})();
+
+/* ---------- Inhalte: Funktionsdiagramme (Zeiten 0…100 aus dem Original abgegriffen) ---------- */
+var TD={
+  d318:[{de:'Setzen',en:'Set',s:'S',h:[[6.5,18],[45.7,65.9],[78.3,89.6]]},
+        {de:'Rücksetzen',en:'Reset',s:'R',h:[[24.8,36.5],[48.7,60.4],[72.6,92.4]]},
+        {de:'Ausgang',en:'Output',s:'Q',h:[[6.5,24.8],[45.7,48.7],[60.4,72.6]]},
+        {de:'Ausgang',en:'Output',s:'Q',ov:1,h:[[0,6.5],[24.8,45.7],[48.7,60.4],[72.6,100]]}],
+  d319:[{de:'Setzen',en:'Set',s:'S',h:[[8.4,23.4],[38.7,54.3],[73.4,92.9]]},
+        {de:'Rücksetzen',en:'Reset',s:'R',h:[[31.9,47.1]]},
+        {de:'Rücksetzen mit Negation',en:'Reset, negated',s:'R',ov:1,h:[[8.4,70.1],[84.4,100]]},
+        {de:'Ausgang',en:'Output',s:'Q',h:[[8.4,31.9],[47.1,70.1],[84.4,100]]}]
+};
+$$('svg.td').forEach(function(s){
+  var rows=TD[s.dataset.td],x0=170,x1=530,rh=48,top=14,W=560,Hh=top+rows.length*rh+6,edges={};
+  s.setAttribute('viewBox','0 0 '+W+' '+Hh);
+  var X=function(t){return x0+(x1-x0)*t/100};
+  rows.forEach(function(r){r.h.forEach(function(p){if(p[0]>0)edges[p[0]]=1;if(p[1]<100)edges[p[1]]=1})});
+  Object.keys(edges).forEach(function(t){el('line',{'class':'grid',x1:X(+t),y1:top,x2:X(+t),y2:Hh-4},s)});
+  rows.forEach(function(r,i){
+    var yh=top+i*rh+6,yl=yh+22,g=el('g',{},s),pts=[],lv=0;
+    r.h.forEach(function(p){el('rect',{'class':'hi',x:X(p[0]),y:yh,width:X(p[1])-X(p[0]),height:yl-yh},g)});
+    el('line',{'class':'ref',x1:x0,y1:yh,x2:x1,y2:yh},g);el('line',{'class':'ref',x1:x0,y1:yl,x2:x1,y2:yl},g);
+    // Signalverlauf als Linienzug
+    var st=r.h.length&&r.h[0][0]===0;pts.push(X(0)+','+(st?yh:yl));
+    r.h.forEach(function(p){if(p[0]>0){pts.push(X(p[0])+','+yl,X(p[0])+','+yh)}if(p[1]<100){pts.push(X(p[1])+','+yh,X(p[1])+','+yl)}});
+    var last=r.h.length&&r.h[r.h.length-1][1]>=100;pts.push(X(100)+','+(last?yh:yl));
+    el('polyline',{'class':'sig',points:pts.join(' ')},g);
+    var lab=r.de.length>16?[r.de.split(' ')[0],r.de.split(' ').slice(1).join(' ')]:[r.de];
+    var t1=el('text',{x:4,y:yl-(lab.length>1?12:4),'data-l':'de'},g);lab.forEach(function(w,k){el('tspan',{x:4,dy:k?13:0},t1,w)});
+    el('text',{x:4,y:yl-4,'data-l':'en'},g,r.en);
+    if(r.ov)ovText(g,x0-14,yl-2,r.s);else el('text',{x:x0-14,y:yl-2,'text-anchor':'middle'},g,r.s);
+    el('text',{'class':'m',x:x1+5,y:yh+3},g,'1');el('text',{'class':'m',x:x1+5,y:yl+3},g,'0');
+  });
+});
+
+/* ---------- Inhalte: Ausprobieren ---------- */
+var sims=[];
+$$('.sim').forEach(function(box){
+  var typ=box.dataset.sim,k={pwr:1,S:0,R:0,Rn:0},q=0,mem=0,ri=0,riT=null;
+  var st=$('.st',box),T={
+    de:{off:'Versorgung aus – Ausgänge ohne Signal.',ri221:'Richtimpuls: gespeicherter Zustand aus dem Haftrelais wird gesetzt, Eingänge gesperrt.',
+        ri230:'Richtimpuls: Speicherglied in Ausgangslage (Q = 0).',mem:'Haftrelais speichert: ',rn:'R̄ hat Signal 0 – Q wird auf 0 gehalten.',ok:'Bereit.'},
+    en:{off:'Supply off – outputs carry no signal.',ri221:'Alignment pulse: state stored in the latching relay is restored, inputs disabled.',
+        ri230:'Alignment pulse: memory element in initial state (Q = 0).',mem:'Latching relay holds: ',rn:'R̄ has signal 0 – Q is held at 0.',ok:'Ready.'}};
+  function calc(){
+    if(!k.pwr)return;
+    if(ri){q=typ==='221'?mem:0;return}
+    if(k.R||(typ==='230'&&!k.Rn))q=0;else if(k.S)q=1;
+    if(typ==='221')mem=q;
+  }
+  function draw(){
+    calc();var t=T[L()],on=!!k.pwr;
+    $$('.sw',box).forEach(function(b){b.setAttribute('aria-pressed',!!k[b.dataset.k])});
+    var lq=$('[data-o="Q"]',box),ln=$('[data-o="Qn"]',box);
+    lq.classList.toggle('on',on&&q===1);if(ln)ln.classList.toggle('on',on&&q===0);
+    var m=!on?t.off:ri?t['ri'+typ]:(typ==='230'&&!k.Rn)?t.rn:t.ok;
+    if(typ==='221')m+=' '+t.mem+mem;
+    st.textContent=m;
+  }
+  $$('.sw',box).forEach(function(b){b.addEventListener('click',function(){
+    var n=b.dataset.k;k[n]=k[n]?0:1;
+    if(n==='pwr'){
+      clearTimeout(riT);
+      if(k.pwr){ri=1;riT=setTimeout(function(){ri=0;draw()},900)}else{ri=0;if(typ==='230')q=0}
+    }
+    draw();
+  })});
+  sims.push(draw);draw();
+});
+
+/* ---------- Inhalte: Zoom-Ansicht ---------- */
+var zv=$('#zv'),stage=$('#zvStage'),inner=$('#zvInner'),z={s:1,x:0,y:0,w:1,h:1},ptr={},pd=null,last=null;
+function zApply(){inner.style.transform='translate('+z.x+'px,'+z.y+'px) scale('+z.s+')'}
+function zFit(){var W=stage.clientWidth,Hh=stage.clientHeight,s=Math.min((W-24)/z.w,(Hh-90)/z.h);z.s=s;z.x=(W-z.w*s)/2;z.y=(Hh-z.h*s)/2+10;zApply()}
+function zAt(f,cx,cy){var ns=Math.max(.2,Math.min(40,z.s*f));f=ns/z.s;z.x=cx-(cx-z.x)*f;z.y=cy-(cy-z.y)*f;z.s=ns;zApply()}
+function zOpen(fig){
+  var src=$('.pic>svg,.pic>img',fig),c;inner.innerHTML='';last=$('.zb',fig);
+  if(src.tagName.toLowerCase()==='img'){z.w=src.naturalWidth||+src.getAttribute('width');z.h=src.naturalHeight||+src.getAttribute('height');c=src.cloneNode();c.removeAttribute('loading')}
+  else{var vb=src.viewBox.baseVal;c=src.cloneNode(true);c.removeAttribute('id');z.w=1000;z.h=1000*vb.height/vb.width}
+  c.style.width=z.w+'px';c.style.height=z.h+'px';c.style.minWidth='0';inner.appendChild(c);
+  zv.classList.add('open');zv.setAttribute('aria-hidden','false');D.body.style.overflow='hidden';zFit();$('#zvX').focus();
+}
+function zClose(){zv.classList.remove('open');zv.setAttribute('aria-hidden','true');D.body.style.overflow='';inner.innerHTML='';if(last)last.focus()}
+$$('figure.fig').forEach(function(f){$('.zb',f).addEventListener('click',function(){zOpen(f)})});
+$('#zvX').addEventListener('click',zClose);$('#zvFit').addEventListener('click',zFit);
+$('#zvIn').addEventListener('click',function(){zAt(1.5,stage.clientWidth/2,stage.clientHeight/2)});
+$('#zvOut').addEventListener('click',function(){zAt(1/1.5,stage.clientWidth/2,stage.clientHeight/2)});
+D.addEventListener('keydown',function(e){if(!zv.classList.contains('open'))return;
+  if(e.key==='Escape')zClose();else if(e.key==='+'||e.key==='=')$('#zvIn').click();else if(e.key==='-')$('#zvOut').click();else if(e.key==='0')zFit()});
+stage.addEventListener('wheel',function(e){e.preventDefault();var r=stage.getBoundingClientRect();zAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+stage.addEventListener('dblclick',zFit);
+stage.addEventListener('pointerdown',function(e){stage.setPointerCapture(e.pointerId);ptr[e.pointerId]={x:e.clientX,y:e.clientY};stage.classList.add('drag');pd=null});
+stage.addEventListener('pointermove',function(e){var p=ptr[e.pointerId];if(!p)return;var ids=Object.keys(ptr);
+  if(ids.length===1){z.x+=e.clientX-p.x;z.y+=e.clientY-p.y;zApply()}
+  else if(ids.length===2){var a=ptr[ids[0]],b=ptr[ids[1]];p.x=e.clientX;p.y=e.clientY;
+    var d=Math.hypot(a.x-b.x,a.y-b.y),r=stage.getBoundingClientRect();if(pd)zAt(d/pd,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pd=d;return}
+  p.x=e.clientX;p.y=e.clientY});
+function up(e){delete ptr[e.pointerId];pd=null;if(!Object.keys(ptr).length)stage.classList.remove('drag')}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+addEventListener('resize',function(){if(zv.classList.contains('open'))zFit()});
+
+/* ---------- Start ---------- */
+langApply(L(),false);
+if(location.hash)openFor(location.hash);
+spy();
+})();
+</script>
+</body>
+</html>

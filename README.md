@@ -1,0 +1,7 @@
+# Schaltkreissysteme SIMATIC C1, C2 – Katalog ST 11 · 1981
+
+Digitaler Nachbau des Siemens-Katalogs ST 11 (1981): Text und Tabellen als HTML, Schaltungen und Diagramme als Vektorgrafiken (SVG), zweisprachig (DE/EN), hell und dunkel, alle Abbildungen zoombar.
+
+Stand: Pilot mit der Doppelseite 3/18–3/19. Fortschritt in `fortschritt.json`, Arbeitsweise in `CLAUDE.md`.
+
+© Christian Holz
