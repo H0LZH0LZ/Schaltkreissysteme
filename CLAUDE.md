@@ -30,7 +30,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
 ## Zwei Runden
 **Runde 1 – Inhalt (alle Seiten):** Text, Überschriften, Bestellnummern und Tabellen vollständig als HTML (DE und EN).
 Jede Grafik vorläufig als Bildausschnitt aus dem Scan: `<figure class="fig raster" data-todo="svg">` mit
-`<img src="bilder/sKK-SS_n.png">` (Schwarzweiß-PNG, 200 dpi, eng zugeschnitten, mit `pngquant`/`optipng` verkleinert),
+`<img src="bilder/sKK-SS_n.png">` (eng zugeschnitten, 200 dpi, mit Pillow als 1-Bit-PNG gespeichert: `im.convert("1").save(p, optimize=True)`),
 Bildnummer der Vorlage als Bildunterschrift. Zoom funktioniert auch für diese Bilder.
 **Runde 2 – Grafiken:** Alle `data-todo="svg"`-Abbildungen kapitelweise als SVG nachzeichnen (Bausteine wie in
 `kapitel-3.html`), danach das PNG löschen und `data-todo` entfernen. „Ausprobieren“ kommt in Runde 2 dazu.
