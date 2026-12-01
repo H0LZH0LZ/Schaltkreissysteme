@@ -507,6 +507,7 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s308"><span>RC-Zusatz für Zeitglieder</span></a>
   <a class="subnav sub2" href="#s309"><span>1 Zeitglied 10 ms … 250 s</span></a>
   <a class="subnav sub2" href="#s311"><span>1 Zeitglied, digital einstellbar</span></a>
+  <a class="subnav sub2" href="#s313"><span>4 Impulsglieder</span></a>
   <a class="subnav" href="#kap3-4"><span data-l="de">Speicherglieder</span></a>
   <a class="subnav sub2" href="#s318"><span>1 RS-Speicherglied mit Remanenz</span></a>
   <a class="subnav sub2" href="#s319"><span>2 RS-Speicherglieder</span></a>
@@ -7904,6 +7905,433 @@ html.pv .sheet *{pointer-events:none}
 </div>
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/11</span></div>
+</article>
+<article class="sheet" id="p3-12" data-page="3/12">
+<div class="sh-head"><div class="sh-kap">Zeitglieder, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 130</div></div>
+<div class="sh-body"><div class="sh-cols">
+<h4 class="sub">Anwendungsbeispiel</h4>
+<p>für Impulsverlängerung</p>
+<div class="span"><div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig" data-scale="1.15"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 43.2 572 320" role="img" aria-label="Anwendungsbeispiel für Impulsverlängerung" style="max-width:1030px;margin:0 auto">
+  <text x="7.2" y="53.3" class="lb">Signalanpassung</text>
+  <text x="7.2" y="64.8" class="lb">(100 Hz Geber)</text>
+  <rect class="blk" x="7.2" y="94.3" width="69.1" height="69.5"/>
+  <polyline class="ln" points="7.2,163.8 28.1,142.9"/>
+  <polyline class="ln" points="54,116.3 76.3,94.3"/>
+  <polyline class="ln" points="10.8,163.8 31.7,142.9"/>
+  <polyline class="ln" points="57.6,116.3 76.3,97.9"/>
+  <rect class="dot" x="32.4" y="124.6" width="19.8" height="4"/>
+  <rect class="dot" x="32.4" y="131.8" width="19.8" height="4"/>
+  <polyline class="ln" points="32.4,118.8 32.4,141.5"/>
+  <polyline class="ln" points="52.2,118.8 52.2,122.4"/>
+  <polyline class="ln" points="52.2,137.9 52.2,141.5"/>
+  <polyline class="ln" points="27,81 27,94.3"/>
+  <polyline class="ln" points="55.8,81 55.8,94.3"/>
+  <text x="27" y="77.4" text-anchor="middle">A</text>
+  <text x="55.8" y="77.4" text-anchor="middle">B</text>
+  <text x="71.3" y="131.4" text-anchor="end">Y</text>
+  <polyline class="ln" points="76.3,128.5 83.5,128.5 83.5,254.5 120.6,254.5"/>
+  <text x="28.1" y="160.6" text-anchor="middle" class="m">Q</text>
+  <text x="57.6" y="160.6" text-anchor="middle" class="m">M</text>
+  <polyline class="ln" points="28.1,163.8 28.1,187.2"/>
+  <circle class="dot" cx="28.1" cy="177.8" r="2.3"/>
+  <polyline class="ln" points="28.1,177.8 21.6,177.8"/>
+  <circle class="gt" cx="15.1" cy="177.8" r="6.5"/>
+  <polyline class="ln" points="10.4,173.2 19.8,182.5"/>
+  <polyline class="ln" points="10.4,182.5 19.8,173.2"/>
+  <polyline class="ln" points="57.6,163.8 57.6,183.6"/>
+  <text x="57.6" y="194.4" text-anchor="middle">M</text>
+  <text x="169.2" y="82.1" text-anchor="end">P</text>
+  <polyline class="ln" points="174.6,79.2 381.6,79.2 381.6,91.1"/>
+  <circle class="dot" cx="220.3" cy="79.2" r="2.3"/>
+  <circle class="dot" cx="300.6" cy="79.2" r="2.3"/>
+  <polyline class="ln" points="220.3,79.2 220.3,91.1"/>
+  <polyline class="ln" points="300.6,79.2 300.6,91.1"/>
+  <rect class="gt" x="185.4" y="91.1" width="68.4" height="69.1"/>
+  <text x="220.3" y="100.1" text-anchor="middle" class="m">P</text>
+  <polyline class="ln" points="197.3,138.6 206.3,138.6 206.3,126"/>
+  <polyline class="ds" points="206.3,126 232.2,126"/>
+  <polyline class="ln" points="232.2,126 232.2,113.4 240.5,113.4"/>
+  <text x="200.5" y="136.8" text-anchor="middle" class="m">0</text>
+  <text x="236.2" y="109.8" text-anchor="middle" class="m">9</text>
+  <text x="197.3" y="157.7" text-anchor="middle" class="m">A</text>
+  <polyline class="ln" points="197.3,160.2 197.3,230.4"/>
+  <text x="197.3" y="240.5" text-anchor="middle" class="m">A</text>
+  <text x="212.8" y="157.7" text-anchor="middle" class="m">B</text>
+  <polyline class="ln" points="212.8,160.2 212.8,230.4"/>
+  <text x="212.8" y="240.5" text-anchor="middle" class="m">B</text>
+  <text x="227.5" y="157.7" text-anchor="middle" class="m">C</text>
+  <polyline class="ln" points="227.5,160.2 227.5,230.4"/>
+  <text x="227.5" y="240.5" text-anchor="middle" class="m">C</text>
+  <text x="243" y="157.7" text-anchor="middle" class="m">D</text>
+  <polyline class="ln" points="243,160.2 243,230.4"/>
+  <text x="243" y="240.5" text-anchor="middle" class="m">D</text>
+  <polyline class="bx" points="193.7,243.4 193.7,245.5 247.7,245.5 247.7,243.4"/>
+  <rect class="gt" x="266.4" y="91.1" width="68.4" height="69.1"/>
+  <text x="301.3" y="100.1" text-anchor="middle" class="m">P</text>
+  <polyline class="ln" points="278.3,138.6 287.3,138.6 287.3,126"/>
+  <polyline class="ds" points="287.3,126 313.2,126"/>
+  <polyline class="ln" points="313.2,126 313.2,113.4 321.5,113.4"/>
+  <text x="281.5" y="136.8" text-anchor="middle" class="m">0</text>
+  <text x="317.2" y="109.8" text-anchor="middle" class="m">9</text>
+  <text x="278.3" y="157.7" text-anchor="middle" class="m">A</text>
+  <polyline class="ln" points="278.3,160.2 278.3,230.4"/>
+  <text x="278.3" y="240.5" text-anchor="middle" class="m">A</text>
+  <text x="293.8" y="157.7" text-anchor="middle" class="m">B</text>
+  <polyline class="ln" points="293.8,160.2 293.8,230.4"/>
+  <text x="293.8" y="240.5" text-anchor="middle" class="m">B</text>
+  <text x="308.5" y="157.7" text-anchor="middle" class="m">C</text>
+  <polyline class="ln" points="308.5,160.2 308.5,230.4"/>
+  <text x="308.5" y="240.5" text-anchor="middle" class="m">C</text>
+  <text x="324" y="157.7" text-anchor="middle" class="m">D</text>
+  <polyline class="ln" points="324,160.2 324,230.4"/>
+  <text x="324" y="240.5" text-anchor="middle" class="m">D</text>
+  <polyline class="bx" points="274.7,243.4 274.7,245.5 328.7,245.5 328.7,243.4"/>
+  <rect class="gt" x="348.1" y="91.1" width="68.4" height="69.1"/>
+  <text x="383" y="100.1" text-anchor="middle" class="m">P</text>
+  <polyline class="ln" points="360,138.6 369,138.6 369,126"/>
+  <polyline class="ds" points="369,126 394.9,126"/>
+  <polyline class="ln" points="394.9,126 394.9,113.4 403.2,113.4"/>
+  <text x="363.2" y="136.8" text-anchor="middle" class="m">0</text>
+  <text x="398.9" y="109.8" text-anchor="middle" class="m">9</text>
+  <text x="360" y="157.7" text-anchor="middle" class="m">A</text>
+  <polyline class="ln" points="360,160.2 360,230.4"/>
+  <text x="360" y="240.5" text-anchor="middle" class="m">A</text>
+  <text x="375.5" y="157.7" text-anchor="middle" class="m">B</text>
+  <polyline class="ln" points="375.5,160.2 375.5,230.4"/>
+  <text x="375.5" y="240.5" text-anchor="middle" class="m">B</text>
+  <text x="390.2" y="157.7" text-anchor="middle" class="m">C</text>
+  <polyline class="ln" points="390.2,160.2 390.2,230.4"/>
+  <text x="390.2" y="240.5" text-anchor="middle" class="m">C</text>
+  <text x="405.7" y="157.7" text-anchor="middle" class="m">D</text>
+  <polyline class="ln" points="405.7,160.2 405.7,230.4"/>
+  <rect x="401.4" y="234" width="8.6" height="8.6" style="fill:var(--card)"/>
+  <text x="405.7" y="240.5" text-anchor="middle" class="m">D</text>
+  <polyline class="bx" points="356.4,243.4 356.4,245.5 410.4,245.5 410.4,243.4"/>
+  <text x="221.4" y="254.9" text-anchor="middle" class="m">10<tspan font-size="6" dy="-4">0</tspan></text>
+  <text x="302.4" y="254.9" text-anchor="middle" class="m">10<tspan font-size="6" dy="-4">1</tspan></text>
+  <text x="384.1" y="254.9" text-anchor="middle" class="m">10<tspan font-size="6" dy="-4">2</tspan></text>
+  <text x="432" y="94.3" class="lb">Zahleneinsteller (BCD)</text>
+  <text x="131.4" y="187.9" text-anchor="middle">RI</text>
+  <polyline class="ln" points="131.4,191.5 131.4,230.4"/>
+  <text x="131.4" y="240.5" text-anchor="middle" class="m">RI</text>
+  <text x="146.9" y="187.9" text-anchor="middle">R</text>
+  <polyline class="ln" points="146.9,191.5 146.9,230.4"/>
+  <text x="146.9" y="240.5" text-anchor="middle" class="m">R</text>
+  <text x="162.7" y="187.9" text-anchor="middle">S</text>
+  <polyline class="ln" points="162.7,191.5 162.7,230.4"/>
+  <text x="162.7" y="240.5" text-anchor="middle" class="m">S</text>
+  <rect class="blk" x="120.6" y="230.4" width="335.9" height="103.7"/>
+  <polyline class="gt" points="120.6,306 456.5,306"/>
+  <polyline class="ln" points="120.6,308.9 456.5,227.9"/>
+  <text x="442.8" y="240.5" text-anchor="middle" class="m">X</text>
+  <polyline class="ln" points="442.8,230.4 442.8,213.5 469.8,213.5 469.8,358.9 199.1,358.9 199.1,334.1"/>
+  <text x="122.4" y="247.7" class="m">XF</text>
+  <text x="122.4" y="257" class="m">X2</text>
+  <text x="122.4" y="267.8" class="m">X1</text>
+  <text x="122.4" y="277.9" class="m">T</text>
+  <text x="122.4" y="287.3" class="m">T1</text>
+  <text x="122.4" y="298.1" class="m">T2</text>
+  <text x="99" y="247.7" text-anchor="end">M</text>
+  <polyline class="ln" points="104.4,245.5 120.6,245.5"/>
+  <polyline class="ln" points="104.4,265.7 120.6,265.7"/>
+  <polyline class="ln" points="104.4,285.1 120.6,285.1"/>
+  <polyline class="ln" points="120.6,275.8 84.6,275.8 84.6,295.9 120.6,295.9"/>
+  <polyline class="ln" points="172.8,272.5 177.1,272.5 177.1,266.4 184.3,266.4 184.3,272.5 189,272.5"/>
+  <text x="383.4" y="280.1" text-anchor="middle">IIII</text>
+  <polyline class="bx" points="380.2,285.1 389.5,285.1"/>
+  <polygon class="dot" points="378,285.1 380.9,284 380.9,286.2"/>
+  <polyline class="ln" points="190.8,321.1 195.1,321.1 195.1,315 202.3,315 202.3,321.1 207,321.1"/>
+  <text x="198.7" y="330.5" text-anchor="middle" class="m">Q1</text>
+  <polyline class="ln" points="370.8,318.6 388.8,318.6"/>
+  <polyline class="ln" points="370.8,315.7 370.8,321.5"/>
+  <polyline class="ln" points="388.8,315.7 388.8,321.5"/>
+  <text x="379.8" y="330.5" text-anchor="middle" class="m">Q2</text>
+  <polyline class="ln" points="379.8,334.1 379.8,347.4"/>
+  <text x="122.4" y="343.8" class="m">40750a</text>
+  <text x="478.8" y="234.7" class="lb">Zeitglied</text>
+  <text x="478.8" y="246.2" class="lb">6EC1 130-3A</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 40750a · Anwendungsbeispiel für Impulsverlängerung</span></figcaption>
+</figure></div></div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/12</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-13" data-page="3/13">
+<div class="sh-head"><div class="sh-kap">Zeitglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 140</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s313">4 Impulsglieder · 6EC1&nbsp;140</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 140-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 140-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 360 248" role="img" aria-label="Schaltung der Baugruppe 6EC1 140" style="max-width:648px;margin:0 auto">
+  <text x="6" y="28" class="lb">Eingänge</text>
+  <text x="6" y="42" class="lb">S-Bel.</text>
+  <text x="6" y="58" class="lb">Stift Nr.</text>
+  <text x="6" y="206" class="lb">Stift Nr.</text>
+  <text x="6" y="221" class="lb">S-Bel.</text>
+  <text x="6" y="236" class="lb">Ausgänge</text>
+  <rect class="bx" x="78" y="16" width="22" height="31"/>
+  <text x="89" y="28" text-anchor="middle">A</text>
+  <text x="89" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="89,47 89,112"/>
+  <text x="92" y="59" class="m">1</text>
+  <rect class="bx" x="104" y="16" width="22" height="31"/>
+  <text x="115" y="28" text-anchor="middle">B</text>
+  <text x="115" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="115,47 115,112"/>
+  <text x="118" y="59" class="m">2</text>
+  <rect class="gt" x="74" y="112" width="56" height="58"/>
+  <polyline class="gt" points="74,134 130,134"/>
+  <text x="102" y="127" text-anchor="middle">&amp;</text>
+  <path class="ln" d="M88,158 h8 v-14 h8 q2,12 12,14"/>
+  <text x="102" y="168" class="m" text-anchor="middle">E</text>
+  <text x="71" y="122" class="m" text-anchor="end">1</text>
+  <polyline class="ln" points="102,170 102,212"/>
+  <text x="105" y="208" class="m">3</text>
+  <rect class="bx" x="91" y="212" width="22" height="32"/>
+  <text x="102" y="225" text-anchor="middle">1</text>
+  <text x="102" y="240" text-anchor="middle">Q</text>
+  <rect class="bx" x="148" y="16" width="22" height="31"/>
+  <text x="159" y="28" text-anchor="middle">A</text>
+  <text x="159" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="159,47 159,112"/>
+  <text x="162" y="59" class="m">4</text>
+  <rect class="bx" x="174" y="16" width="22" height="31"/>
+  <text x="185" y="28" text-anchor="middle">B</text>
+  <text x="185" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="185,47 185,112"/>
+  <text x="188" y="59" class="m">5</text>
+  <rect class="gt" x="144" y="112" width="56" height="58"/>
+  <polyline class="gt" points="144,134 200,134"/>
+  <text x="172" y="127" text-anchor="middle">&amp;</text>
+  <path class="ln" d="M158,158 h8 v-14 h8 q2,12 12,14"/>
+  <text x="172" y="168" class="m" text-anchor="middle">E</text>
+  <text x="141" y="122" class="m" text-anchor="end">2</text>
+  <polyline class="ln" points="172,170 172,212"/>
+  <text x="175" y="208" class="m">6</text>
+  <rect class="bx" x="161" y="212" width="22" height="32"/>
+  <text x="172" y="225" text-anchor="middle">1</text>
+  <text x="172" y="240" text-anchor="middle">Q</text>
+  <rect class="bx" x="218" y="16" width="22" height="31"/>
+  <text x="229" y="28" text-anchor="middle">A</text>
+  <text x="229" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="229,47 229,112"/>
+  <text x="232" y="59" class="m">7</text>
+  <rect class="bx" x="244" y="16" width="22" height="31"/>
+  <text x="255" y="28" text-anchor="middle">B</text>
+  <text x="255" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="255,47 255,112"/>
+  <text x="258" y="59" class="m">8</text>
+  <rect class="gt" x="214" y="112" width="56" height="58"/>
+  <polyline class="gt" points="214,134 270,134"/>
+  <text x="242" y="127" text-anchor="middle">&amp;</text>
+  <path class="ln" d="M228,158 h8 v-14 h8 q2,12 12,14"/>
+  <text x="242" y="168" class="m" text-anchor="middle">E</text>
+  <text x="211" y="122" class="m" text-anchor="end">3</text>
+  <polyline class="ln" points="242,170 242,212"/>
+  <text x="245" y="208" class="m">9</text>
+  <rect class="bx" x="231" y="212" width="22" height="32"/>
+  <text x="242" y="225" text-anchor="middle">1</text>
+  <text x="242" y="240" text-anchor="middle">Q</text>
+  <rect class="bx" x="288" y="16" width="22" height="31"/>
+  <text x="299" y="28" text-anchor="middle">A</text>
+  <text x="299" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="299,47 299,112"/>
+  <text x="302" y="59" class="m">10</text>
+  <rect class="bx" x="314" y="16" width="22" height="31"/>
+  <text x="325" y="28" text-anchor="middle">B</text>
+  <text x="325" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="325,47 325,112"/>
+  <text x="328" y="59" class="m">11</text>
+  <rect class="gt" x="284" y="112" width="56" height="58"/>
+  <polyline class="gt" points="284,134 340,134"/>
+  <text x="312" y="127" text-anchor="middle">&amp;</text>
+  <path class="ln" d="M298,158 h8 v-14 h8 q2,12 12,14"/>
+  <text x="312" y="168" class="m" text-anchor="middle">E</text>
+  <text x="281" y="122" class="m" text-anchor="end">4</text>
+  <polyline class="ln" points="312,170 312,212"/>
+  <text x="315" y="208" class="m">12</text>
+  <rect class="bx" x="301" y="212" width="22" height="32"/>
+  <text x="312" y="225" text-anchor="middle">1</text>
+  <text x="312" y="240" text-anchor="middle">Q</text>
+  <text class="m" transform="translate(352 168) rotate(-90)">36021</text>
+</svg></div>
+<figcaption>Bild 36021 · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 140" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37089a · Stromversorgung</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Impulsglied zum Verkürzen binärer Signale. Es können, z. B. zur Bildung von Sammelmeldungen, bis zu 20 Ausgänge der Impulsglieder parallel geschaltet werden.</p>
+<p><b>Stromaufnahme:</b> <span class="num">10 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">A</td><td>Eingang</td></tr>
+<tr><td class="k">B</td><td>Eingang</td></tr>
+<tr><td class="k">Q</td><td>Impulsausgang</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">A, B, Q</td><td>Die Eingänge A und B sind nach der UND-Funktion verknüpft. Sobald diese UND-Bedingung erfüllt ist, erscheint am Ausgang Q für die Dauer von mindestens 5 ms Signal „1“. Die Signaldauer reicht aus, ein RS-Speicherglied sicher zu setzen oder rückzusetzen.<br>Das Ausgangssignal muss mit einem Verknüpfungsglied verstärkt werden, wenn mehrere Eingänge oder Eingänge mit mehr als einer S-Belastung angesteuert werden sollen.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="drow rb">
+<div>
+<h4>Signalzeiten</h4>
+<div class="tw"><table><tbody>
+<tr><td><b>Mindestdauer der Eingangssignale</b></td><td class="num">5 ms</td></tr>
+<tr><td colspan="2"><b>Signaldauer am Ausgang</b></td></tr>
+<tr class="cont"><td>t<sub>min</sub></td><td class="num">5 ms</td></tr>
+<tr class="cont"><td>t<sub>typ</sub></td><td class="num">35 ms</td></tr>
+<tr><td>t<sub>max</sub></td><td class="num">75 ms</td></tr>
+<tr><td colspan="2">Das Ausgangssignal wechselt sofort nach „0“, wenn innerhalb der Signaldauer t an einem der beiden Eingänge das Signal „1“ verschwindet, siehe Funktionsdiagramm.</td></tr>
+<tr><td><b>Wartezeit t<sub>W</sub></b><sup>1)</sup></td><td class="num">160 ms</td></tr>
+</tbody></table></div>
+<div class="fn">1) Zeit zwischen Ende des Signals „1“ an einem der Eingänge A und B und einer erneuten Ansteuerung.</div>
+<h4>Funktionsdiagramm</h4>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 264 138" role="img" aria-label="Funktionsdiagramm 6EC1 140" style="max-width:475px;margin:0 auto">
+  <rect class="hi" x="99.28" y="14" width="87.58" height="12"/>
+  <rect class="hi" x="217.86" y="14" width="13.45" height="12"/>
+  <polyline class="ref" points="86,14 250,14"/>
+  <polyline class="sig" points="86,26 99.28,26 99.28,14 186.86,14 186.86,26 217.86,26 217.86,14 231.30,14 231.30,26 250,26"/>
+  <text x="4" y="26" class="lb">Eingang</text>
+  <text x="82" y="26" text-anchor="end">A</text>
+  <text x="253" y="18" class="m">1</text>
+  <text x="253" y="30" class="m">0</text>
+  <rect class="hi" x="112.57" y="50" width="137.43" height="12"/>
+  <polyline class="ref" points="86,50 250,50"/>
+  <polyline class="sig" points="86,62 112.57,62 112.57,50 250,50"/>
+  <text x="4" y="62" class="lb">Eingang</text>
+  <text x="82" y="62" text-anchor="end">B</text>
+  <text x="253" y="54" class="m">1</text>
+  <text x="253" y="66" class="m">0</text>
+  <rect class="hi" x="112.57" y="98" width="49.86" height="12"/>
+  <rect class="hi" x="217.86" y="98" width="13.45" height="12"/>
+  <polyline class="ref" points="86,98 250,98"/>
+  <polyline class="sig" points="86,110 112.57,110 112.57,98 162.42,98 162.42,110 217.86,110 217.86,98 231.30,98 231.30,110 250,110"/>
+  <text x="4" y="100" class="lb">Impuls-</text>
+  <text x="4" y="112" class="lb">ausgang</text>
+  <text x="82" y="110" text-anchor="end">Q</text>
+  <text x="253" y="102" class="m">1</text>
+  <text x="253" y="114" class="m">0</text>
+  <polyline class="grid" points="186.86,14 186.86,132"/>
+  <polyline class="grid" points="217.86,14 217.86,132"/>
+  <polyline class="grid" points="231.30,14 231.30,132"/>
+  <polyline class="ref" points="112.57,79 112.57,89"/><polyline class="ref" points="186.86,79 186.86,89"/>
+  <polyline class="ref" points="112.57,84 186.86,84"/><polygon class="dot" points="112.6,84 116.6,82.2 116.6,85.8"/><polygon class="dot" points="186.9,84 182.9,82.2 182.9,85.8"/>
+  <rect x="133.7" y="77" width="32" height="10" style="fill:var(--card)"/><text class="m" x="149.7" y="86" text-anchor="middle">t<tspan font-size="6" dy="2">I</tspan><tspan dy="-2"> &gt; t</tspan></text>
+  <polyline class="ref" points="217.86,79 217.86,89"/><polyline class="ref" points="231.30,79 231.30,89"/>
+  <polyline class="ref" points="207.86,84 217.86,84"/><polygon class="dot" points="217.9,84 213.9,82.2 213.9,85.8"/>
+  <polyline class="ref" points="231.30,84 241.30,84"/><polygon class="dot" points="231.3,84 235.3,82.2 235.3,85.8"/>
+  <text class="m" x="203.9" y="87" text-anchor="end">t<tspan font-size="6" dy="2">I</tspan><tspan dy="-2"> &lt; t</tspan></text>
+  <polyline class="ref" points="112.57,121 112.57,131"/><polyline class="ref" points="162.42,121 162.42,131"/>
+  <polyline class="ref" points="112.57,126 162.42,126"/><polygon class="dot" points="112.6,126 116.6,124.2 116.6,127.8"/><polygon class="dot" points="162.4,126 158.4,124.2 158.4,127.8"/>
+  <rect x="121.5" y="119" width="32" height="10" style="fill:var(--card)"/><text class="m" x="137.5" y="128" text-anchor="middle">t</text>
+  <polyline class="ref" points="217.86,121 217.86,131"/><polyline class="ref" points="231.30,121 231.30,131"/>
+  <polyline class="ref" points="207.86,126 217.86,126"/><polygon class="dot" points="217.9,126 213.9,124.2 213.9,127.8"/>
+  <polyline class="ref" points="231.30,126 241.30,126"/><polygon class="dot" points="231.3,126 235.3,124.2 235.3,127.8"/>
+  <text class="m" x="224.6" y="129" text-anchor="middle">t<tspan font-size="6" dy="2">I</tspan></text>
+  <text x="40" y="134" class="m">36022</text>
+</svg></div>
+<figcaption>Bild 36022 · Funktionsdiagramm</figcaption>
+</figure>
+</div>
+<div>
+<h4>Anwendungsbeispiel</h4>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 33.6 290 191" role="img" aria-label="Anwendungsbeispiel 6EC1 140" style="max-width:522px;margin:0 auto">
+  <rect class="gt" x="13.9" y="44.4" width="76.8" height="62.4"/>
+  <polyline class="gt" points="13.9,65.3 90.7,65.3"/>
+  <text x="52.3" y="58.8" text-anchor="middle">&amp;</text>
+  <path class="ln" d="M39.1,93.1 h7.2 v-13.9 h7.2 q1.9,13.2 12,13.9"/>
+  <text x="52.3" y="102.7" text-anchor="middle" class="m">E</text>
+  <polyline class="ln" points="42.7,36 42.7,44.4"/>
+  <polyline class="ln" points="62.9,36 62.9,44.4"/>
+  <rect class="gt" x="158.9" y="45.6" width="76.8" height="62.4"/>
+  <polyline class="gt" points="158.9,66.5 235.7,66.5"/>
+  <text x="197.3" y="60" text-anchor="middle">&amp;</text>
+  <path class="ln" d="M184.1,94.3 h7.2 v-13.9 h7.2 q1.9,13.2 12,13.9"/>
+  <text x="197.3" y="103.9" text-anchor="middle" class="m">E</text>
+  <polyline class="ln" points="187.2,37.2 187.2,45.6"/>
+  <polyline class="ln" points="208.3,37.2 208.3,45.6"/>
+  <polyline class="ln" points="52.8,106.8 52.8,170.4"/>
+  <rect class="gt" x="176.4" y="122.9" width="41.3" height="21.1"/>
+  <text x="197" y="136.8" text-anchor="middle">≥1</text>
+  <polyline class="ln" points="184.8,115.2 184.8,122.9"/>
+  <polyline class="ln" points="208.8,115.2 208.8,122.9"/>
+  <polyline class="ln" points="197.3,108 197.3,122.9"/>
+  <polyline class="ln" points="197.3,144 197.3,171.6"/>
+  <circle class="dot" cx="197.3" cy="151.9" r="2.3"/>
+  <polyline class="ln" points="197.3,151.9 126,151.9 126,170.4"/>
+  <polyline class="ds" points="197.3,151.9 242.9,151.9"/>
+  <polyline class="ln" points="13.2,170.4 13.2,213.1 142.8,213.1 142.8,170.4"/>
+  <polyline class="ln" points="13.2,170.4 142.8,170.4"/>
+  <polyline class="ds" points="89.3,170.4 89.3,213.1"/>
+  <rect class="gt" x="22.8" y="170.4" width="58.8" height="18.5"/>
+  <text x="52.2" y="181.9" text-anchor="middle">≥1</text>
+  <text x="52.2" y="198.7" text-anchor="middle">R</text>
+  <rect class="gt" x="96.7" y="170.4" width="37.7" height="18.5"/>
+  <text x="115.6" y="181.9" text-anchor="middle">≥1</text>
+  <text x="115.6" y="198.7" text-anchor="middle">S</text>
+  <polyline class="ln" points="31.2,162 31.2,170.4"/>
+  <polyline class="ln" points="72,162 72,170.4"/>
+  <polyline class="ln" points="105.6,162 105.6,170.4"/>
+  <polyline class="ln" points="52.2,213.1 52.2,221.3"/>
+  <polyline class="ln" points="115.6,213.1 115.6,221.3"/>
+  <polyline class="ln" points="158.4,171.6 158.4,214.3 288,214.3 288,171.6"/>
+  <polyline class="ln" points="158.4,171.6 288,171.6"/>
+  <polyline class="ds" points="234,171.6 234,214.3"/>
+  <rect class="gt" x="168" y="171.6" width="58.8" height="18.5"/>
+  <text x="197.4" y="183.1" text-anchor="middle">≥1</text>
+  <text x="197.4" y="199.9" text-anchor="middle">R</text>
+  <rect class="gt" x="241.9" y="171.6" width="37.7" height="18.5"/>
+  <text x="260.8" y="183.1" text-anchor="middle">≥1</text>
+  <text x="260.8" y="199.9" text-anchor="middle">S</text>
+  <polyline class="ln" points="176.4,163.2 176.4,171.6"/>
+  <polyline class="ln" points="217.2,163.2 217.2,171.6"/>
+  <polyline class="ln" points="250.8,163.2 250.8,171.6"/>
+  <polyline class="ln" points="271.2,163.2 271.2,171.6"/>
+  <polyline class="ln" points="197.4,214.3 197.4,222.5"/>
+  <polyline class="ln" points="260.8,214.3 260.8,222.5"/>
+  <text class="m" transform="translate(249.6 106.8) rotate(-90)">36023</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36023 · Anwendungsbeispiel</span></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/13</span></div>
 </article>
 <article class="sheet" id="p3-18" data-page="3/18">
 <div class="sh-head"><div class="sh-kap">Speicherglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 221</div></div>
