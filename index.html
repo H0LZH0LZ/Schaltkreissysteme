@@ -3663,7 +3663,7 @@ html.pv .sheet *{pointer-events:none}
 <p data-l="de">Der geerdete Schutzleiter (a) darf für die Elektronikerdung verwendet werden, wenn er hinreichend störspannungsfrei ist. Beim Auftrennen der Erdverbindung des Bezugsleiters darf der Schutzleiteranschluss am Schrankgehäuse und Gehäuse des Netzgerätes nicht mit unterbrochen werden.</p>
 <p data-l="de">Führt der Schutzleiter einen zu hohen Störpegel, so ist die Erdung des Bezugsleiters durch einen eigenen Elektronikerder (b) vorzunehmen.</p>
 <p data-l="de">Ist eine unmittelbare Erdung des Bezugsleiters unerwünscht oder nicht zulässig, darf erdungsfrei gearbeitet oder über einen geeigneten Kondensator geerdet werden. Statische Aufladungen können durch einen hochohmigen Ableiterwiderstand verhindert werden. Eine Erdschlussüberwachung des Isolationszustandes des Betriebsstromkreises gegen Erde kann erforderlich sein, um Erdschlüsse oder Schlüsse gegen gefährliche Potentiale rechtzeitig zu erkennen.</p>
-<p data-l="de">Weitere Hinweise siehe VDE 0100, 0113 und 0160.</p>
+<p class="colbr" data-l="de">Weitere Hinweise siehe VDE 0100, 0113 und 0160.</p>
 <figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
 <div class="pic"><svg class="sch" viewBox="0 0 420 248" role="img" aria-label="Anschluss der Bezugs- und Schirmleiter" style="max-width:756px;margin:0 auto">
   <rect class="ds" x="57.2" y="2" width="326.8" height="237.2"/>
@@ -3756,12 +3756,16 @@ html.pv .sheet *{pointer-events:none}
 <figcaption><span data-l="de">Bild 37108c · Anschluss der Bezugs- und Schirmleiter</span></figcaption>
 </figure>
 <div class="tw"><table><tbody>
-<tr><td><b>SV</b></td><td><span data-l="de">Signalverarbeitung</span></td><td><b>1</b></td><td><span data-l="de">Schrank</span></td></tr>
-<tr><td><b>A</b></td><td><span data-l="de">Abschirmleiter</span></td><td><b>2</b></td><td><span data-l="de">Netzzuleitung</span></td></tr>
-<tr><td><b>M</b></td><td><span data-l="de">Bezugsleiter</span></td><td><b>3</b></td><td><span data-l="de">Schirmwicklung des Netztransformators</span></td></tr>
-<tr><td><b>ZP</b></td><td><span data-l="de">zentraler Bezugspunkt</span></td><td><b>4</b></td><td><span data-l="de">Trennstelle</span></td></tr>
-<tr><td><b>E</b></td><td><span data-l="de">Elektronikerde</span></td><td><b></b></td><td></td></tr>
-<tr><td><b>PE</b></td><td><span data-l="de">Schutzleiter</span></td><td><b></b></td><td></td></tr>
+<tr><td><b>SV</b></td><td>Signalverarbeitung</td></tr>
+<tr><td><b>A</b></td><td>Abschirmleiter</td></tr>
+<tr><td><b>M</b></td><td>Bezugsleiter</td></tr>
+<tr><td><b>ZP</b></td><td>zentraler Bezugspunkt</td></tr>
+<tr><td><b>E</b></td><td>Elektronikerde</td></tr>
+<tr><td><b>PE</b></td><td>Schutzleiter</td></tr>
+<tr><td><b>1</b></td><td>Schrank</td></tr>
+<tr><td><b>2</b></td><td>Netzzuleitung</td></tr>
+<tr><td><b>3</b></td><td>Schirmwicklung des Netztransformators</td></tr>
+<tr><td><b>4</b></td><td>Trennstelle</td></tr>
 </tbody></table></div>
 <h3 class="mod" id="kap2-13"><span data-l="de">Stromversorgung</span></h3>
 <h4 class="sub"><span data-l="de">Allgemeine Richtlinien</span></h4>
@@ -3773,6 +3777,67 @@ html.pv .sheet *{pointer-events:none}
 <p data-l="de">Da durch unterschiedliche Werte des Bezugspotentials M in korrespondierenden Anlageteilen Fehlsignale vorgetäuscht werden können, sind die Stromversorgungsleitungen entweder von Sammelschienen strahlenförmig oder von gemeinsamen Bezugspunkten zu den einzelnen Funktionsgruppen zu führen. Vermaschungen der P- oder M-Zuleitungen sind dabei zu vermeiden. Auf dem Bezugspotentialsystem dürfen keinerlei Lastströme, sondern lediglich Signalaustauschströme fließen.</p>
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">2/11</span></div>
+</article>
+<article class="sheet" id="p2-12" data-page="2/12">
+<div class="sh-head"><div class="sh-kap">Projektierungshinweise</div><div class="sh-tit">Stromversorgung</div></div>
+<div class="sh-body"><div class="sh-cols">
+<p>Bei einer zentralen Stromversorgung für mehrere Schränke empfiehlt es sich, sofern die Versorgungsleitungen größere Entfernungen überbrücken müssen, eine gemeinsame P- und M-Zuleitung bis in den Schwerpunkt der Anlage, d. h. zum Schrank mit dem größten Leistungsverbrauch zu führen. Die weiterführenden Leitungen von dort zu den übrigen Schränken sind dann strahlenförmig zu verlegen.</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 -14 326 187" role="img" aria-label="Verlegung der Stromversorgungsleitungen" style="max-width:587px;margin:0 auto">
+  <text x="7" y="-4.2">Schrank</text>
+  <rect class="gt" x="7" y="21" width="39.5" height="38.5"/>
+  <text x="26.6" y="11.2" text-anchor="middle">1</text>
+  <rect class="gt" x="98" y="21" width="39.5" height="38.5"/>
+  <text x="117.6" y="11.2" text-anchor="middle">2</text>
+  <rect class="gt" x="188.3" y="21" width="39.5" height="38.5"/>
+  <text x="207.9" y="11.2" text-anchor="middle">3</text>
+  <rect class="gt" x="280" y="21" width="39.5" height="38.5"/>
+  <text x="299.6" y="11.2" text-anchor="middle">4</text>
+  <polyline class="ln" points="26.6,59.5 26.6,94.5 299.6,94.5 299.6,59.5"/>
+  <polyline class="ln" points="117.6,59.5 117.6,81.5 162.8,94.5 207.9,81.5 207.9,59.5"/>
+  <polyline class="bx" points="23.4,73.8 29.7,70.3"/>
+  <polyline class="bx" points="23.4,75.9 29.7,72.4"/>
+  <polyline class="bx" points="114.4,73.8 120.7,70.3"/>
+  <polyline class="bx" points="114.4,75.9 120.7,72.4"/>
+  <polyline class="bx" points="204.8,73.8 211,70.3"/>
+  <polyline class="bx" points="204.8,75.9 211,72.4"/>
+  <polyline class="bx" points="296.4,73.8 302.8,70.3"/>
+  <polyline class="bx" points="296.4,75.9 302.8,72.4"/>
+  <circle class="dot" cx="162.8" cy="94.5" r="2.3"/>
+  <polyline class="ln" points="162.8,94.5 162.8,117.2"/>
+  <polyline class="bx" points="159.6,107.8 165.9,104.3"/>
+  <polyline class="bx" points="159.6,109.9 165.9,106.4"/>
+  <rect class="blk" x="135.8" y="117.2" width="52.5" height="52.5"/>
+  <polyline class="ln" points="135.8,169.8 188.3,117.2"/>
+  <polyline class="ln" points="143.5,128.8 154.7,128.8"/>
+  <path class="ln" d="M172.5,161.3 q2.1,-4.2 4.2,0 t4.2,0"/>
+  <text x="26.2" y="107.8" class="m">14710a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 14710a · Verlegung der Stromversorgungsleitungen bei einer zentralen Stromversorgung für eine räumlich ausgedehnte Anlage</span></figcaption>
+</figure>
+<h4 class="sub">Ermittlung des Strombedarfs</h4>
+<p>In den Datenblättern ist die Leerlaufstromaufnahme der Baugruppen angegeben. Für die Ermittlung des Strombedarfs einer Steuerung müssen bei signalverarbeitenden Baugruppen die Ausgangsbelastungen und bei Leistungsgliedern die Stromaufnahme der angeschlossenen Verbraucher hinzuaddiert werden.</p>
+<p>Die Ausgangsbelastung signalverarbeitender Bauglieder kann mit durchschnittlich 5 S-Belastungen angenommen werden. Damit erhöht sich die Stromaufnahme auf das 1,5fache der Leerlaufstromaufnahme. Bei Leistungsgliedern ist gleichzeitig immer nur ein Teil der Verbraucher eingeschaltet. Der gesamte Stromverbrauch der von den Leistungsgliedern und Ausgaberelais geschalteten Verbraucher ist daher oft geringer als die Summe der einzelnen Verbraucherströme. Mit genügender Genauigkeit beträgt der Stromverbrauch einer Steuerung:</p>
+<p><b>Leerlaufstromaufnahme aller SIMATIC-Baugruppen × 1,5 zuzüglich Stromverbrauch der gleichzeitig eingeschalteten Stellgeräte und Lampen.</b></p>
+<p>Der Nennstrom des erforderlichen Netzgerätes sollte mindestens 20 % höher liegen als der auf diese Weise ermittelte Stromverbrauch.</p>
+<h4 class="sub">Stromversorgung der Blöcke</h4>
+<h5>Netzgeräte</h5>
+<p>Für die Stromversorgung der SIMATIC-C1-Blöcke werden Netzgeräte des Stromversorgungssystems 6EV verwendet. Die Netzgeräte liefern eine ungeregelte Gleichspannung von +24 V. Technische Daten siehe Katalog ET1.</p>
+<p>Netzgeräte für Blöcke siehe auch unter Zubehör, Seite 7/10.</p>
+<p>Geeignete Automaten bzw. Schutzschalter für den Schutz der Eingänge, siehe Katalog ET. Diese Schutzschalter übernehmen gleichzeitig den Kurzschlussschutz der Netzzuleitung, wenn sie am Leitungsanfang in der Niederspannungsverteilung angeordnet werden.</p>
+<h5 class="colbr">Absicherung</h5>
+<p>Die an den 24-V-Ausgang des Netzgerätes angeschlossenen Stromkreise werden mit Automaten abgesichert (z. B. Typ 5SP3 …). Die Automaten werden auf einer Profilschiene 35 mm direkt neben dem Netzgerät angeordnet. Die Aufteilung der Stromkreise erfolgt direkt am 24-V-Ausgang des Netzgerätes.</p>
+<h5>Signalverarbeitende Bauglieder</h5>
+<p>Die signalverarbeitenden Bauglieder werden an das Potential P angeschlossen. Zwei mit Blöcken bestückte Zeilen können durch einen Automaten (Nennstrom ≦ 4 A) abgesichert werden. Die Verdrahtung der Stromversorgung von Block zu Block erfolgt mit Steckleitungen. Beim Anschluss der Blöcke ist auf richtige Polarität zu achten, da eine Verpolung die integrierten Schaltungen zerstören würde. Ein sicherer Schutz gegen Falschpolung wird erreicht, wenn am Anfang jeder Zeile ein Anschlussblock 6EC1 873-3A angeordnet wird. Der M-Anschluss ist immer über eine Ringleitung zu verdrahten.</p>
+<h5>Leistungsglieder</h5>
+<p>Die Stromversorgung der Leistungsglieder wird wegen des höheren Strombedarfes getrennt abgesichert (Potential P<sub>L</sub>). Die Ausgänge der elektronischen Leistungsglieder sind überwiegend kurzschlussfest. Wird für die Absicherung der Leistungsglieder ein Automat mit einem Nennstrom ≦ 10 A gewählt, ist auch die Zuleitung (Querschnitt = 0,75 mm<sup>2</sup>) von Automaten zu den Leistungsgliedern ausreichend gegen Kurzschluss geschützt. Bei Verwendung eines 10-A-Automaten darf die Summe der gleichzeitig auftretenden Lastströme 8 A bei 24 V nicht überschreiten.</p>
+<p>Die Rückleitungen M<sub>L</sub> von den Stellgeräten werden von der Schrank-Klemmenleiste direkt zum M-Anschluss des Netzgerätes geführt, damit beim Schalten der Leistungsglieder keine Spannungsänderungen auf der M-Leitung des signalverarbeitenden Teiles auftreten.</p>
+<h5>Signalgeber</h5>
+<p>Die Stromversorgungsleitungen der Signalgeber sind getrennt mit Sicherungsautomaten oder einer elektrischen Sicherung (6EV5 100-3AC) abzusichern.</p>
+<p>Der Nennstrom der Automaten darf nur so hoch gewählt werden, dass auch bei längeren Geberleitungen im Kurzschlussfall der Automat sicher auslöst (Nennstrom ≦ 0,5 A).</p>
+<p>Die elektronische Sicherung für die Absicherung von Geberstromkreisen soll verwendet werden, wenn bei längeren Geberleitungen der Kurzschlussstrom zum sicheren Ansprechen eines Sicherungsautomaten zu gering ist. Kurzschlüsse werden durch ein Signal gemeldet und durch eine Lampe angezeigt. Der P-Anschluss der elektronischen Sicherung wird an das Potential P des signalverarbeitenden Teiles angeschlossen.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">2/12</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
 </article>
 </section>
 </div>
