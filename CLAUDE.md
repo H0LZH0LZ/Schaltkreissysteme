@@ -57,6 +57,9 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   (`html.pv`, wie Miniaturen im PDF-Programm). Steuerung: Leiste unten rechts (−/+), Strg/⌘+Mausrad, zwei Finger
   (Browser-Zoom ist im Viewport abgeschaltet). Klick auf ein verkleinertes Blatt → Stufe 0 an dieser Seite.
   `html.a4` (A4 fest) gilt im Raster immer, sonst ab 700 px Breite. Neue Blätter brauchen nichts Zusätzliches.
+  Skaliert wird per `transform: scale()` in einem Rahmen `.shw`, den das Skript um jedes Blatt legt (kein CSS-`zoom`,
+  das in Safari anders wirkt). Menü-Links springen aus dem Raster immer in die Lesegröße. Vor dem Push zusätzlich mit
+  Playwright-WebKit (Safari) prüfen.
 - **Projektblatt** (`#start` → `article.sheet.plain.proj#projekt`) ist das erste Blatt: Titel, Kurzbeschreibung,
   „Links & Dokumente“ (`#links`), „Bedienung“, „Zur Digitalisierung“ (`#about`). Keine separaten Abschnitte dafür.
   Blätter ohne Kopf-/Fußzeile (Projektblatt, Umschlag, Titelblatt): `article.sheet.plain`.
