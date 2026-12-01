@@ -48,7 +48,8 @@ Wiederkehrendes (Glied mit Eingängen, Matrix, Diode, Funktionsdiagramm) als kle
 Vor dem Commit headless rendern und jede Grafik gegen den Scan prüfen (Verbindungen, Punkte, Negationen, Beschriftung).
 Lesbarkeit: Leitungen laufen nie durch Glieder/Kästen und nie über Beschriftungen oder Nummern. Wo es eng wird,
 Kästen etwas schmaler zeichnen oder Leitungen in die Lücken verlegen; Beschriftungen frei stellen (notfalls mit
-Hintergrund in `--card`). Hohe, schmale Grafiken neben Text als `figure.fig.figfloat` (rechts freistehend, Text läuft
+Hintergrund in `--card`). Negationskreise (`.bub`) und Diodendreiecke sind **nicht gefüllt** (durchsichtig); Leitungen enden an ihrer
+Kontur und laufen nicht hindurch. Hohe, schmale Grafiken neben Text als `figure.fig.figfloat` (rechts freistehend, Text läuft
 weiter, danach `<div class="clr"></div>`), damit keine Lücken im Text entstehen.
 **Produktfotos** bleiben Rasterbilder (`bilder/sKK-SS_n.jpg`, zugeschnitten).
 Die Einträge „Grafiken Kapitel N“ in `plan` werden zusammen mit dem Kapitel auf `"fertig"` gesetzt.

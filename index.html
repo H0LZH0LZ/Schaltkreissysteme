@@ -76,7 +76,7 @@ html.navopen #shade{opacity:1;pointer-events:auto}
 #nav select{width:100%;min-height:44px;margin-bottom:10px;padding:0 10px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad)}
 #nav .nh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-top:1px solid var(--line);margin:8px 0 6px;padding:14px 4px 0}
 #nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--rad);color:var(--fg);text-decoration:none;font-weight:400}
-#nav a:hover{background:var(--hov)}
+@media (hover:hover){#nav a:hover{background:var(--hov)}}
 #nav a.subnav{min-height:34px;padding:4px 12px 4px 28px;line-height:1.3;font-size:14px;color:var(--mute)}
 #nav a .pn{margin-left:auto;padding-left:10px;font-size:13px;color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace}
 #nav a.cur{background:var(--hov);color:var(--acc)}
@@ -173,7 +173,7 @@ svg.sch .gt{stroke:var(--fg);stroke-width:1.2;fill:none}
 svg.sch .ds{stroke:var(--fg);stroke-width:1;stroke-dasharray:5 3;fill:none}
 svg.sch .dd{stroke:var(--fg);stroke-width:1;stroke-dasharray:9 3 2 3;fill:none}
 svg.sch .dot{fill:var(--fg)}
-svg.sch .bub{stroke:var(--fg);stroke-width:1.2;fill:var(--card)}
+svg.sch .bub{stroke:var(--fg);stroke-width:1.2;fill:none}
 svg.sch .ref{stroke:var(--mute);stroke-width:.6;fill:none}
 svg.sch .grid{stroke:var(--mute);stroke-width:.5;stroke-dasharray:2 2;fill:none;opacity:.7}
 svg.sch .sig{stroke:var(--fg);stroke-width:2;fill:none;stroke-linejoin:miter}
@@ -190,7 +190,7 @@ svg.sch .hi{fill:var(--hi);stroke:none}
 .tile span.n{font-size:13px;color:var(--mute)}
 
 /* Zoom-Ansicht */
-#zv{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;touch-action:none}
+#zv{position:fixed;inset:0;z-index:100;background:var(--card);display:none;touch-action:none}
 #zv.open{display:block}
 #zvStage{position:absolute;inset:0;overflow:hidden;cursor:grab}
 #zvStage.drag{cursor:grabbing}
@@ -1337,7 +1337,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <polyline class="ds" points="345,20 345,110"/>
   <polyline class="ds" points="290,82 380,82"/>
   <polyline class="ln" points="318,82 345,82 345,52"/>
-  <polyline class="ln" points="318,82 345,52"/><polygon class="gt" points="335.1,70.5 327.7,63.8 338.1,59.7" style="fill:var(--card)"/><polyline class="ln" points="332.504,73.3582 322.396,69.6418"/><circle class="dot" cx="318" cy="82" r="2.3"/><circle class="dot" cx="345" cy="52" r="2.3"/>
+  <polyline class="ln" points="318,82 331.4,67.1"/><polyline class="ln" points="338.1,59.7 345,52"/><polygon class="gt" points="335.1,70.5 327.7,63.8 338.1,59.7"/><polyline class="ln" points="332.504,73.3582 322.396,69.6418"/><circle class="dot" cx="318" cy="82" r="2.3"/><circle class="dot" cx="345" cy="52" r="2.3"/>
   <text x="345" y="14" class="lb" text-anchor="middle"><tspan data-l="de">Eingang</tspan><tspan data-l="en">Input</tspan></text>
   <text x="386" y="86" class="lb"><tspan data-l="de">Ausgang</tspan><tspan data-l="en">Output</tspan></text>
 </svg></div>
@@ -1455,8 +1455,9 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <polyline class="ln" points="216,40 232,40"/>
   <text x="219" y="36" class="m"><tspan data-l="de">⋮</tspan><tspan data-l="en"></tspan></text>
   <rect class="gt" x="232" y="19" width="26" height="26"/><text x="245" y="36" text-anchor="middle">&amp;</text>
-  <polyline class="ln" points="258,32 292,32"/>
-  <polygon class="gt" points="268,27 268,37 277,32" style="fill:var(--card)"/><polyline class="gt" points="277,27 277,37"/>
+  <polyline class="ln" points="258,32 268,32"/>
+  <polyline class="ln" points="277,32 292,32"/>
+  <polygon class="gt" points="268,27 268,37 277,32"/><polyline class="gt" points="277,27 277,37"/>
   <text x="12" y="68" text-anchor="end">1</text>
   <polyline class="ln" points="16,64 206,64"/>
   <polyline class="ln" points="216,52 212,52 212,76 216,76"/>
@@ -1465,8 +1466,9 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <polyline class="ln" points="216,72 232,72"/>
   <text x="219" y="68" class="m"><tspan data-l="de">⋮</tspan><tspan data-l="en"></tspan></text>
   <rect class="gt" x="232" y="51" width="26" height="26"/><text x="245" y="68" text-anchor="middle">&amp;</text>
-  <polyline class="ln" points="258,64 292,64"/>
-  <polygon class="gt" points="268,59 268,69 277,64" style="fill:var(--card)"/><polyline class="gt" points="277,59 277,69"/>
+  <polyline class="ln" points="258,64 268,64"/>
+  <polyline class="ln" points="277,64 292,64"/>
+  <polygon class="gt" points="268,59 268,69 277,64"/><polyline class="gt" points="277,59 277,69"/>
   <text x="12" y="100" text-anchor="end">2</text>
   <polyline class="ln" points="16,96 206,96"/>
   <polyline class="ln" points="216,84 212,84 212,108 216,108"/>
@@ -1475,8 +1477,9 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <polyline class="ln" points="216,104 232,104"/>
   <text x="219" y="100" class="m"><tspan data-l="de">⋮</tspan><tspan data-l="en"></tspan></text>
   <rect class="gt" x="232" y="83" width="26" height="26"/><text x="245" y="100" text-anchor="middle">&amp;</text>
-  <polyline class="ln" points="258,96 292,96"/>
-  <polygon class="gt" points="268,91 268,101 277,96" style="fill:var(--card)"/><polyline class="gt" points="277,91 277,101"/>
+  <polyline class="ln" points="258,96 268,96"/>
+  <polyline class="ln" points="277,96 292,96"/>
+  <polygon class="gt" points="268,91 268,101 277,96"/><polyline class="gt" points="277,91 277,101"/>
   <text x="12" y="132" text-anchor="end">3</text>
   <polyline class="ln" points="16,128 206,128"/>
   <polyline class="ln" points="216,116 212,116 212,140 216,140"/>
@@ -1485,8 +1488,9 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <polyline class="ln" points="216,136 232,136"/>
   <text x="219" y="132" class="m"><tspan data-l="de">⋮</tspan><tspan data-l="en"></tspan></text>
   <rect class="gt" x="232" y="115" width="26" height="26"/><text x="245" y="132" text-anchor="middle">&amp;</text>
-  <polyline class="ln" points="258,128 292,128"/>
-  <polygon class="gt" points="268,123 268,133 277,128" style="fill:var(--card)"/><polyline class="gt" points="277,123 277,133"/>
+  <polyline class="ln" points="258,128 268,128"/>
+  <polyline class="ln" points="277,128 292,128"/>
+  <polygon class="gt" points="268,123 268,133 277,128"/><polyline class="gt" points="277,123 277,133"/>
   <text x="12" y="164" text-anchor="end">4</text>
   <polyline class="ln" points="16,160 206,160"/>
   <polyline class="ln" points="216,148 212,148 212,172 216,172"/>
@@ -1495,8 +1499,9 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <polyline class="ln" points="216,168 232,168"/>
   <text x="219" y="164" class="m"><tspan data-l="de">⋮</tspan><tspan data-l="en"></tspan></text>
   <rect class="gt" x="232" y="147" width="26" height="26"/><text x="245" y="164" text-anchor="middle">&amp;</text>
-  <polyline class="ln" points="258,160 292,160"/>
-  <polygon class="gt" points="268,155 268,165 277,160" style="fill:var(--card)"/><polyline class="gt" points="277,155 277,165"/>
+  <polyline class="ln" points="258,160 268,160"/>
+  <polyline class="ln" points="277,160 292,160"/>
+  <polygon class="gt" points="268,155 268,165 277,160"/><polyline class="gt" points="277,155 277,165"/>
   <text x="12" y="196" text-anchor="end">5</text>
   <polyline class="ln" points="16,192 206,192"/>
   <polyline class="ln" points="216,180 212,180 212,204 216,204"/>
@@ -1505,8 +1510,9 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <polyline class="ln" points="216,200 232,200"/>
   <text x="219" y="196" class="m"><tspan data-l="de">⋮</tspan><tspan data-l="en"></tspan></text>
   <rect class="gt" x="232" y="179" width="26" height="26"/><text x="245" y="196" text-anchor="middle">&amp;</text>
-  <polyline class="ln" points="258,192 292,192"/>
-  <polygon class="gt" points="268,187 268,197 277,192" style="fill:var(--card)"/><polyline class="gt" points="277,187 277,197"/>
+  <polyline class="ln" points="258,192 268,192"/>
+  <polyline class="ln" points="277,192 292,192"/>
+  <polygon class="gt" points="268,187 268,197 277,192"/><polyline class="gt" points="277,187 277,197"/>
   <polyline class="ln" points="34,24 34,200"/>
   <text x="34" y="214" text-anchor="middle">A</text>
   <polyline class="ln" points="52,24 52,200"/>
@@ -1532,7 +1538,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <polyline class="ds" points="356,40 452,40"/>
   <polyline class="ln" points="384,40 420,40"/>
   <polyline class="ln" points="384,40 384,86"/>
-  <polyline class="ln" points="384,86 420,40"/><polygon class="gt" points="407.2,64.5 399.3,58.3 409.4,53.5" style="fill:var(--card)"/><polyline class="ln" points="401.77,71.4065 391.43,68.3935"/><circle class="dot" cx="384" cy="86" r="2.3"/><circle class="dot" cx="420" cy="40" r="2.3"/>
+  <polyline class="ln" points="384,86 403.2,61.4"/><polyline class="ln" points="409.4,53.5 420,40"/><polygon class="gt" points="407.2,64.5 399.3,58.3 409.4,53.5"/><polyline class="ln" points="401.77,71.4065 391.43,68.3935"/><circle class="dot" cx="384" cy="86" r="2.3"/><circle class="dot" cx="420" cy="40" r="2.3"/>
   <text x="384" y="20" class="lb" text-anchor="middle"><tspan data-l="de">Eingang</tspan><tspan data-l="en">Input</tspan></text>
   <text x="456" y="44" class="lb"><tspan data-l="de">Ausgang</tspan><tspan data-l="en">Output</tspan></text>
   <text x="392" y="112" class="m">37068.1</text>
@@ -1652,24 +1658,27 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <polyline class="ln" points="248,51 260,51"/>
   <text x="251" y="49" class="m"><tspan data-l="de">⋮</tspan><tspan data-l="en"></tspan></text>
   <rect class="gt" x="260" y="35" width="24" height="22"/><text x="272" y="50" text-anchor="middle">&amp;</text>
-  <polyline class="ln" points="284,46 318,46"/>
-  <polygon class="gt" points="294,41 294,51 303,46" style="fill:var(--card)"/><polyline class="gt" points="303,41 303,51"/>
+  <polyline class="ln" points="284,46 294,46"/>
+  <polyline class="ln" points="303,46 318,46"/>
+  <polygon class="gt" points="294,41 294,51 303,46"/><polyline class="gt" points="303,41 303,51"/>
   <polyline class="ds" points="226,74 244,74"/>
   <polyline class="ln" points="248,66 244,66 244,82 248,82"/>
   <polyline class="ln" points="248,69 260,69"/>
   <polyline class="ln" points="248,79 260,79"/>
   <text x="251" y="77" class="m"><tspan data-l="de">⋮</tspan><tspan data-l="en"></tspan></text>
   <rect class="gt" x="260" y="63" width="24" height="22"/><text x="272" y="78" text-anchor="middle">&amp;</text>
-  <polyline class="ln" points="284,74 318,74"/>
-  <polygon class="gt" points="294,69 294,79 303,74" style="fill:var(--card)"/><polyline class="gt" points="303,69 303,79"/>
+  <polyline class="ln" points="284,74 294,74"/>
+  <polyline class="ln" points="303,74 318,74"/>
+  <polygon class="gt" points="294,69 294,79 303,74"/><polyline class="gt" points="303,69 303,79"/>
   <polyline class="ds" points="226,102 244,102"/>
   <polyline class="ln" points="248,94 244,94 244,110 248,110"/>
   <polyline class="ln" points="248,97 260,97"/>
   <polyline class="ln" points="248,107 260,107"/>
   <text x="251" y="105" class="m"><tspan data-l="de">⋮</tspan><tspan data-l="en"></tspan></text>
   <rect class="gt" x="260" y="91" width="24" height="22"/><text x="272" y="106" text-anchor="middle">&amp;</text>
-  <polyline class="ln" points="284,102 318,102"/>
-  <polygon class="gt" points="294,97 294,107 303,102" style="fill:var(--card)"/><polyline class="gt" points="303,97 303,107"/>
+  <polyline class="ln" points="284,102 294,102"/>
+  <polyline class="ln" points="303,102 318,102"/>
+  <polygon class="gt" points="294,97 294,107 303,102"/><polyline class="gt" points="303,97 303,107"/>
   <text x="336" y="50">A1</text>
   <text x="336" y="78">A2</text>
   <text x="336" y="106">A3</text>
@@ -2363,48 +2372,48 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <text x="418" y="280" class="m"><tspan data-l="de">Zahlen-</tspan><tspan data-l="en">Number</tspan></text>
   <text x="418" y="292" class="m"><tspan data-l="de">einsteller-</tspan><tspan data-l="en">setter</tspan></text>
   <text x="418" y="304" class="m"><tspan data-l="de">Abfrage</tspan><tspan data-l="en">interrogation</tspan></text>
-  <polyline class="ln" points="244.8,230 244.8,274"/>
+  <polyline class="ln" points="244.8,230 244.8,272"/>
   <text x="246.4" y="262" class="m">A</text>
-  <polygon class="gt" points="240.8,272 248.8,272 244.8,279" style="fill:var(--card)"/>
+  <polygon class="gt" points="240.8,272 248.8,272 244.8,279"/>
   <polyline class="gt" points="240,279.2 249.6,279.2"/>
   <polyline class="ln" points="244.8,279.2 244.8,298"/>
   <polyline class="ref" points="246.4,254.8 253.6,254.8"/>
-  <polyline class="ln" points="267.2,230 267.2,274"/>
+  <polyline class="ln" points="267.2,230 267.2,272"/>
   <text x="268.8" y="262" class="m">A</text>
-  <polygon class="gt" points="263.2,272 271.2,272 267.2,279" style="fill:var(--card)"/>
+  <polygon class="gt" points="263.2,272 271.2,272 267.2,279"/>
   <polyline class="gt" points="262.4,279.2 272,279.2"/>
   <polyline class="ln" points="267.2,279.2 267.2,298"/>
-  <polyline class="ln" points="288.8,230 288.8,274"/>
+  <polyline class="ln" points="288.8,230 288.8,272"/>
   <text x="290.4" y="262" class="m">B</text>
-  <polygon class="gt" points="284.8,272 292.8,272 288.8,279" style="fill:var(--card)"/>
+  <polygon class="gt" points="284.8,272 292.8,272 288.8,279"/>
   <polyline class="gt" points="284,279.2 293.6,279.2"/>
   <polyline class="ln" points="288.8,279.2 288.8,298"/>
   <polyline class="ref" points="290.4,254.8 297.6,254.8"/>
-  <polyline class="ln" points="311.2,230 311.2,274"/>
+  <polyline class="ln" points="311.2,230 311.2,272"/>
   <text x="312.8" y="262" class="m">B</text>
-  <polygon class="gt" points="307.2,272 315.2,272 311.2,279" style="fill:var(--card)"/>
+  <polygon class="gt" points="307.2,272 315.2,272 311.2,279"/>
   <polyline class="gt" points="306.4,279.2 316,279.2"/>
   <polyline class="ln" points="311.2,279.2 311.2,298"/>
-  <polyline class="ln" points="332,230 332,274"/>
+  <polyline class="ln" points="332,230 332,272"/>
   <text x="333.6" y="262" class="m">C</text>
-  <polygon class="gt" points="328,272 336,272 332,279" style="fill:var(--card)"/>
+  <polygon class="gt" points="328,272 336,272 332,279"/>
   <polyline class="gt" points="327.2,279.2 336.8,279.2"/>
   <polyline class="ln" points="332,279.2 332,298"/>
   <polyline class="ref" points="333.6,254.8 340.8,254.8"/>
-  <polyline class="ln" points="353.6,230 353.6,274"/>
+  <polyline class="ln" points="353.6,230 353.6,272"/>
   <text x="355.2" y="262" class="m">C</text>
-  <polygon class="gt" points="349.6,272 357.6,272 353.6,279" style="fill:var(--card)"/>
+  <polygon class="gt" points="349.6,272 357.6,272 353.6,279"/>
   <polyline class="gt" points="348.8,279.2 358.4,279.2"/>
   <polyline class="ln" points="353.6,279.2 353.6,298"/>
-  <polyline class="ln" points="376,230 376,274"/>
+  <polyline class="ln" points="376,230 376,272"/>
   <text x="377.6" y="262" class="m">D</text>
-  <polygon class="gt" points="372,272 380,272 376,279" style="fill:var(--card)"/>
+  <polygon class="gt" points="372,272 380,272 376,279"/>
   <polyline class="gt" points="371.2,279.2 380.8,279.2"/>
   <polyline class="ln" points="376,279.2 376,298"/>
   <polyline class="ref" points="377.6,254.8 384.8,254.8"/>
-  <polyline class="ln" points="398,230 398,274"/>
+  <polyline class="ln" points="398,230 398,272"/>
   <text x="399.6" y="262" class="m">D</text>
-  <polygon class="gt" points="394,272 402,272 398,279" style="fill:var(--card)"/>
+  <polygon class="gt" points="394,272 402,272 398,279"/>
   <polyline class="gt" points="393.2,279.2 402.8,279.2"/>
   <polyline class="ln" points="398,279.2 398,298"/>
   <polyline class="ln" points="244.8,298 256.8,298"/>
@@ -5309,7 +5318,7 @@ function openFor(hash){
 }
 
 /* ---------- spy(): Fortschritt und Menümarkierung ---------- */
-var prog=$('#prog'),hold=null,holdT=0;
+var prog=$('#prog'),hold=null,holdT=0,lastCur=null;
 function scroller(){var b=D.body;return (b.scrollHeight>b.clientHeight&&getComputedStyle(b).overflowY!=='visible')?b:(D.scrollingElement||H)}
 function spy(){
   var s=scroller(),max=s.scrollHeight-s.clientHeight;
@@ -5323,6 +5332,12 @@ function spy(){
     if(max>0&&s.scrollTop>=max-2){for(var i=links.length-1;i>=0;i--){var t=D.getElementById(links[i].getAttribute('href').slice(1));if(t&&t.offsetParent!==null){cur=links[i];break}}}
   }
   links.forEach(function(a){a.classList.toggle('cur',a===cur)});
+  // Menü mitführen: markierten Eintrag im Seitenmenü sichtbar halten
+  if(cur&&cur!==lastCur&&navOpen()){
+    var nr=nav.getBoundingClientRect(),cr=cur.getBoundingClientRect();
+    if(cr.top<nr.top+40||cr.bottom>nr.bottom-40)nav.scrollTop+=cr.top-nr.top-nr.height/3;
+  }
+  lastCur=cur;
 }
 D.addEventListener('scroll',function(e){if(nav.contains(e.target))return;spy()},{capture:true,passive:true});
 addEventListener('resize',spy);
