@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapitel 1 · Schaltkreissysteme SIMATIC C1, C2</title>
+<script>
+// Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen
+(function(){
+  var d=document.documentElement;
+  try{
+    var t=localStorage.getItem('theme')||'dark';
+    if(t!=='auto'){d.setAttribute('data-theme',t);d.style.colorScheme=t;}
+  }catch(e){d.setAttribute('data-theme','dark');d.style.colorScheme='dark';}
+  try{
+    var q=new URLSearchParams(location.search).get('lang'),l;
+    if(q==='de'||q==='en')l=q;
+    else{l=null;try{l=localStorage.getItem('lang');}catch(e){}
+      if(l!=='de'&&l!=='en')l=(navigator.language||'de').toLowerCase().indexOf('de')===0?'de':(navigator.language?'en':'de');}
+    d.lang=l;
+  }catch(e){d.lang='de';}
+  try{if(localStorage.getItem('navoff')==='1')d.classList.add('navoff');}catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;
+  --acc:#009999;--accfg:#fff;--rad:4px;--hh:64px;--warn:#b45309;
+  --hi:color-mix(in srgb,var(--acc) 22%,transparent);
+}
+:root[data-theme="dark"]{
+  --bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;
+  --acc:#009999;--accfg:#fff;--warn:#f59e0b;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;
+    --acc:#009999;--accfg:#fff;--warn:#f59e0b;
+  }
+}
+html[lang="de"] [data-l="en"],html[lang="en"] [data-l="de"]{display:none !important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.45 Raleway,system-ui,sans-serif;letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:lining-nums}
+b,strong{font-weight:600}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button,select{font:inherit;color:inherit}
+
+/* Fortschrittsbalken */
+#prog{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;height:3px;background:var(--acc);transform:scaleX(0);
+  transform-origin:left;z-index:60;pointer-events:none}
+
+/* Kopfleiste */
+header{position:fixed;top:0;left:0;right:0;height:calc(var(--hh) + env(safe-area-inset-top,0));padding-top:env(safe-area-inset-top,0);
+  background:var(--card);border-bottom:1px solid var(--line);z-index:50;display:flex;align-items:center}
+header h1{margin:0;padding:0 16px 0 calc(64px + env(safe-area-inset-left,0));font-weight:600;font-size:clamp(14px,4vw,17px);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
+.badge{background:var(--acc);color:var(--accfg);font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--rad);flex:none}
+#menuBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0));left:calc(10px + env(safe-area-inset-left,0));width:44px;height:44px;
+  border:0;background:transparent;border-radius:var(--rad);font-size:22px;cursor:pointer;z-index:55;line-height:1}
+#menuBtn:hover{background:var(--hov)}
+
+/* Seitenmenü */
+#nav{position:fixed;top:0;bottom:0;left:0;width:min(78vw,280px);background:var(--card);border-right:1px solid var(--line);z-index:45;
+  padding:calc(var(--hh) + env(safe-area-inset-top,0) + 12px) 12px calc(16px + env(safe-area-inset-bottom,0)) calc(12px + env(safe-area-inset-left,0));
+  overflow-y:auto;transform:translateX(-100%);transition:transform .25s}
+html.navopen #nav{transform:none}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:44;opacity:0;pointer-events:none;transition:opacity .25s}
+html.navopen #shade{opacity:1;pointer-events:auto}
+#nav label{display:block;font-size:13px;color:var(--mute);margin:4px 4px 4px}
+#nav select{width:100%;min-height:44px;margin-bottom:10px;padding:0 10px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad)}
+#nav .nh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-top:1px solid var(--line);margin:8px 0 6px;padding:14px 4px 0}
+#nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--rad);color:var(--fg);text-decoration:none;font-weight:400}
+#nav a:hover{background:var(--hov)}
+#nav a.subnav{min-height:34px;padding-left:28px;font-size:14px;color:var(--mute)}
+#nav a.cur{background:var(--hov);color:var(--acc)}
+@media (min-width:1100px){
+  #nav{top:calc(var(--hh) + env(safe-area-inset-top,0));width:280px;padding-top:12px;transform:none}
+  html.navoff #nav{transform:translateX(-100%)}
+  #shade{display:none}
+  main,footer{margin-left:280px;transition:margin-left .25s}
+  html.navoff main,html.navoff footer{margin-left:0}
+}
+
+/* Inhalt */
+main{padding:calc(var(--hh) + env(safe-area-inset-top,0) + 16px) max(12px,env(safe-area-inset-right,0)) 24px max(12px,env(safe-area-inset-left,0));transition:margin-left .25s}
+.wrap{max-width:640px;margin:0 auto}
+@media (min-width:1000px){.wrap{max-width:760px}}
+@media (min-width:1100px){main{padding-top:calc(var(--hh) + 80px)}.wrap{max-width:900px}}
+section.card,.intro{background:var(--card);border:1px solid var(--line);border-radius:var(--rad)}
+.intro{border-top:4px solid var(--acc);padding:20px;margin-bottom:16px}
+.intro .lead{font-weight:600;font-size:18px;margin:14px 0 6px}
+.intro p{color:var(--mute);margin:0}
+.tools{display:flex;justify-content:flex-end;margin:4px 0 8px}
+.tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);
+  border-radius:var(--rad);cursor:pointer;font-weight:600;font-size:14px}
+.tbtn:hover{background:var(--hov)}
+.tbtn svg{width:16px;height:16px;stroke:var(--acc);fill:none;stroke-width:2}
+.grp{margin-bottom:12px}
+.grp>h2{margin:0;font-weight:700;font-size:18px;min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;
+  padding:0 4px;scroll-margin-top:calc(var(--hh) + env(safe-area-inset-top,0));user-select:none;border-radius:var(--rad)}
+.grp>h2::before{content:"";width:8px;height:8px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);
+  transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 4px;flex:none}
+.grp.closed>h2::before{transform:rotate(-45deg);margin-bottom:0}
+.grp.closed>section{display:none}
+.grp>section{padding:4px 18px 18px}
+
+/* Inhaltstypografie */
+.doc{font-size:15px}
+.doc h3{font-weight:700;font-size:16px;margin:26px 0 10px;padding-left:10px;border-left:3px solid var(--acc);
+  scroll-margin-top:calc(var(--hh) + env(safe-area-inset-top,0) + 8px)}
+.doc h3.mod{font-size:18px;margin-top:22px;border-left-width:4px}
+.doc h4{font-weight:600;font-size:15px;margin:20px 0 8px}
+.doc p{margin:0 0 10px}
+.doc .tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:var(--rad)}
+.doc table{border-collapse:collapse;width:100%;font-size:14px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.doc tr:last-child td{border-bottom:0}
+.doc th{background:var(--card2);font-weight:600}
+.doc td.k{font-weight:600;white-space:nowrap;width:1%}
+.doc .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card2);border-radius:var(--rad);font-size:13px}
+code{padding:1px 5px}
+.note,.warn{border-left:3px solid var(--acc);background:var(--card2);padding:10px 14px;border-radius:var(--rad);margin:0 0 12px}
+.warn{border-left-color:var(--warn)}
+.warn .wt{color:var(--warn);font-weight:700;display:block;margin-bottom:4px}
+.step{display:flex;gap:12px;margin:0 0 10px}
+.step::before{counter-increment:st;content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accfg);
+  font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.steps{counter-reset:st}
+kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--rad);padding:1px 6px;background:var(--card2)}
+.ov{text-decoration:overline;text-decoration-thickness:1px;text-underline-offset:0}
+.src{font-size:12px;color:var(--mute);margin:-2px 0 12px}
+.ord{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px;margin:0 0 6px}
+.ord .num{font-size:14px;font-weight:600}
+.doc ul{margin:0 0 10px;padding-left:22px}.doc li{margin:0 0 4px}
+.doc .pg{font-size:12px;color:var(--mute);margin:22px 0 4px;padding-top:8px;border-top:1px dashed var(--line);scroll-margin-top:calc(var(--hh) + env(safe-area-inset-top,0) + 8px)}
+.doc .fn{font-size:13px;color:var(--mute)}
+
+/* Abbildungen */
+figure.fig{margin:0 0 14px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);position:relative}
+figure.fig .zb{position:absolute;bottom:6px;right:6px;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--rad);
+  background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center}
+figure.fig .zb:hover{background:var(--hov)}
+figure.fig .zb svg{width:18px;height:18px;stroke:var(--acc);fill:none;stroke-width:2}
+figure.fig>.pic{padding:12px 12px 6px;overflow-x:auto}
+figure.fig>.pic>svg{display:block;width:100%;height:auto;min-width:300px}
+figure.fig>.pic>img{display:block;width:100%;height:auto}
+figure.fig figcaption{font-size:12px;color:var(--mute);padding:0 60px 10px 12px;min-height:50px;display:flex;align-items:center}
+.figrow{display:grid;grid-template-columns:1fr;gap:0 14px}
+@media (min-width:700px){.figrow{grid-template-columns:2fr 1fr}}
+
+/* Zeichnungen: Farben aus den Variablen */
+svg.sch{font-family:Raleway,system-ui,sans-serif;font-size:11px;font-weight:400;font-variant-numeric:lining-nums}
+svg.sch text{fill:var(--fg)}
+svg.sch .m{fill:var(--mute);font-size:9px}
+svg.sch .lb{fill:var(--mute)}
+svg.sch .ln{stroke:var(--fg);stroke-width:1.3;fill:none}
+svg.sch .bx{stroke:var(--fg);stroke-width:1;fill:none}
+svg.sch .blk{stroke:var(--fg);stroke-width:1.5;fill:none}
+svg.sch .gt{stroke:var(--fg);stroke-width:1.2;fill:none}
+svg.sch .ds{stroke:var(--fg);stroke-width:1;stroke-dasharray:5 3;fill:none}
+svg.sch .dd{stroke:var(--fg);stroke-width:1;stroke-dasharray:9 3 2 3;fill:none}
+svg.sch .dot{fill:var(--fg)}
+svg.sch .bub{stroke:var(--fg);stroke-width:1.2;fill:var(--card)}
+svg.sch .ref{stroke:var(--mute);stroke-width:.6;fill:none}
+svg.sch .grid{stroke:var(--mute);stroke-width:.5;stroke-dasharray:2 2;fill:none;opacity:.7}
+svg.sch .sig{stroke:var(--fg);stroke-width:2;fill:none;stroke-linejoin:miter}
+svg.sch .hi{fill:var(--hi);stroke:none}
+
+/* Ausprobieren */
+.sim{border:1px solid var(--line);border-radius:var(--rad);padding:12px;margin:0 0 12px;background:var(--card2)}
+.sim .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sim .sw{min-height:44px;min-width:56px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);
+  cursor:pointer;font-weight:600}
+.sim .sw[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.sim .sw:hover{filter:brightness(.97)}
+.sim .out{display:flex;gap:14px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.lamp{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.lamp i{width:18px;height:18px;border-radius:50%;border:2px solid var(--mute);display:inline-block}
+.lamp.on i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 8px var(--acc)}
+.sim .st{font-size:13px;color:var(--mute);margin-top:8px;min-height:1.45em}
+.sim .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+
+/* Kacheln */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);
+  text-decoration:none;color:var(--fg);background:var(--card);min-height:44px}
+.tile:hover{background:var(--hov)}
+.tile.off{border-left-color:var(--line);color:var(--mute)}.tile.off:hover{background:var(--card)}.tile.off b::after{content:""}
+.tile b{display:flex;justify-content:space-between;gap:8px}
+.tile b::after{content:"→";color:var(--acc)}
+.tile span.n{font-size:13px;color:var(--mute)}
+
+/* Zoom-Ansicht */
+#zv{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;touch-action:none}
+#zv.open{display:block}
+#zvStage{position:absolute;inset:0;overflow:hidden;cursor:grab}
+#zvStage.drag{cursor:grabbing}
+#zvInner{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#zvInner svg,#zvInner img{display:block}
+#zvBar{position:absolute;top:calc(10px + env(safe-area-inset-top,0));right:calc(10px + env(safe-area-inset-right,0));display:flex;gap:6px;z-index:2}
+#zvBar button{width:44px;height:44px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);cursor:pointer;font-size:18px;font-weight:600}
+#zvBar button:hover{background:var(--hov)}
+#zvHint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0));transform:translateX(-50%);font-size:12px;color:var(--mute);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:6px 10px;white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+
+footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24px 12px calc(24px + env(safe-area-inset-bottom,0))}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><h1><span data-l="de">Schaltkreissysteme SIMATIC C1, C2</span><span data-l="en">SIMATIC C1, C2 Circuit Systems</span><span class="badge">Pilot 0.1</span></h1></header>
+<button id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Menü">☰</button>
+<div id="shade"></div>
+
+<nav id="nav" aria-hidden="true">
+  <label for="selLang"><span data-l="de">Sprache</span><span data-l="en">Language</span></label>
+  <select id="selLang"><option value="de">Deutsch</option><option value="en">English</option></select>
+  <label for="selTheme"><span data-l="de">Darstellung</span><span data-l="en">Appearance</span></label>
+  <select id="selTheme">
+    <option value="auto" data-de="Automatisch" data-en="Automatic">Automatisch</option>
+    <option value="light" data-de="Hell" data-en="Light">Hell</option>
+    <option value="dark" data-de="Dunkel" data-en="Dark">Dunkel</option>
+  </select>
+  <div class="nh"><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></div>
+  <a href="index.html"><span data-l="de">← Übersicht</span><span data-l="en">← Overview</span></a>
+  <a href="#k1-1"><span data-l="de">Integrierte Bausteinsysteme</span><span data-l="en">Integrated modular systems</span></a>
+  <a class="subnav" href="#s01-01" data-l="de">1/1 · Inhalt, Bausteinsysteme</a>
+  <a class="subnav" href="#s01-01-en" data-l="en">1/1 · Contents, modular systems</a>
+<!--NAV-->
+</nav>
+
+<main><div class="wrap">
+
+<div class="intro">
+  <div class="lead"><span data-l="de">Kapitel 1 · Systembeschreibung</span><span data-l="en">Chapter 1 · System description</span></div>
+  <p data-l="de">Katalog ST 11 · 1981, Seiten 1/1–1/7. Jede Abbildung lässt sich über <b>⤢</b> stufenlos vergrößern. Zurück zur <a href="index.html">Übersicht</a>.</p>
+  <p data-l="en">Catalog ST 11 · 1981, pages 1/1–1/7. Every figure can be zoomed freely via <b>⤢</b>. Back to the <a href="index.html">overview</a>. The English text is a translation of the German original.</p>
+</div>
+
+<div class="tools"><button class="tbtn" id="allBtn" type="button">
+  <svg viewBox="0 0 24 24"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>
+  <span class="lbl"></span></button></div>
+
+<!-- ============ Integrierte Bausteinsysteme SIMATIC ============ -->
+<div class="grp" id="k1-1">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Integrierte Bausteinsysteme SIMATIC</span><span data-l="en">SIMATIC integrated modular systems</span></h2>
+<section class="card doc">
+
+<!-- ---------- 1/1 ---------- -->
+<div class="pg" id="s01-01" data-l="de">Katalogseite 1/1</div>
+<div class="pg" id="s01-01-en" data-l="en">Catalog page 1/1</div>
+<h3><span data-l="de">Inhalt</span><span data-l="en">Contents</span></h3>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Benennung</th><th data-l="en">Title</th><th data-l="de">Seite</th><th data-l="en">Page</th></tr></thead>
+<tbody>
+<tr><td><a href="#s01-01" data-l="de">Integrierte Bausteinsysteme SIMATIC</a><a href="#s01-01-en" data-l="en">SIMATIC integrated modular systems</a></td><td class="num">1/1</td></tr>
+<tr><td><a href="#s01-02" data-l="de">Übersicht der Schaltkreissysteme</a><a href="#s01-02-en" data-l="en">Overview of the circuit systems</a></td><td class="num">1/2</td></tr>
+<tr><td><a href="#k1-3" data-l="de">Systemdaten</a><a href="#k1-3" data-l="en">System data</a></td><td class="num">1/2</td></tr>
+<tr><td><a href="#k1-4" data-l="de">Baugruppen</a><a href="#k1-4" data-l="en">Modules</a></td><td class="num">1/4</td></tr>
+<tr><td><a href="#k1-5" data-l="de">Kompatible Baugruppen aus anderen SIMATIC-Systemen</a><a href="#k1-5" data-l="en">Compatible modules from other SIMATIC systems</a></td><td class="num">1/5</td></tr>
+<tr><td><a href="#k1-6" data-l="de">Bauformen</a><a href="#k1-6" data-l="en">Designs</a></td><td class="num">1/6</td></tr>
+</tbody></table></div>
+
+<div data-l="de">
+<h3>Integrierte Bausteinsysteme SIMATIC</h3>
+<p>Zur Verarbeitung von binären Signalen und allen Informationen, die durch Kombination binärer Signale digital, d. h. zahlenmäßig dargestellt werden.</p>
+<p>Zum Steuern, Zählen, Speichern, Rechnen, Melden, Überwachen, Positionieren, Registrieren, Protokollieren.</p>
+<p>Jedes der integrierten SIMATIC-Systeme ist auf einen bestimmten Anwendungsschwerpunkt ausgerichtet. In der Summe bilden sie eine homogene Systemfamilie.</p>
+<p>Sie sind der lückenlose Übergang von den einfachen Schützsteuerungen bis zum großen Prozeßrechner für komplexe, kombinierte Aufgaben.</p>
+</div>
+<div data-l="en">
+<h3>SIMATIC integrated modular systems</h3>
+<p>For processing binary signals and all information represented digitally, i.e. numerically, by combining binary signals.</p>
+<p>For controlling, counting, storing, computing, annunciating, monitoring, positioning, recording and logging.</p>
+<p>Each of the integrated SIMATIC systems is aimed at a particular field of application. Together they form a homogeneous family of systems.</p>
+<p>They provide a seamless transition from simple contactor controls up to the large process computer for complex, combined tasks.</p>
+</div>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-01_1.png" width="602" height="194" alt="Schütze, Relais – Schaltkreis-, Steuerungs- und Überwachungssysteme SIMATIC – Prozeßrechner System 300"></div>
+<figcaption><span data-l="de">Von Schütz und Relais zum Prozeßrechner System 300: Schaltkreissysteme SIMATIC C1, C2, C3 · Steuerungssysteme SIMATIC S1, S2, S3 · Überwachungssysteme SIMATIC MS3, MD3 (Pfeil: Automatisierungsgrad)</span><span data-l="en">From contactors and relays to the System 300 process computer: SIMATIC C1, C2, C3 circuit systems · SIMATIC S1, S2, S3 control systems · SIMATIC MS3, MD3 monitoring systems (arrow: degree of automation)</span></figcaption>
+</figure>
+
+<div data-l="de">
+<h4>Schaltkreissysteme SIMATIC C</h4>
+<p>Die Schaltkreissysteme SIMATIC C sind ein Angebot binärer Funktionsglieder (Verknüpfungs-, Zeit- und Speicherglieder) und digitaler Funktionseinheiten (Zähler, Register, Rechenwerke, Speicher usw.). Sie bilden die Basis der integrierten Bausteinsysteme SIMATIC und sind in allen Anwendungsbereichen universell einsetzbar.</p>
+<h4>Steuerungssysteme SIMATIC S</h4>
+<p>Die Steuerungssysteme werden eingesetzt für Verknüpfungs- und Ablaufsteuerungen, zugeschnitten auf die Ebenen einer dezentral gegliederten Steuerung.</p>
+<p>In der Einzelsteuerungsebene des Steuerungssystems SIMATIC S1 werden alle Funktionen zur Ansteuerung, Verriegelung und Überwachung der Stellgeräte zusammengefaßt.</p>
+<p>Die darüberliegenden Automatikebenen verwirklichen die Verknüpfungs- und Ablauffunktionen. Das Steuerungssystem SIMATIC S2 enthält Baugruppen für komplexe, verdrahtungsprogrammierte Ablaufsteuerungen.</p>
+<p>Das Steuerungssystem SIMATIC S3 ist eine Gerätereihe für speicherprogrammierte Verknüpfungs- und Ablaufsteuerungen. Je nach Art des Programmspeichers freiprogrammierbar oder austauschprogrammierbar.</p>
+<h4>Überwachungssysteme SIMATIC MS und SIMATIC MD</h4>
+<p>Die Überwachungssysteme erfassen alle wichtigen Phasen des Betriebsablaufs. Meldesysteme signalisieren optisch und akustisch dem Bedienungspersonal Störungs-, Warn- oder Zustandsmeldungen, z. B. das Ansprechen von Grenzwertgebern oder das Verändern von Schalterstellungen; Meldedrucker protokollieren diese Meldungen.</p>
+<h4>Übersichtlich</h4>
+<p>Die klare Zuordnung der Aufgabenschwerpunkte zu den einzelnen Systemen erleichtert das schnelle Finden des am besten geeigneten Systems.</p>
+<p>Verwendet werden drei Arten integrierter Schaltungen:</p>
+<ul>
+<li>Stör- und zerstörfeste Logik (SZL) für Robustsysteme</li>
+<li>Transistor-Transistor-Logik (TTL) für schnell arbeitende Systeme</li>
+<li>Metalloxidschicht-Halbleiterschaltungen (MOS) für hochintegrierte, häufig verwendete Funktionseinheiten.</li>
+</ul>
+<h4>Einfach</h4>
+<p>Die Grundversorgungsspannung von 24 V entspricht der in der Industrieelektronik üblichen Versorgungsspannung.</p>
+<p>Als Signalsprache, d. h. Zuordnung der binären Signalzustände „1“ und „0“ zu den Potentialen P und M der Versorgungsspannung, wird grundsätzlich die positive Logik, P ≙ „1“ und M ≙ „0“, angewendet. Das aktive Signal ist „1“.</p>
+<h4>Zuverlässig</h4>
+<p>Alle Schaltungen und Daten sind für den ungünstigsten Betriebsfall – Worst-case-Bedingung – ausgelegt.</p>
+<p>Nur Bauelemente, die erhöhten Anforderungen genügen, kommen zur Anwendung.</p>
+<p>Alle Baugruppen werden einer rechnergesteuerten, lückenlosen Funktionsprüfung unterzogen.</p>
+<h4>Einfache Projektierung</h4>
+<p>Es wurden Programme und Schaltzeichen der Baugruppen aller integrierten SIMATIC-Systeme auf eine einheitliche, eindeutige und datenverarbeitungsgerechte Darstellungsweise der Funktionspläne von Steuerungen ausgerichtet (DIN 40700). Dies ist die Voraussetzung für die Beherrschung des Weges von der Aufgabe bis zur betriebsbereiten Steuerung.</p>
+</div>
+<div data-l="en">
+<h4>SIMATIC C circuit systems</h4>
+<p>The SIMATIC C circuit systems are a range of binary function elements (logic, timing and memory elements) and digital function units (counters, registers, arithmetic units, memories etc.). They form the basis of the SIMATIC integrated modular systems and can be used universally in all fields of application.</p>
+<h4>SIMATIC S control systems</h4>
+<p>The control systems are used for logic and sequence controls, tailored to the levels of a decentrally structured control.</p>
+<p>At the individual control level of the SIMATIC S1 control system, all functions for driving, interlocking and monitoring the final control elements are combined.</p>
+<p>The automatic levels above realize the logic and sequence functions. The SIMATIC S2 control system contains modules for complex, hard-wired sequence controls.</p>
+<p>The SIMATIC S3 control system is a range of units for stored-program logic and sequence controls. Depending on the type of program memory, freely programmable or programmable by exchange.</p>
+<h4>SIMATIC MS and SIMATIC MD monitoring systems</h4>
+<p>The monitoring systems cover all important phases of operation. Annunciation systems signal fault, warning or status messages to the operating personnel optically and acoustically, e.g. the response of limit monitors or the change of switch positions; message printers log these messages.</p>
+<h4>Clearly arranged</h4>
+<p>The clear assignment of the main tasks to the individual systems makes it easy to find the most suitable system quickly.</p>
+<p>Three types of integrated circuits are used:</p>
+<ul>
+<li>High-noise-immunity, damage-proof logic (SZL) for robust systems</li>
+<li>Transistor-transistor logic (TTL) for fast systems</li>
+<li>Metal-oxide semiconductor circuits (MOS) for highly integrated, frequently used function units.</li>
+</ul>
+<h4>Simple</h4>
+<p>The basic supply voltage of 24 V corresponds to the supply voltage customary in industrial electronics.</p>
+<p>As signal convention, i.e. the assignment of the binary signal states “1” and “0” to the potentials P and M of the supply voltage, positive logic is always used: P ≙ “1” and M ≙ “0”. The active signal is “1”.</p>
+<h4>Reliable</h4>
+<p>All circuits and data are designed for the most unfavourable operating case – worst-case condition.</p>
+<p>Only components meeting increased requirements are used.</p>
+<p>All modules undergo a computer-controlled, complete functional test.</p>
+<h4>Simple configuration</h4>
+<p>The programs and graphical symbols of the modules of all integrated SIMATIC systems have been aligned to a uniform, unambiguous representation of control function charts suitable for data processing (DIN 40700). This is the prerequisite for mastering the path from the task to the ready-to-run control.</p>
+</div>
+
+</section>
+</div>
+
+<!--INHALT-->
+
+</div></main>
+<footer>© Christian Holz</footer>
+
+<!-- Zoom-Ansicht -->
+<div id="zv" role="dialog" aria-modal="true" aria-hidden="true">
+  <div id="zvStage"><div id="zvInner"></div></div>
+  <div id="zvBar">
+    <button type="button" id="zvIn" data-de="Vergrößern" data-en="Zoom in" aria-label="Vergrößern">+</button>
+    <button type="button" id="zvOut" data-de="Verkleinern" data-en="Zoom out" aria-label="Verkleinern">−</button>
+    <button type="button" id="zvFit" data-de="Einpassen" data-en="Fit" aria-label="Einpassen">⤢</button>
+    <button type="button" id="zvX" data-de="Schließen" data-en="Close" aria-label="Schließen">✕</button>
+  </div>
+  <div id="zvHint"><span data-l="de">Ziehen zum Verschieben · Mausrad oder zwei Finger zum Zoomen · Doppelklick: einpassen</span><span data-l="en">Drag to pan · wheel or pinch to zoom · double-click: fit</span></div>
+</div>
+
+<script>
+(function(){
+var D=document,H=D.documentElement,$=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))};
+var wide=matchMedia('(min-width:1100px)');
+function L(){return H.lang==='en'?'en':'de'}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* ---------- Menü ---------- */
+var nav=$('#nav'),btn=$('#menuBtn'),shade=$('#shade');
+function navOpen(){return wide.matches?!H.classList.contains('navoff'):H.classList.contains('navopen')}
+function navSync(){
+  var o=navOpen();
+  btn.setAttribute('aria-expanded',o);nav.setAttribute('aria-hidden',!o);
+  btn.textContent=(!wide.matches&&o)?'✕':'☰';
+  btn.setAttribute('aria-label',L()==='de'?(o?'Menü schließen':'Menü öffnen'):(o?'Close menu':'Open menu'));
+}
+function navSet(o){
+  if(wide.matches){H.classList.toggle('navoff',!o);store('navoff',o?'0':'1')}
+  else H.classList.toggle('navopen',o);
+  navSync();
+}
+btn.addEventListener('click',function(){navSet(!navOpen())});
+shade.addEventListener('click',function(){navSet(false)});
+D.addEventListener('keydown',function(e){if(e.key==='Escape'&&!wide.matches&&navOpen()&&!zv.classList.contains('open'))navSet(false)});
+wide.addEventListener('change',function(){H.classList.remove('navopen');navSync()});
+$$('#nav a').forEach(function(a){a.addEventListener('click',function(){
+  openFor(a.getAttribute('href'));hold=a;holdT=Date.now();
+  if(!wide.matches)navSet(false);setTimeout(spy,350);
+})});
+
+/* ---------- Abschnitte auf/zu ---------- */
+var grps=$$('.grp'),allBtn=$('#allBtn');
+function grpSet(g,o){g.classList.toggle('closed',!o);$('h2',g).setAttribute('aria-expanded',o)}
+function allSync(){
+  var anyOpen=grps.some(function(g){return !g.classList.contains('closed')});
+  $('.lbl',allBtn).textContent=anyOpen?(L()==='de'?'Alle einklappen':'Collapse all'):(L()==='de'?'Alle aufklappen':'Expand all');
+  allBtn.dataset.st=anyOpen?'1':'0';
+}
+grps.forEach(function(g){var h=$('h2',g);
+  function t(){grpSet(g,g.classList.contains('closed'));allSync();setTimeout(spy,350)}
+  h.addEventListener('click',t);
+  h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+});
+allBtn.addEventListener('click',function(){var o=allBtn.dataset.st!=='1';grps.forEach(function(g){grpSet(g,o)});allSync();setTimeout(spy,350)});
+function openFor(hash){
+  if(!hash||hash.length<2)return;var el=D.getElementById(hash.slice(1));if(!el)return;
+  var g=el.closest('.grp');if(g&&g.classList.contains('closed')){grpSet(g,true);allSync()}
+}
+
+/* ---------- spy(): Fortschritt und Menümarkierung ---------- */
+var prog=$('#prog'),hold=null,holdT=0;
+function scroller(){var b=D.body;return (b.scrollHeight>b.clientHeight&&getComputedStyle(b).overflowY!=='visible')?b:(D.scrollingElement||H)}
+function spy(){
+  var s=scroller(),max=s.scrollHeight-s.clientHeight;
+  prog.style.transform='scaleX('+(max>0?Math.min(1,s.scrollTop/max):0)+')';
+  var links=$$('#nav a').filter(function(a){return a.offsetParent!==null}),cur=null;
+  var lim=$('header').getBoundingClientRect().bottom+100;
+  if(Date.now()-holdT<800&&hold&&hold.offsetParent!==null)cur=hold;
+  else{
+    links.forEach(function(a){var t=D.getElementById(a.getAttribute('href').slice(1));
+      if(t&&t.offsetParent!==null&&t.getBoundingClientRect().top<=lim)cur=a});
+    if(max>0&&s.scrollTop>=max-2){for(var i=links.length-1;i>=0;i--){var t=D.getElementById(links[i].getAttribute('href').slice(1));if(t&&t.offsetParent!==null){cur=links[i];break}}}
+  }
+  links.forEach(function(a){a.classList.toggle('cur',a===cur)});
+}
+D.addEventListener('scroll',function(e){if(nav.contains(e.target))return;spy()},{capture:true,passive:true});
+addEventListener('resize',spy);
+D.addEventListener('click',function(){setTimeout(spy,350)});
+
+/* ---------- Sprache und Darstellung ---------- */
+var selL=$('#selLang'),selT=$('#selTheme');
+function themeNow(){try{return localStorage.getItem('theme')||'dark'}catch(e){return 'dark'}}
+function langApply(l,save){
+  H.lang=l;if(save)store('lang',l);selL.value=l;
+  $$('option[data-de]').forEach(function(o){o.textContent=o.dataset[l]});
+  $$('[data-de][aria-label]').forEach(function(b){b.setAttribute('aria-label',b.dataset[l])});
+  $$('[data-de][title]').forEach(function(b){b.title=b.dataset[l]});
+  D.title=l==='de'?'Kapitel 1 · Schaltkreissysteme SIMATIC C1, C2':'Chapter 1 · SIMATIC C1, C2 Circuit Systems';
+  navSync();allSync();sims.forEach(function(f){f()});spy();
+}
+selL.addEventListener('change',function(){langApply(selL.value,true)});
+selT.value=themeNow();
+selT.addEventListener('change',function(){var t=selT.value;store('theme',t);
+  if(t==='auto'){H.removeAttribute('data-theme');H.style.colorScheme=''}else{H.setAttribute('data-theme',t);H.style.colorScheme=t}});
+
+/* ---------- Inhalte: Zeichenhilfen ---------- */
+var NS='http://www.w3.org/2000/svg';
+function el(tag,at,par,txt){var e=D.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+function ovText(par,x,y,t,cls){ // Text mit Überstrich
+  el('text',{x:x,y:y,'text-anchor':'middle','class':cls||''},par,t);
+  el('line',{x1:x-4.5,y1:y-10.5,x2:x+4.5,y2:y-10.5,'class':'ln',style:'stroke-width:1'},par);
+}
+
+/* ---------- Inhalte: Funktionsdiagramme (Zeiten 0…100 aus dem Original abgegriffen) ---------- */
+var TD={};
+$$('svg.td').forEach(function(s){
+  var rows=TD[s.dataset.td],x0=170,x1=530,rh=48,top=14,W=560,Hh=top+rows.length*rh+6,edges={};
+  s.setAttribute('viewBox','0 0 '+W+' '+Hh);
+  var X=function(t){return x0+(x1-x0)*t/100};
+  rows.forEach(function(r){r.h.forEach(function(p){if(p[0]>0)edges[p[0]]=1;if(p[1]<100)edges[p[1]]=1})});
+  Object.keys(edges).forEach(function(t){el('line',{'class':'grid',x1:X(+t),y1:top,x2:X(+t),y2:Hh-4},s)});
+  rows.forEach(function(r,i){
+    var yh=top+i*rh+6,yl=yh+22,g=el('g',{},s),pts=[],lv=0;
+    r.h.forEach(function(p){el('rect',{'class':'hi',x:X(p[0]),y:yh,width:X(p[1])-X(p[0]),height:yl-yh},g)});
+    el('line',{'class':'ref',x1:x0,y1:yh,x2:x1,y2:yh},g);el('line',{'class':'ref',x1:x0,y1:yl,x2:x1,y2:yl},g);
+    // Signalverlauf als Linienzug
+    var st=r.h.length&&r.h[0][0]===0;pts.push(X(0)+','+(st?yh:yl));
+    r.h.forEach(function(p){if(p[0]>0){pts.push(X(p[0])+','+yl,X(p[0])+','+yh)}if(p[1]<100){pts.push(X(p[1])+','+yh,X(p[1])+','+yl)}});
+    var last=r.h.length&&r.h[r.h.length-1][1]>=100;pts.push(X(100)+','+(last?yh:yl));
+    el('polyline',{'class':'sig',points:pts.join(' ')},g);
+    var lab=r.de.length>16?[r.de.split(' ')[0],r.de.split(' ').slice(1).join(' ')]:[r.de];
+    var t1=el('text',{x:4,y:yl-(lab.length>1?12:4),'data-l':'de'},g);lab.forEach(function(w,k){el('tspan',{x:4,dy:k?13:0},t1,w)});
+    el('text',{x:4,y:yl-4,'data-l':'en'},g,r.en);
+    if(r.ov)ovText(g,x0-14,yl-2,r.s);else el('text',{x:x0-14,y:yl-2,'text-anchor':'middle'},g,r.s);
+    el('text',{'class':'m',x:x1+5,y:yh+3},g,'1');el('text',{'class':'m',x:x1+5,y:yl+3},g,'0');
+  });
+});
+
+/* ---------- Inhalte: Ausprobieren ---------- */
+var sims=[];
+$$('.sim').forEach(function(box){
+  var typ=box.dataset.sim,k={pwr:1,S:0,R:0,Rn:0},q=0,mem=0,ri=0,riT=null;
+  var st=$('.st',box),T={
+    de:{off:'Versorgung aus – Ausgänge ohne Signal.',ri221:'Richtimpuls: gespeicherter Zustand aus dem Haftrelais wird gesetzt, Eingänge gesperrt.',
+        ri230:'Richtimpuls: Speicherglied in Ausgangslage (Q = 0).',mem:'Haftrelais speichert: ',rn:'R̄ hat Signal 0 – Q wird auf 0 gehalten.',ok:'Bereit.'},
+    en:{off:'Supply off – outputs carry no signal.',ri221:'Alignment pulse: state stored in the latching relay is restored, inputs disabled.',
+        ri230:'Alignment pulse: memory element in initial state (Q = 0).',mem:'Latching relay holds: ',rn:'R̄ has signal 0 – Q is held at 0.',ok:'Ready.'}};
+  function calc(){
+    if(!k.pwr)return;
+    if(ri){q=typ==='221'?mem:0;return}
+    if(k.R||(typ==='230'&&!k.Rn))q=0;else if(k.S)q=1;
+    if(typ==='221')mem=q;
+  }
+  function draw(){
+    calc();var t=T[L()],on=!!k.pwr;
+    $$('.sw',box).forEach(function(b){b.setAttribute('aria-pressed',!!k[b.dataset.k])});
+    var lq=$('[data-o="Q"]',box),ln=$('[data-o="Qn"]',box);
+    lq.classList.toggle('on',on&&q===1);if(ln)ln.classList.toggle('on',on&&q===0);
+    var m=!on?t.off:ri?t['ri'+typ]:(typ==='230'&&!k.Rn)?t.rn:t.ok;
+    if(typ==='221')m+=' '+t.mem+mem;
+    st.textContent=m;
+  }
+  $$('.sw',box).forEach(function(b){b.addEventListener('click',function(){
+    var n=b.dataset.k;k[n]=k[n]?0:1;
+    if(n==='pwr'){
+      clearTimeout(riT);
+      if(k.pwr){ri=1;riT=setTimeout(function(){ri=0;draw()},900)}else{ri=0;if(typ==='230')q=0}
+    }
+    draw();
+  })});
+  sims.push(draw);draw();
+});
+
+/* ---------- Inhalte: Zoom-Ansicht ---------- */
+var zv=$('#zv'),stage=$('#zvStage'),inner=$('#zvInner'),z={s:1,x:0,y:0,w:1,h:1},ptr={},pd=null,last=null;
+function zApply(){inner.style.transform='translate('+z.x+'px,'+z.y+'px) scale('+z.s+')'}
+function zFit(){var W=stage.clientWidth,Hh=stage.clientHeight,s=Math.min((W-24)/z.w,(Hh-90)/z.h);z.s=s;z.x=(W-z.w*s)/2;z.y=(Hh-z.h*s)/2+10;zApply()}
+function zAt(f,cx,cy){var ns=Math.max(.2,Math.min(40,z.s*f));f=ns/z.s;z.x=cx-(cx-z.x)*f;z.y=cy-(cy-z.y)*f;z.s=ns;zApply()}
+function zOpen(fig){
+  var src=$('.pic>svg,.pic>img',fig),c;inner.innerHTML='';last=$('.zb',fig);
+  if(src.tagName.toLowerCase()==='img'){z.w=src.naturalWidth||+src.getAttribute('width');z.h=src.naturalHeight||+src.getAttribute('height');c=src.cloneNode();c.removeAttribute('loading')}
+  else{var vb=src.viewBox.baseVal;c=src.cloneNode(true);c.removeAttribute('id');z.w=1000;z.h=1000*vb.height/vb.width}
+  c.style.width=z.w+'px';c.style.height=z.h+'px';c.style.minWidth='0';inner.appendChild(c);
+  zv.classList.add('open');zv.setAttribute('aria-hidden','false');D.body.style.overflow='hidden';zFit();$('#zvX').focus();
+}
+function zClose(){zv.classList.remove('open');zv.setAttribute('aria-hidden','true');D.body.style.overflow='';inner.innerHTML='';if(last)last.focus()}
+$$('figure.fig').forEach(function(f){$('.zb',f).addEventListener('click',function(){zOpen(f)})});
+$('#zvX').addEventListener('click',zClose);$('#zvFit').addEventListener('click',zFit);
+$('#zvIn').addEventListener('click',function(){zAt(1.5,stage.clientWidth/2,stage.clientHeight/2)});
+$('#zvOut').addEventListener('click',function(){zAt(1/1.5,stage.clientWidth/2,stage.clientHeight/2)});
+D.addEventListener('keydown',function(e){if(!zv.classList.contains('open'))return;
+  if(e.key==='Escape')zClose();else if(e.key==='+'||e.key==='=')$('#zvIn').click();else if(e.key==='-')$('#zvOut').click();else if(e.key==='0')zFit()});
+stage.addEventListener('wheel',function(e){e.preventDefault();var r=stage.getBoundingClientRect();zAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+stage.addEventListener('dblclick',zFit);
+stage.addEventListener('pointerdown',function(e){stage.setPointerCapture(e.pointerId);ptr[e.pointerId]={x:e.clientX,y:e.clientY};stage.classList.add('drag');pd=null});
+stage.addEventListener('pointermove',function(e){var p=ptr[e.pointerId];if(!p)return;var ids=Object.keys(ptr);
+  if(ids.length===1){z.x+=e.clientX-p.x;z.y+=e.clientY-p.y;zApply()}
+  else if(ids.length===2){var a=ptr[ids[0]],b=ptr[ids[1]];p.x=e.clientX;p.y=e.clientY;
+    var d=Math.hypot(a.x-b.x,a.y-b.y),r=stage.getBoundingClientRect();if(pd)zAt(d/pd,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pd=d;return}
+  p.x=e.clientX;p.y=e.clientY});
+function up(e){delete ptr[e.pointerId];pd=null;if(!Object.keys(ptr).length)stage.classList.remove('drag')}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+addEventListener('resize',function(){if(zv.classList.contains('open'))zFit()});
+
+/* ---------- Start ---------- */
+langApply(L(),false);
+if(location.hash)openFor(location.hash);
+spy();
+})();
+</script>
+</body>
+</html>

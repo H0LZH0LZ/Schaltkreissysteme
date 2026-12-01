@@ -186,8 +186,16 @@
       ],
       "datei": "index.html",
       "runde": 1
+    },
+    {
+      "pdf": 3,
+      "katalog": [
+        "1/1"
+      ],
+      "datei": "kapitel-1.html",
+      "runde": 1
     }
   ],
-  "naechste_pdf_seite": 3,
+  "naechste_pdf_seite": 4,
   "offen": []
 }
