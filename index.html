@@ -77,7 +77,8 @@ html.navopen #shade{opacity:1;pointer-events:auto}
 #nav .nh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-top:1px solid var(--line);margin:8px 0 6px;padding:14px 4px 0}
 #nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--rad);color:var(--fg);text-decoration:none;font-weight:400}
 #nav a:hover{background:var(--hov)}
-#nav a.subnav{min-height:34px;padding-left:28px;font-size:14px;color:var(--mute)}
+#nav a.subnav{min-height:34px;padding:4px 12px 4px 28px;line-height:1.3;font-size:14px;color:var(--mute)}
+#nav a .pn{margin-left:auto;padding-left:10px;font-size:13px;color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace}
 #nav a.cur{background:var(--hov);color:var(--acc)}
 @media (min-width:1100px){
   #nav{top:calc(var(--hh) + env(safe-area-inset-top,0));width:280px;padding-top:12px;transform:none}
@@ -115,6 +116,8 @@ section.card,.intro{background:var(--card);border:1px solid var(--line);border-r
 .doc h3{font-weight:700;font-size:16px;margin:26px 0 10px;padding-left:10px;border-left:3px solid var(--acc);
   scroll-margin-top:calc(var(--hh) + env(safe-area-inset-top,0) + 8px)}
 .doc h3.mod{font-size:18px;margin-top:22px;border-left-width:4px}
+.doc h4.sub{font-weight:700;font-size:16px;margin:26px 0 10px;padding-left:10px;border-left:3px solid var(--acc);scroll-margin-top:calc(var(--hh) + env(safe-area-inset-top,0) + 8px)}
+.doc h5{font-weight:600;font-size:15px;margin:20px 0 8px}
 .doc h4{font-weight:600;font-size:15px;margin:20px 0 8px}
 .doc p{margin:0 0 10px}
 .doc .tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:var(--rad)}
@@ -138,6 +141,9 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:1px 
 .src{font-size:12px;color:var(--mute);margin:-2px 0 12px}
 .ord{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px;margin:0 0 6px}
 .ord .num{font-size:14px;font-weight:600}
+.doc ul{margin:0 0 10px;padding-left:22px}.doc li{margin:0 0 4px}
+.doc .pg{font-size:12px;color:var(--mute);margin:22px 0 4px;padding-top:8px;border-top:1px dashed var(--line);scroll-margin-top:calc(var(--hh) + env(safe-area-inset-top,0) + 8px)}
+.doc .fn{font-size:13px;color:var(--mute)}
 
 /* Abbildungen */
 figure.fig{margin:0 0 14px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);position:relative}
@@ -226,14 +232,34 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
     <option value="dark" data-de="Dunkel" data-en="Dark">Dunkel</option>
   </select>
   <div class="nh"><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></div>
+  <a href="#projekt"><span data-l="de">Projekt</span><span data-l="en">Project</span></a>
   <a href="#links"><span data-l="de">Links &amp; Dokumente</span><span data-l="en">Links &amp; documents</span></a>
   <a href="#about"><span data-l="de">Zur Digitalisierung</span><span data-l="en">About this edition</span></a>
-  <a href="#inhalt"><span data-l="de">Inhalt</span><span data-l="en">Contents</span></a>
+  <a href="#vorspann"><span data-l="de">Katalogübersicht</span><span data-l="en">Catalog overview</span></a>
+  <a href="#kap1"><span data-l="de">1 Systembeschreibung</span><span data-l="en">1 System description</span></a>
+  <a class="subnav" href="#kap1-1"><span data-l="de">Integrierte Bausteinsysteme SIMATIC</span><span data-l="en">SIMATIC integrated modular systems</span><span class="pn">1/1</span></a>
+  <a class="subnav" href="#kap1-2"><span data-l="de">Übersicht der Schaltkreissysteme</span><span data-l="en">Overview of the circuit systems</span><span class="pn">1/2</span></a>
+  <a class="subnav" href="#kap1-3"><span data-l="de">Systemdaten</span><span data-l="en">System data</span><span class="pn">1/2</span></a>
+  <a class="subnav" href="#kap1-4"><span data-l="de">Baugruppen</span><span data-l="en">Modules</span><span class="pn">1/4</span></a>
+  <a class="subnav" href="#kap1-5"><span data-l="de">Kompatible Baugruppen aus anderen SIMATIC-Systemen</span><span data-l="en">Compatible modules from other SIMATIC systems</span><span class="pn">1/5</span></a>
+  <a class="subnav" href="#kap1-6"><span data-l="de">Bauformen</span><span data-l="en">Designs</span><span class="pn">1/6</span></a>
+  <a href="#kap2"><span data-l="de">2 Projektierungshinweise</span><span data-l="en">2 Configuration notes</span></a>
+  <a href="#kap3"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></a>
+  <a class="subnav" href="#s318" data-l="de">Speicherglieder 6EC1 221<span class="pn">3/18</span></a>
+  <a class="subnav" href="#s318-en" data-l="en">Memory element 6EC1 221<span class="pn">3/18</span></a>
+  <a class="subnav" href="#s319" data-l="de">Speicherglieder 6EC1 230<span class="pn">3/19</span></a>
+  <a class="subnav" href="#s319-en" data-l="en">Memory elements 6EC1 230<span class="pn">3/19</span></a>
+  <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span><span data-l="en">4 Data sheets: printed-circuit modules</span></a>
+  <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span><span data-l="en">5 Data sheets: small blocks</span></a>
+  <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span><span data-l="en">6 Fail-safe SIMATIC controls</span></a>
+  <a href="#kap7"><span data-l="de">7 Zubehör</span><span data-l="en">7 Accessories</span></a>
+  <a href="#kap8"><span data-l="de">8 Signalgeber</span><span data-l="en">8 Signal transmitters</span></a>
+  <a href="#kap9"><span data-l="de">9 Bestelldaten, Sachverzeichnis, Geschäftsstellenverzeichnis</span><span data-l="en">9 Ordering data, index, list of offices</span></a>
 </nav>
 
 <main><div class="wrap">
 
-<div class="intro">
+<div class="intro" id="projekt">
   <figure class="fig" style="margin-bottom:0"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
   <div class="pic"><img src="bilder/titel.jpg" width="1455" height="1448" alt="Titelbild: Block, Großblock, Flachbaugruppe und Kleinblöcke"></div>
   <figcaption><span data-l="de">Titelbild des Katalogs: Block, Großblock, Flachbaugruppe und Kleinblöcke · Nachdruck mit Änd. 2.84</span><span data-l="en">Catalog cover: block, large block, printed-circuit module and small blocks · reprint with amendments 2.84</span></figcaption>
@@ -288,21 +314,10 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 </section>
 </div>
 
-<!-- ============ Inhalt ============ -->
-<div class="grp" id="inhalt">
-<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Inhalt</span><span data-l="en">Contents</span></h2>
+<!-- ============ Katalogübersicht ============ -->
+<div class="grp" id="vorspann">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Katalogübersicht</span><span data-l="en">Catalog overview</span></h2>
 <section class="card doc">
-<div class="tiles" style="margin-top:12px">
-  <a class="tile" href="kapitel-1.html"><b><span data-l="de">1 · Systembeschreibung</span><span data-l="en">1 · System description</span></b><span class="n" data-l="de">Seiten 1/1–1/7 · Text fertig, Grafiken folgen als SVG</span><span class="n" data-l="en">Pages 1/1–1/7 · text done, figures to follow as SVG</span></a>
-  <div class="tile off"><b><span data-l="de">2 · Projektierungshinweise</span><span data-l="en">2 · Configuration notes</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
-  <a class="tile" href="kapitel-3.html"><b><span data-l="de">3 · Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 · Data sheets: blocks, large blocks</span></b><span class="n" data-l="de">In Arbeit: Seiten 3/18–3/19</span><span class="n" data-l="en">In progress: pages 3/18–3/19</span></a>
-  <div class="tile off"><b><span data-l="de">4 · Datenblätter Flachbaugruppen</span><span data-l="en">4 · Data sheets: printed-circuit modules</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
-  <div class="tile off"><b><span data-l="de">5 · Datenblätter Kleinblöcke</span><span data-l="en">5 · Data sheets: small blocks</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
-  <div class="tile off"><b><span data-l="de">6 · Sicherheitsgerichtete SIMATIC-Steuerungen</span><span data-l="en">6 · Fail-safe SIMATIC controls</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
-  <div class="tile off"><b><span data-l="de">7 · Zubehör</span><span data-l="en">7 · Accessories</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
-  <div class="tile off"><b><span data-l="de">8 · Signalgeber</span><span data-l="en">8 · Signal transmitters</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
-  <div class="tile off"><b><span data-l="de">9 · Bestelldaten, Sachverzeichnis, Geschäftsstellenverzeichnis</span><span data-l="en">9 · Ordering data, index, list of offices</span></b><span class="n" data-l="de">Folgt</span><span class="n" data-l="en">Coming soon</span></div>
-</div>
 <div data-l="de">
 <h3>Übersicht über die Kataloge der elektronischen Steuerungstechnik</h3>
 <div class="tw"><table><tbody>
@@ -353,6 +368,887 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <p>A detailed explanation and description of the design and operation of the SIMATIC circuit systems is given in the book “Elektronische Bausteinsysteme SIMATIC” by Rolf Hahn, which can be obtained from Siemens AG offices or from specialist bookshops.</p>
 <p class="src">The designations BERO, SILIFTRONIC, SIMADYN and SIMATIC used in this catalog are registered trademarks and protected by law.</p>
 </div>
+</section>
+</div>
+
+<!-- ============ Kapitel 1 ============ -->
+<div class="grp" id="kap1">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">1 Systembeschreibung</span><span data-l="en">1 System description</span></h2>
+<section class="card doc">
+<!-- ---------- Integrierte Bausteinsysteme SIMATIC ---------- -->
+<h3 class="mod" id="kap1-1"><span data-l="de">Integrierte Bausteinsysteme SIMATIC</span><span data-l="en">SIMATIC integrated modular systems</span></h3>
+
+<!-- ---------- 1/1 ---------- -->
+<div class="pg" id="s01-01" data-l="de">Katalogseite 1/1</div>
+<div class="pg" id="s01-01-en" data-l="en">Catalog page 1/1</div>
+<div data-l="de">
+<h4 class="sub">Integrierte Bausteinsysteme SIMATIC</h4>
+<p>Zur Verarbeitung von binären Signalen und allen Informationen, die durch Kombination binärer Signale digital, d. h. zahlenmäßig dargestellt werden.</p>
+<p>Zum Steuern, Zählen, Speichern, Rechnen, Melden, Überwachen, Positionieren, Registrieren, Protokollieren.</p>
+<p>Jedes der integrierten SIMATIC-Systeme ist auf einen bestimmten Anwendungsschwerpunkt ausgerichtet. In der Summe bilden sie eine homogene Systemfamilie.</p>
+<p>Sie sind der lückenlose Übergang von den einfachen Schützsteuerungen bis zum großen Prozeßrechner für komplexe, kombinierte Aufgaben.</p>
+</div>
+<div data-l="en">
+<h4 class="sub">SIMATIC integrated modular systems</h4>
+<p>For processing binary signals and all information represented digitally, i.e. numerically, by combining binary signals.</p>
+<p>For controlling, counting, storing, computing, annunciating, monitoring, positioning, recording and logging.</p>
+<p>Each of the integrated SIMATIC systems is aimed at a particular field of application. Together they form a homogeneous family of systems.</p>
+<p>They provide a seamless transition from simple contactor controls up to the large process computer for complex, combined tasks.</p>
+</div>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-01_1.png" width="602" height="194" alt="Schütze, Relais – Schaltkreis-, Steuerungs- und Überwachungssysteme SIMATIC – Prozeßrechner System 300"></div>
+<figcaption><span data-l="de">Von Schütz und Relais zum Prozeßrechner System 300: Schaltkreissysteme SIMATIC C1, C2, C3 · Steuerungssysteme SIMATIC S1, S2, S3 · Überwachungssysteme SIMATIC MS3, MD3 (Pfeil: Automatisierungsgrad)</span><span data-l="en">From contactors and relays to the System 300 process computer: SIMATIC C1, C2, C3 circuit systems · SIMATIC S1, S2, S3 control systems · SIMATIC MS3, MD3 monitoring systems (arrow: degree of automation)</span></figcaption>
+</figure>
+
+<div data-l="de">
+<h5>Schaltkreissysteme SIMATIC C</h5>
+<p>Die Schaltkreissysteme SIMATIC C sind ein Angebot binärer Funktionsglieder (Verknüpfungs-, Zeit- und Speicherglieder) und digitaler Funktionseinheiten (Zähler, Register, Rechenwerke, Speicher usw.). Sie bilden die Basis der integrierten Bausteinsysteme SIMATIC und sind in allen Anwendungsbereichen universell einsetzbar.</p>
+<h5>Steuerungssysteme SIMATIC S</h5>
+<p>Die Steuerungssysteme werden eingesetzt für Verknüpfungs- und Ablaufsteuerungen, zugeschnitten auf die Ebenen einer dezentral gegliederten Steuerung.</p>
+<p>In der Einzelsteuerungsebene des Steuerungssystems SIMATIC S1 werden alle Funktionen zur Ansteuerung, Verriegelung und Überwachung der Stellgeräte zusammengefaßt.</p>
+<p>Die darüberliegenden Automatikebenen verwirklichen die Verknüpfungs- und Ablauffunktionen. Das Steuerungssystem SIMATIC S2 enthält Baugruppen für komplexe, verdrahtungsprogrammierte Ablaufsteuerungen.</p>
+<p>Das Steuerungssystem SIMATIC S3 ist eine Gerätereihe für speicherprogrammierte Verknüpfungs- und Ablaufsteuerungen. Je nach Art des Programmspeichers freiprogrammierbar oder austauschprogrammierbar.</p>
+<h5>Überwachungssysteme SIMATIC MS und SIMATIC MD</h5>
+<p>Die Überwachungssysteme erfassen alle wichtigen Phasen des Betriebsablaufs. Meldesysteme signalisieren optisch und akustisch dem Bedienungspersonal Störungs-, Warn- oder Zustandsmeldungen, z. B. das Ansprechen von Grenzwertgebern oder das Verändern von Schalterstellungen; Meldedrucker protokollieren diese Meldungen.</p>
+<h5>Übersichtlich</h5>
+<p>Die klare Zuordnung der Aufgabenschwerpunkte zu den einzelnen Systemen erleichtert das schnelle Finden des am besten geeigneten Systems.</p>
+<p>Verwendet werden drei Arten integrierter Schaltungen:</p>
+<ul>
+<li>Stör- und zerstörfeste Logik (SZL) für Robustsysteme</li>
+<li>Transistor-Transistor-Logik (TTL) für schnell arbeitende Systeme</li>
+<li>Metalloxidschicht-Halbleiterschaltungen (MOS) für hochintegrierte, häufig verwendete Funktionseinheiten.</li>
+</ul>
+<h5>Einfach</h5>
+<p>Die Grundversorgungsspannung von 24 V entspricht der in der Industrieelektronik üblichen Versorgungsspannung.</p>
+<p>Als Signalsprache, d. h. Zuordnung der binären Signalzustände „1“ und „0“ zu den Potentialen P und M der Versorgungsspannung, wird grundsätzlich die positive Logik, P ≙ „1“ und M ≙ „0“, angewendet. Das aktive Signal ist „1“.</p>
+<h5>Zuverlässig</h5>
+<p>Alle Schaltungen und Daten sind für den ungünstigsten Betriebsfall – Worst-case-Bedingung – ausgelegt.</p>
+<p>Nur Bauelemente, die erhöhten Anforderungen genügen, kommen zur Anwendung.</p>
+<p>Alle Baugruppen werden einer rechnergesteuerten, lückenlosen Funktionsprüfung unterzogen.</p>
+<h5>Einfache Projektierung</h5>
+<p>Es wurden Programme und Schaltzeichen der Baugruppen aller integrierten SIMATIC-Systeme auf eine einheitliche, eindeutige und datenverarbeitungsgerechte Darstellungsweise der Funktionspläne von Steuerungen ausgerichtet (DIN 40700). Dies ist die Voraussetzung für die Beherrschung des Weges von der Aufgabe bis zur betriebsbereiten Steuerung.</p>
+</div>
+<div data-l="en">
+<h5>SIMATIC C circuit systems</h5>
+<p>The SIMATIC C circuit systems are a range of binary function elements (logic, timing and memory elements) and digital function units (counters, registers, arithmetic units, memories etc.). They form the basis of the SIMATIC integrated modular systems and can be used universally in all fields of application.</p>
+<h5>SIMATIC S control systems</h5>
+<p>The control systems are used for logic and sequence controls, tailored to the levels of a decentrally structured control.</p>
+<p>At the individual control level of the SIMATIC S1 control system, all functions for driving, interlocking and monitoring the final control elements are combined.</p>
+<p>The automatic levels above realize the logic and sequence functions. The SIMATIC S2 control system contains modules for complex, hard-wired sequence controls.</p>
+<p>The SIMATIC S3 control system is a range of units for stored-program logic and sequence controls. Depending on the type of program memory, freely programmable or programmable by exchange.</p>
+<h5>SIMATIC MS and SIMATIC MD monitoring systems</h5>
+<p>The monitoring systems cover all important phases of operation. Annunciation systems signal fault, warning or status messages to the operating personnel optically and acoustically, e.g. the response of limit monitors or the change of switch positions; message printers log these messages.</p>
+<h5>Clearly arranged</h5>
+<p>The clear assignment of the main tasks to the individual systems makes it easy to find the most suitable system quickly.</p>
+<p>Three types of integrated circuits are used:</p>
+<ul>
+<li>High-noise-immunity, damage-proof logic (SZL) for robust systems</li>
+<li>Transistor-transistor logic (TTL) for fast systems</li>
+<li>Metal-oxide semiconductor circuits (MOS) for highly integrated, frequently used function units.</li>
+</ul>
+<h5>Simple</h5>
+<p>The basic supply voltage of 24 V corresponds to the supply voltage customary in industrial electronics.</p>
+<p>As signal convention, i.e. the assignment of the binary signal states “1” and “0” to the potentials P and M of the supply voltage, positive logic is always used: P ≙ “1” and M ≙ “0”. The active signal is “1”.</p>
+<h5>Reliable</h5>
+<p>All circuits and data are designed for the most unfavourable operating case – worst-case condition.</p>
+<p>Only components meeting increased requirements are used.</p>
+<p>All modules undergo a computer-controlled, complete functional test.</p>
+<h5>Simple configuration</h5>
+<p>The programs and graphical symbols of the modules of all integrated SIMATIC systems have been aligned to a uniform, unambiguous representation of control function charts suitable for data processing (DIN 40700). This is the prerequisite for mastering the path from the task to the ready-to-run control.</p>
+</div>
+
+
+<!-- ---------- Merkmale der Schaltkreissysteme ---------- -->
+<h3 class="mod" id="kap1-2"><span data-l="de">Merkmale der Schaltkreissysteme</span><span data-l="en">Features of the circuit systems</span></h3>
+
+<!-- ---------- 1/2 ---------- -->
+<div class="pg" id="s01-02" data-l="de">Katalogseite 1/2</div>
+<div class="pg" id="s01-02-en" data-l="en">Catalog page 1/2</div>
+<div data-l="de">
+<h4 class="sub">Schaltkreissystem SIMATIC C1</h4>
+<p>Robustes Schaltkreissystem für langsame starkstromnahe Steuerungen. Die Schaltfrequenz beträgt bis 80 Hz.</p>
+<p>Die Baugruppen dieses Systems werden auch gemeinsam mit den Baugruppen der Systeme SIMATIC C2, SIMATIC S1, SIMATIC S2 und dem System SIMATIC MS3 verwendet.</p>
+<p>Es werden integrierte SZL-Schaltungen sowie komplementäre Metalloxid-Schaltkreise (CMOS) für Zähler und Register verwendet. Alle Ausgänge sind kurzschlußfest. Gegen Überspannung zerstörfeste Ein- und Ausgänge.</p>
+<p>Auf einfache, vorwiegend binäre Funktionen begrenztes Baugruppenprogramm.</p>
+<p>Bauform:</p>
+<p><b>Blöcke</b> für kleine bis mittlere Steuerungen, bei beengtem Einbauplatz für die Blöcke.</p>
+<p><b>Großblöcke</b> für kleine bis mittlere Steuerungen, bei genügend Einbauplatz. Durch die robusten Anschlüsse der Großblöcke besonders geeignet für die Kombination mit Schützen.</p>
+<p><b>Flachbaugruppen</b> für größere Steuerungen</p>
+<p><b>Kleinblöcke</b> für den Aufbau auf Leiterplatten</p>
+<h4 class="sub">Schaltkreissystem SIMATIC C2</h4>
+<p>Schaltkreissystem für digitale Steuerungen mit mittelschneller Informationsverarbeitung. Die Schaltfrequenz beträgt bis 10 kHz. Es werden integrierte SZL-Schaltungen sowie komplementäre Metalloxid-Schaltkreise (CMOS) für Zähler, Register, Addierer usw. verwendet.</p>
+<p>Gleiche elektrische Systemdaten, außer Schaltfrequenz, wie beim System SIMATIC C1.</p>
+<p>Auf digitale Funktionen, wie Zählen, Addieren usw. ausgerichtetes Baugruppenprogramm.</p>
+<p>Das Schaltkreissystem SIMATIC C2 ergänzt bezüglich Anwendung und Frequenz das Schaltkreissystem SIMATIC C1.</p>
+<p>Bauform: <b>Flachbaugruppen</b> und <b>Blöcke</b></p>
+<h4 class="sub">Schaltkreissystem SIMATIC C3</h4>
+<p>Schaltkreissystem für digitale Steuerungen mit schneller Informationsverarbeitung.</p>
+<p>Die Schaltfrequenz beträgt bis 2,5 MHz.</p>
+<p>Es werden integrierte TTL-Schaltungen verwendet. Die Signalverarbeitung ist taktsynchron.</p>
+<p>Angebot an Standardbaugruppen hohen Informationsgrades, z. B. Zähler, Register, Speicher, Rechenwerke, Digital-Analog- und Analog-Digital-Umsetzer.</p>
+<p>Bauform: <b>Flachbaugruppen</b></p>
+</div>
+<div data-l="en">
+<h4 class="sub">SIMATIC C1 circuit system</h4>
+<p>Robust circuit system for slow controls close to power engineering. The switching frequency is up to 80 Hz.</p>
+<p>The modules of this system are also used together with the modules of the SIMATIC C2, SIMATIC S1, SIMATIC S2 systems and the SIMATIC MS3 system.</p>
+<p>Integrated SZL circuits and complementary metal-oxide circuits (CMOS) for counters and registers are used. All outputs are short-circuit-proof. Inputs and outputs are protected against destruction by overvoltage.</p>
+<p>Module range limited to simple, mainly binary functions.</p>
+<p>Design:</p>
+<p><b>Blocks</b> for small to medium-sized controls where mounting space for the blocks is restricted.</p>
+<p><b>Large blocks</b> for small to medium-sized controls where there is sufficient mounting space. Thanks to their robust terminals, large blocks are particularly suitable for combination with contactors.</p>
+<p><b>Printed-circuit modules</b> for larger controls</p>
+<p><b>Small blocks</b> for mounting on printed-circuit boards</p>
+<h4 class="sub">SIMATIC C2 circuit system</h4>
+<p>Circuit system for digital controls with medium-speed information processing. The switching frequency is up to 10 kHz. Integrated SZL circuits and complementary metal-oxide circuits (CMOS) for counters, registers, adders etc. are used.</p>
+<p>Same electrical system data as the SIMATIC C1 system, except for the switching frequency.</p>
+<p>Module range geared to digital functions such as counting, adding etc.</p>
+<p>The SIMATIC C2 circuit system supplements the SIMATIC C1 circuit system with regard to application and frequency.</p>
+<p>Design: <b>printed-circuit modules</b> and <b>blocks</b></p>
+<h4 class="sub">SIMATIC C3 circuit system</h4>
+<p>Circuit system for digital controls with fast information processing.</p>
+<p>The switching frequency is up to 2.5 MHz.</p>
+<p>Integrated TTL circuits are used. Signal processing is clock-synchronous.</p>
+<p>Range of standard modules with a high information content, e.g. counters, registers, memories, arithmetic units, digital-to-analog and analog-to-digital converters.</p>
+<p>Design: <b>printed-circuit modules</b></p>
+</div>
+
+
+<!-- ---------- Systemdaten ---------- -->
+<h3 class="mod" id="kap1-3"><span data-l="de">Systemdaten</span><span data-l="en">System data</span></h3>
+
+<div class="pg" id="s01-02b" data-l="de">Katalogseite 1/2 (Fortsetzung)</div>
+<div class="pg" id="s01-02b-en" data-l="en">Catalog page 1/2 (continued)</div>
+<h4 class="sub"><span data-l="de">Versorgungsspannung</span><span data-l="en">Supply voltage</span></h4>
+<p data-l="de">Der Versorgungsspannungsbereich reicht von +20 V bis +30 V; Nennversorgungsspannung +24 V (VDE 0160, Teil 1).</p>
+<p data-l="en">The supply voltage range extends from +20 V to +30 V; rated supply voltage +24 V (VDE 0160, part 1).</p>
+<div class="tw"><table><tbody>
+<tr><td><span data-l="de">Zulässige überlagerte Wechselspannung bei 24 V (Scheitelwert)</span><span data-l="en">Permissible superimposed AC voltage at 24 V (peak value)</span></td><td><span data-l="de">15% vom Mittelwert der Gleichspannung</span><span data-l="en">15% of the mean value of the DC voltage</span></td></tr>
+<tr><td><span data-l="de">Zulässige Spannungseinbrüche</span><span data-l="en">Permissible voltage dips</span></td><td><span data-l="de">auf ≧10 V für ≦1,5 ms</span><span data-l="en">to ≧10 V for ≦1.5 ms</span></td></tr>
+<tr><td><span data-l="de">max. zulässige Versorgungsspannung</span><span data-l="en">Max. permissible supply voltage</span></td><td><span data-l="de">35 V für ≦0,5 s</span><span data-l="en">35 V for ≦0.5 s</span></td></tr>
+</tbody></table></div>
+<h5><span data-l="de">Stromversorgungsanschlüsse</span><span data-l="en">Power supply terminals</span></h5>
+<div class="tw"><table>
+<thead><tr><th></th><th><span data-l="de">Flachbaugruppe</span><span data-l="en">Printed-circuit module</span></th><th><span data-l="de">Block/Großblock</span><span data-l="en">Block/large block</span></th><th><span data-l="de">Kleinblock</span><span data-l="en">Small block</span></th></tr></thead>
+<tbody>
+<tr><td><span data-l="de">Bezugspotential M</span><span data-l="en">Reference potential M</span></td><td class="num"><span data-l="de">b2 und b32</span><span data-l="en">b2 and b32</span></td><td class="num">14</td><td class="num">7</td></tr>
+<tr><td><span data-l="de">Positives Potential P</span><span data-l="en">Positive potential P</span></td><td class="num">z2</td><td class="num">13</td><td class="num">14</td></tr>
+<tr><td><span data-l="de">Stromaufnahme</span><span data-l="en">Current consumption</span></td><td colspan="3"><span data-l="de">siehe Datenblätter</span><span data-l="en">see data sheets</span></td></tr>
+</tbody></table></div>
+
+<!-- ---------- 1/3 ---------- -->
+<div class="pg" id="s01-03" data-l="de">Katalogseite 1/3</div>
+<div class="pg" id="s01-03-en" data-l="en">Catalog page 1/3</div>
+<h4 class="sub"><span data-l="de">Signale</span><span data-l="en">Signals</span></h4>
+<p data-l="de">Dem positiven Potential P ist Signal „1“ und dem Bezugspotential M Signal „0“ zugeordnet (positive Logik). Potential P wirkt als aktives Potential. Ein offener Eingang entspricht ebenfalls dem Signalzustand „0“. Drahtbrüche und Erdschlüsse bedeuten daher immer Signalzustand „0“.</p>
+<p data-l="en">Signal “1” is assigned to the positive potential P and signal “0” to the reference potential M (positive logic). Potential P acts as the active potential. An open input likewise corresponds to signal state “0”. Wire breaks and earth faults therefore always mean signal state “0”.</p>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-03_1.png" width="453" height="165" alt="Signalsprache, positive Logik" style="max-width:680px"></div>
+<figcaption><span data-l="de">Bild 36987 · Signalsprache, Positive Logik: Signal „1“ ≙ Potential P (H), Signal „0“ ≙ Potential M (L)</span><span data-l="en">Figure 36987 · Signal convention, positive logic: signal “1” ≙ potential P (H), signal “0” ≙ potential M (L)</span></figcaption>
+</figure>
+<p data-l="de">Durch den kleinen Signalübergangsbereich, Schaltschwelle typ. 7,7 V, ergeben sich für die Eingangssignale große zulässige Spannungstoleranzen. Maßgebend für das Erkennen des Signalzustandes ist die Spannungshöhe. Im folgenden Diagramm sind die zulässigen Eingangsspannungen U<sub>I</sub> und die von der Versorgungsspannung U<sub>P</sub> abhängige Ausgangsspannung U<sub>Q</sub> für Signal „0“ und „1“ eingetragen. Sie stellen den ungünstigsten Fall (worst-case) dar.</p>
+<p data-l="en">The small signal transition range, switching threshold typ. 7.7 V, results in large permissible voltage tolerances for the input signals. The voltage level is decisive for recognizing the signal state. The following diagram shows the permissible input voltages U<sub>I</sub> and the output voltage U<sub>Q</sub>, which depends on the supply voltage U<sub>P</sub>, for signal “0” and “1”. They represent the most unfavourable case (worst case).</p>
+<div class="figrow">
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-03_2.png" width="411" height="467" alt="Diagramm der Signalpegel über der Versorgungsspannung" style="max-width:616px"></div>
+<figcaption><span data-l="de">Bild 51880 · U<sub>I</sub>, U<sub>Q</sub> über U<sub>P</sub></span><span data-l="en">Figure 51880 · U<sub>I</sub>, U<sub>Q</sub> versus U<sub>P</sub></span></figcaption>
+</figure>
+<div>
+<div class="tw"><table>
+<thead><tr><th colspan="3"><span data-l="de">Signalbereich</span><span data-l="en">Signal range</span></th></tr></thead>
+<tbody>
+<tr><td colspan="3"><b><span data-l="de">Eingang:</span><span data-l="en">Input:</span></b></td></tr>
+<tr><td rowspan="2"><span data-l="de">Signal „0“</span><span data-l="en">Signal “0”</span></td><td>U<sub>I0 min</sub></td><td class="num">−2 V</td></tr>
+<tr><td>U<sub>I0 max</sub></td><td class="num"><span data-l="de">+6,6 V</span><span data-l="en">+6.6 V</span></td></tr>
+<tr><td rowspan="2"><span data-l="de">Signal „1“</span><span data-l="en">Signal “1”</span></td><td>U<sub>I1 min</sub></td><td class="num"><span data-l="de">+8,8 V</span><span data-l="en">+8.8 V</span></td></tr>
+<tr><td>U<sub>I1 max</sub></td><td class="num">+30 V</td></tr>
+<tr><td colspan="3"><b><span data-l="de">Ausgang:</span><span data-l="en">Output:</span></b></td></tr>
+<tr><td rowspan="2"><span data-l="de">Signal „0“</span><span data-l="en">Signal “0”</span></td><td>U<sub>Q0 min</sub></td><td class="num">0 V</td></tr>
+<tr><td>U<sub>Q0 max</sub></td><td class="num"><span data-l="de">+1,75 V</span><span data-l="en">+1.75 V</span></td></tr>
+<tr><td rowspan="2"><span data-l="de">Signal „1“</span><span data-l="en">Signal “1”</span></td><td>U<sub>Q1 min</sub></td><td class="num">+19 V<br><span data-l="de">(bei Up +24 V)</span><span data-l="en">(at Up +24 V)</span></td></tr>
+<tr><td>U<sub>Q1 max</sub></td><td class="num"><span data-l="de">+23,5 V<br>(bei Up +24 V)</span><span data-l="en">+23.5 V<br>(at Up +24 V)</span></td></tr>
+</tbody></table></div>
+</div>
+</div>
+<p data-l="de">Um bei Verwendung externer elektronischer Geber oder bei Eingangssignalen von anderen elektronischen Systemen einen ausreichenden Störabstand zu erreichen, wird empfohlen, die nachstehenden Signalpegel einzuhalten.</p>
+<p data-l="en">To achieve an adequate noise margin when using external electronic transmitters or input signals from other electronic systems, it is recommended to keep to the following signal levels.</p>
+<div class="tw"><table><tbody>
+<tr><td><span data-l="de">Signal „0“</span><span data-l="en">Signal “0”</span></td><td class="num">U<sub>I0</sub> = −2 V … +5 V</td></tr>
+<tr><td><span data-l="de">Signal „1“</span><span data-l="en">Signal “1”</span></td><td class="num">U<sub>I1</sub> = +15 V … +30 V <span data-l="de">(bei Up = 24 V)</span><span data-l="en">(at Up = 24 V)</span></td></tr>
+</tbody></table></div>
+
+<h4 class="sub"><span data-l="de">Belastbarkeit</span><span data-l="en">Loading capacity</span></h4>
+<div data-l="de">
+<p>Gegentaktausgänge, mit Ausnahme bei den Leistungsgliedern, verbinden den Ausgang abhängig vom Signalzustand niederohmig mit Potential P bzw. M. Bei Signal „1“ fließt ein Strom in den angesteuerten Eingang (stromliefernde Schaltungstechnik). Im Signalzustand „0“ fließt zwischen den Baugliedern kein Strom. Für die Signalanpassung mit anderen elektronischen Baugliedern kann der Ausgang an einem negativen Strom belastet werden.</p>
+<p>Der Eingangsstrom eines typischen Eingangs ist als 1 S-Belastung (Standard-Belastung) definiert. Die Ausgänge können in den meisten Fällen mit 10 S-Belastungen belastet werden.</p>
+</div>
+<div data-l="en">
+<p>Push-pull outputs, except in the case of the power elements, connect the output to potential P or M with low resistance, depending on the signal state. With signal “1” a current flows into the driven input (current-sourcing circuit technique). In signal state “0” no current flows between the elements. For signal matching with other electronic elements, the output can be loaded with a negative current.</p>
+<p>The input current of a typical input is defined as 1 S-load (standard load). In most cases the outputs can be loaded with 10 S-loads.</p>
+</div>
+<div class="figrow">
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-03_3.png" width="243" height="137" alt="Ströme IQ1 zwischen zwei Baugliedern an P und M" style="max-width:364px"></div>
+<figcaption><span data-l="de">Bild 36990 · Ströme zwischen Ausgang und angesteuertem Eingang</span><span data-l="en">Figure 36990 · Currents between output and driven input</span></figcaption>
+</figure>
+<div class="tw"><table><tbody>
+<tr><td><b><span data-l="de">Eingang</span><span data-l="en">Input</span></b><br><span data-l="de">Stromaufnahme</span><span data-l="en">Current consumption</span></td><td class="num"><span data-l="de">1 S-Belastung<br>≙ +0,2 … 0,85 mA<br>0,5 mA (typ. Wert)</span><span data-l="en">1 S-load<br>≙ +0.2 … 0.85 mA<br>0.5 mA (typ. value)</span></td></tr>
+<tr><td><b><span data-l="de">Ausgang</span><span data-l="en">Output</span></b><br><span data-l="de">Signal „1“ I<sub>Q1</sub> (Stromabgabe)</span><span data-l="en">Signal “1” I<sub>Q1</sub> (current output)</span></td><td class="num"><span data-l="de">10 S-Belastungen<br>≙ +8,5 mA</span><span data-l="en">10 S-loads<br>≙ +8.5 mA</span></td></tr>
+<tr><td><span data-l="de">Signal „0“ I<sub>Q0</sub> (Stromaufnahme)</span><span data-l="en">Signal “0” I<sub>Q0</sub> (current input)</span></td><td class="num">−5 mA (U<sub>Q0</sub> ≦3,5 V)</td></tr>
+</tbody></table></div>
+</div>
+
+<h4 class="sub"><span data-l="de">Kurzschlußschutz der Ausgänge</span><span data-l="en">Short-circuit protection of the outputs</span></h4>
+<div data-l="de">
+<h5>Signalverarbeitende Bauglieder</h5>
+<p>Die Signalausgänge sind gegen beide Potentiale der Versorgungsspannung kurzschluß- und überlastungsfest. Der Strom des kurzgeschlossenen Ausganges wird durch eine Regelschaltung begrenzt. Die Ausgänge der übrigen Bauglieder im gleichen Gehäuse (ein Gehäuse enthält z. B. 4 UND-Glieder mit je 2 Eingängen) bleiben davon unbeeinflußt, d. h. die Funktionsfähigkeit bleibt voll bestehen.</p>
+<p>Aus thermischen Gründen darf bei Beanspruchung mit Grenzdaten (+30 V; +70 °C) nur eines der vorhandenen Schaltglieder eines Gehäuses am Ausgang dauernd kurzgeschlossen sein. Werden die Grenzdaten nicht gleichzeitig erreicht (z. B. +30 V; +25 °C oder +24 V; +70 °C), so dürfen gleichzeitig zwei Ausgänge kurzgeschlossen werden.</p>
+<p>Durch diese Kurzschlußfestigkeit wird vor allem bei der Inbetriebsetzung ein unbeabsichtigtes Zerstören von Baugruppen verhindert. Der Inbetriebnehmende kann durch Erzwingen der Signalzustände „0“ oder „1“ Schaltungsteile prüfen, ohne Leitungen aufzutrennen. Weitere Hinweise siehe „Erzwingen der Signalzustände „0“ und „1“ “, Seite 2/7.</p>
+<h5>Leistungsglieder</h5>
+<p>Die Ausgänge der elektronischen Leistungsglieder sind überwiegend kurzschlußfest, auch wenn bei einem abgeschalteten Leistungsglied versehentlich eine Spannung ≦30 V auf den Ausgang geschaltet wird.</p>
+<p>Ein Kurzschluß am Ausgang führt zu einem Abschalten des Laststromes mit nachfolgenden Wiedereinschaltversuchen in bestimmten Zeitabständen. Nach Wegfall des Kurzschlusses wird der Laststrom automatisch wieder eingeschaltet. Weitere Hinweise siehe „Leistungsglieder für Gleichspannung“ Seite 2/6.</p>
+</div>
+<div data-l="en">
+<h5>Signal-processing elements</h5>
+<p>The signal outputs are short-circuit-proof and overload-proof against both potentials of the supply voltage. The current of the short-circuited output is limited by a control circuit. The outputs of the other elements in the same package (one package contains e.g. 4 AND elements with 2 inputs each) remain unaffected, i.e. full functionality is retained.</p>
+<p>For thermal reasons, when operating at the limit values (+30 V; +70 °C), only one of the switching elements of a package may be permanently short-circuited at the output. If the limit values are not reached simultaneously (e.g. +30 V; +25 °C or +24 V; +70 °C), two outputs may be short-circuited at the same time.</p>
+<p>This short-circuit strength prevents unintentional destruction of modules, above all during commissioning. The person commissioning the system can test circuit sections by forcing the signal states “0” or “1” without disconnecting lines. For further information see “Forcing signal states ‘0’ and ‘1’”, page 2/7.</p>
+<h5>Power elements</h5>
+<p>The outputs of the electronic power elements are predominantly short-circuit-proof, even if a voltage ≦30 V is accidentally applied to the output of a switched-off power element.</p>
+<p>A short circuit at the output causes the load current to be switched off, followed by attempts to switch on again at certain intervals. When the short circuit has been removed, the load current is switched on again automatically. For further information see “Power elements for DC voltage”, page 2/6.</p>
+</div>
+<div class="figrow">
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-03_4.png" width="132" height="151" alt="Kurzschluß am Ausgang" style="max-width:198px"></div>
+<figcaption><span data-l="de">Bild 36986 · Kurzschluß am Ausgang gegen P bzw. M</span><span data-l="en">Figure 36986 · Output short-circuited to P or M</span></figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th colspan="2"><span data-l="de">Kurzschlußströme</span><span data-l="en">Short-circuit currents</span></th></tr></thead>
+<tbody>
+<tr><td><span data-l="de">Signalzustand „0“</span><span data-l="en">Signal state “0”</span></td><td class="num"><span data-l="de">10 mA (typ. Wert)</span><span data-l="en">10 mA (typ. value)</span></td></tr>
+<tr><td><span data-l="de">Signalzustand „1“</span><span data-l="en">Signal state “1”</span></td><td class="num"><span data-l="de">16 mA (typ. Wert)</span><span data-l="en">16 mA (typ. value)</span></td></tr>
+</tbody></table></div>
+</div>
+
+<h4 class="sub"><span data-l="de">Parallelschalten von Ausgängen</span><span data-l="en">Parallel connection of outputs</span></h4>
+<div data-l="de">
+<h5>Signalverarbeitende Bauglieder</h5>
+<p>Werden Ausgänge aktiver signalverarbeitender Bauglieder parallel geschaltet, so wird infolge der Kurzschluß- und Überlastfestigkeit eine Zerstörung der Bauglieder verhindert. Es stellt sich jedoch bei unterschiedlichen Ausgangssignalzuständen der einzelnen Bauglieder ein undefinierter Signalzustand ein. Deswegen ist das Parallelschalten von Ausgängen verboten.</p>
+</div>
+<div data-l="en">
+<h5>Signal-processing elements</h5>
+<p>If outputs of active signal-processing elements are connected in parallel, destruction of the elements is prevented by their short-circuit and overload strength. However, if the individual elements have different output signal states, an undefined signal state results. Parallel connection of outputs is therefore prohibited.</p>
+</div>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-03_5.png" width="175" height="101" alt="Zwei parallel geschaltete UND-Ausgänge, durchgestrichen" style="max-width:262px"></div>
+<figcaption><span data-l="de">Bild 36983 · nicht gestattet</span><span data-l="en">Figure 36983 · not permitted</span></figcaption>
+</figure>
+
+<!-- ---------- 1/4 ---------- -->
+<div class="pg" id="s01-04" data-l="de">Katalogseite 1/4</div>
+<div class="pg" id="s01-04-en" data-l="en">Catalog page 1/4</div>
+<h4 class="sub"><span data-l="de">Überspannungsschutz an Ein- und Ausgängen</span><span data-l="en">Overvoltage protection at inputs and outputs</span></h4>
+<div data-l="de">
+<p>Begrenzungsschaltungen an den Ein- und Ausgängen der Baugruppen schützen diese gegen Zerstörungen durch kurzzeitige Spannungsspitzen. Vorgeschaltete Widerstände begrenzen die Störströme. Die Störströme werden über Begrenzungsdioden gefahrlos abgeleitet.</p>
+<p>Diese Schutzschaltungen kann selbstverständlich langdauernde Überspannungen, wie z. B. versehentliches Anlegen der 220-Volt-Netzspannung, nicht unschädlich machen.</p>
+</div>
+<div data-l="en">
+<p>Limiting circuits at the inputs and outputs of the modules protect them against destruction by short voltage spikes. Series resistors limit the interference currents, which are safely diverted via limiting diodes.</p>
+<p>Of course, these protective circuits cannot render harmless long-lasting overvoltages such as accidental application of the 220 V mains voltage.</p>
+</div>
+<div class="tw"><table><tbody>
+<tr><td><span data-l="de">Eingänge</span><span data-l="en">Inputs</span></td><td class="num">±150 V/30 µs<sup>1)</sup></td></tr>
+<tr><td><span data-l="de">Ausgänge</span><span data-l="en">Outputs</span></td><td class="num">±150 V/10 µs<sup>1)</sup></td></tr>
+</tbody></table></div>
+
+<h4 class="sub"><span data-l="de">Störsicherheit, Signalzeiten</span><span data-l="en">Noise immunity, signal times</span></h4>
+<p data-l="de">Die Ausgänge ändern gegenüber den Eingängen um die Signallaufzeit t<sub>P</sub> verzögert ihren Signalzustand. Die Messung der Verzögerungszeit erfolgt bei dem Umschaltpunkt U<sub>S</sub>.</p>
+<p data-l="en">The outputs change their signal state with a delay of the propagation time t<sub>P</sub> relative to the inputs. The delay time is measured at the switching point U<sub>S</sub>.</p>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-04_1.png" width="406" height="163" alt="Zeitdiagramm Eingang/Ausgang mit Signallaufzeit tP" style="max-width:609px"></div>
+<figcaption><span data-l="de">Bild 36985 · Eingang und Ausgang, Signallaufzeit t<sub>P</sub>, Umschaltpunkt U<sub>S</sub></span><span data-l="en">Figure 36985 · Input and output, propagation delay t<sub>P</sub>, switching point U<sub>S</sub></span></figcaption>
+</figure>
+<div data-l="de">
+<p>Die Störsicherheit wird auch durch die Größe der Verzögerungszeiten der Bauglieder mit Speicherverhalten, z. B. Speicher- und Zeitglieder, bestimmt. Entsprechend dem vorgesehenen Anwendungsbereich unterscheiden sich die Verzögerungszeiten bei der SIMATIC C1 und SIMATIC C2.</p>
+<p>Alle übrigen Bauglieder arbeiten mit der von Technologie und Aufbau der integrierten Schaltungen gegebenen Schaltgeschwindigkeit.</p>
+</div>
+<div data-l="en">
+<p>Noise immunity is also determined by the magnitude of the delay times of elements with memory behaviour, e.g. memory and timing elements. In accordance with the intended field of application, the delay times of SIMATIC C1 and SIMATIC C2 differ.</p>
+<p>All other elements operate at the switching speed given by the technology and design of the integrated circuits.</p>
+</div>
+<div class="tw"><table><tbody>
+<tr><td><span data-l="de">Schaltzeiten (Anstieg- und Abfallzeit des Signals)</span><span data-l="en">Switching times (rise and fall time of the signal)</span></td><td></td><td class="num"><span data-l="de">1 µs (bei einer kapazitiven Ausgangsbelastung von 150 pF)</span><span data-l="en">1 µs (with a capacitive output load of 150 pF)</span></td></tr>
+<tr><td><span data-l="de">Verzögerungszeit bei Verknüpfungsgliedern</span><span data-l="en">Delay time of logic elements</span></td><td></td><td class="num"><span data-l="de">1,8 µs max.</span><span data-l="en">1.8 µs max.</span></td></tr>
+<tr><td rowspan="2"><span data-l="de">Verzögerungszeit bei Speichergliedern,</span><span data-l="en">Delay time of memory elements,</span></td><td>SIMATIC C1</td><td class="num"><span data-l="de">3 ms (typ. Wert)</span><span data-l="en">3 ms (typ. value)</span></td></tr>
+<tr><td>SIMATIC C2</td><td class="num"><span data-l="de">20 µs (typ. Wert)</span><span data-l="en">20 µs (typ. value)</span></td></tr>
+<tr><td rowspan="2"><span data-l="de">Höchste Schaltfrequenz für Zähler, Schieberegister usw.,</span><span data-l="en">Maximum switching frequency for counters, shift registers etc.,</span></td><td>SIMATIC C1</td><td class="num">80 Hz</td></tr>
+<tr><td>SIMATIC C2</td><td class="num">10 kHz</td></tr>
+</tbody></table></div>
+<p data-l="de">Durch die obengenannten unterschiedlichen Schaltfrequenzen bei der SIMATIC C1 und SIMATIC C2 ergeben sich für den störsicheren Aufbau einer Steuerung unterschiedliche Maßnahmen. Weiteres siehe Abschnitt „Störsicherer Steuerungsaufbau“, Seite 2/8.</p>
+<p data-l="en">Because of the different switching frequencies of SIMATIC C1 and SIMATIC C2 mentioned above, different measures are required for a noise-immune control design. For more information see section “Noise-immune control design”, page 2/8.</p>
+
+<h4 class="sub"><span data-l="de">Isolation</span><span data-l="en">Insulation</span></h4>
+<p data-l="de">Die Bauglieder entsprechen den Bestimmungen VDE 0160. Die Isolation der Baugruppen, Luft- und Kriechstrecken von Stift zu Stift oder von Leiter zu Leiter ist nach VDE 0110 bemessen.</p>
+<p data-l="en">The elements comply with the VDE 0160 regulations. The insulation of the modules and the clearances and creepage distances from pin to pin or from conductor to conductor are rated according to VDE 0110.</p>
+<div class="tw"><table>
+<thead><tr><th><span data-l="de">Flachbaugruppe</span><span data-l="en">Printed-circuit module</span></th><th><span data-l="de">Block, Großblock</span><span data-l="en">Block, large block</span></th><th><span data-l="de">Kleinblock (nicht eingelötet)</span><span data-l="en">Small block (not soldered in)</span></th></tr></thead>
+<tbody><tr><td class="num"><span data-l="de">IGr Ao/60 oder A/30</span><span data-l="en">IGr Ao/60 or A/30</span></td><td class="num">IGr C/250</td><td class="num">IGr A/250</td></tr></tbody></table></div>
+
+<h4 class="sub"><span data-l="de">Klimatische Bedingungen</span><span data-l="en">Climatic conditions</span></h4>
+<p data-l="de">Die Kennzeichnung der klimatischen Bedingungen erfolgt nach DIN 40040.</p>
+<p data-l="en">The climatic conditions are designated according to DIN 40040.</p>
+<div class="tw"><table><tbody>
+<tr><td rowspan="2"><span data-l="de">Umgebungstemperaturbereich am Einbauort im Betrieb</span><span data-l="en">Ambient temperature range at the place of installation in operation</span></td><td><span data-l="de">Normalausführung</span><span data-l="en">Standard version</span></td><td class="num">0 °C … +70 °C</td></tr>
+<tr><td><span data-l="de">Sonderausführung<sup>4)</sup></span><span data-l="en">Special version<sup>4)</sup></span></td><td class="num">−25 °C … +70 °C</td></tr>
+<tr><td colspan="2"><span data-l="de">bei Lagerung und Transport</span><span data-l="en">during storage and transport</span></td><td class="num">−55 °C … +85 °C</td></tr>
+<tr><td colspan="2"><span data-l="de">zulässige Feuchtebeanspruchung</span><span data-l="en">Permissible humidity stress</span></td><td><span data-l="de">Kennbuchstabe F nach DIN 40040</span><span data-l="en">Code letter F to DIN 40040</span></td></tr>
+<tr><td colspan="3"><span data-l="de">Höchstwerte der relativen Luftfeuchte am Einbauort</span><span data-l="en">Maximum values of relative humidity at the place of installation</span></td></tr>
+<tr><td colspan="2"><span data-l="de">im Jahresmittel</span><span data-l="en">annual mean</span></td><td class="num">≦75%</td></tr>
+<tr><td colspan="2"><span data-l="de">an 30 Tagen im Jahr<sup>2)</sup></span><span data-l="en">on 30 days per year<sup>2)</sup></span></td><td class="num">95%</td></tr>
+<tr><td colspan="2"><span data-l="de">an den übrigen Tagen<sup>3)</sup></span><span data-l="en">on the remaining days<sup>3)</sup></span></td><td class="num">85%</td></tr>
+<tr><td colspan="2"><span data-l="de">Betauung</span><span data-l="en">Condensation</span></td><td><span data-l="de">nicht zulässig</span><span data-l="en">not permitted</span></td></tr>
+<tr><td colspan="2"><span data-l="de">Zulässige Höhenbeanspruchung</span><span data-l="en">Permissible altitude stress</span></td><td><span data-l="de">Kennbuchstabe S nach DIN 40040; Betriebshöhe bis 3500 m NN.</span><span data-l="en">Code letter S to DIN 40040; operating altitude up to 3500 m above sea level.</span></td></tr>
+</tbody></table></div>
+<div class="fn" data-l="de">1) Für nichtperiodische Vorgänge.<br>2) In natürlicher Weise über das Jahr verteilt.<br>3) Unter Einhaltung des Jahresmittels.<br>4) Gegen Mehrpreis.</div>
+<div class="fn" data-l="en">1) For non-periodic events.<br>2) Distributed naturally over the year.<br>3) While observing the annual mean.<br>4) At extra charge.</div>
+
+
+<!-- ---------- Baugruppen ---------- -->
+<h3 class="mod" id="kap1-4"><span data-l="de">Baugruppen</span><span data-l="en">Modules</span></h3>
+
+<div class="pg" id="s01-04b" data-l="de">Katalogseite 1/4 (Fortsetzung)</div>
+<div class="pg" id="s01-04b-en" data-l="en">Catalog page 1/4 (continued)</div>
+<div data-l="de">
+<h4 class="sub">Verknüpfungsglieder</h4>
+<p>Die Verknüpfungsglieder sind als „aktive Glieder“ ausgelegt. In jedem Verknüpfungsglied findet eine Signalverstärkung statt. Die UND- und ODER-Glieder vereinfachen den Schaltungsentwurf. Mit NOR-Gliedern ist eine Signalumkehr möglich. Mit dem passiven ODER-Vorsatz kann jeder Eingang um eine ODER-Verknüpfung erweitert werden.</p>
+<h4 class="sub">Zeitglieder</h4>
+<p>Mit den Zeitgliedern werden Signale verkürzt, verlängert oder verzögert.</p>
+<p>Laufzeiten bei<br>SIMATIC C1 bis 10 000 s;<br>SIMATIC C2 bis 120 s.</p>
+<h4 class="sub">Taktgeber</h4>
+<p>Der Taktgeber liefert Rechteckimpulse mit einer einstellbaren Taktfrequenz bei<br>SIMATIC C1 bis 100 Hz,<br>SIMATIC C2 bis 10 kHz.<br>Start-Stop-Betrieb des Taktgebers ist möglich.</p>
+<h4 class="sub">Speicher- und Ablaufglieder</h4>
+<p>Alle Speicherglieder sind ansprechverzögert (siehe auch Signalzeiten). Werden Setz- und Rücksetzeingänge gleichzeitig angesteuert, dominiert das Rücksetzsignal.</p>
+<p>Das Ablaufglied kann zum Aufbau von Ablaufsteuerungen eingesetzt werden. Die unterschiedliche Setz- und Rücksetzverzögerung der Ablaufglieder ist funktionsbedingt.</p>
+<h4 class="sub">Zähler, Register</h4>
+<h5>SIMATIC C1</h5>
+<p>Die Zähler- und Registerbaugruppen haben wie alle Speicherglieder eine Ansprechverzögerung (siehe auch Signalzeiten). Daraus folgt eine maximale Zählfrequenz bzw. Taktfrequenz bei den Schieberegistern von 80 Hz.</p>
+</div>
+<div data-l="en">
+<h4 class="sub">Logic elements</h4>
+<p>The logic elements are designed as “active elements”. Signal amplification takes place in every logic element. The AND and OR elements simplify circuit design. Signal inversion is possible with NOR elements. With the passive OR expander, every input can be extended by an OR operation.</p>
+<h4 class="sub">Timing elements</h4>
+<p>Timing elements are used to shorten, lengthen or delay signals.</p>
+<p>Times for<br>SIMATIC C1 up to 10 000 s;<br>SIMATIC C2 up to 120 s.</p>
+<h4 class="sub">Clock generator</h4>
+<p>The clock generator supplies square-wave pulses with an adjustable clock frequency for<br>SIMATIC C1 up to 100 Hz,<br>SIMATIC C2 up to 10 kHz.<br>Start-stop operation of the clock generator is possible.</p>
+<h4 class="sub">Memory and sequence elements</h4>
+<p>All memory elements have a response delay (see also signal times). If set and reset inputs are driven simultaneously, the reset signal is dominant.</p>
+<p>The sequence element can be used to build sequence controls. The different set and reset delays of the sequence elements are due to their function.</p>
+<h4 class="sub">Counters, registers</h4>
+<h5>SIMATIC C1</h5>
+<p>Like all memory elements, the counter and register modules have a response delay (see also signal times). This results in a maximum counting frequency, or clock frequency for the shift registers, of 80 Hz.</p>
+</div>
+
+<!-- ---------- 1/5 ---------- -->
+<div class="pg" id="s01-05" data-l="de">Katalogseite 1/5</div>
+<div class="pg" id="s01-05-en" data-l="en">Catalog page 1/5</div>
+<div data-l="de">
+<h4 class="sub">Zähler, Register – Fortsetzung –</h4>
+<h5>SIMATIC C2</h5>
+<p>Vorwärts- und Vorwärts-Rückwärtszähler, die als Dualzähler oder Dezimalzähler im BCD-Code bzw. 1 aus 10-Code arbeiten. Durch das synchrone Zählprinzip bleibt die maximale Zählfrequenz von 10 kHz unabhängig vom Ausbaugrad.</p>
+<p>Baugruppe mit Richtungsauswertung, Impulsvervielfachung und Synchronisierung für die Wegmessung mit Hilfe von inkremental arbeitenden Gebern (Winkelschrittgeber).</p>
+<p>Impulsabfrage für die Subtraktion oder Addition von Größen, die durch Impulsreihen dargestellt sind.</p>
+<p>RS-Register und JK-Register für Parallel- und Serieneingabe; die maximale Taktfrequenz der Schieberegister beträgt 10 kHz.</p>
+<p>8-bit-Schieberegister, verwendbar als Universalregister.</p>
+<p>Zahlenspeicher mit Zahleneinsteller für die Abfrage von Zählern und die Vorgabe von Digitalwerten.</p>
+<p>2-Kanal-Anwahlschaltung für die Durchschaltung eines von mehreren Digitalwerten auf einen gemeinsamen Datenausgang.</p>
+<h4 class="sub">Numerische Rechenwerke (nur SIMATIC C2)</h4>
+<p>Das System bietet Vergleicher, Größer-Kleiner-Vergleicher sowie Addierer im BCD-Code. Diese statisch arbeitenden Baugruppen können ohne Einschränkung auch in SIMATIC-C1-Steuerungen eingesetzt werden.</p>
+<h4 class="sub">Code-Umsetzer (nur SIMATIC C2)</h4>
+<p>Bei den beiden Code-Umsetzern „BCD in 1 aus 10“ und „1 aus 10 in BCD“ wird die Umsetzung mit Verknüpfungsgliedern durchgeführt. Deshalb sind sie auch direkt in SIMATIC-C1-Steuerungen einsetzbar.</p>
+<h4 class="sub">Eingabeglieder</h4>
+<h5>SIMATIC C1</h5>
+<p>Die Eingänge aller Baugruppen sind so ausgelegt, daß im Normalfall keine Eingabeglieder erforderlich sind. Sollen systemfremde Signale verarbeitet werden oder ist eine zusätzliche Belastung der Geber notwendig, so stehen hierfür Eingabeglieder zur Verfügung.</p>
+<h5>SIMATIC C2</h5>
+<p>Die Baugruppen dienen der Entstörung und Eingabe von Signalen. Diese können mit 24 oder 48 V von Geberkontakten oder von elektronischen Signalgebern (z. B. BERO) abgegriffen werden.</p>
+<h4 class="sub">Ausgabeglieder</h4>
+<p>Ausgabeglieder werden zur direkten Ansteuerung von Stellgliedern (Schütze, Magnetventile usw.) und Meldelampen verwendet.</p>
+<p>Die Ausgänge sämtlicher Ausgabeglieder sind kurzschlußfest. Ein Kurzschluß am Ausgang führt zu einem Abschalten des Laststromes mit nachfolgenden Wiedereinschaltversuchen in bestimmten Zeitabständen. Nach Beseitigung des Kurzschlusses wird der Laststrom automatisch wieder eingeschaltet. Zur Begrenzung der Abschaltüberspannung sind alle Leistungsglieder mit einer Schutzbeschaltung versehen.</p>
+<p>Für die Entkopplung und Verstärkung von Ausgangssignalen von SIMATIC-C2-Steuerungen können alle Ausgabebaugruppen der SIMATIC C1 verwendet werden.</p>
+<p>Mit dem Digital-Analog-Umsetzer können im BCD-Code vorliegende Digitalwerte in analoge Signale umgeformt werden.</p>
+<h4 class="sub">Netzgeräte</h4>
+<p>Für den Aufbau von Steuerungen mit Flachbaugruppen stehen entsprechende Netzgeräte im Stromversorgungssystem SVS 2 bereit, siehe Katalog ET.</p>
+<p>Für den Aufbau mit Blöcken stehen drei Netzgeräte zur Verfügung, die in ihrer mechanischen Ausführung dem Aufbausystem der Blöcke angepaßt sind, siehe Katalog ET.</p>
+</div>
+<div data-l="en">
+<h4 class="sub">Counters, registers – continued –</h4>
+<h5>SIMATIC C2</h5>
+<p>Up counters and up/down counters operating as binary counters or as decimal counters in BCD code or 1-out-of-10 code. Thanks to the synchronous counting principle, the maximum counting frequency of 10 kHz remains independent of the configuration size.</p>
+<p>Module with direction evaluation, pulse multiplication and synchronization for distance measurement with incremental encoders (angular step encoders).</p>
+<p>Pulse scanning for subtracting or adding quantities represented by pulse trains.</p>
+<p>RS registers and JK registers for parallel and serial input; the maximum clock frequency of the shift registers is 10 kHz.</p>
+<p>8-bit shift register, usable as a universal register.</p>
+<p>Number memory with number setter for interrogating counters and presetting digital values.</p>
+<p>2-channel selector circuit for switching one of several digital values through to a common data output.</p>
+<h4 class="sub">Numerical arithmetic units (SIMATIC C2 only)</h4>
+<p>The system offers comparators, greater-than/less-than comparators and adders in BCD code. These statically operating modules can also be used without restriction in SIMATIC C1 controls.</p>
+<h4 class="sub">Code converters (SIMATIC C2 only)</h4>
+<p>In the two code converters “BCD to 1-out-of-10” and “1-out-of-10 to BCD”, conversion is performed with logic elements. They can therefore also be used directly in SIMATIC C1 controls.</p>
+<h4 class="sub">Input elements</h4>
+<h5>SIMATIC C1</h5>
+<p>The inputs of all modules are designed so that normally no input elements are required. If signals from other systems are to be processed or an additional load on the transmitters is necessary, input elements are available for this purpose.</p>
+<h5>SIMATIC C2</h5>
+<p>The modules are used for interference suppression and input of signals. These can be taken at 24 or 48 V from transmitter contacts or electronic signal transmitters (e.g. BERO).</p>
+<h4 class="sub">Output elements</h4>
+<p>Output elements are used for directly driving final control elements (contactors, solenoid valves etc.) and indicator lamps.</p>
+<p>The outputs of all output elements are short-circuit-proof. A short circuit at the output causes the load current to be switched off, followed by attempts to switch on again at certain intervals. When the short circuit has been eliminated, the load current is switched on again automatically. All power elements are fitted with a protective circuit to limit the switch-off overvoltage.</p>
+<p>All SIMATIC C1 output modules can be used for decoupling and amplifying output signals of SIMATIC C2 controls.</p>
+<p>The digital-to-analog converter can convert digital values in BCD code into analog signals.</p>
+<h4 class="sub">Power supply units</h4>
+<p>For controls built with printed-circuit modules, suitable power supply units are available in the SVS 2 power supply system, see catalog ET.</p>
+<p>For construction with blocks, three power supply units are available whose mechanical design is adapted to the mounting system of the blocks, see catalog ET.</p>
+</div>
+
+
+<!-- ---------- Kompatible Baugruppen ---------- -->
+<h3 class="mod" id="kap1-5"><span data-l="de">Kompatible Baugruppen aus anderen SIMATIC-Systemen</span><span data-l="en">Compatible modules from other SIMATIC systems</span></h3>
+
+<div class="pg" id="s01-05b" data-l="de">Katalogseite 1/5 (Fortsetzung)</div>
+<div class="pg" id="s01-05b-en" data-l="en">Catalog page 1/5 (continued)</div>
+<div data-l="de">
+<p>Die Systemfamilie SIMATIC besteht aus universell einsetzbaren Schaltkreissystemen und darauf aufbauenden anwendungsorientierten Systemen. Alle Systeme sind miteinander kompatibel. Nachfolgend werden einige Hinweise auf Baugruppen von Systemen gegeben, die in vielen Anwendungsfällen mit SIMATIC-C1/C2-Baugruppen kombiniert werden können.</p>
+<h4 class="sub">Steuerungssystem SIMATIC S1</h4>
+<p>Das Steuerungssystem SIMATIC S1 enthält Einzelsteuerungsglieder, die für die Ansteuerung der Stellgeräte bei Hand- oder Automatikbetrieb vorgesehen sind. Das Stellgerät wird mit Hilfe einer Vergleicherschaltung überwacht und der Betriebszustand signalisiert. Die SIMATIC-S1-Baugruppen sind in Bauform und technischen Daten direkt kompatibel mit den Flachbaugruppen des Schaltkreissystems SIMATIC C1/C2.</p>
+<h4 class="sub">Steuerungssystem SIMATIC S2</h4>
+<p>Das Steuerungssystem SIMATIC S2 enthält Baugruppen für komplexe, verdrahtungsprogrammierte Ablaufsteuerungen. Ihr Kern, eine elektronische Ablaufkette, wird je nach Anforderung um weitere Funktionsglieder ergänzt, z. B. zur Überwachung auf innere Fehler, Warte- und Überwachungszeit, Betriebsartenwahl.</p>
+<p>Auch diese Baugruppen können mit SIMATIC-C1/C2-Baugruppen direkt kombiniert werden.</p>
+<h4 class="sub">Meldesystem SIMATIC MS3</h4>
+<p>Das Meldesystem SIMATIC MS3 signalisiert Meldungen optisch durch einen Sichtmelder und/oder gleichzeitig akustisch durch einen Hörmelder. Die Bauformen und technischen Daten des Meldesystems SIMATIC MS3 sind kompatibel mit den Flachbaugruppen des Schaltkreissystems SIMATIC C1/C2.</p>
+</div>
+<div data-l="en">
+<p>The SIMATIC system family consists of universally applicable circuit systems and application-oriented systems based on them. All systems are compatible with one another. Below are some notes on modules from systems that can be combined with SIMATIC C1/C2 modules in many applications.</p>
+<h4 class="sub">SIMATIC S1 control system</h4>
+<p>The SIMATIC S1 control system contains individual control elements intended for driving the final control elements in manual or automatic mode. The final control element is monitored by means of a comparator circuit and the operating state is signalled. In design and technical data, the SIMATIC S1 modules are directly compatible with the printed-circuit modules of the SIMATIC C1/C2 circuit system.</p>
+<h4 class="sub">SIMATIC S2 control system</h4>
+<p>The SIMATIC S2 control system contains modules for complex, hard-wired sequence controls. Their core, an electronic sequence cascade, is supplemented by further function elements as required, e.g. for monitoring for internal faults, waiting and monitoring times, operating mode selection.</p>
+<p>These modules can also be combined directly with SIMATIC C1/C2 modules.</p>
+<h4 class="sub">SIMATIC MS3 annunciation system</h4>
+<p>The SIMATIC MS3 annunciation system signals messages optically by a visual indicator and/or simultaneously acoustically by an audible indicator. The designs and technical data of the SIMATIC MS3 annunciation system are compatible with the printed-circuit modules of the SIMATIC C1/C2 circuit system.</p>
+</div>
+
+
+<!-- ---------- Bauformen ---------- -->
+<h3 class="mod" id="kap1-6"><span data-l="de">Bauformen</span><span data-l="en">Designs</span></h3>
+
+<!-- ---------- 1/6 ---------- -->
+<div class="pg" id="s01-06" data-l="de">Katalogseite 1/6</div>
+<div class="pg" id="s01-06-en" data-l="en">Catalog page 1/6</div>
+<h4 class="sub"><span data-l="de">Block</span><span data-l="en">Block</span></h4>
+<p data-l="de">Der Block kann zusammen mit anderen starkstromtechnischen Schaltgeräten mittels Profilschiene in jedem Schrank eingesetzt oder in jedes beliebige Gehäuse eingeschraubt werden.</p>
+<p data-l="en">The block can be mounted together with other power switchgear on a mounting rail in any cabinet, or screwed into any housing.</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-06_1.jpg" width="690" height="278" alt="Foto eines Blocks mit Anschlußstiften" style="max-width:1035px"></div>
+<figcaption><span data-l="de">Block</span><span data-l="en">Block</span></figcaption>
+</figure>
+<div data-l="de">
+<h5>Platzbedarf</h5>
+<p>Neben dem 10 mm breiten Einfachblock gibt es Ausführungen mit 2- und 4facher Breite (20 mm bzw. 40 mm). Ist in den Datenblättern unter „Zu beachten“ nichts angegeben, so sind die Blöcke als Einfachblöcke ausgeführt.</p>
+<h5>Bezeichnung der Anschlüsse bei Mehrfachblöcken</h5>
+<p>Zweifach- und Vierfachblöcke können bis zu vier Anschlußstiftreihen haben. Die linke Anschlußstiftreihe hat die Bezeichnung A1 bis A14 bei Blick auf die Stiftreihe. Die Anschlußstiftreihen mit den Bezeichnungen B1 bis B14, C1 bis C14 und D1 bis D14 liegen in den rechts folgenden Reihen.</p>
+<h5>Aufbau, Verdrahtung</h5>
+<p>Hinweise zu Aufbau, Aufbaumaterial und Verdrahtung siehe Seite 7/4.</p>
+</div>
+<div data-l="en">
+<h5>Space requirement</h5>
+<p>In addition to the 10 mm wide single block there are versions with 2 and 4 times the width (20 mm and 40 mm). Unless stated otherwise in the data sheets under “Please note”, the blocks are single blocks.</p>
+<h5>Terminal designation of multiple blocks</h5>
+<p>Double and quadruple blocks can have up to four rows of terminal pins. Looking at the pin rows, the left row is designated A1 to A14. The rows designated B1 to B14, C1 to C14 and D1 to D14 follow to the right.</p>
+<h5>Mounting, wiring</h5>
+<p>For notes on mounting, mounting material and wiring see page 7/4.</p>
+</div>
+
+<h4 class="sub"><span data-l="de">Großblock</span><span data-l="en">Large block</span></h4>
+<div data-l="de">
+<p>Der Großblock unterscheidet sich vom Block lediglich dadurch, daß er in der Breite in der kleinsten Einheit 20 mm aufweist und andere Anschlußstifte besitzt.</p>
+<p>Für jeden Anschluß stehen jeweils 2 Stifte mit 2,4 mm × 0,8 mm zur Verfügung. Dadurch sind robustere Verdrahtungsarten möglich.</p>
+</div>
+<div data-l="en">
+<p>The large block differs from the block only in that its smallest width unit is 20 mm and it has different terminal pins.</p>
+<p>Two pins measuring 2.4 mm × 0.8 mm are provided for each terminal. This permits more robust types of wiring.</p>
+</div>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-06_2.jpg" width="529" height="434" alt="Foto von drei Großblöcken nebeneinander und einem Großblock von der Seite" style="max-width:794px"></div>
+<figcaption><span data-l="de">Großblöcke</span><span data-l="en">Large blocks</span></figcaption>
+</figure>
+<div data-l="de">
+<h5>Platzbedarf</h5>
+<p>Neben dem 20 mm breiten Großblock gibt es noch Ausführungen mit 40 mm Breite. Ist in den Datenblättern unter „Zu beachten“ nichts angegeben, so sind die Großblöcke 20 mm breit.</p>
+<h5>Bezeichnung der Anschlüsse</h5>
+<p>40 mm breite Großblöcke können zwei Anschlußstiftreihen haben. Die linke Anschlußstiftreihe hat die Bezeichnung A1 bis A14, die rechte Anschlußstiftreihe die Bezeichnung B1 bis B14 bei Blick auf die Stiftreihe.</p>
+<h5>Aufbau, Verdrahtung</h5>
+<p>Hinweise zu Aufbau, Aufbaumaterial und Verdrahtung siehe Seite 7/4.</p>
+</div>
+<div data-l="en">
+<h5>Space requirement</h5>
+<p>In addition to the 20 mm wide large block there are also versions 40 mm wide. Unless stated otherwise in the data sheets under “Please note”, the large blocks are 20 mm wide.</p>
+<h5>Terminal designation</h5>
+<p>40 mm wide large blocks can have two rows of terminal pins. Looking at the pin rows, the left row is designated A1 to A14 and the right row B1 to B14.</p>
+<h5>Mounting, wiring</h5>
+<p>For notes on mounting, mounting material and wiring see page 7/4.</p>
+</div>
+
+<h4 class="sub"><span data-l="de">Flachbaugruppe</span><span data-l="en">Printed-circuit module</span></h4>
+<p data-l="de">Die Flachbaugruppe der Abmessung 100 mm × 160 mm mit einer 48poligen Messerleiste wird für den Aufbau von umfangreichen Steuerungen verwendet.</p>
+<p data-l="en">The printed-circuit module measuring 100 mm × 160 mm with a 48-pin male connector is used for building extensive controls.</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-06_3.jpg" width="515" height="407" alt="Foto einer Flachbaugruppe mit Messerleiste und Griffleiste" style="max-width:772px"></div>
+<figcaption><span data-l="de">Flachbaugruppe</span><span data-l="en">Printed-circuit module</span></figcaption>
+</figure>
+<div data-l="de">
+<p>Auf den Flachbaugruppen sind Verknüpfungs-, Zeit-, Speicher- oder Ausgabeglieder oder auch komplexere Funktionsgruppen, wie z. B. Zähler und Register aufgebaut.</p>
+<h5>Platzbedarf</h5>
+<p>Der Platzbedarf, d. h. die Einbaubreite einer Baugruppe wird in „Standard-Einbauplätzen“ (SEP) angegeben. Falls in den Datenblättern unter „Zu beachten“ nichts anderes angegeben ist, benötigt eine Flachbaugruppe einen Standard-Einbauplatz (1 SEP).</p>
+</div>
+<div data-l="en">
+<p>Logic, timing, memory or output elements, or more complex function groups such as counters and registers, are built on the printed-circuit modules.</p>
+<h5>Space requirement</h5>
+<p>The space requirement, i.e. the mounting width of a module, is given in “standard mounting positions” (SEP). Unless stated otherwise in the data sheets under “Please note”, a printed-circuit module requires one standard mounting position (1 SEP).</p>
+</div>
+<div class="tw"><table><tbody>
+<tr><td><span data-l="de">Flachbaugruppe mit 1 SEP entspricht</span><span data-l="en">Printed-circuit module with 1 SEP corresponds to</span></td><td class="num"><span data-l="de">15,24 mm Breite</span><span data-l="en">15.24 mm width</span></td></tr>
+<tr><td><span data-l="de">Flachbaugruppe mit 2 SEP entspricht</span><span data-l="en">Printed-circuit module with 2 SEP corresponds to</span></td><td class="num"><span data-l="de">30,48 mm Breite</span><span data-l="en">30.48 mm width</span></td></tr>
+</tbody></table></div>
+<div data-l="de">
+<h5>Einbau</h5>
+<p>Der Einbau der Flachbaugruppen erfolgt in den Baugruppenträger ES 902, siehe Katalog ET.</p>
+<h5>Verdrahtung</h5>
+<p>Der Anschluß erfolgt über 48polige Steckverbinder der Reihe 2 mit Anschlußstiften 1 mm × 1 mm. Mit diesen Universal-Anschlußstiften ist die Wickelverbindung (wire-wrap) und die Verdrahtung mit Steckleitungen (Aufsteckschuhe) möglich. Für den Einsatz der Crimp-snap-in-Verbindungen und auch für die bekannte Löttechnik sind spezielle Federleisten erforderlich.</p>
+</div>
+<div data-l="en">
+<h5>Installation</h5>
+<p>The printed-circuit modules are installed in the ES 902 subrack, see catalog ET.</p>
+<h5>Wiring</h5>
+<p>Connection is made via 48-pin series 2 connectors with 1 mm × 1 mm terminal pins. These universal terminal pins permit wire-wrap connection and wiring with plug-in leads (push-on receptacles). Special female connectors are required for crimp snap-in connections and also for conventional soldering.</p>
+</div>
+
+<!-- ---------- 1/7 ---------- -->
+<div class="pg" id="s01-07" data-l="de">Katalogseite 1/7</div>
+<div class="pg" id="s01-07-en" data-l="en">Catalog page 1/7</div>
+<h4 class="sub"><span data-l="de">Kleinblock</span><span data-l="en">Small block</span></h4>
+<p data-l="de">Die Kleinblöcke eignen sich zum Einlöten in Leiterplatten mit beliebigen Abmessungen. Damit können bei Bedarf spezielle Sonderbaugruppen angefertigt werden.</p>
+<p data-l="en">The small blocks are suitable for soldering into printed-circuit boards of any size. This allows special custom modules to be made when required.</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-07_1.jpg" width="254" height="294" alt="Foto von zwei Kleinblöcken" style="max-width:381px"></div>
+<figcaption><span data-l="de">Kleinblöcke</span><span data-l="en">Small blocks</span></figcaption>
+</figure>
+<div data-l="de">
+<h5>Platzbedarf</h5>
+<p>Kleinblöcke gibt es in zwei Größen. Soweit in den Datenblättern unter „Zu beachten“ nichts anderes angegeben ist, sind die Kleinblöcke in Größe 1 ausgeführt; Maße siehe Seite 5/20.</p>
+<h5>Aufbau</h5>
+<p>Aufbaurichtlinien und Zubehör siehe Seite 7/11.</p>
+</div>
+<div data-l="en">
+<h5>Space requirement</h5>
+<p>Small blocks are available in two sizes. Unless stated otherwise in the data sheets under “Please note”, the small blocks are size 1; for dimensions see page 5/20.</p>
+<h5>Mounting</h5>
+<p>For mounting guidelines and accessories see page 7/11.</p>
+</div>
+</section>
+</div>
+
+<!-- ============ Kapitel 2 ============ -->
+<div class="grp" id="kap2">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">2 Projektierungshinweise</span><span data-l="en">2 Configuration notes</span></h2>
+<section class="card doc">
+<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span><span data-l="en">Coming soon – this chapter has not been digitized yet.</span></p>
+</section>
+</div>
+
+<!-- ============ Kapitel 3 ============ -->
+<div class="grp" id="kap3">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></h2>
+<section class="card doc">
+<h3 class="mod" id="kap3-1"><span data-l="de">Speicherglieder</span><span data-l="en">Memory elements</span></h3>
+
+
+<!-- ---------- 3/18 ---------- -->
+<h3 class="mod" id="s318" data-l="de">1 RS-Speicherglied mit Remanenz · 6EC1 221</h3>
+<h3 class="mod" id="s318-en" data-l="en">1 RS memory element with retentivity · 6EC1 221</h3>
+<div class="src"><span data-l="de">SIMATIC C1 · Katalogseite 3/18</span><span data-l="en">SIMATIC C1 · catalog page 3/18</span></div>
+<div class="ord">
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 221-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 221-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+</div>
+
+<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic">
+<svg class="sch" viewBox="0 0 330 384" role="img" aria-label="Schaltung 6EC1 221">
+  <!-- Zeilenbeschriftung oben -->
+  <text class="lb" x="6" y="28"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text class="lb" x="6" y="42"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text class="lb" x="6" y="58"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <!-- Eingänge: RI(8) R(1) R(2) R(3) S(11) S(12) -->
+  <g>
+    <rect class="bx" x="101" y="16" width="22" height="31"/><text x="112" y="28" text-anchor="middle">RI</text><text x="112" y="42" text-anchor="middle">1</text>
+    <rect class="bx" x="131" y="16" width="22" height="31"/><text x="142" y="28" text-anchor="middle">R</text><text x="142" y="42" text-anchor="middle">1</text>
+    <rect class="bx" x="161" y="16" width="22" height="31"/><text x="172" y="28" text-anchor="middle">R</text><text x="172" y="42" text-anchor="middle">1</text>
+    <rect class="bx" x="191" y="16" width="22" height="31"/><text x="202" y="28" text-anchor="middle">R</text><text x="202" y="42" text-anchor="middle">1</text>
+    <rect class="bx" x="251" y="16" width="22" height="31"/><text x="262" y="28" text-anchor="middle">S</text><text x="262" y="42" text-anchor="middle">1</text>
+    <rect class="bx" x="281" y="16" width="22" height="31"/><text x="292" y="28" text-anchor="middle">S</text><text x="292" y="42" text-anchor="middle">1</text>
+    <path class="ln" d="M112 47V170M142 47V170M172 47V170M202 47V170M262 47V170M292 47V170"/>
+    <text x="115" y="59" class="m">8</text><text x="145" y="59" class="m">1</text><text x="175" y="59" class="m">2</text>
+    <text x="205" y="59" class="m">3</text><text x="265" y="59" class="m">11</text><text x="295" y="59" class="m">12</text>
+  </g>
+  <!-- Baustein -->
+  <rect class="blk" x="96" y="170" width="216" height="100"/>
+  <text x="101" y="184">RI</text>
+  <rect class="gt" x="128" y="170" width="90" height="26"/><text x="173" y="187" text-anchor="middle">≥1</text>
+  <text x="173" y="211" text-anchor="middle">R</text>
+  <line class="ds" x1="238" y1="170" x2="238" y2="270"/>
+  <rect class="gt" x="248" y="170" width="58" height="26"/><text x="277" y="187" text-anchor="middle">≥1</text>
+  <text x="277" y="211" text-anchor="middle">S</text>
+  <!-- Remanenzrelais (Haftrelais) -->
+  <rect class="gt" x="200" y="224" width="76" height="28" style="fill:var(--card)"/>
+  <rect class="bx" x="200" y="224" width="22" height="28"/><line class="ln" x1="203" y1="249" x2="219" y2="227"/>
+  <!-- Ausgänge -->
+  <path class="ln" d="M172 270V342M262 270V342M262 316H290V342"/>
+  <circle class="dot" cx="262" cy="316" r="2.6"/>
+  <text class="m" x="175" y="338">7</text><text class="m" x="265" y="338">5</text><text class="m" x="293" y="338">6</text>
+  <rect class="bx" x="161" y="342" width="22" height="34"/><text x="172" y="355" text-anchor="middle">9</text>
+  <text x="172" y="371" text-anchor="middle">Q</text><line class="ln" x1="167.5" y1="361.5" x2="176.5" y2="361.5" style="stroke-width:1"/>
+  <rect class="bx" x="251" y="342" width="50" height="34"/><line class="ds" x1="276" y1="342" x2="276" y2="348"/>
+  <text x="276" y="358" text-anchor="middle">9</text><text x="276" y="372" text-anchor="middle">Q</text>
+  <text class="lb" x="6" y="342"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text class="lb" x="6" y="357"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text class="lb" x="6" y="372"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
+  <text class="m" transform="translate(150 322) rotate(-90)">32139a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32139a · Kasten mit Schrägstrich: Remanenzrelais (Haftrelais)</span><span data-l="en">Figure 32139a · box with diagonal: retentive (latching) relay</span></figcaption>
+</figure>
+
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic">
+<svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung">
+  <rect class="dd" x="56" y="10" width="118" height="54"/>
+  <text x="8" y="29">P</text><line class="ln" x1="18" y1="25" x2="96" y2="25"/><text class="m" x="60" y="21">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><line class="ln" x1="18" y1="45" x2="96" y2="45"/><text class="m" x="60" y="41">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Stromversorgung · Bild 37089a</span><span data-l="en">Power supply · figure 37089a</span></figcaption>
+</figure>
+</div>
+
+<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
+<div data-l="de">
+<p>Speicherglied mit ODER-Eingängen für statisches Setzen und Rücksetzen und Speichern der Information. Die gespeicherte Information bleibt auch beim Ausschalten der Stromversorgung erhalten.</p>
+<p>Der an den Ausgängen des RS-Speicherglieds anstehende Signalzustand wird mit einem Haftrelais gespeichert. Dadurch bleibt der zuletzt anstehende Signalzustand bei Spannungsausfall erhalten. Mit der wiederkehrenden Versorgungsspannung wird mit dem Richtimpuls an den Ausgängen Q und <span class="ov">Q</span> der alte Signalzustand wiederhergestellt. Während dieser Zeit sind alle Eingänge gesperrt.</p>
+<p>Mechanische Lebensdauer des eingebauten Remanenzrelais 10<sup>9</sup> Schaltspiele.</p>
+</div>
+<div data-l="en">
+<p>Memory element with OR inputs for static setting and resetting and for storing the information. The stored information is retained even when the power supply is switched off.</p>
+<p>The signal state present at the outputs of the RS memory element is stored by a latching relay, so the last signal state is retained in the event of a power failure. When the supply voltage returns, the alignment pulse restores the previous signal state at outputs Q and <span class="ov">Q</span>. All inputs are disabled during this time.</p>
+<p>Mechanical service life of the built-in retentive relay: 10<sup>9</sup> operations.</p>
+</div>
+<div class="warn">
+  <span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
+  <div data-l="de">
+  <p><b>6EC1 221-3A: 2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)</p>
+  <p>Die Eingänge RI der Speicherglieder mit Remanenz dürfen nur direkt mit dem Ausgang RI des Richtimpulsgebers verbunden werden (keine Signalverstärker zwischen Richtimpulsgeber und Eingang RI schalten!). Mindestabstand von induktiven Geräten (z. B. Transformer, Luftschütz usw.) ≧ 140 mm.</p>
+  </div>
+  <div data-l="en">
+  <p><b>6EC1 221-3A: double mounting width</b> = 20.32 mm (double block)</p>
+  <p>The RI inputs of retentive memory elements may only be connected directly to the RI output of the alignment pulse generator (do not insert signal amplifiers between the pulse generator and input RI!). Minimum distance from inductive equipment (e.g. transformers, air-break contactors etc.) ≧ 140 mm.</p>
+  </div>
+</div>
+<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">40 mA</span></p>
+
+<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead>
+<tbody>
+<tr><td class="k">RI</td><td><span data-l="de">Richtimpulseingang</span><span data-l="en">Alignment pulse input</span></td></tr>
+<tr><td class="k">R</td><td><span data-l="de">statischer Rücksetzeingang</span><span data-l="en">Static reset input</span></td></tr>
+<tr><td class="k">S</td><td><span data-l="de">statischer Setzeingang</span><span data-l="en">Static set input</span></td></tr>
+<tr><td class="k">Q, <span class="ov">Q</span></td><td><span data-l="de">Ausgänge</span><span data-l="en">Outputs</span></td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Signal</th><th data-l="en">Signal</th><th data-l="de">Wirkung</th><th data-l="en">Effect</th></tr></thead>
+<tbody>
+<tr><td class="k">RI</td><td><span data-l="de">Beim Einschalten der Stromversorgung wird mit dem Richtimpuls RI der in einem Haftrelais gespeicherte Signalzustand in das Speicherglied gesetzt.</span><span data-l="en">When the power supply is switched on, the alignment pulse RI loads the signal state stored in a latching relay into the memory element.</span></td></tr>
+<tr><td class="k">R, Q, <span class="ov">Q</span></td><td><span data-l="de">Signal „1“ am Eingang R erzwingt am Ausgang Q Signal „0“ bzw. am Ausgang <span class="ov">Q</span> Signal „1“. Führen die Eingänge R und S gleichzeitig Signal „1“, wird das Speicherglied zurückgesetzt (Q hat Signal „0“).</span><span data-l="en">Signal “1” at input R forces signal “0” at output Q and signal “1” at output <span class="ov">Q</span>. If inputs R and S carry signal “1” simultaneously, the memory element is reset (Q has signal “0”).</span></td></tr>
+<tr><td class="k">S, Q, <span class="ov">Q</span></td><td><span data-l="de">Signal „1“ erzwingt am Ausgang Q Signal „1“ bzw. am Ausgang <span class="ov">Q</span> Signal „0“.</span><span data-l="en">Signal “1” forces signal “1” at output Q and signal “0” at output <span class="ov">Q</span>.</span></td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Signalzeiten</span><span data-l="en">Signal times</span></h4>
+<div class="tw"><table>
+<tbody>
+<tr><td class="k" rowspan="3"><span data-l="de">Signallaufzeit</span><span data-l="en">Propagation delay</span></td><td>t<sub>P min</sub></td><td class="num">1,8 ms</td></tr>
+<tr><td>t<sub>P typ</sub></td><td class="num">3,0 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td></tr>
+<tr><td class="k"><span data-l="de">Mindestdauer der Signale</span><span data-l="en">Minimum signal duration</span></td><td></td><td class="num">5 ms</td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Funktionsdiagramm</span><span data-l="en">Function diagram</span></h4>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch td" data-td="d318" role="img" aria-label="Funktionsdiagramm 6EC1 221"></svg></div>
+<figcaption><span data-l="de">Bild 31317 · schattiert = Signal „1“</span><span data-l="en">Figure 31317 · shaded = signal “1”</span></figcaption>
+</figure>
+
+<h4><span data-l="de">Ausprobieren</span><span data-l="en">Try it</span></h4>
+<div class="sim" data-sim="221">
+  <div class="row">
+    <button class="sw" data-k="pwr" aria-pressed="true"><span data-l="de">24 V ein</span><span data-l="en">24 V on</span></button>
+    <span class="sep"></span>
+    <button class="sw" data-k="S" aria-pressed="false">S</button>
+    <button class="sw" data-k="R" aria-pressed="false">R</button>
+  </div>
+  <div class="out"><span class="lamp" data-o="Q"><i></i>Q</span><span class="lamp" data-o="Qn"><i></i><span class="ov">Q</span></span></div>
+  <div class="st" aria-live="polite"></div>
+</div>
+
+<!-- ---------- 3/19 ---------- -->
+<h3 class="mod" id="s319" data-l="de">2 RS-Speicherglieder · 6EC1 230</h3>
+<h3 class="mod" id="s319-en" data-l="en">2 RS memory elements · 6EC1 230</h3>
+<div class="src"><span data-l="de">SIMATIC C1 · Katalogseite 3/19</span><span data-l="en">SIMATIC C1 · catalog page 3/19</span></div>
+<div class="ord">
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 230-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 230-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+</div>
+
+<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic">
+<svg class="sch" viewBox="0 0 500 384" role="img" aria-label="Schaltung 6EC1 230" id="sch230">
+  <text class="lb" x="6" y="28"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text class="lb" x="6" y="42"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text class="lb" x="6" y="58"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text class="lb" x="6" y="342"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text class="lb" x="6" y="357"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text class="lb" x="6" y="372"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
+  <!-- Speicherglied 1 und 2 werden per Skript gezeichnet (gleiche Geometrie, andere Stifte) -->
+  <text class="m" transform="translate(484 300) rotate(-90)">36025</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36025 · Kreis am Eingang: Negation (<span class="ov">R</span>)</span><span data-l="en">Figure 36025 · circle at input: negation (<span class="ov">R</span>)</span></figcaption>
+</figure>
+
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic">
+<svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung">
+  <rect class="dd" x="56" y="10" width="118" height="54"/>
+  <text x="8" y="29">P</text><line class="ln" x1="18" y1="25" x2="96" y2="25"/><text class="m" x="60" y="21">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><line class="ln" x1="18" y1="45" x2="96" y2="45"/><text class="m" x="60" y="41">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Stromversorgung · Bild 37089a</span><span data-l="en">Power supply · figure 37089a</span></figcaption>
+</figure>
+</div>
+
+<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
+<p data-l="de">Speicherglied mit ODER-Eingängen für statisches Setzen und Rücksetzen. Einer der ODER-Eingänge für statisches Rücksetzen ist negiert. Die Ausgangssignale sind immer antivalent. Das Speicherglied kann nur gesetzt werden, wenn am negierten Rücksetzeingang Signal „1“ liegt. Es wird sofort zurückgesetzt, wenn z. B. durch Drahtbruch oder Erdschluß an diesem Eingang das Signal „1“ nicht mehr ansteht. Auf den negierten Rücksetzeingang werden daher vorzugsweise Verriegelungssignale in Ruhestromschaltung gelegt (z. B. Aus, Not-Aus usw.).</p>
+<p data-l="en">Memory element with OR inputs for static setting and resetting. One of the OR inputs for static resetting is negated. The output signals are always complementary. The memory element can only be set when signal “1” is present at the negated reset input. It is reset immediately if signal “1” is no longer present at this input, e.g. due to a wire break or earth fault. Interlocking signals in closed-circuit (fail-safe) connection are therefore preferably applied to the negated reset input (e.g. Off, Emergency Off etc.).</p>
+<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">30 mA</span></p>
+
+<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead>
+<tbody>
+<tr><td class="k">RI</td><td><span data-l="de">Richtimpulseingang</span><span data-l="en">Alignment pulse input</span></td></tr>
+<tr><td class="k">R</td><td><span data-l="de">statischer Rücksetzeingang</span><span data-l="en">Static reset input</span></td></tr>
+<tr><td class="k"><span class="ov">R</span></td><td><span data-l="de">statischer Rücksetzeingang mit Negation</span><span data-l="en">Static reset input, negated</span></td></tr>
+<tr><td class="k">S</td><td><span data-l="de">statischer Setzeingang</span><span data-l="en">Static set input</span></td></tr>
+<tr><td class="k">Q</td><td><span data-l="de">Ausgang</span><span data-l="en">Output</span></td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Signal</th><th data-l="en">Signal</th><th data-l="de">Wirkung</th><th data-l="en">Effect</th></tr></thead>
+<tbody>
+<tr><td class="k">RI</td><td><span data-l="de">Beim Einschalten der Stromversorgung müssen die Speicherglieder durch den Richtimpuls in die Ausgangslage gesetzt werden (Q Signal „0“).</span><span data-l="en">When the power supply is switched on, the memory elements must be put into their initial state by the alignment pulse (Q signal “0”).</span></td></tr>
+<tr><td class="k">R, Q</td><td><span data-l="de">Signal „1“ am Rücksetzeingang R erzwingt am Ausgang Q Signal „0“.</span><span data-l="en">Signal “1” at reset input R forces signal “0” at output Q.</span></td></tr>
+<tr><td class="k"><span class="ov">R</span>, Q</td><td><span data-l="de">Der unbeschaltete oder mit Signal „0“ angesteuerte statische Eingang <span class="ov">R</span> erzwingt am Ausgang Q immer Signal „0“. Das RS-Speicherglied kann nur dann gesetzt werden, wenn am Eingang <span class="ov">R</span> Signal „1“ ansteht.</span><span data-l="en">Static input <span class="ov">R</span>, when unconnected or driven with signal “0”, always forces signal “0” at output Q. The RS memory element can only be set when signal “1” is present at input <span class="ov">R</span>.</span></td></tr>
+<tr><td class="k">S, Q</td><td><span data-l="de">Vorausgesetzt, daß der Eingang <span class="ov">R</span> Signal „1“ führt, wird mit Signal „1“ an einem der Setzeingänge S das Speicherglied gesetzt (Q hat Signal „1“).<br>Der Ausgang Q hat Signal „0“, wenn bei Signal „1“ an den Eingängen S die Eingänge R, RI Signal „1“ oder der Eingang <span class="ov">R</span> Signal „0“ haben.</span><span data-l="en">Provided that input <span class="ov">R</span> carries signal “1”, signal “1” at one of the set inputs S sets the memory element (Q has signal “1”).<br>Output Q has signal “0” if, with signal “1” at the S inputs, inputs R, RI have signal “1” or input <span class="ov">R</span> has signal “0”.</span></td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Signalzeiten</span><span data-l="en">Signal times</span></h4>
+<div class="tw"><table>
+<tbody>
+<tr><td class="k" rowspan="3"><span data-l="de">Signallaufzeit</span><span data-l="en">Propagation delay</span></td><td>t<sub>P min</sub></td><td class="num">1,8 ms</td></tr>
+<tr><td>t<sub>P typ</sub></td><td class="num">3,0 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td></tr>
+<tr><td class="k"><span data-l="de">Mindestdauer der Signale</span><span data-l="en">Minimum signal duration</span></td><td></td><td class="num">5 ms</td></tr>
+</tbody></table></div>
+
+<h4><span data-l="de">Funktionsdiagramm</span><span data-l="en">Function diagram</span></h4>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch td" data-td="d319" role="img" aria-label="Funktionsdiagramm 6EC1 230"></svg></div>
+<figcaption><span data-l="de">Bild 36026 · schattiert = Signal „1“</span><span data-l="en">Figure 36026 · shaded = signal “1”</span></figcaption>
+</figure>
+
+<h4><span data-l="de">Ausprobieren</span><span data-l="en">Try it</span></h4>
+<div class="sim" data-sim="230">
+  <div class="row">
+    <button class="sw" data-k="pwr" aria-pressed="true"><span data-l="de">24 V ein</span><span data-l="en">24 V on</span></button>
+    <span class="sep"></span>
+    <button class="sw" data-k="S" aria-pressed="false">S</button>
+    <button class="sw" data-k="R" aria-pressed="false">R</button>
+    <button class="sw" data-k="Rn" aria-pressed="false"><span class="ov">R</span></button>
+  </div>
+  <div class="out"><span class="lamp" data-o="Q"><i></i>Q</span></div>
+  <div class="st" aria-live="polite"></div>
+</div>
+</section>
+</div>
+
+<!-- ============ Kapitel 4 ============ -->
+<div class="grp" id="kap4">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">4 Datenblätter Flachbaugruppen</span><span data-l="en">4 Data sheets: printed-circuit modules</span></h2>
+<section class="card doc">
+<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span><span data-l="en">Coming soon – this chapter has not been digitized yet.</span></p>
+</section>
+</div>
+
+<!-- ============ Kapitel 5 ============ -->
+<div class="grp" id="kap5">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">5 Datenblätter Kleinblöcke</span><span data-l="en">5 Data sheets: small blocks</span></h2>
+<section class="card doc">
+<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span><span data-l="en">Coming soon – this chapter has not been digitized yet.</span></p>
+</section>
+</div>
+
+<!-- ============ Kapitel 6 ============ -->
+<div class="grp" id="kap6">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span><span data-l="en">6 Fail-safe SIMATIC controls</span></h2>
+<section class="card doc">
+<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span><span data-l="en">Coming soon – this chapter has not been digitized yet.</span></p>
+</section>
+</div>
+
+<!-- ============ Kapitel 7 ============ -->
+<div class="grp" id="kap7">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">7 Zubehör</span><span data-l="en">7 Accessories</span></h2>
+<section class="card doc">
+<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span><span data-l="en">Coming soon – this chapter has not been digitized yet.</span></p>
+</section>
+</div>
+
+<!-- ============ Kapitel 8 ============ -->
+<div class="grp" id="kap8">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">8 Signalgeber</span><span data-l="en">8 Signal transmitters</span></h2>
+<section class="card doc">
+<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span><span data-l="en">Coming soon – this chapter has not been digitized yet.</span></p>
+</section>
+</div>
+
+<!-- ============ Kapitel 9 ============ -->
+<div class="grp" id="kap9">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">9 Bestelldaten, Sachverzeichnis, Geschäftsstellenverzeichnis</span><span data-l="en">9 Ordering data, index, list of offices</span></h2>
+<section class="card doc">
+<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span><span data-l="en">Coming soon – this chapter has not been digitized yet.</span></p>
 </section>
 </div>
 

@@ -16,18 +16,18 @@
     {
       "runde": 1,
       "teil": "Titel + Kapitel 1",
-      "datei": "kapitel-1.html",
+      "datei": "index.html",
       "pdf": [
         1,
         6
       ],
       "status": "fertig",
-      "hinweis": "Titelseite (Foto) und Übersicht fließen in index.html (Einstieg) ein."
+      "hinweis": "Titelseite und Katalogübersicht stehen im Einstieg bzw. Abschnitt „Katalogübersicht“ von index.html."
     },
     {
       "runde": 1,
       "teil": "Kapitel 2",
-      "datei": "kapitel-2.html",
+      "datei": "index.html",
       "pdf": [
         7,
         20
@@ -37,18 +37,18 @@
     {
       "runde": 1,
       "teil": "Kapitel 3",
-      "datei": "kapitel-3.html",
+      "datei": "index.html",
       "pdf": [
         21,
         46
       ],
       "status": "offen",
-      "hinweis": "PDF 30 (3/18–3/19) ist schon komplett mit SVG fertig, überspringen."
+      "hinweis": "Seiten 3/18–3/19 (PDF 30) sind schon komplett mit SVG fertig, überspringen."
     },
     {
       "runde": 1,
       "teil": "Kapitel 4",
-      "datei": "kapitel-4.html",
+      "datei": "index.html",
       "pdf": [
         47,
         78
@@ -58,7 +58,7 @@
     {
       "runde": 1,
       "teil": "Kapitel 5",
-      "datei": "kapitel-5.html",
+      "datei": "index.html",
       "pdf": [
         79,
         89
@@ -68,7 +68,7 @@
     {
       "runde": 1,
       "teil": "Kapitel 6",
-      "datei": "kapitel-6.html",
+      "datei": "index.html",
       "pdf": [
         90,
         94
@@ -78,7 +78,7 @@
     {
       "runde": 1,
       "teil": "Kapitel 7",
-      "datei": "kapitel-7.html",
+      "datei": "index.html",
       "pdf": [
         95,
         101
@@ -88,7 +88,7 @@
     {
       "runde": 1,
       "teil": "Kapitel 8",
-      "datei": "kapitel-8.html",
+      "datei": "index.html",
       "pdf": [
         102,
         103
@@ -98,7 +98,7 @@
     {
       "runde": 1,
       "teil": "Kapitel 9",
-      "datei": "kapitel-9.html",
+      "datei": "index.html",
       "pdf": [
         104,
         108
@@ -108,55 +108,55 @@
     {
       "runde": 2,
       "teil": "Grafiken Kapitel 1",
-      "datei": "kapitel-1.html",
+      "datei": "index.html",
       "status": "offen"
     },
     {
       "runde": 2,
       "teil": "Grafiken Kapitel 2",
-      "datei": "kapitel-2.html",
+      "datei": "index.html",
       "status": "offen"
     },
     {
       "runde": 2,
       "teil": "Grafiken Kapitel 3",
-      "datei": "kapitel-3.html",
+      "datei": "index.html",
       "status": "offen"
     },
     {
       "runde": 2,
       "teil": "Grafiken Kapitel 4",
-      "datei": "kapitel-4.html",
+      "datei": "index.html",
       "status": "offen"
     },
     {
       "runde": 2,
       "teil": "Grafiken Kapitel 5",
-      "datei": "kapitel-5.html",
+      "datei": "index.html",
       "status": "offen"
     },
     {
       "runde": 2,
       "teil": "Grafiken Kapitel 6",
-      "datei": "kapitel-6.html",
+      "datei": "index.html",
       "status": "offen"
     },
     {
       "runde": 2,
       "teil": "Grafiken Kapitel 7",
-      "datei": "kapitel-7.html",
+      "datei": "index.html",
       "status": "offen"
     },
     {
       "runde": 2,
       "teil": "Grafiken Kapitel 8",
-      "datei": "kapitel-8.html",
+      "datei": "index.html",
       "status": "offen"
     },
     {
       "runde": 2,
       "teil": "Grafiken Kapitel 9",
-      "datei": "kapitel-9.html",
+      "datei": "index.html",
       "status": "offen"
     }
   ],
@@ -167,7 +167,7 @@
         "3/18",
         "3/19"
       ],
-      "datei": "kapitel-3.html",
+      "datei": "index.html",
       "runde": 2
     },
     {
@@ -192,7 +192,7 @@
       "katalog": [
         "1/1"
       ],
-      "datei": "kapitel-1.html",
+      "datei": "index.html",
       "runde": 1
     },
     {
@@ -201,7 +201,7 @@
         "1/2",
         "1/3"
       ],
-      "datei": "kapitel-1.html",
+      "datei": "index.html",
       "runde": 1
     },
     {
@@ -210,7 +210,7 @@
         "1/4",
         "1/5"
       ],
-      "datei": "kapitel-1.html",
+      "datei": "index.html",
       "runde": 1
     },
     {
@@ -219,14 +219,14 @@
         "1/6",
         "1/7"
       ],
-      "datei": "kapitel-1.html",
+      "datei": "index.html",
       "runde": 1
     }
   ],
   "naechste_pdf_seite": 7,
   "offen": [
     {
-      "datei": "kapitel-1.html",
+      "datei": "index.html",
       "katalog": "1/3",
       "stelle": "Bildnummer der Belastbarkeits-Skizze",
       "notiz": "Erste Ziffer im Scan undeutlich, als 36990 übernommen (35990 möglich). Beschriftung im Bild „IQ2“ evtl. „IQ0“ – in Runde 2 prüfen."
