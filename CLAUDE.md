@@ -127,7 +127,7 @@ Arbeitseinheit ist **ein ganzes Kapitel** (Text, Tabellen und Grafiken).
    `pdfimages -png -f n -l n`), vor allem für kleine Beschriftungen und Bildnummern.
    In `index.html` nur den Abschnitt des gerade bearbeiteten Kapitels (`#kapN`) und seine Menü-Einträge lesen und ändern.
 3. Je Katalogseite ein `article.sheet` anlegen (Kopf-/Fußzeile, `sh-cols` oder `sh-full`), Inhalt nur auf Deutsch im Stil
-   von Kapitel 3 einbauen, Menü-Einträge mit Seitenzahl ergänzen, Grafiken als SVG, „Folgt“-Hinweis des Kapitels entfernen.
+   von Kapitel 3 einbauen, Menü-Einträge ergänzen (ohne Seitenzahl/Bestellnummer), Inhaltsverzeichnis auf der ersten Kapitelseite mit Seitenzahlen, Grafiken als SVG, „Folgt“-Hinweis des Kapitels entfernen.
 4. Nach **jeder** PDF-Seite committen und pushen („Katalog: Seiten X–Y“), `fortschritt.json` mitführen
    (`fertig`, `naechste_pdf_seite`, Status `"begonnen"`). So geht nichts verloren, wenn ein Lauf abbricht;
    der nächste Lauf macht dort weiter.
