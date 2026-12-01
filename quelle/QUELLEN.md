@@ -29,12 +29,19 @@ Stand der Recherche: 01.12.2026
 Sonderdruck des Kapitels 2 „Projektierungshinweise“ aus dem Katalog ST 11 · 1981 (14 PDF-Seiten = Katalogseiten 2/1 … 2/14),
 schärferer Scan (400 dpi, 1 Bit). Inhaltlich gleich wie ST 11 Kapitel 2, aber besser lesbar.
 
+- Siemens Industry Online Support, Beitrags-ID **43713485** („Projektierungshinweise SIMATIC C1“):
+  https://support.industry.siemens.com/cs/document/43713485/projektierungshinweise-simatic-c1?dti=0&lc=de-DE
 - Direkter PDF-Download (Siemens):
   https://cache.industry.siemens.com/dl/files/485/43713485/att_89591/v1/Simatic_C_Katalog_K2_Projektierungshinweise__20100705131712405.pdf
 
-## Verwandte Dokumente bei Siemens
+## Verwandte Dokumente bei Siemens (noch nicht im Repo)
 
-- „Ausgabeglieder des Schaltkreissystems SIMATIC C1“, Beitrags-ID 43714546:
-  https://support.industry.siemens.com/cs/document/43714546/ausgabeglieder-des-schaltkreissystems-simatic-c1?dti=0&lc=de-WW
+- „Eingabeglieder des Schaltkreissystems SIMATIC C1“, Beitrags-ID **43713629**:
+  https://support.industry.siemens.com/cs/document/43713629/eingabeglieder-des-schaltkreissystems-simatic-c1?dti=0&lc=de-DE
+- „Ausgabeglieder des Schaltkreissystems SIMATIC C1“, Beitrags-ID **43714546**:
+  https://support.industry.siemens.com/cs/document/43714546/ausgabeglieder-des-schaltkreissystems-simatic-c1?dti=0&lc=de-DE
+
+Diese Siemens-Seiten ließen sich aus der Arbeitsumgebung nicht abrufen; Titel und IDs stammen aus den Links.
+Die PDFs können bei Bedarf manuell nach `quelle/` gelegt werden.
 
 Rechte an den Originalen: Siemens AG.
