@@ -239,6 +239,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <a class="subnav" href="#kap2-4"><span data-l="de">RS-Speicherglieder</span><span data-l="en">RS memory elements</span><span class="pn">2/4</span></a>
   <a class="subnav" href="#kap2-5"><span data-l="de">Zähler und Register</span><span data-l="en">Counters and registers</span><span class="pn">2/4</span></a>
   <a class="subnav" href="#kap2-6"><span data-l="de">Signaleingabe (SIMATIC-C2-Steuerung)</span><span data-l="en">Signal input (SIMATIC&nbsp;C2 control)</span><span class="pn">2/5</span></a>
+  <a class="subnav" href="#kap2-7"><span data-l="de">Leistungsglieder für Gleichspannung</span><span data-l="en">Power elements for DC voltage</span><span class="pn">2/6</span></a>
   <a href="#kap3"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></a>
   <a class="subnav" href="#kap3-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span><span class="pn">3/2</span></a>
   <a class="subnav" href="#kap3-2"><span data-l="de">Zeitglieder</span><span data-l="en">Timing elements</span><span class="pn">3/5</span></a>
@@ -2943,6 +2944,177 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <h4 class="sub"><span data-l="de">Analoge Signale</span><span data-l="en">Analog signals</span></h4>
 <p data-l="de">Analoge Signale können mit den Baugruppen 6EC1 620-0A (Grenzwertglied) und 6EC1 621-0A (Differenzverstärker) auf vorgegebene Soll- oder Grenzwerte hin überwacht werden.</p>
 <p data-l="en">Analog signals can be monitored for specified setpoints or limit values with modules 6EC1 620-0A (limit-value element) and 6EC1 621-0A (differential amplifier).</p>
+<h3 class="mod" id="kap2-7"><span data-l="de">Leistungsglieder für Gleichspannung</span><span data-l="en">Power elements for DC voltage</span></h3>
+<p data-l="de">Die Ausgänge der Leistungsglieder schalten P-Potential. Verbraucher, Betätigungsspulen der Stellgeräte, Lampen usw. werden zwischen die Ausgänge und Bezugspotential M geschaltet. Die Ausgänge sind kurzschlussfest, siehe Abschnitt „Kurzschlussschutz“. Beim Abschalten induktiver Verbraucher werden auftretende Schaltüberspannungen durch eingebaute Schutzschaltungen begrenzt.</p>
+<p data-l="en">The outputs of the power elements switch P potential. Loads, operating coils of actuators, lamps etc. are connected between the outputs and reference potential M. The outputs are short-circuit-proof, see section “Short-circuit protection”. When inductive loads are switched off, the switching overvoltages that occur are limited by built-in protective circuits.</p>
+<p data-l="de">Ist der Ausgangstransistor gesperrt (Signal „0“), kann ein Reststrom von einigen mA fließen. Soll die Ausgangsspannung ohne angeschlossenen Verbraucher gemessen werden, ist der Ausgang mit einem Widerstand zu belasten, der den in den Datenblättern angegebenen Mindeststrom fließen lässt. Wegen des Reststromes ist es auch nicht möglich, mit dem Ausgang eines Leistungsgliedes Eingänge signalverarbeitender Bauglieder anzusteuern, wenn nicht durch angeschlossene Verbraucher oder Zusatzwiderstände der Ausgang entsprechend belastet wird.</p>
+<p data-l="en">When the output transistor is turned off (signal “0”), a residual current of a few mA can flow. If the output voltage is to be measured without a load connected, the output must be loaded with a resistor that lets the minimum current specified in the data sheets flow. Because of the residual current it is also not possible to drive inputs of signal-processing elements with the output of a power element unless the output is loaded accordingly by connected loads or additional resistors.</p>
+<h4 class="sub"><span data-l="de">Kurzschlussschutz</span><span data-l="en">Short-circuit protection</span></h4>
+<p data-l="de">Die wesentlichen Bestandteile für den Kurzschlussschutz der Leistungsglieder sind<br>Taktgeber (2),<br>Grenzwertglied (3) mit Hysterese,<br>UND-Glied (5) und<br>ODER-Glied (4).</p>
+<p data-l="en">The essential components of the short-circuit protection of the power elements are<br>clock generator (2),<br>limit-value element (3) with hysteresis,<br>AND element (5) and<br>OR element (4).</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 10.5 420 331" role="img" aria-label="Prinzipschaltbild eines Leistungsgliedes" style="max-width:756px;margin:0 auto">
+  <rect class="gt" x="14.7" y="34.3" width="39.5" height="19.9"/>
+  <text x="34.3" y="47.2" text-anchor="middle">≥1</text>
+  <text x="11.2" y="40.6" text-anchor="end">1</text>
+  <polyline class="ln" points="24.5,21.7 24.5,34.3"/>
+  <polyline class="ln" points="43.8,21.7 43.8,34.3"/>
+  <text x="24.5" y="18.2" text-anchor="middle">A</text>
+  <text x="43.8" y="18.2" text-anchor="middle">B</text>
+  <polyline class="ln" points="34.3,54.2 34.3,157.5 93.8,157.5 93.8,173.2"/>
+  <rect class="gt" x="70" y="34.3" width="66.5" height="66.5"/>
+  <text font-weight="700" x="102.5" y="58.8" text-anchor="middle">G</text>
+  <text x="64.8" y="40.6" text-anchor="end">2</text>
+  <polyline class="ln" points="88.2,84.7 92.8,84.7 92.8,75.2 98.7,75.2 98.7,84.7 105,84.7 105,75.2 111.3,75.2 111.3,84.7 117.6,84.7"/>
+  <rect class="blk" x="152.9" y="34.3" width="65.8" height="67.2"/>
+  <polyline class="ln" points="152.9,101.5 218.8,34.3"/>
+  <text x="147.7" y="40.6" text-anchor="end">3</text>
+  <polyline class="ln" points="165.2,51.8 182,51.8"/>
+  <polyline class="ln" points="189,89.2 199.5,89.2 199.5,71.8 209.3,71.8"/>
+  <polyline class="bx" points="195.3,89.2 195.3,71.8 199.5,71.8"/>
+  <polyline class="ln" points="102.5,297.5 231.7,297.5 231.7,21.7 186.2,21.7 186.2,34.3"/>
+  <polyline class="ln" points="102.5,100.8 102.5,126"/>
+  <polyline class="ln" points="185.5,101.5 185.5,112.7 122.5,112.7 122.5,126"/>
+  <rect class="gt" x="92.8" y="126" width="40.2" height="20.3"/>
+  <text x="112.7" y="138.6" text-anchor="middle">≥1</text>
+  <text x="88.2" y="133" text-anchor="end">4</text>
+  <polyline class="ln" points="112.7,146.3 112.7,173.2"/>
+  <rect class="gt" x="82.9" y="173.2" width="40.2" height="19.2"/>
+  <text x="102.9" y="185.5" text-anchor="middle">&amp;</text>
+  <text x="78.8" y="179.9" text-anchor="end">5</text>
+  <polyline class="ln" points="102.9,192.5 102.9,217.7"/>
+  <rect class="blk" x="70" y="217.7" width="66.5" height="67.5"/>
+  <polygon class="gt" points="88.5,238.7 118.3,238.7 103.6,263.2"/>
+  <text x="64.8" y="224" text-anchor="end">6</text>
+  <polyline class="ln" points="57.7,250.2 70,250.2"/>
+  <text x="55.3" y="252.7" text-anchor="end">U<tspan font-size="8" dy="2">P</tspan></text>
+  <polyline class="ln" points="102.9,285.2 102.9,316.4"/>
+  <circle class="dot" cx="102.9" cy="297.5" r="2.3"/>
+  <circle class="bub" cx="102.9" cy="318.5" r="2.1"/>
+  <text x="98.7" y="321.3" text-anchor="end">Q</text>
+  <polyline class="ln" points="105,318.5 115.5,318.5"/>
+  <rect class="bx" x="115.5" y="315.7" width="19.2" height="5.6"/>
+  <polyline class="ln" points="134.8,318.5 144.9,318.5"/>
+  <circle class="bub" cx="147" cy="318.5" r="2.1"/>
+  <polyline class="ln" points="149.1,318.5 159.6,318.5"/>
+  <rect class="bx" x="159.6" y="315.7" width="19.6" height="5.6"/>
+  <polyline class="ln" points="179.2,318.5 189.7,318.5"/>
+  <circle class="bub" cx="191.8" cy="318.5" r="2.1"/>
+  <polyline class="ln" points="193.9,318.5 204.4,318.5"/>
+  <rect class="bx" x="204.4" y="315.7" width="19.6" height="5.6"/>
+  <polyline class="ln" points="224,318.5 233.8,318.5"/>
+  <circle class="dot" cx="233.8" cy="318.5" r="2.3"/>
+  <polyline class="ln" points="236.6,310.8 236.6,322"/>
+  <text x="240.8" y="322">M</text>
+  <text x="124.9" y="334.2" text-anchor="middle" class="m">R<tspan font-size="7" dy="2">Ltg/2</tspan></text>
+  <text x="169.4" y="334.2" text-anchor="middle" class="m">R<tspan font-size="7" dy="2">Last</tspan></text>
+  <text x="214.2" y="334.2" text-anchor="middle" class="m">R<tspan font-size="7" dy="2">Ltg/2</tspan></text>
+  <text class="m" transform="translate(245 297.5) rotate(-90)">36423a</text>
+  <text x="257.2" y="21"><tspan data-l="de">1 Verknüpfungsglied für</tspan><tspan data-l="en">1 Logic element for</tspan></text>
+  <text x="266" y="32.2"><tspan data-l="de">Eingangssignale</tspan><tspan data-l="en">input signals</tspan></text>
+  <text x="257.2" y="59.5"><tspan data-l="de">2 Taktgeber</tspan><tspan data-l="en">2 Clock generator</tspan></text>
+  <text x="257.2" y="85.8"><tspan data-l="de">3 Grenzwertglied</tspan><tspan data-l="en">3 Limit-value element</tspan></text>
+  <text x="257.2" y="112.7"><tspan data-l="de">4 ODER-Glied</tspan><tspan data-l="en">4 OR element</tspan></text>
+  <text x="257.2" y="140"><tspan data-l="de">5 UND-Glied</tspan><tspan data-l="en">5 AND element</tspan></text>
+  <text x="257.2" y="167.3"><tspan data-l="de">6 Leistungsverstärker</tspan><tspan data-l="en">6 Power amplifier</tspan></text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36423a · Prinzipschaltbild</span><span data-l="en">Figure 36423a · Basic circuit diagram</span></figcaption>
+</figure>
+<p data-l="de">Haben die Eingänge A, B Signal „0“, führt der Ausgang Q M-Potential; der Ausgang des Grenzwertgliedes führt somit auch Signal „0“. Hat einer der Eingänge A, B Signal „1“, so kann das Eingangssignal nur dann auf den Leistungsverstärker durchgeschaltet werden, wenn gleichzeitig auch vom Taktgeber ein Impuls ansteht. Der Taktgeber liefert etwa alle 2 ms einen Impuls von etwa 30 µs Dauer. Hieraus ergibt sich eine mögliche Einschaltverzögerung t<sub>V</sub> von maximal 2 ms.</p>
+<p data-l="en">If inputs A, B have signal “0”, output Q carries M potential; the output of the limit-value element thus also carries signal “0”. If one of the inputs A, B has signal “1”, the input signal can only be switched through to the power amplifier if a pulse from the clock generator is present at the same time. The clock generator supplies a pulse of about 30 µs duration about every 2 ms. This results in a possible switch-on delay t<sub>V</sub> of max. 2 ms.</p>
+<p data-l="de">Sobald am Ausgang des Leistungsverstärkers die Spannung einen festgelegten Spannungswert erreicht hat, führt der Ausgang des Grenzwertgliedes Signal „1“. Dadurch bleibt der Leistungsverstärker auch dann eingeschaltet, wenn der Impuls des Taktgebers wieder verschwindet.</p>
+<p data-l="en">As soon as the voltage at the output of the power amplifier has reached a defined value, the output of the limit-value element carries signal “1”. As a result, the power amplifier remains switched on even when the pulse of the clock generator disappears again.</p>
+<p data-l="de">Im Kurzschlussfall wird der Strom zunächst im Leistungsverstärker auf den Kurzschlussstrom I<sub>K</sub> begrenzt; die Ausgangsspannung sinkt ab. Sobald ein bestimmter Spannungswert unterschritten ist, wechselt das Signal am Ausgang des Grenzwertgliedes von „1“ → „0“; der Leistungsverstärker wird gesperrt.</p>
+<p data-l="en">In the event of a short circuit, the current is first limited in the power amplifier to the short-circuit current I<sub>K</sub>; the output voltage drops. As soon as the voltage falls below a certain value, the signal at the output of the limit-value element changes from “1” → “0”; the power amplifier is turned off.</p>
+<p data-l="de">Durch die vom Taktgeber kommenden Impulse erfolgen alle 2 ms Wiedereinschaltversuche. Bei nicht mehr vorhandenem Kurzschluss kehrt dadurch die Ausgangsspannung selbsttätig zurück, sofern das Leistungsglied über die Eingänge A, B weiterhin mit Signal „1“ angesteuert ist.</p>
+<p data-l="en">The pulses coming from the clock generator cause attempts to switch on again every 2 ms. When the short circuit is no longer present, the output voltage thus returns automatically, provided the power element is still driven with signal “1” via inputs A, B.</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 399 205" role="img" aria-label="Funktionsdiagramm des Kurzschlussschutzes" style="max-width:718px;margin:0 auto">
+  <polyline class="grid" points="156.4,10.5 156.4,180.2"/>
+  <polyline class="grid" points="238,10.5 238,180.2"/>
+  <polyline class="grid" points="259.3,10.5 259.3,180.2"/>
+  <polyline class="grid" points="266,10.5 266,180.2"/>
+  <polyline class="grid" points="293.3,10.5 293.3,180.2"/>
+  <polyline class="grid" points="299.9,10.5 299.9,180.2"/>
+  <polyline class="grid" points="326.5,10.5 326.5,180.2"/>
+  <polyline class="grid" points="373.8,10.5 373.8,180.2"/>
+  <rect class="hi" x="121.8" y="7.7" width="7.7" height="15"/>
+  <rect class="hi" x="156.4" y="7.7" width="6.3" height="15"/>
+  <rect class="hi" x="190" y="7.7" width="7" height="15"/>
+  <rect class="hi" x="224.7" y="7.7" width="6.3" height="15"/>
+  <rect class="hi" x="259" y="7.7" width="7" height="15"/>
+  <rect class="hi" x="293.3" y="7.7" width="6.6" height="15"/>
+  <rect class="hi" x="326.5" y="7.7" width="7" height="15"/>
+  <rect class="hi" x="361.5" y="7.7" width="5.9" height="15"/>
+  <polyline class="ref" points="112,7.7 385,7.7"/>
+  <polyline class="sig" points="112,22.8 121.8,22.8 121.8,7.7 129.5,7.7 129.5,22.8 156.4,22.8 156.4,7.7 162.8,7.7 162.8,22.8 190,22.8 190,7.7 197,7.7 197,22.8 224.7,22.8 224.7,7.7 231,7.7 231,22.8 259,22.8 259,7.7 266,7.7 266,22.8 293.3,22.8 293.3,7.7 299.9,7.7 299.9,22.8 326.5,22.8 326.5,7.7 333.5,7.7 333.5,22.8 361.5,22.8 361.5,7.7 367.5,7.7 367.5,22.8 385,22.8"/>
+  <text x="8.8" y="19.2" class="lb"><tspan data-l="de">Impuls</tspan><tspan data-l="en">Pulse</tspan></text>
+  <text x="389.2" y="9.8" class="m">1</text>
+  <text x="389.2" y="24.5" class="m">0</text>
+  <rect class="hi" x="139.3" y="40.2" width="234.5" height="14"/>
+  <polyline class="ref" points="112,40.2 385,40.2"/>
+  <polyline class="sig" points="112,54.2 139.3,54.2 139.3,40.2 373.8,40.2 373.8,54.2 385,54.2"/>
+  <text x="8.8" y="52.5" class="lb"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text x="106.8" y="54.2" text-anchor="end">A,B</text>
+  <text x="389.2" y="42" class="m">1</text>
+  <text x="389.2" y="56" class="m">0</text>
+  <polyline class="ref" points="112,91.7 385,91.7"/>
+  <rect class="hi" x="156.4" y="91.7" width="81.5" height="19.6"/>
+  <rect class="hi" x="259.3" y="103.6" width="6.6" height="7.7"/>
+  <rect class="hi" x="293.3" y="103.6" width="6.6" height="7.7"/>
+  <rect class="hi" x="326.5" y="91.7" width="47.2" height="19.6"/>
+  <polyline class="ref" points="112,86.8 385,86.8"/>
+  <polyline class="sig" points="112,111.3 156.4,111.3 156.4,91.7 238,91.7 238,111.3 259.3,111.3 259.3,103.6 266,103.6 266,111.3 293.3,111.3 293.3,103.6 299.9,103.6 299.9,111.3 326.5,111.3 326.5,91.7 373.8,91.7 373.8,111.3 385,111.3"/>
+  <polyline class="ln" points="110.6,111.3 110.6,82.6"/>
+  <polygon class="dot" points="110.6,79.1 108.8,84 112.3,84"/>
+  <text x="114.8" y="79.1">U<tspan font-size="7" dy="2">Q</tspan></text>
+  <text x="106.8" y="93.8" text-anchor="end">U<tspan font-size="7" dy="2">P</tspan></text>
+  <text x="8.8" y="98" class="lb"><tspan data-l="de">Ausgangs-</tspan><tspan data-l="en">Output</tspan></text>
+  <text x="8.8" y="109.2" class="lb"><tspan data-l="de">spannung</tspan><tspan data-l="en">voltage</tspan></text>
+  <polyline class="ref" points="112,144.2 385,144.2"/>
+  <polyline class="ref" points="112,157.5 385,157.5"/>
+  <rect class="hi" x="156.4" y="157.5" width="77.3" height="22.8"/>
+  <polygon class="hi" points="233.8,157.5 238.7,144.2 238.7,180.2 233.8,180.2"/>
+  <rect class="hi" x="259.3" y="144.2" width="6.6" height="36"/>
+  <rect class="hi" x="293.3" y="144.2" width="6.6" height="36"/>
+  <rect class="hi" x="326.5" y="157.5" width="47.2" height="22.8"/>
+  <polyline class="sig" points="112,180.2 156.4,180.2 156.4,157.5 233.8,157.5 238.7,144.2 238.7,180.2 259.3,180.2 259.3,144.2 266,144.2 266,180.2 293.3,180.2 293.3,144.2 299.9,144.2 299.9,180.2 326.5,180.2 326.5,157.5 373.8,157.5 373.8,180.2 385,180.2"/>
+  <polyline class="ln" points="110.6,180.2 110.6,137.2"/>
+  <polygon class="dot" points="110.6,133.7 108.8,138.6 112.3,138.6"/>
+  <text x="114.8" y="133.7">I<tspan font-size="7" dy="2">Q</tspan></text>
+  <text x="106.8" y="146.3" text-anchor="end">I<tspan font-size="7" dy="2">K</tspan></text>
+  <text x="106.8" y="159.6" text-anchor="end">I<tspan font-size="7" dy="2">N</tspan></text>
+  <text x="106.8" y="182.7" text-anchor="end">0</text>
+  <text x="8.8" y="150.5" class="lb"><tspan data-l="de">Ausgangs-</tspan><tspan data-l="en">Output</tspan></text>
+  <text x="8.8" y="161.7" class="lb"><tspan data-l="de">strom</tspan><tspan data-l="en">current</tspan></text>
+  <polyline class="ref" points="233.8,180.2 233.8,198.8"/>
+  <polyline class="ref" points="317.8,180.2 317.8,198.8"/>
+  <polyline class="ref" points="233.8,193.5 317.8,193.5"/>
+  <polygon class="dot" points="233.8,193.5 238.7,191.8 238.7,195.3"/>
+  <polygon class="dot" points="317.8,193.5 312.9,191.8 312.9,195.3"/>
+  <rect x="252.7" y="188.3" width="47.6" height="10.5" style="fill:var(--card)"/>
+  <text x="275.8" y="196.7" text-anchor="middle" class="m"><tspan data-l="de">Kurzschluss</tspan><tspan data-l="en">Short circuit</tspan></text>
+  <text x="350" y="196.7" class="m">36761a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36761a · Funktionsdiagramm</span><span data-l="en">Figure 36761a · Function diagram</span></figcaption>
+</figure>
+<p data-l="de">Die Ausgänge sind kurzschlussfest, sind aber aus thermischen Gründen nicht überlastsicher.</p>
+<p data-l="en">The outputs are short-circuit-proof but, for thermal reasons, not overload-proof.</p>
+<p data-l="de">Das Ansprechen des Grenzwertgliedes und damit des Kurzschlussschutzes setzt ein Absinken der Ausgangsspannung unter einen bestimmten Grenzwert voraus. Dieser Wert wird aus dem im Kurzschlussfall begrenzten Ausgangsstrom und dem Kurzschlusswiderstand zwischen Ausgang und Bezugspotential M gebildet, der deshalb einen bestimmten Maximalwert R<sub>Kmax</sub> nicht überschreiten darf.</p>
+<p data-l="en">Response of the limit-value element, and thus of the short-circuit protection, requires the output voltage to drop below a certain limit value. This value is formed from the output current limited in the event of a short circuit and the short-circuit resistance between output and reference potential M, which therefore must not exceed a certain maximum value R<sub>Kmax</sub>.</p>
+<p data-l="de">Unter der Annahme, dass der Kurzschluss der Leitung beim Lastwiderstand erfolgt, ergibt sich daraus ein maximal zulässiger Leitungswiderstand R<sub>Lmax</sub> und somit eine maximale Steuerentfernung.<br>R<sub>Lmax</sub> ≦ R<sub>Kmax</sub></p>
+<p data-l="en">Assuming that the short circuit of the line occurs at the load resistor, this results in a maximum permissible line resistance R<sub>Lmax</sub> and thus a maximum control distance.<br>R<sub>Lmax</sub> ≦ R<sub>Kmax</sub></p>
+<p data-l="de">In den Datenblättern der einzelnen Leistungsglieder ist der zulässige Kurzschlusswiderstand R<sub>Kmax</sub> angegeben.</p>
+<p data-l="en">The permissible short-circuit resistance R<sub>Kmax</sub> is specified in the data sheets of the individual power elements.</p>
+<p data-l="de">Bei den Leistungsgliedern der Bauform „Flachbaugruppe“ wird der für den Kurzschlussschutz erforderliche Taktgeber gemeinsam für mehrere Leistungsglieder verwendet. Auf Grund der dadurch synchronen Impulse dürfen zur Leistungserhöhung je zwei Leistungsglieder an den Ein- und Ausgängen parallel geschaltet werden.</p>
+<p data-l="en">With the power elements of the “printed-circuit module” design, the clock generator required for the short-circuit protection is shared by several power elements. Because the pulses are therefore synchronous, two power elements at a time may be connected in parallel at their inputs and outputs to increase the power.</p>
+<p data-l="de">Bei den Leistungsgliedern der Bauform „Block“ besitzt jedes Leistungsglied einen Taktgeber. Da hier die Impulse zueinander asynchron sind, ist ein Parallelschalten nicht zulässig.</p>
+<p data-l="en">With the power elements of the “block” design, each power element has its own clock generator. Since the pulses here are asynchronous to each other, parallel connection is not permissible.</p>
+<h4 class="sub"><span data-l="de">Schalten induktiver Verbraucher</span><span data-l="en">Switching inductive loads</span></h4>
+<p data-l="de">Alle Leistungsglieder sind mit einer Schutzschaltung ausgerüstet, die die Abschaltüberspannung begrenzt, so dass eine Zerstörung des schaltenden Transistors verhindert wird.</p>
+<p data-l="en">All power elements are equipped with a protective circuit that limits the switch-off overvoltage so that destruction of the switching transistor is prevented.</p>
+<p data-l="de">Das Leistungsglied 6EC1 651-3A und 6EC1 651-4A ist vorwiegend zum Schalten von Lampen vorgesehen. Für die Spannungsbegrenzung ist eine Diodenlöschung eingebaut, mit dem Nachteil einer längeren Abfallzeit beim Abschalten induktiver Verbraucher. Bei allen übrigen Leistungsgliedern wird die Abschaltspannung auf einen durch eine Z-Diode gebildeten höheren Wert begrenzt, so dass kürzere Abschaltzeiten erreicht werden.</p>
+<p data-l="en">Power element 6EC1 651-3A and 6EC1 651-4A is intended mainly for switching lamps. A diode suppressor is built in for voltage limiting, with the disadvantage of a longer drop-out time when inductive loads are switched off. In all other power elements, the switch-off voltage is limited to a higher value formed by a Zener diode, so that shorter switch-off times are achieved.</p>
 </section>
 </div>
 

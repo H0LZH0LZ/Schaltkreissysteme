@@ -338,9 +338,18 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafiken als SVG (37144a, 37143b, 37136b, 37137a, 37138a)"
+    },
+    {
+      "pdf": 12,
+      "katalog": [
+        "2/6"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafiken als SVG (36423a, 36761a), gelesen aus K2-Scan"
     }
   ],
-  "naechste_pdf_seite": 12,
+  "naechste_pdf_seite": 13,
   "offen": [
     {
       "datei": "index.html",
