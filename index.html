@@ -401,6 +401,16 @@ html:not(.a4) .sheet.plain{min-height:0}html:not(.a4) #p-2{display:none}
 .proj a{pointer-events:auto}
 html:not(.a4) .pj-grid{grid-template-columns:minmax(0,1fr)}
 html:not(.a4) .pj-tit{font-size:26px}
+
+/* Einklappen gilt auch für Blatt-Abschnitte (im Raster bleiben alle offen) */
+.grp.closed>section.sheets{display:none}
+html.pv .grp.closed>section.sheets{display:flex}
+/* Projektblatt: mehr Luft zwischen Überschriften und Inhalten */
+.proj h3.mod{margin:22px 0 10px}
+.proj .pj-grid>div>h3.mod:first-child{margin-top:4px}
+.proj .tiles{margin-bottom:6px}
+.proj .steps{margin-bottom:4px}
+.proj h4{margin:14px 0 6px}
 /* ===== Seitenansicht: alle Seiten verkleinert als Raster (wie die Miniaturen in einem PDF-Programm) ===== */
 html.pv .tools,html.pv .grp:not(:has(>section.sheets)){display:none}
 html.pv .grp.closed>section{display:flex}
@@ -434,7 +444,7 @@ html.pv .sheet *{pointer-events:none}
   <a href="#projekt"><span data-l="de">Projekt</span></a>
   <a href="#links"><span data-l="de">Links &amp; Dokumente</span></a>
   <a href="#about"><span data-l="de">Zur Digitalisierung</span></a>
-  <a href="#vorspann"><span data-l="de">Titel und Vorspann</span></a>
+  <a href="#vorspann"><span data-l="de">Deckblatt</span></a>
   <a href="#kap1"><span data-l="de">1 Systembeschreibung</span></a>
   <a class="subnav" href="#kap1-1"><span data-l="de">Integrierte Bausteinsysteme SIMATIC</span></a>
   <a class="subnav" href="#kap1-2"><span data-l="de">Übersicht der Schaltkreissysteme</span></a>
@@ -536,7 +546,7 @@ html.pv .sheet *{pointer-events:none}
 
 <!-- ============ Katalogübersicht ============ -->
 <div class="grp" id="vorspann">
-<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Titel und Vorspann</span></h2>
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Deckblatt</span></h2>
 <section class="card doc sheets">
 <article class="sheet plain cover" id="p-u1" data-page="Umschlag">
 <div class="sh-body"><div class="sh-full">

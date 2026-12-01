@@ -25,7 +25,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
 
 ## Dateien
 - `index.html` – **die ganze Webseite auf einer Seite** (wie die Stilvorbilder in `docs/STIL.md`), keine eigenen Kapitelseiten.
-  Abschnitte (`.grp`, aufklappbar, h2) in dieser Reihenfolge: „Projekt“ (`#start` mit dem Projektblatt), „Titel und Vorspann“ (`#vorspann`: Blätter Umschlag, U2 mit Katalogübersicht,
+  Abschnitte (`.grp`, aufklappbar, h2) in dieser Reihenfolge: „Projekt“ (`#start` mit dem Projektblatt), „Deckblatt“ (`#vorspann`: Blätter Umschlag, U2 mit Katalogübersicht,
   Titelblatt mit anklickbarem Register 1–9, Seite 2), dann die Kapitel „1 Systembeschreibung“ … „9 …“
   (`#kap1` … `#kap9`). Noch nicht digitalisierte Kapitel enthalten nur den Hinweis „Folgt“.
   Im Kapitel: Einträge des Katalog-Inhalts bzw. Produktgruppen als `h3.mod` (Anker `#kapN-M`), darunter `h4.sub`, dann `h5`.
@@ -83,7 +83,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Fehlt ein Teil, entfällt seine Spalte. Weiterführende Abschnitte des Datenblatts (`h4.sub`, z. B. „Einstellen der Laufzeit“)
   stehen nach dem Raster im normalen Textfluss. Die Spaltenzahl richtet das CSS nach der Breite des Inhalts
   (Container-Abfrage): ab 820 px drei Spalten, ab 600 px zwei (Wirkungsweise darunter), sonst untereinander.
-- **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Titel und Vorspann, dann je Kapitel
+- **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Deckblatt, dann je Kapitel
   ein Hauptpunkt („1 Systembeschreibung“) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts. Bei Datenblatt-Kapiteln
   darunter je Datenblatt ein Punkt `<a class="subnav sub2" href="#s309"><span>1 Zeitglied 10 ms … 250 s</span></a>`.
   **Im Menü keine Seitenzahlen und keine Bestellnummern** (Übersichtlichkeit); die stehen auf den Blättern selbst.
