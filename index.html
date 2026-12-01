@@ -2882,7 +2882,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <p data-l="de">Werden zur Erhöhung der Kontaktzuverlässigkeit Geberkontakte mit höherer Spannung als 24 V betrieben, kann die Baugruppe 6EC1 604-5B (Belastungswiderstände 48 V) eingesetzt werden. Die Belastungswiderstände werden an eine negative Versorgungsspannung von −24 V angeschlossen. Dadurch ergibt sich an den offenen Kontakten eine Gesamtspannung von 48 V.</p>
 <p data-l="en">If sensor contacts are operated at a voltage higher than 24 V to increase contact reliability, module 6EC1 604-5B (load resistors 48 V) can be used. The load resistors are connected to a negative supply voltage of −24 V. This results in a total voltage of 48 V across the open contacts.</p>
 <div class="clr"></div>
-<h4 class="sub"><span data-l="de">220 V~/220 V≃-Signale</span><span data-l="en">220 V~/220 V≃ signals</span></h4>
+<h4 class="sub"><span data-l="de">230-V-Signale</span><span data-l="en">230 V signals</span></h4>
 <figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
 <div class="pic"><svg class="sch" viewBox="0 10 360 270" role="img" aria-label="220-V-Signale" style="max-width:648px;margin:0 auto">
   <text x="38.5" y="24" text-anchor="end">220V~</text>
@@ -2943,7 +2943,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <text x="294" y="263.5" text-anchor="start" class="m">6EC1 607-3A</text>
   <text class="m" transform="translate(233 249) rotate(-90)">37138a</text>
 </svg></div>
-<figcaption><span data-l="de">Bilder 37137a, 37138a · 220-V~- und 220-V≃-Signale</span><span data-l="en">Figures 37137a, 37138a · 220 V~ and 220 V≃ signals</span></figcaption>
+<figcaption><span data-l="de">Bilder 37137a, 37138a · 230-V-Signale</span><span data-l="en">Figures 37137a, 37138a · 230 V signals</span></figcaption>
 </figure>
 <p data-l="de">Mit den Baugruppen 6EC1 607-3A und 6EC1 608-3A können Signale mit Signalspannungen von 220 V− bzw. 220 V~ in systemgerechte 24-V-Signale umgesetzt werden. Diese in der Bauform Block ausgeführten Eingabeglieder sind außerhalb des SIMATIC-C2-Baugruppenträgers anzuordnen. Falls sichergestellt ist, dass auf die Leitungen zwischen Block und Baugruppenträger keine Fremdstörer einwirken, können die Leitungen direkt auf die Eingänge der signalverarbeitenden Baugruppen geführt werden.</p>
 <p data-l="en">With modules 6EC1 607-3A and 6EC1 608-3A, signals with signal voltages of 220 V− or 220 V~ can be converted into system-compatible 24 V signals. These input elements, designed as blocks, are to be arranged outside the SIMATIC&nbsp;C2 subrack. If it is ensured that no external interference acts on the lines between block and subrack, the lines can be taken directly to the inputs of the signal-processing modules.</p>
@@ -2956,8 +2956,8 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <p data-l="de">Ist der Ausgangstransistor gesperrt (Signal „0“), kann ein Reststrom von einigen mA fließen. Soll die Ausgangsspannung ohne angeschlossenen Verbraucher gemessen werden, ist der Ausgang mit einem Widerstand zu belasten, der den in den Datenblättern angegebenen Mindeststrom fließen lässt. Wegen des Reststromes ist es auch nicht möglich, mit dem Ausgang eines Leistungsgliedes Eingänge signalverarbeitender Bauglieder anzusteuern, wenn nicht durch angeschlossene Verbraucher oder Zusatzwiderstände der Ausgang entsprechend belastet wird.</p>
 <p data-l="en">When the output transistor is turned off (signal “0”), a residual current of a few mA can flow. If the output voltage is to be measured without a load connected, the output must be loaded with a resistor that lets the minimum current specified in the data sheets flow. Because of the residual current it is also not possible to drive inputs of signal-processing elements with the output of a power element unless the output is loaded accordingly by connected loads or additional resistors.</p>
 <h4 class="sub"><span data-l="de">Kurzschlussschutz</span><span data-l="en">Short-circuit protection</span></h4>
-<p data-l="de">Die wesentlichen Bestandteile für den Kurzschlussschutz der Leistungsglieder sind<br>Taktgeber (2),<br>Grenzwertglied (3) mit Hysterese,<br>UND-Glied (5) und<br>ODER-Glied (4).</p>
-<p data-l="en">The essential components of the short-circuit protection of the power elements are<br>clock generator (2),<br>limit-value element (3) with hysteresis,<br>AND element (5) and<br>OR element (4).</p>
+<p data-l="de">Die wesentlichen Bestandteile für den Kurzschlussschutz der Leistungsglieder sind Taktgeber (2), Grenzwertglied (3) mit Hysterese, UND-Glied (5) und ODER-Glied (4).</p>
+<p data-l="en">The essential components of the short-circuit protection of the power elements are clock generator (2), limit-value element (3) with hysteresis, AND element (5) and OR element (4).</p>
 <figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
 <div class="pic"><svg class="sch" viewBox="0 10.5 420 331" role="img" aria-label="Prinzipschaltbild eines Leistungsgliedes" style="max-width:756px;margin:0 auto">
   <rect class="gt" x="14.7" y="34.3" width="39.5" height="19.9"/>
