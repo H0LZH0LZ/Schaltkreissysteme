@@ -212,9 +212,18 @@
       ],
       "datei": "kapitel-1.html",
       "runde": 1
+    },
+    {
+      "pdf": 6,
+      "katalog": [
+        "1/6",
+        "1/7"
+      ],
+      "datei": "kapitel-1.html",
+      "runde": 1
     }
   ],
-  "naechste_pdf_seite": 6,
+  "naechste_pdf_seite": 7,
   "offen": [
     {
       "datei": "kapitel-1.html",
