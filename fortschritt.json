@@ -383,9 +383,18 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Tabellen Zulässige Leitungslängen C1/C2"
+    },
+    {
+      "pdf": 17,
+      "katalog": [
+        "2/11"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafik als SVG (37108c)"
     }
   ],
-  "naechste_pdf_seite": 17,
+  "naechste_pdf_seite": 18,
   "offen": [
     {
       "datei": "index.html",

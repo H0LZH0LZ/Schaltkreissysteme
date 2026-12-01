@@ -244,6 +244,8 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <a class="subnav" href="#kap2-9"><span data-l="de">Erzwingen der Signalzustände „1“ oder „0“</span><span data-l="en">Forcing the signal states “1” or “0”</span><span class="pn">2/7</span></a>
   <a class="subnav" href="#kap2-10"><span data-l="de">Störsicherer Steuerungsaufbau</span><span data-l="en">Interference-proof control design</span><span class="pn">2/8</span></a>
   <a class="subnav" href="#kap2-11"><span data-l="de">Allgemeine Aufbauregeln</span><span data-l="en">General assembly rules</span><span class="pn">2/9</span></a>
+  <a class="subnav" href="#kap2-12"><span data-l="de">Abschirmung und Erdung</span><span data-l="en">Shielding and earthing</span><span class="pn">2/11</span></a>
+  <a class="subnav" href="#kap2-13"><span data-l="de">Stromversorgung</span><span data-l="en">Power supply</span><span class="pn">2/11</span></a>
   <a href="#kap3"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></a>
   <a class="subnav" href="#kap3-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span><span class="pn">3/2</span></a>
   <a class="subnav" href="#kap3-2"><span data-l="de">Zeitglieder</span><span data-l="en">Timing elements</span><span class="pn">3/5</span></a>
@@ -3621,6 +3623,140 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <tr><td><span data-l="de">zwischen Netzgerät bzw. Batterie und Baugruppen</span><span data-l="en">between power supply unit or battery and modules</span></td><td class="num">10</td><td class="num">10</td><td class="num">—</td><td><span data-l="de">Bei größeren Leitungslängen sind an den Baugruppen Stützkondensatoren, etwa 100 µF/A, vorzusehen.</span><span data-l="en">For longer line lengths, backup capacitors of about 100 µF/A are to be provided at the modules.</span></td></tr>
 </tbody></table></div>
 <div class="fn"><span data-l="de">1) Nur zulässig, wenn parallelgeführte Kabel mit U<sub>N</sub> &gt; 500 V mindestens einen Abstand von 100 mm haben.<br>2) Leitungen, die sowohl mit Ausgängen als auch mit Eingängen von SIMATIC-Bauteilen verbunden sind, dürfen weder die zulässige Länge für die betreffende Ausgangsleitung noch die Länge für die betreffende Eingangsleitung überschreiten.<br>3) 1000 m zulässig, wenn parallelgeführte Starkstromkabel mit U<sub>N</sub> ≦ 500 V mindestens einen Abstand von 100 mm haben.</span><span data-l="en">1) Only permissible if cables run in parallel with U<sub>N</sub> &gt; 500 V are at least 100 mm away.<br>2) Lines connected both to outputs and to inputs of SIMATIC components must exceed neither the permissible length for the output line concerned nor the length for the input line concerned.<br>3) 1000 m permissible if power cables run in parallel with U<sub>N</sub> ≦ 500 V are at least 100 mm away.</span></div>
+<h3 class="mod" id="kap2-12"><span data-l="de">Abschirmung und Erdung</span><span data-l="en">Shielding and earthing</span></h3>
+<p data-l="de">Kabelschirme dienen in erster Linie dem Schutz vor den von außen eingekoppelten Störspannungen. Müssen in SIMATIC-Steuerungen wegen starker Störbeeinflussung oder großer Leitungslängen, siehe Tabelle, geschirmte Leitungen verwendet werden, sind die folgenden Richtlinien zu beachten.</p>
+<p data-l="en">Cable screens serve primarily to protect against interference voltages coupled in from outside. If shielded lines have to be used in SIMATIC controls because of heavy interference or long line lengths, see table, the following guidelines must be observed.</p>
+<p data-l="de">Kabelschirme sind mit dem Bezugspotential zu verbinden. Schirmanschlussleiter A und Bezugsleiter M sind dabei keinesfalls willkürlich miteinander zu vermaschen. Beide Leitersysteme, Abschirmleiter A und Bezugsleiter M, sind voneinander getrennt, strahlenförmig, d. h. schleifenlos, aufzubauen und an einer bestimmten Stelle, dem zentralen Bezugspunkt ZP der beiden Strahlensysteme, miteinander zu verbinden. Bei Anlagen mit geerdetem Bezugspotential M ist diese Stelle gleichzeitig der gemeinsame Erdungspunkt. Es ist darauf zu achten, dass die Verbindung zwischen den Kabelschirmen und dem Bezugspotential so ausgeführt ist, dass sie auch bei einer eventuellen Aufhebung der Erdung, z. B. Öffnen einer Trennlasche zu Messzwecken, erhalten bleibt.</p>
+<p data-l="en">Cable screens are to be connected to the reference potential. Shield connection conductor A and reference conductor M must on no account be meshed with each other arbitrarily. Both conductor systems, shield conductor A and reference conductor M, are to be built separately from each other in radial form, i.e. without loops, and connected to each other at one particular point, the central reference point ZP of the two radial systems. In installations with earthed reference potential M, this point is at the same time the common earthing point. Care must be taken that the connection between the cable screens and the reference potential is made so that it is maintained even if the earthing is removed, e.g. when an isolating link is opened for measurement purposes.</p>
+<p data-l="de">Um den strahlenförmigen Anschluss der Kabelschirme sicherzustellen und um eindeutige Erdungsverhältnisse zu erhalten, müssen Kabelschirme nach außen isoliert sein. Zu Gebern oder Stellgliedern führende Kabelschirme sind einseitig im SIMATIC-Schrank mit der Abschirmschiene (A-Schiene) zu verbinden. Kabelschirme, die zwischen zwei SIMATIC-Schränken liegen, sind beidseitig mit der A-Schiene der Schränke zu verbinden. In diesem Fall muss darauf geachtet werden, dass es sich um das gleiche Abschirmsystem handelt. Aus diesem Grund darf der Schirm bei Steckverbindungen nicht leitend mit dem metallischen Steckergehäuse verbunden werden.</p>
+<p data-l="en">To ensure the radial connection of the cable screens and to obtain unambiguous earthing conditions, cable screens must be insulated on the outside. Cable screens leading to sensors or actuators are to be connected at one end in the SIMATIC cabinet to the shield bar (A bar). Cable screens running between two SIMATIC cabinets are to be connected at both ends to the A bar of the cabinets. In this case care must be taken that the same shielding system is involved. For this reason, the screen must not be conductively connected to the metal connector housing at plug connections.</p>
+<p data-l="de">Sofern sich Kabel mit Metallschirm ohne Außenisolierung nicht vermeiden lassen, müssen die Metallschirme direkt mit der Schutzerde verbunden werden.</p>
+<p data-l="en">If cables with metal screens without outer insulation cannot be avoided, the metal screens must be connected directly to protective earth.</p>
+<p data-l="de">Abschirmungen, die Störabstrahlungen verhindern sollen, z. B. solche von Zuleitungen zu Netzgeräten oder Lüftern, müssen mit Schutzerde, also mit der Gehäusemasse, verbunden werden. Dieses gilt auch für die Schirmwicklung von Netztransformatoren oder Übertragern, sofern nur eine Schirmwicklung vorhanden ist. Bei zwei Schirmwicklungen ist die der Sekundärwicklung zugeordnete mit dem Bezugsleiter zu verbinden.</p>
+<p data-l="en">Shields intended to prevent interference radiation, e.g. those of leads to power supply units or fans, must be connected to protective earth, i.e. to the housing ground. This also applies to the shield winding of mains transformers or transformers if there is only one shield winding. With two shield windings, the one assigned to the secondary winding is to be connected to the reference conductor.</p>
+<p data-l="de">Die Verwendung des Kabelschirmes als Signalader oder Rückleitung ist nicht zulässig.</p>
+<p data-l="en">Using the cable screen as a signal core or return line is not permissible.</p>
+<p data-l="de">Der geerdete Schutzleiter (a) darf für die Elektronikerdung verwendet werden, wenn er hinreichend störspannungsfrei ist. Beim Auftrennen der Erdverbindung des Bezugsleiters darf der Schutzleiteranschluss am Schrankgehäuse und Gehäuse des Netzgerätes nicht mit unterbrochen werden.</p>
+<p data-l="en">The earthed protective conductor (a) may be used for the electronics earth if it is sufficiently free of interference voltages. When the earth connection of the reference conductor is opened, the protective conductor connection to the cabinet housing and the housing of the power supply unit must not be interrupted as well.</p>
+<p data-l="de">Führt der Schutzleiter einen zu hohen Störpegel, so ist die Erdung des Bezugsleiters durch einen eigenen Elektronikerder (b) vorzunehmen.</p>
+<p data-l="en">If the protective conductor carries too high an interference level, the reference conductor is to be earthed by a separate electronics earth electrode (b).</p>
+<p data-l="de">Ist eine unmittelbare Erdung des Bezugsleiters unerwünscht oder nicht zulässig, darf erdungsfrei gearbeitet oder über einen geeigneten Kondensator geerdet werden. Statische Aufladungen können durch einen hochohmigen Ableiterwiderstand verhindert werden. Eine Erdschlussüberwachung des Isolationszustandes des Betriebsstromkreises gegen Erde kann erforderlich sein, um Erdschlüsse oder Schlüsse gegen gefährliche Potentiale rechtzeitig zu erkennen.</p>
+<p data-l="en">If direct earthing of the reference conductor is undesirable or not permissible, it is permissible to work without earthing or to earth via a suitable capacitor. Static charges can be prevented by a high-resistance bleeder resistor. Earth-fault monitoring of the insulation state of the operating circuit to earth may be necessary to detect earth faults or faults to dangerous potentials in good time.</p>
+<p data-l="de">Weitere Hinweise siehe VDE 0100, 0113 und 0160.</p>
+<p data-l="en">For further information see VDE 0100, 0113 and 0160.</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 420 248" role="img" aria-label="Anschluss der Bezugs- und Schirmleiter" style="max-width:756px;margin:0 auto">
+  <rect class="ds" x="57.2" y="2" width="326.8" height="237.2"/>
+  <polyline class="bx" points="384,36.8 394,27.2"/>
+  <text x="396" y="26.4">1</text>
+  <rect class="dd" x="82" y="14" width="114.8" height="74"/>
+  <polyline class="ln" points="24,27.2 20,27.2 20,110 24,110"/>
+  <polyline class="ln" points="12,68.8 20,68.8"/>
+  <text x="10.4" y="71.2" text-anchor="end">2</text>
+  <polyline class="ln" points="28,32 103.2,32"/>
+  <text x="28.8" y="27.2">L1</text>
+  <polyline class="ln" points="28,68 103.2,68"/>
+  <text x="28.8" y="63.2">N</text>
+  <polyline class="ln" points="28,106 112,106 112,70"/>
+  <text x="28.8" y="101.2">PE</text>
+  <rect class="dot" x="103.2" y="32" width="4.8" height="36"/>
+  <rect class="dot" x="117.2" y="32" width="4.8" height="36"/>
+  <polyline class="dd" points="112.4,28 112.4,70"/>
+  <polyline class="ln" points="122,32 160,32"/>
+  <polyline class="ln" points="122,68 160,68"/>
+  <polygon class="gt" points="160,32 178,50 160,68 142,50"/>
+  <polygon class="gt" points="152,44.8 152,55.2 160.8,50"/>
+  <polyline class="ln" points="161.6,44 161.6,56"/>
+  <polyline class="bx" points="148.8,50 165.6,50"/>
+  <polyline class="ln" points="142,50 142,104"/>
+  <polyline class="ds" points="142,104 142,142"/>
+  <text x="146.4" y="79.2">P</text>
+  <polyline class="ln" points="178,50 178,214"/>
+  <text x="181.6" y="82.4">M</text>
+  <polyline class="bx" points="114.4,79.2 124.8,102"/>
+  <text x="127.2" y="112.8">3</text>
+  <circle class="bx" cx="68.8" cy="84" r="6.8"/>
+  <polyline class="ln" points="68.8,79.6 68.8,84"/>
+  <polyline class="ln" points="65.2,84 72.4,84"/>
+  <polyline class="ln" points="66.4,86 71.2,86"/>
+  <polyline class="ln" points="67.6,88 70,88"/>
+  <circle class="bx" cx="68.8" cy="128" r="6.8"/>
+  <polyline class="ln" points="68.8,123.6 68.8,128"/>
+  <polyline class="ln" points="65.2,128 72.4,128"/>
+  <polyline class="ln" points="66.4,130 71.2,130"/>
+  <polyline class="ln" points="67.6,132 70,132"/>
+  <polyline class="dd" points="76,86 112.4,86"/>
+  <circle class="dot" cx="82" cy="86" r="2.3"/>
+  <polyline class="ln" points="82,86 82,144 57.2,144"/>
+  <circle class="dot" cx="57.2" cy="144" r="2.3"/>
+  <circle class="dot" cx="82" cy="106" r="2.3"/>
+  <text x="85.6" y="120.8">PE</text>
+  <polyline class="ds" points="82,144 82,214"/>
+  <text x="85.6" y="175.2">a</text>
+  <polyline class="ln" points="82,214 114.4,214"/>
+  <path class="ln" d="M119.2,207.2 a7.2,7.2 0 0 0 0,13.6 M136.8,207.2 a7.2,7.2 0 0 1 0,13.6"/>
+  <polyline class="ln" points="141.6,214 178,214"/>
+  <polyline class="bx" points="123.2,222 132,206.4"/>
+  <text x="127.2" y="232" text-anchor="middle">4</text>
+  <polyline class="ds" points="82,214 40,214 40,222"/>
+  <text x="63.2" y="208">b</text>
+  <polyline class="ln" points="32,223.2 48,223.2"/>
+  <polyline class="ln" points="34.4,226.4 45.6,226.4"/>
+  <polyline class="ln" points="37.2,229.6 42.8,229.6"/>
+  <text x="27.2" y="235.2" text-anchor="end">E</text>
+  <circle class="dot" cx="178" cy="214" r="2.3"/>
+  <polyline class="ln" points="178,214 186,200 358,200"/>
+  <polyline class="ln" points="178,214 358,214"/>
+  <text x="190.4" y="195.2">A</text>
+  <text x="191.2" y="229.6">M</text>
+  <text x="164" y="233.6" text-anchor="middle">ZP</text>
+  <polyline class="bx" points="171.2,224.8 176.8,216"/>
+  <rect class="blk" x="235.2" y="15.2" width="74.8" height="72"/>
+  <text x="272.4" y="54" text-anchor="middle">SV</text>
+  <rect class="blk" x="236" y="108" width="72" height="72.8"/>
+  <text x="272" y="147.2" text-anchor="middle">SV</text>
+  <polyline class="ln" points="272,87.2 272,98 214.8,98 214.8,214"/>
+  <circle class="dot" cx="214.8" cy="214" r="2.3"/>
+  <polyline class="ln" points="272,180.8 272,214"/>
+  <circle class="dot" cx="272" cy="214" r="2.3"/>
+  <polyline class="ln" points="310,52 416,52"/>
+  <polyline class="ln" points="308,144.8 416,144.8"/>
+  <polyline class="ds" points="344,44 416,44"/>
+  <polyline class="ds" points="344.8,62 416,62"/>
+  <circle class="dot" cx="344.8" cy="62.8" r="2.3"/>
+  <polyline class="ln" points="344.8,62.8 327.2,78 327.2,200"/>
+  <circle class="dot" cx="327.2" cy="200" r="2.3"/>
+  <polyline class="ds" points="344,136 416,136"/>
+  <polyline class="ds" points="344,153.2 416,153.2"/>
+  <circle class="dot" cx="344" cy="153.2" r="2.3"/>
+  <polyline class="ln" points="344,153.2 344,200"/>
+  <circle class="dot" cx="344" cy="200" r="2.3"/>
+  <text class="m" transform="translate(396 244) rotate(-90)">37108c</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37108c · Anschluss der Bezugs- und Schirmleiter</span><span data-l="en">Figure 37108c · Connection of the reference and shield conductors</span></figcaption>
+</figure>
+<div class="tw"><table><tbody>
+<tr><td><b>SV</b></td><td><span data-l="de">Signalverarbeitung</span><span data-l="en">Signal processing</span></td><td><b>1</b></td><td><span data-l="de">Schrank</span><span data-l="en">Cabinet</span></td></tr>
+<tr><td><b>A</b></td><td><span data-l="de">Abschirmleiter</span><span data-l="en">Shield conductor</span></td><td><b>2</b></td><td><span data-l="de">Netzzuleitung</span><span data-l="en">Mains lead</span></td></tr>
+<tr><td><b>M</b></td><td><span data-l="de">Bezugsleiter</span><span data-l="en">Reference conductor</span></td><td><b>3</b></td><td><span data-l="de">Schirmwicklung des Netztransformators</span><span data-l="en">Shield winding of the mains transformer</span></td></tr>
+<tr><td><b>ZP</b></td><td><span data-l="de">zentraler Bezugspunkt</span><span data-l="en">Central reference point</span></td><td><b>4</b></td><td><span data-l="de">Trennstelle</span><span data-l="en">Isolating point</span></td></tr>
+<tr><td><b>E</b></td><td><span data-l="de">Elektronikerde</span><span data-l="en">Electronics earth</span></td><td><b></b></td><td></td></tr>
+<tr><td><b>PE</b></td><td><span data-l="de">Schutzleiter</span><span data-l="en">Protective conductor</span></td><td><b></b></td><td></td></tr>
+</tbody></table></div>
+<h3 class="mod" id="kap2-13"><span data-l="de">Stromversorgung</span><span data-l="en">Power supply</span></h3>
+<h4 class="sub"><span data-l="de">Allgemeine Richtlinien</span><span data-l="en">General guidelines</span></h4>
+<p data-l="de">Grundsätzlich sollte für jede SIMATIC-Steuerung eine eigene Stromversorgung vorgesehen werden. Die Stromversorgung, Netzgerät bzw. Batterie, ist reichlich zu dimensionieren. Sollen von dieser Stromversorgung auch andere Steuerungen, z. B. Relais- oder Schützensteuerungen betrieben werden, sind die an diese Stromversorgung angeschlossenen induktiven Verbraucher mit Löschgliedern zu beschalten. Alle an die Netzgeräte bzw. Batterien angeschlossenen Stromkreise müssen ausreichend gegen Kurzschlüsse abgesichert sein. Die Absicherung des M-Potentials ist nicht zulässig.</p>
+<p data-l="en">As a rule, each SIMATIC control should have its own power supply. The power supply, power supply unit or battery, is to be generously dimensioned. If other controls, e.g. relay or contactor controls, are also to be operated from this power supply, the inductive loads connected to it are to be fitted with suppressor elements. All circuits connected to the power supply units or batteries must be adequately protected against short circuits. Fusing the M potential is not permissible.</p>
+<p data-l="de">Die Verbindungsleitungen zwischen dem Netzgerät und der Steuerung sind so kurz wie möglich zu halten, d. h. das Netzgerät ist in unmittelbarer Nähe der zugehörigen Signalverarbeitung anzuordnen. P- und M-Zuleitungen müssen eng beieinander liegen und sind mit ausreichenden Querschnitten zu verlegen.</p>
+<p data-l="en">The connecting lines between the power supply unit and the control are to be kept as short as possible, i.e. the power supply unit is to be arranged in the immediate vicinity of the associated signal processing. P and M leads must lie close together and are to be laid with adequate cross-sections.</p>
+<p data-l="de">Signalverarbeitende Bauglieder sowie Leistungsglieder und Signalgeber erfordern jeweils eigene Zuleitungen; die Potentiale P und M bzw. P<sub>L</sub> und M<sub>L</sub> sind an den Anschlüssen des Stromversorgungsgerätes abzugreifen.</p>
+<p data-l="en">Signal-processing elements as well as power elements and signal transmitters each require their own leads; potentials P and M or P<sub>L</sub> and M<sub>L</sub> are to be tapped at the terminals of the power supply unit.</p>
+<p data-l="de">Aus Schränken herausführende P-Leitungen, z. B. Zuleitung zu Signalgebern, sind mit einem MKL-Kondensator (0,68 µF) gegen Bezugspotential M zu beschalten.</p>
+<p data-l="en">P lines leading out of cabinets, e.g. leads to signal transmitters, are to be connected to reference potential M via an MKL capacitor (0.68 µF).</p>
+<p data-l="de">Befindet sich die Stromversorgung nicht im gleichen Schrank wie die Steuerung, sind Stützkondensatoren zwischen P- und M-Zuleitung zu schalten. Diese werden zweckmäßig an der Einspeisestelle der einzelnen Funktionsgruppen angeordnet (Richtwert etwa 100 µF/A Stromaufnahme der Baugruppen).</p>
+<p data-l="en">If the power supply is not in the same cabinet as the control, backup capacitors are to be connected between the P and M leads. These are expediently arranged at the feed point of the individual function groups (guide value about 100 µF/A current consumption of the modules).</p>
+<p data-l="de">Da durch unterschiedliche Werte des Bezugspotentials M in korrespondierenden Anlageteilen Fehlsignale vorgetäuscht werden können, sind die Stromversorgungsleitungen entweder von Sammelschienen strahlenförmig oder von gemeinsamen Bezugspunkten zu den einzelnen Funktionsgruppen zu führen. Vermaschungen der P- oder M-Zuleitungen sind dabei zu vermeiden. Auf dem Bezugspotentialsystem dürfen keinerlei Lastströme, sondern lediglich Signalaustauschströme fließen.</p>
+<p data-l="en">Since different values of the reference potential M in corresponding parts of the installation can simulate false signals, the power supply lines are to be run either radially from busbars or from common reference points to the individual function groups. Meshing of the P or M leads is to be avoided. No load currents whatsoever, only signal exchange currents, may flow on the reference potential system.</p>
 </section>
 </div>
 
