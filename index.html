@@ -240,6 +240,8 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <a class="subnav" href="#kap2-5"><span data-l="de">Zähler und Register</span><span data-l="en">Counters and registers</span><span class="pn">2/4</span></a>
   <a class="subnav" href="#kap2-6"><span data-l="de">Signaleingabe (SIMATIC-C2-Steuerung)</span><span data-l="en">Signal input (SIMATIC&nbsp;C2 control)</span><span class="pn">2/5</span></a>
   <a class="subnav" href="#kap2-7"><span data-l="de">Leistungsglieder für Gleichspannung</span><span data-l="en">Power elements for DC voltage</span><span class="pn">2/6</span></a>
+  <a class="subnav" href="#kap2-8"><span data-l="de">Leistungsglieder für Wechselspannung</span><span data-l="en">Power elements for AC voltage</span><span class="pn">2/7</span></a>
+  <a class="subnav" href="#kap2-9"><span data-l="de">Erzwingen der Signalzustände „1“ oder „0“</span><span data-l="en">Forcing the signal states “1” or “0”</span><span class="pn">2/7</span></a>
   <a href="#kap3"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></a>
   <a class="subnav" href="#kap3-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span><span class="pn">3/2</span></a>
   <a class="subnav" href="#kap3-2"><span data-l="de">Zeitglieder</span><span data-l="en">Timing elements</span><span class="pn">3/5</span></a>
@@ -3115,6 +3117,209 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <p data-l="en">All power elements are equipped with a protective circuit that limits the switch-off overvoltage so that destruction of the switching transistor is prevented.</p>
 <p data-l="de">Das Leistungsglied 6EC1 651-3A und 6EC1 651-4A ist vorwiegend zum Schalten von Lampen vorgesehen. Für die Spannungsbegrenzung ist eine Diodenlöschung eingebaut, mit dem Nachteil einer längeren Abfallzeit beim Abschalten induktiver Verbraucher. Bei allen übrigen Leistungsgliedern wird die Abschaltspannung auf einen durch eine Z-Diode gebildeten höheren Wert begrenzt, so dass kürzere Abschaltzeiten erreicht werden.</p>
 <p data-l="en">Power element 6EC1 651-3A and 6EC1 651-4A is intended mainly for switching lamps. A diode suppressor is built in for voltage limiting, with the disadvantage of a longer drop-out time when inductive loads are switched off. In all other power elements, the switch-off voltage is limited to a higher value formed by a Zener diode, so that shorter switch-off times are achieved.</p>
+<h5><span data-l="de">Schaltzeiten</span><span data-l="en">Switching times</span></h5>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="8 36 344 232" role="img" aria-label="Schaltzeiten bei Z-Diodenlöschung" style="max-width:619px;margin:0 auto">
+  <polyline class="grid" points="188,44 188,258"/>
+  <polyline class="grid" points="228,138 228,210"/>
+  <polyline class="grid" points="240,224 240,258"/>
+  <rect class="hi" x="108.8" y="44" width="79.2" height="16"/>
+  <polyline class="ref" points="108.8,44 266,44"/>
+  <polyline class="sig" points="108.8,44 188,44 188,60 266,60"/>
+  <text x="12" y="55.2" class="lb"><tspan data-l="de">Befehl</tspan><tspan data-l="en">Command</tspan></text>
+  <text x="272" y="46.4" class="m">1</text>
+  <text x="272" y="63.2" class="m">0</text>
+  <polyline class="ref" points="108.8,104 266,104"/>
+  <polyline class="ref" points="108.8,120 266,120"/>
+  <polyline class="ref" points="108.8,136.8 266,136.8"/>
+  <rect class="hi" x="108.8" y="104" width="79.2" height="16"/>
+  <path class="hi" d="M188,120 V136 H228 Q234,120 240,120 Z"/>
+  <path class="sig" d="M108.8,104 H188 V136 H228 Q234,120 240,120 H266"/>
+  <polyline class="ln" points="112.8,120 112.8,90.4"/>
+  <polygon class="dot" points="112.8,86.4 110.8,92 114.8,92"/>
+  <text x="117.6" y="85.6">U<tspan font-size="7" dy="2">Q</tspan></text>
+  <text x="104.8" y="107.2" text-anchor="end">U<tspan font-size="7" dy="2">P</tspan></text>
+  <text x="104.8" y="122.4" text-anchor="end">0</text>
+  <polyline class="bx" points="207.2,120 207.2,130.4"/>
+  <polygon class="dot" points="207.2,135.2 205.2,129.6 209.2,129.6"/>
+  <text x="212" y="128.8">U<tspan font-size="7" dy="2">Z</tspan></text>
+  <text x="12" y="104.8" class="lb"><tspan data-l="de">Ausgangs-</tspan><tspan data-l="en">Output</tspan></text>
+  <text x="12" y="117.6" class="lb"><tspan data-l="de">spannung</tspan><tspan data-l="en">voltage</tspan></text>
+  <polyline class="ref" points="108.8,179.2 266,179.2"/>
+  <polygon class="hi" points="108.8,179.2 188,179.2 228,196 108.8,196"/>
+  <polyline class="sig" points="108.8,179.2 188,179.2 228,196 266,196"/>
+  <polyline class="ln" points="112.8,196 112.8,164"/>
+  <polygon class="dot" points="112.8,160 110.8,165.6 114.8,165.6"/>
+  <text x="117.6" y="160">I<tspan font-size="7" dy="2">Q</tspan></text>
+  <text x="104.8" y="184.8" text-anchor="end">I<tspan font-size="7" dy="2">N</tspan></text>
+  <text x="12" y="170" class="lb"><tspan data-l="de">Ausgangs-</tspan><tspan data-l="en">Output</tspan></text>
+  <text x="12" y="182.8" class="lb"><tspan data-l="de">strom</tspan><tspan data-l="en">current</tspan></text>
+  <polyline class="ref" points="188,206 228,206"/>
+  <polygon class="dot" points="188,206 192.8,204 192.8,208"/>
+  <polygon class="dot" points="228,206 223.2,204 223.2,208"/>
+  <text x="208" y="216" text-anchor="middle">t<tspan font-size="7" dy="2">Lö</tspan></text>
+  <polyline class="ref" points="108.8,223.2 266,223.2"/>
+  <rect class="hi" x="108.8" y="223.2" width="131.2" height="16.8"/>
+  <polyline class="sig" points="108.8,223.2 240,223.2 240,240 266,240"/>
+  <text x="286" y="226" class="m"><tspan data-l="de">geschlossen</tspan><tspan data-l="en">closed</tspan></text>
+  <text x="286" y="242.8" class="m"><tspan data-l="de">offen</tspan><tspan data-l="en">open</tspan></text>
+  <text x="12" y="226.8" class="lb"><tspan data-l="de">Kontakt-</tspan><tspan data-l="en">Contact</tspan></text>
+  <text x="12" y="239.6" class="lb"><tspan data-l="de">stellung</tspan><tspan data-l="en">position</tspan></text>
+  <polyline class="ref" points="188,252 240,252"/>
+  <polygon class="dot" points="188,252 192.8,250 192.8,254"/>
+  <polygon class="dot" points="240,252 235.2,250 235.2,254"/>
+  <text x="214" y="262.4" text-anchor="middle">t<tspan font-size="7" dy="2">Ab</tspan></text>
+  <text x="112.8" y="256" class="m">36762a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36762a · Schaltzeiten · Z-Diodenlöschung</span><span data-l="en">Figure 36762a · Switching times · Zener diode suppression</span></figcaption>
+</figure>
+<h4 class="sub"><span data-l="de">Schalten von Lampen</span><span data-l="en">Switching lamps</span></h4>
+<p data-l="de">Der Widerstandswert von Lampen beträgt im kalten Zustand nur etwa <sup>1</sup>/<sub>10</sub> des Nennwiderstandes. Dementsprechend fließt beim Einschalten zunächst ein hoher Strom, der sogenannte Kaltstrom. Dieser wird vom Kurzschlussschutz als Kurzschlussstrom erkannt. Der Ausgangstransistor wird daher mit der Frequenz des eingebauten Taktgebers ein- und ausgeschaltet. Abhängig von der Erwärmung der Lampe sinkt entsprechend die Stromaufnahme. Dabei wird der Überlastbereich des Transistors durchlaufen.</p>
+<p data-l="en">In the cold state, the resistance of lamps is only about <sup>1</sup>/<sub>10</sub> of the rated resistance. Accordingly, a high current, the so-called cold current, flows at first when they are switched on. The short-circuit protection detects this as a short-circuit current. The output transistor is therefore switched on and off at the frequency of the built-in clock generator. Depending on the heating of the lamp, the current consumption drops accordingly. In the process, the transistor passes through its overload range.</p>
+<p data-l="de">Bedingt durch das gewählte Impuls-Pausenverhältnis des Taktgebers, Leistungsglied 6EC1 651-3A, 6EC1 651-4A, wird der Überlastbereich schnell durchlaufen. Es können daher Lampen bis zu einer Leistung entsprechend der Nennleistung geschaltet werden.</p>
+<p data-l="en">Owing to the selected pulse-to-pause ratio of the clock generator, power element 6EC1 651-3A, 6EC1 651-4A, the overload range is passed through quickly. Lamps up to a power corresponding to the rated power can therefore be switched.</p>
+<p data-l="de">Bei allen übrigen Leistungsgliedern ist das Impuls-Pausenverhältnis so festgelegt, dass die Verlustleistung im Leistungsverstärker bei Kurzschluss möglichst gering ist. Der Überlastungsbereich wird beim Einschalten von Lampen langsamer durchlaufen. Daher können mit ihnen nur Lampen bis zu einer Leistung entsprechend der halben Nennleistung des Leistungsgliedes geschaltet werden. Vorwiderstände zur Kaltstrombegrenzung oder Parallelwiderstände zur Lampenvorheizung sind nicht zulässig, da im Kurzschlussfall die Bedingung R<sub>Lmax</sub> &lt; R<sub>Kmax</sub> nicht eingehalten werden kann.</p>
+<p data-l="en">In all other power elements the pulse-to-pause ratio is set so that the power dissipation in the power amplifier is as low as possible in the event of a short circuit. The overload range is passed through more slowly when lamps are switched on. They can therefore only switch lamps up to a power corresponding to half the rated power of the power element. Series resistors for limiting the cold current or parallel resistors for preheating the lamps are not permissible, since the condition R<sub>Lmax</sub> &lt; R<sub>Kmax</sub> cannot be met in the event of a short circuit.</p>
+<h3 class="mod" id="kap2-8"><span data-l="de">Leistungsglied für Wechselspannung</span><span data-l="en">Power element for AC voltage</span></h3>
+<p data-l="de">Das Leistungsglied für Wechselspannung ist mit einem Triac aufgebaut. Das Triac muss bei jeder Halbwelle erneut gezündet werden. Dieses erneute Zünden bei jeder Halbwelle sollte bei anstehendem EIN-Befehl vom Leistungsglied selbst erfolgen.</p>
+<p data-l="en">The power element for AC voltage is built with a triac. The triac must be fired again at every half-wave. This re-firing at every half-wave should be performed by the power element itself while an ON command is present.</p>
+<p data-l="de">Der durch den jeweiligen Strom-Nulldurchgang bedingte Ausschaltverzug kann bis zu 10 ms betragen.</p>
+<p data-l="en">The switch-off delay caused by the respective current zero crossing can be up to 10 ms.</p>
+<p data-l="de">Das Leistungsglied darf nicht in Reihe und auch nicht parallel geschaltet werden.</p>
+<p data-l="en">The power element must not be connected in series nor in parallel.</p>
+<p data-l="de">Beim Einschalten von Motoren und Lampen treten Überlastungen auf, die beträchtlich über der Nennbelastung liegen. Derartige Überlastungen sind zulässig, wenn sie innerhalb bestimmter Grenzen bleiben. Die für das Leistungsglied erlaubten Höchstwerte können aus den zugehörigen Belastungsdiagrammen abgelesen werden.</p>
+<p data-l="en">When motors and lamps are switched on, overloads occur that are considerably above the rated load. Such overloads are permissible if they remain within certain limits. The maximum values permitted for the power element can be read from the associated load diagrams.</p>
+<p data-l="de">Zur galvanischen Trennung vom Netz ist eine Trennstelle vorzusehen. Die Trennung kann auch gruppenweise vorgenommen werden. Zur Trennung lassen sich alle Schalter verwenden, die für die Anschlussspannung sowie für den maximal auftretenden Laststrom geeignet sind.</p>
+<p data-l="en">An isolating point is to be provided for electrical isolation from the mains. The isolation can also be made in groups. All switches suitable for the supply voltage and for the maximum load current that occurs can be used for isolation.</p>
+<h3 class="mod" id="kap2-9"><span data-l="de">Erzwingen der Signalzustände „0“ oder „1“</span><span data-l="en">Forcing the signal states “0” or “1”</span></h3>
+<p data-l="de">Durch die Kurzschluss- und Zerstörfestigkeit der Ausgänge können bei Inbetriebnahme oder Fehlersuche durch Erzwingen der Signalzustände „0“ oder „1“ Schaltungsteile geprüft werden, ohne Leitungen aufzutrennen.</p>
+<p data-l="en">Thanks to the short-circuit strength and immunity to destruction of the outputs, circuit sections can be tested during commissioning or troubleshooting by forcing the signal states “0” or “1”, without disconnecting lines.</p>
+<p data-l="de">Gewährleistet ist die Kurzschluss- und Zerstörfestigkeit dieser Bauglieder dann, wenn</p>
+<p data-l="en">The short-circuit strength and immunity to destruction of these elements is guaranteed if</p>
+<ul data-l="de"><li>die Versorgungsspannung der Bauglieder eingeschaltet ist,</li><li>die den Kurzschluss speisende positive Spannung nicht größer ist als die Versorgungsspannung der Bauglieder.</li></ul>
+<ul data-l="en"><li>the supply voltage of the elements is switched on,</li><li>the positive voltage feeding the short circuit is not greater than the supply voltage of the elements.</li></ul>
+<p data-l="de">Ohne Einschränkung ist die Kurzschlussfestigkeit, auch bei abgeschalteter Versorgungsspannung, gewährleistet.</p>
+<p data-l="en">The short-circuit strength is guaranteed without restriction, even with the supply voltage switched off:</p>
+<ul data-l="de"><li>bei Kurzschluss gegen M (Erzwingen von Signal „0“),</li><li>Erzwingen von Signal „1“ mit einer 10-V-Prüfspannung.</li></ul>
+<ul data-l="en"><li>for a short circuit to M (forcing signal “0”),</li><li>for forcing signal “1” with a 10 V test voltage.</li></ul>
+<p data-l="de">Die folgenden Bilder erläutern diese Regeln, z. B. mit zwei UND-Gliedern</p>
+<p data-l="en">The following figures explain these rules, e.g. with two AND elements</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="8 8 336 190" role="img" aria-label="Erzwingen der Signalzustände, zulässig" style="max-width:605px;margin:0 auto">
+  <polyline class="ln" points="172,14 172,28.8"/>
+  <circle class="dot" cx="172" cy="28.8" r="2.3"/>
+  <text x="179.2" y="23.2">20 … 30V</text>
+  <polyline class="ln" points="64,28.8 279.2,28.8"/>
+  <polyline class="ln" points="64,28.8 64,40.8"/>
+  <circle class="bub" cx="64" cy="43.2" r="2.4"/>
+  <circle class="bub" cx="64" cy="64" r="2.4"/>
+  <polyline class="ln" points="64,45.6 64,61.6"/>
+  <polyline class="bx" points="50.4,53.6 64,53.6"/>
+  <polyline class="bx" points="50.4,50.4 50.4,56.8"/>
+  <polyline class="ln" points="279.2,28.8 279.2,40.8"/>
+  <circle class="bub" cx="279.2" cy="43.2" r="2.4"/>
+  <circle class="bub" cx="279.2" cy="64" r="2.4"/>
+  <polyline class="ln" points="279.2,45.6 279.2,61.6"/>
+  <polyline class="bx" points="265.6,53.6 279.2,53.6"/>
+  <polyline class="bx" points="265.6,50.4 265.6,56.8"/>
+  <polyline class="ln" points="64,66.4 64,103.2"/>
+  <circle class="dot" cx="64" cy="81.2" r="2.3"/>
+  <polyline class="ln" points="14,81.2 108,81.2"/>
+  <text x="112" y="84.4">P1</text>
+  <polyline class="ln" points="279.2,66.4 279.2,104.8"/>
+  <circle class="dot" cx="279.2" cy="82.8" r="2.3"/>
+  <polyline class="ln" points="233.2,82.8 328,82.8"/>
+  <text x="331.2" y="86">P2</text>
+  <rect class="gt" x="52" y="103.2" width="24.8" height="50.8"/>
+  <text x="64.4" y="131.2" text-anchor="middle">&amp;</text>
+  <rect class="gt" x="267.2" y="104.8" width="24" height="51.2"/>
+  <text x="279.2" y="132.8" text-anchor="middle">&amp;</text>
+  <polyline class="ds" points="14,112 52,112"/>
+  <polyline class="ds" points="14,146 52,146"/>
+  <polyline class="ds" points="14,128.8 52,128.8"/>
+  <polyline class="ds" points="233.2,114.8 267.2,114.8"/>
+  <polyline class="ds" points="233.2,147.2 267.2,147.2"/>
+  <polyline class="ln" points="76.8,130 267.2,130"/>
+  <polyline class="ln" points="291.2,130.8 316,130.8"/>
+  <polyline class="ds" points="316,130.8 328.8,130.8"/>
+  <polyline class="ln" points="64,154 64,176"/>
+  <polyline class="ln" points="279.2,156 279.2,176"/>
+  <circle class="dot" cx="64" cy="176" r="2.3"/>
+  <circle class="dot" cx="279.2" cy="176" r="2.3"/>
+  <polyline class="ln" points="14,176 328,176"/>
+  <text x="332" y="179.2">M</text>
+  <polyline class="bx" points="36.8,82.8 31.7,94.7 37.9,98.5 33.6,104.9"/>
+  <polygon class="dot" points="32.8,110.4 31.2,104.5 36,105.2"/>
+  <polyline class="bx" points="103.2,82.8 93.8,102.1 103.8,108.7 95.5,122.5"/>
+  <polygon class="dot" points="94.4,128 93.1,122 97.8,123"/>
+  <polyline class="bx" points="35.2,147.2 30.6,158.7 36.6,162.1 32.7,168"/>
+  <polygon class="dot" points="32,173.6 30.3,167.8 35.1,168.3"/>
+  <polyline class="bx" points="176,130.8 166.8,149.4 176.4,155.8 168.3,168.9"/>
+  <polygon class="dot" points="167.2,174.4 166,168.4 170.7,169.4"/>
+  <polyline class="bx" points="256,83.6 248.1,103.3 258.3,109.1 251.1,123.2"/>
+  <polygon class="dot" points="250.4,128.8 248.7,122.9 253.5,123.5"/>
+  <polyline class="bx" points="323.2,83.6 314.5,103.3 324.7,109.5 316.9,123.7"/>
+  <polygon class="dot" points="316,129.2 314.5,123.3 319.2,124"/>
+  <polyline class="bx" points="322,132.4 314.3,150.6 323.7,156.2 316.8,168.9"/>
+  <polygon class="dot" points="316,174.4 314.4,168.5 319.2,169.2"/>
+  <text x="28" y="192" class="m">32595</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32595 · zulässig</span><span data-l="en">Figure 32595 · permissible</span></figcaption>
+</figure>
+<p data-l="de">Der Kurzschlussschutz ist voll wirksam, wenn alle Bauglieder mit ein und derselben Versorgungsspannung betrieben werden (kleine Steuerungen mit nur einem Schutzschalter; größere Steuerungen, wenn alle Schutzschalter eingeschaltet sind).</p>
+<p data-l="en">The short-circuit protection is fully effective if all elements are operated with one and the same supply voltage (small controls with only one circuit-breaker; larger controls if all circuit-breakers are switched on).</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="8 8 336 190" role="img" aria-label="Erzwingen der Signalzustände, nicht zulässig" style="max-width:605px;margin:0 auto">
+  <polyline class="ln" points="172,14 172,28.8"/>
+  <circle class="dot" cx="172" cy="28.8" r="2.3"/>
+  <text x="179.2" y="23.2">20 … 30V</text>
+  <polyline class="ln" points="64,28.8 279.2,28.8"/>
+  <polyline class="ln" points="64,28.8 64,40.8"/>
+  <circle class="bub" cx="64" cy="43.2" r="2.4"/>
+  <circle class="bub" cx="64" cy="64" r="2.4"/>
+  <polyline class="ln" points="63.2,61.6 59.2,46.4"/>
+  <polyline class="bx" points="48,53.6 60.4,53.6"/>
+  <polyline class="bx" points="48,50.4 48,56.8"/>
+  <polyline class="ln" points="279.2,28.8 279.2,40.8"/>
+  <circle class="bub" cx="279.2" cy="43.2" r="2.4"/>
+  <circle class="bub" cx="279.2" cy="64" r="2.4"/>
+  <polyline class="ln" points="279.2,45.6 279.2,61.6"/>
+  <polyline class="bx" points="265.6,53.6 279.2,53.6"/>
+  <polyline class="bx" points="265.6,50.4 265.6,56.8"/>
+  <polyline class="ln" points="64,66.4 64,103.2"/>
+  <circle class="dot" cx="64" cy="81.2" r="2.3"/>
+  <polyline class="ln" points="14,81.2 108,81.2"/>
+  <text x="112" y="84.4">P1</text>
+  <polyline class="ln" points="279.2,66.4 279.2,104.8"/>
+  <circle class="dot" cx="279.2" cy="82.8" r="2.3"/>
+  <polyline class="ln" points="233.2,82.8 328,82.8"/>
+  <text x="331.2" y="86">P2</text>
+  <rect class="gt" x="52" y="103.2" width="24.8" height="50.8"/>
+  <text x="64.4" y="131.2" text-anchor="middle">&amp;</text>
+  <rect class="gt" x="267.2" y="104.8" width="24" height="51.2"/>
+  <text x="279.2" y="132.8" text-anchor="middle">&amp;</text>
+  <polyline class="ds" points="14,112 52,112"/>
+  <polyline class="ds" points="14,146 52,146"/>
+  <polyline class="ds" points="14,128.8 52,128.8"/>
+  <polyline class="ds" points="233.2,114.8 267.2,114.8"/>
+  <polyline class="ds" points="233.2,147.2 267.2,147.2"/>
+  <polyline class="ln" points="76.8,130 267.2,130"/>
+  <polyline class="ln" points="291.2,130.8 316,130.8"/>
+  <polyline class="ds" points="316,130.8 328.8,130.8"/>
+  <polyline class="ln" points="64,154 64,176"/>
+  <polyline class="ln" points="279.2,156 279.2,176"/>
+  <circle class="dot" cx="64" cy="176" r="2.3"/>
+  <circle class="dot" cx="279.2" cy="176" r="2.3"/>
+  <polyline class="ln" points="14,176 328,176"/>
+  <text x="332" y="179.2">M</text>
+  <polyline class="bx" points="254.4,83.6 246.1,103.2 256.3,109.2 248.8,123.3"/>
+  <polygon class="dot" points="248,128.8 246.4,122.9 251.2,123.6"/>
+  <text x="28" y="192" class="m">32596</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32596 · <b>NICHT</b> zulässig</span><span data-l="en">Figure 32596 · <b>NOT</b> permissible</span></figcaption>
+</figure>
+<p data-l="de">Ist die Stromversorgung einer Steuerung durch Gruppensicherungen aufgeteilt, oder es besteht ein Signalaustausch zwischen zwei Steuerschränken, so darf den vom abgeschalteten Teil kommenden Signalleitungen für Prüfzwecke kein Signal „1“ mit der Spannung der eingeschalteten Steuerung aufgezwungen werden.</p>
+<p data-l="en">If the power supply of a control is divided up by group fuses, or if there is a signal exchange between two control cabinets, no signal “1” with the voltage of the switched-on control may be forced onto the signal lines coming from the switched-off part for test purposes.</p>
 </section>
 </div>
 
