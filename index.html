@@ -242,6 +242,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <a class="subnav" href="#kap2-7"><span data-l="de">Leistungsglieder für Gleichspannung</span><span data-l="en">Power elements for DC voltage</span><span class="pn">2/6</span></a>
   <a class="subnav" href="#kap2-8"><span data-l="de">Leistungsglieder für Wechselspannung</span><span data-l="en">Power elements for AC voltage</span><span class="pn">2/7</span></a>
   <a class="subnav" href="#kap2-9"><span data-l="de">Erzwingen der Signalzustände „1“ oder „0“</span><span data-l="en">Forcing the signal states “1” or “0”</span><span class="pn">2/7</span></a>
+  <a class="subnav" href="#kap2-10"><span data-l="de">Störsicherer Steuerungsaufbau</span><span data-l="en">Interference-proof control design</span><span class="pn">2/8</span></a>
   <a href="#kap3"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></a>
   <a class="subnav" href="#kap3-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span><span class="pn">3/2</span></a>
   <a class="subnav" href="#kap3-2"><span data-l="de">Zeitglieder</span><span data-l="en">Timing elements</span><span class="pn">3/5</span></a>
@@ -3320,6 +3321,224 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 </figure>
 <p data-l="de">Ist die Stromversorgung einer Steuerung durch Gruppensicherungen aufgeteilt, oder es besteht ein Signalaustausch zwischen zwei Steuerschränken, so darf den vom abgeschalteten Teil kommenden Signalleitungen für Prüfzwecke kein Signal „1“ mit der Spannung der eingeschalteten Steuerung aufgezwungen werden.</p>
 <p data-l="en">If the power supply of a control is divided up by group fuses, or if there is a signal exchange between two control cabinets, no signal “1” with the voltage of the switched-on control may be forced onto the signal lines coming from the switched-off part for test purposes.</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="8 8 336 190" role="img" aria-label="Erzwingen von Signal 1 mit Prüfsignalgeber, zulässig" style="max-width:605px;margin:0 auto">
+  <polyline class="ln" points="172,14 172,28.8"/>
+  <circle class="dot" cx="172" cy="28.8" r="2.3"/>
+  <text x="179.2" y="23.2">20 … 30V</text>
+  <polyline class="ln" points="64,28.8 279.2,28.8"/>
+  <polyline class="ln" points="64,28.8 64,40.8"/>
+  <circle class="bub" cx="64" cy="43.2" r="2.4"/>
+  <circle class="bub" cx="64" cy="64" r="2.4"/>
+  <polyline class="ln" points="63.2,61.6 59.2,46.4"/>
+  <polyline class="bx" points="48,53.6 60.4,53.6"/>
+  <polyline class="bx" points="48,50.4 48,56.8"/>
+  <polyline class="ln" points="279.2,28.8 279.2,40.8"/>
+  <circle class="bub" cx="279.2" cy="43.2" r="2.4"/>
+  <circle class="bub" cx="279.2" cy="64" r="2.4"/>
+  <polyline class="ln" points="279.2,45.6 279.2,61.6"/>
+  <polyline class="bx" points="265.6,53.6 279.2,53.6"/>
+  <polyline class="bx" points="265.6,50.4 265.6,56.8"/>
+  <polyline class="ln" points="64,66.4 64,103.2"/>
+  <polyline class="ln" points="279.2,66.4 279.2,104.8"/>
+  <circle class="dot" cx="64" cy="81.2" r="2.3"/>
+  <polyline class="ln" points="14,81.2 108,81.2"/>
+  <text x="112" y="84.4">P1</text>
+  <circle class="dot" cx="279.2" cy="82.8" r="2.3"/>
+  <polyline class="ln" points="233.2,82.8 328,82.8"/>
+  <text x="331.2" y="86">P2</text>
+  <rect class="gt" x="52" y="103.2" width="24.8" height="50.8"/>
+  <text x="64.4" y="131.2" text-anchor="middle">&amp;</text>
+  <rect class="gt" x="267.2" y="104.8" width="24" height="51.2"/>
+  <text x="279.2" y="132.8" text-anchor="middle">&amp;</text>
+  <polyline class="ds" points="14,112 52,112"/>
+  <polyline class="ds" points="14,128.8 52,128.8"/>
+  <polyline class="ds" points="14,146 52,146"/>
+  <polyline class="ds" points="233.2,114.8 267.2,114.8"/>
+  <polyline class="ds" points="233.2,147.2 267.2,147.2"/>
+  <polyline class="ln" points="76.8,130 267.2,130"/>
+  <polyline class="ln" points="291.2,130.8 316,130.8"/>
+  <polyline class="ds" points="316,130.8 328.8,130.8"/>
+  <polyline class="ln" points="64,154 64,176"/>
+  <polyline class="ln" points="279.2,156 279.2,176"/>
+  <circle class="dot" cx="64" cy="176" r="2.3"/>
+  <circle class="dot" cx="279.2" cy="176" r="2.3"/>
+  <polyline class="ln" points="14,176 328,176"/>
+  <text x="332" y="179.2">M</text>
+  <polyline class="ln" points="172,28.8 172,48.8"/>
+  <rect class="gt" x="152" y="48.8" width="40" height="41.2"/>
+  <text x="172" y="84.8" text-anchor="middle" class="m">10V</text>
+  <polyline class="ln" points="172,90 172,98.4"/>
+  <path class="bx" d="M167.6,103.2 a4.4,4.4 0 0 1 8.8,0"/>
+  <path class="bx" d="M169.6,104.8 C168,120 152,114 138.4,126.4"/>
+  <polygon class="dot" points="137.6,127.2 140.4,121.8 143.4,125.5"/>
+  <path class="bx" d="M174.4,104.8 C188,124 236,92.8 276,92.8 C304,92.8 307.2,112.8 301.6,127.2"/>
+  <polygon class="dot" points="300.8,128.8 300.5,122.7 305,124.4"/>
+  <polyline class="bx" points="172.8,130.8 164,149.5 173.6,155.7 165.8,168.9"/>
+  <polygon class="dot" points="164.8,174.4 163.5,168.5 168.2,169.3"/>
+  <polyline class="bx" points="320.8,83.6 312.4,103.4 322.8,109.4 315.2,123.7"/>
+  <polygon class="dot" points="314.4,129.2 312.8,123.3 317.6,124"/>
+  <polyline class="bx" points="318.8,132.4 311.4,150.7 321,156.1 314.3,168.8"/>
+  <polygon class="dot" points="313.6,174.4 311.9,168.5 316.7,169.1"/>
+  <text x="28" y="192" class="m">32597a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32597a · zulässig</span><span data-l="en">Figure 32597a · permissible</span></figcaption>
+</figure>
+<p data-l="de">Soll in Steuerungen mit unterteilter Stromversorgung ein Signal „1“ aufgezwungen werden, so muss dafür eine Signalspannung von +10 V verwendet werden. Diese Spannung wird mit einem Prüfsignalgeber (6EC1 701-3A) erzeugt.</p>
+<p data-l="en">If a signal “1” is to be forced in controls with a divided power supply, a signal voltage of +10 V must be used for this. This voltage is generated with a test signal generator (6EC1 701-3A).</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="8 66 336 132" role="img" aria-label="Unterschiedliche Versorgungsspannungen, zulässig" style="max-width:605px;margin:0 auto">
+  <polyline class="ln" points="64,81.2 64,103.2"/>
+  <polyline class="ln" points="279.2,82.8 279.2,104.8"/>
+  <circle class="dot" cx="64" cy="81.2" r="2.3"/>
+  <polyline class="ln" points="14,81.2 108,81.2"/>
+  <text x="112" y="84.4">P1</text>
+  <circle class="dot" cx="279.2" cy="82.8" r="2.3"/>
+  <polyline class="ln" points="233.2,82.8 328,82.8"/>
+  <text x="331.2" y="86">P2</text>
+  <text x="96" y="77.2" text-anchor="middle" class="m">24V</text>
+  <text x="315.2" y="78.8" text-anchor="middle" class="m">15V</text>
+  <rect class="gt" x="52" y="103.2" width="24.8" height="50.8"/>
+  <text x="64.4" y="131.2" text-anchor="middle">&amp;</text>
+  <rect class="gt" x="267.2" y="104.8" width="24" height="51.2"/>
+  <text x="279.2" y="132.8" text-anchor="middle">&amp;</text>
+  <polyline class="ds" points="14,112 52,112"/>
+  <polyline class="ds" points="14,128.8 52,128.8"/>
+  <polyline class="ds" points="14,146 52,146"/>
+  <polyline class="ds" points="233.2,114.8 267.2,114.8"/>
+  <polyline class="ds" points="233.2,147.2 267.2,147.2"/>
+  <polyline class="ln" points="76.8,130 267.2,130"/>
+  <polyline class="ln" points="291.2,130.8 316,130.8"/>
+  <polyline class="ds" points="316,130.8 328.8,130.8"/>
+  <polyline class="ln" points="64,154 64,176"/>
+  <polyline class="ln" points="279.2,156 279.2,176"/>
+  <circle class="dot" cx="64" cy="176" r="2.3"/>
+  <circle class="dot" cx="279.2" cy="176" r="2.3"/>
+  <polyline class="ln" points="14,176 328,176"/>
+  <text x="332" y="179.2">M</text>
+  <polyline class="bx" points="98,82.4 90.1,102.5 100.7,108.3 93.4,122.8"/>
+  <polygon class="dot" points="92.8,128.4 91,122.6 95.8,123.1"/>
+  <polyline class="bx" points="172,130.8 164.6,149.8 174.6,155.4 167.8,168.8"/>
+  <polygon class="dot" points="167.2,174.4 165.4,168.6 170.2,169.1"/>
+  <polyline class="bx" points="320.8,83.6 312.4,103.4 322.8,109.4 315.2,123.7"/>
+  <polygon class="dot" points="314.4,129.2 312.8,123.3 317.6,124"/>
+  <polyline class="bx" points="318.8,132.4 311.4,150.7 321,156.1 314.3,168.8"/>
+  <polygon class="dot" points="313.6,174.4 311.9,168.5 316.7,169.1"/>
+  <text x="28" y="192" class="m">32598</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32598 · zulässig</span><span data-l="en">Figure 32598 · permissible</span></figcaption>
+</figure>
+<p data-l="de">In Regelungs- und Steuerungsanlagen mit unterschiedlichen Versorgungsspannungen, z. B. 15 V und 24 V, dürfen die Ausgänge nur gegen die Versorgungsspannung des betreffenden Schaltgliedes kurzgeschlossen werden. Die Eingänge der 15-V-Bauglieder können aber an die Versorgungsspannung von 24 V geschaltet werden.</p>
+<p data-l="en">In closed-loop and open-loop control systems with different supply voltages, e.g. 15 V and 24 V, the outputs may only be short-circuited to the supply voltage of the switching element concerned. The inputs of the 15 V elements can, however, be connected to the 24 V supply voltage.</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="8 8 336 190" role="img" aria-label="Prüfung mit abgeschalteter Versorgungsspannung, zulässig" style="max-width:605px;margin:0 auto">
+  <polyline class="ln" points="64,81.2 64,103.2"/>
+  <polyline class="ln" points="279.2,82.8 279.2,104.8"/>
+  <circle class="dot" cx="64" cy="81.2" r="2.3"/>
+  <polyline class="ln" points="14,81.2 108,81.2"/>
+  <text x="112" y="84.4">P1</text>
+  <circle class="dot" cx="279.2" cy="82.8" r="2.3"/>
+  <polyline class="ln" points="233.2,82.8 328,82.8"/>
+  <text x="331.2" y="86">P2</text>
+  <text x="96" y="77.2" text-anchor="middle" class="m">15V</text>
+  <text x="315.2" y="78.8" text-anchor="middle" class="m">24V</text>
+  <rect class="gt" x="52" y="103.2" width="24.8" height="50.8"/>
+  <text x="64.4" y="131.2" text-anchor="middle">&amp;</text>
+  <rect class="gt" x="267.2" y="104.8" width="24" height="51.2"/>
+  <text x="279.2" y="132.8" text-anchor="middle">&amp;</text>
+  <polyline class="ds" points="14,112 52,112"/>
+  <polyline class="ds" points="14,128.8 52,128.8"/>
+  <polyline class="ds" points="14,146 52,146"/>
+  <polyline class="ds" points="233.2,114.8 267.2,114.8"/>
+  <polyline class="ds" points="233.2,147.2 267.2,147.2"/>
+  <polyline class="ln" points="76.8,130 267.2,130"/>
+  <polyline class="ln" points="291.2,130.8 316,130.8"/>
+  <polyline class="ds" points="316,130.8 328.8,130.8"/>
+  <polyline class="ln" points="64,154 64,176"/>
+  <polyline class="ln" points="279.2,156 279.2,176"/>
+  <circle class="dot" cx="64" cy="176" r="2.3"/>
+  <circle class="dot" cx="279.2" cy="176" r="2.3"/>
+  <polyline class="ln" points="14,176 328,176"/>
+  <text x="332" y="179.2">M</text>
+  <polyline class="ln" points="172,16 172,48.8"/>
+  <text x="175.2" y="20.8" text-anchor="start" class="m">24V</text>
+  <rect class="gt" x="152" y="48.8" width="40" height="41.2"/>
+  <text x="172" y="84.8" text-anchor="middle" class="m">10V</text>
+  <polyline class="ln" points="172,90 172,98.4"/>
+  <path class="bx" d="M167.6,103.2 a4.4,4.4 0 0 1 8.8,0"/>
+  <path class="bx" d="M169.6,104.8 C168,120 152,114 138.4,126.4"/>
+  <polygon class="dot" points="137.6,127.2 140.4,121.8 143.4,125.5"/>
+  <path class="bx" d="M174.4,104.8 C188,124 236,92.8 276,92.8 C304,92.8 307.2,112.8 301.6,127.2"/>
+  <polygon class="dot" points="300.8,128.8 300.5,122.7 305,124.4"/>
+  <polyline class="bx" points="96,82.4 88.7,102.6 99.3,108.2 92.5,122.8"/>
+  <polygon class="dot" points="92,128.4 90.1,122.6 94.9,123"/>
+  <polyline class="bx" points="170,130.8 162.1,149.7 171.9,155.5 164.8,168.9"/>
+  <polygon class="dot" points="164,174.4 162.4,168.5 167.1,169.2"/>
+  <polyline class="bx" points="320.8,83.6 312.4,103.4 322.8,109.4 315.2,123.7"/>
+  <polygon class="dot" points="314.4,129.2 312.8,123.3 317.6,124"/>
+  <polyline class="bx" points="318.8,132.4 311.4,150.7 321,156.1 314.3,168.8"/>
+  <polygon class="dot" points="313.6,174.4 311.9,168.5 316.7,169.1"/>
+  <text x="28" y="192" class="m">32599</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32599 · zulässig</span><span data-l="en">Figure 32599 · permissible</span></figcaption>
+</figure>
+<p data-l="de">Ist bei der Prüfung des 24-V- bzw. 15-V-Baugliedes die Versorgungsspannung abgeschaltet, ist zum Aufzwingen des Signals „1“ immer eine +10-V-Signalspannung erforderlich.</p>
+<p data-l="en">If the supply voltage is switched off when the 24 V or 15 V element is tested, a +10 V signal voltage is always required to force signal “1”.</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="8 66 336 132" role="img" aria-label="Unterschiedliche Versorgungsspannungen, nicht zulässig" style="max-width:605px;margin:0 auto">
+  <polyline class="ln" points="64,81.2 64,103.2"/>
+  <polyline class="ln" points="279.2,82.8 279.2,104.8"/>
+  <circle class="dot" cx="64" cy="81.2" r="2.3"/>
+  <polyline class="ln" points="14,81.2 108,81.2"/>
+  <text x="112" y="84.4">P1</text>
+  <circle class="dot" cx="279.2" cy="82.8" r="2.3"/>
+  <polyline class="ln" points="233.2,82.8 328,82.8"/>
+  <text x="331.2" y="86">P2</text>
+  <text x="96" y="77.2" text-anchor="middle" class="m">15V</text>
+  <text x="315.2" y="78.8" text-anchor="middle" class="m">24V</text>
+  <rect class="gt" x="52" y="103.2" width="24.8" height="50.8"/>
+  <text x="64.4" y="131.2" text-anchor="middle">&amp;</text>
+  <rect class="gt" x="267.2" y="104.8" width="24" height="51.2"/>
+  <text x="279.2" y="132.8" text-anchor="middle">&amp;</text>
+  <polyline class="ds" points="14,112 52,112"/>
+  <polyline class="ds" points="14,128.8 52,128.8"/>
+  <polyline class="ds" points="14,146 52,146"/>
+  <polyline class="ds" points="233.2,114.8 267.2,114.8"/>
+  <polyline class="ds" points="233.2,147.2 267.2,147.2"/>
+  <polyline class="ln" points="76.8,130 267.2,130"/>
+  <polyline class="ln" points="291.2,130.8 316,130.8"/>
+  <polyline class="ds" points="316,130.8 328.8,130.8"/>
+  <polyline class="ln" points="64,154 64,176"/>
+  <polyline class="ln" points="279.2,156 279.2,176"/>
+  <circle class="dot" cx="64" cy="176" r="2.3"/>
+  <circle class="dot" cx="279.2" cy="176" r="2.3"/>
+  <polyline class="ln" points="14,176 328,176"/>
+  <text x="332" y="179.2">M</text>
+  <polyline class="bx" points="254.4,83.6 246.5,103.3 256.7,109.1 249.5,123.2"/>
+  <polygon class="dot" points="248.8,128.8 247.1,122.9 251.9,123.5"/>
+  <text x="28" y="192" class="m">32600</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32600 · <b>NICHT</b> zulässig</span><span data-l="en">Figure 32600 · <b>NOT</b> permissible</span></figcaption>
+</figure>
+<p data-l="de">Auf die Eingänge von 24-V-Schaltgliedern, die mit den Ausgängen von 15-V-Schaltgliedern verbunden sind, darf nie die Spannung +24 V geschaltet werden.</p>
+<p data-l="en">The voltage +24 V must never be applied to the inputs of 24 V switching elements that are connected to the outputs of 15 V switching elements.</p>
+<h3 class="mod" id="kap2-10"><span data-l="de">Störsicherer Steuerungsaufbau</span><span data-l="en">Interference-proof control design</span></h3>
+<p data-l="de">Die Störfestigkeit einer elektronischen Steuerung wird weitgehend bestimmt durch die Maßnahmen, die bereits bei der Schaltungsentwicklung und später beim Aufbau der Steuerung getroffen werden.</p>
+<p data-l="en">The noise immunity of an electronic control is largely determined by the measures taken during circuit development and later during assembly of the control.</p>
+<p data-l="de">Digitale SIMATIC-C2-Steuerungen müssen höhere Zählfrequenzen verarbeiten können. Die für einen industriellen Einsatz notwendige hohe Störbeeinflussungssicherheit kann daher nicht wie bei dem langsamen System SIMATIC&nbsp;C1 durch eine lange Verzögerung aller Zeit- und Speicherglieder (etwa 3 ms) erreicht werden. Beim System SIMATIC&nbsp;C2 wird daher das bei den Schaltkreissystemen SIMATIC&nbsp;N und C3 bewährte Verfahren beibehalten, alle in die externen Signalkabel eingekoppelten Störsignale an den Eingängen der Steuerung durch mit Filtern versehene Eingabeglieder unwirksam zu machen. Die mit diesen Systemen aufgebauten Steuerungen werden also nur an den Eingängen extrem langsam gemacht. Dadurch brauchen die Zeit- und Speicherglieder nur so weit gegen interne Störsignale verzögert zu werden, dass eine für digitale Steuerungen im Allgemeinen ausreichende Schaltfrequenz von 10 kHz erreicht wird und trotzdem eine für die interne freizügige Verdrahtung erforderliche Leitungslänge bis zu 10 m zugelassen werden kann.</p>
+<p data-l="en">Digital SIMATIC&nbsp;C2 controls must be able to process higher counting frequencies. The high immunity to interference necessary for industrial use therefore cannot be achieved, as with the slow SIMATIC&nbsp;C1 system, by a long delay of all timing and memory elements (about 3 ms). The SIMATIC&nbsp;C2 system therefore retains the method proven in the SIMATIC&nbsp;N and C3 circuit systems of rendering all interference signals coupled into the external signal cables ineffective at the inputs of the control by means of input elements fitted with filters. Controls built with these systems are thus made extremely slow only at the inputs. As a result, the timing and memory elements need only be delayed against internal interference signals to the extent that a switching frequency of 10 kHz, generally sufficient for digital controls, is achieved while a line length of up to 10 m, as required for unrestricted internal wiring, can still be permitted.</p>
+<h4 class="sub"><span data-l="de">Störungen können entstehen durch</span><span data-l="en">Interference can arise from</span></h4>
+<h5><span data-l="de">Kapazitive Beeinflussung</span><span data-l="en">Capacitive coupling</span></h5>
+<p data-l="de">Plötzliche Potentialänderungen auf Leitungen rufen auf Nachbarleitungen kapazitive Überkopplungen in Form von Differenzierimpulsen hervor. Ihre Höhe richtet sich nach dem jeweiligen Koppelfaktor, d. h. nach dem kapazitiven Spannungsteilerverhältnis. Ihre Zeitkonstante wird von der ohmschen Beschaltung der beeinflussten Leitung bestimmt. Kapazitive Beeinflussungen sind die häufigste Störungsursache.</p>
+<p data-l="en">Sudden changes of potential on lines cause capacitive crosstalk on neighbouring lines in the form of differentiated pulses. Their amplitude depends on the respective coupling factor, i.e. on the capacitive voltage divider ratio. Their time constant is determined by the resistive termination of the affected line. Capacitive coupling is the most frequent cause of interference.</p>
+<h5><span data-l="de">Induktive Beeinflussung</span><span data-l="en">Inductive coupling</span></h5>
+<p data-l="de">Hier ist zwischen induktiven Einkopplungen in Leiterschleifen und Spannungsfällen an Längsinduktivitäten (z. B. von Stromversorgungsleitungen bei plötzlichen Laständerungen) zu unterscheiden. Sofern die störenden und/oder die beeinflussten Leiterschleifen jeweils in sich verdrillt oder wenigstens in Kabeln lagenweise gegeneinander verwunden sind, werden induktive Einkopplungen entscheidend herabgesetzt. Induktive Längsspannungsfälle lassen sich durch eine Vergrößerung der Leiteroberfläche (z. B. Verwendung von Bandleitern) reduzieren. Von vornherein ist aber stets auf induktivitätsarme Leitungsführung und auf eine zweckmäßige Entflechtung der Stromkreise zu achten.</p>
+<p data-l="en">A distinction must be made here between inductive coupling into conductor loops and voltage drops across series inductances (e.g. of power supply lines in the event of sudden load changes). If the interfering and/or affected conductor loops are each twisted in themselves, or at least twisted against each other in layers in cables, inductive coupling is decisively reduced. Inductive series voltage drops can be reduced by increasing the conductor surface (e.g. using flat strip conductors). From the outset, however, attention must always be paid to low-inductance routing of lines and to expedient separation of the circuits.</p>
+<h5><span data-l="de">Galvanische Beeinflussung</span><span data-l="en">Galvanic coupling</span></h5>
+<p data-l="de">Galvanische Einkopplungen entstehen häufig durch ungewollte galvanische Verbindungen zwischen verschiedenen Stromkreisen, z. B. durch Montagefehler, Ader- oder Erdschlüsse. Auch Mehrfacherdungen können zu unerwünschten Störeinkopplungen führen.</p>
+<p data-l="en">Galvanic coupling frequently arises from unintended galvanic connections between different circuits, e.g. through assembly errors, conductor faults or earth faults. Multiple earthing can also lead to unwanted interference coupling.</p>
+<p data-l="de">Die folgenden Aufbauregeln berücksichtigen die im Normalfall in der Umgebung einer Steuerung auftretenden Störpegel. In ungünstigen Fällen können zusätzliche Entstörmaßnahmen erforderlich werden.</p>
+<p data-l="en">The following assembly rules take into account the interference levels normally occurring in the environment of a control. In unfavourable cases, additional interference suppression measures may be necessary.</p>
 </section>
 </div>
 

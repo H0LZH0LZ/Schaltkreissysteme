@@ -356,9 +356,18 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafiken als SVG (36762a, 32595, 32596)"
+    },
+    {
+      "pdf": 14,
+      "katalog": [
+        "2/8"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafiken als SVG (32597a, 32598, 32599, 32600; Generator für 32595–32600)"
     }
   ],
-  "naechste_pdf_seite": 14,
+  "naechste_pdf_seite": 15,
   "offen": [
     {
       "datei": "index.html",
