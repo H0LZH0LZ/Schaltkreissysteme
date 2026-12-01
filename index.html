@@ -417,6 +417,15 @@ html.pv .grp.closed>section.sheets{display:flex}
 .shw>.sheet{transform-origin:0 0}
 html:not(.a4) .shw{width:100%}
 html.pv .shw{max-width:none}
+
+/* Gleichmäßige Abstände um die Kapitelüberschriften, keine seitlich verschiebbaren Abschnitte (Safari) */
+.grp{scroll-margin-top:calc(var(--hh) + env(safe-area-inset-top,0) + 4px)}
+.grp:has(>section.sheets){margin-bottom:0}
+.grp>section.sheets{padding:20px 0 20px !important;overflow-x:clip !important;overflow-y:visible}
+.grp>section.sheets::after{display:none}
+html.pv .grp>section.sheets{padding:14px 0 14px !important}
+.shw{overflow:clip}
+html.pv .shw{overflow:visible}
 /* ===== Seitenansicht: alle Seiten verkleinert als Raster (wie die Miniaturen in einem PDF-Programm) ===== */
 html.pv .tools,html.pv .grp:not(:has(>section.sheets)){display:none}
 html.pv .grp.closed>section{display:flex}
