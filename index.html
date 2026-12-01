@@ -9,9 +9,9 @@
 (function(){
   var d=document.documentElement;
   try{
-    var t=localStorage.getItem('theme')||'dark';
+    var t=localStorage.getItem('theme')||'auto';
     if(t!=='auto'){d.setAttribute('data-theme',t);d.style.colorScheme=t;}
-  }catch(e){d.setAttribute('data-theme','dark');d.style.colorScheme='dark';}
+  }catch(e){}
   try{
     var q=new URLSearchParams(location.search).get('lang'),l;
     if(q==='de'||q==='en')l=q;
@@ -2159,7 +2159,7 @@ D.addEventListener('click',function(){setTimeout(spy,350)});
 
 /* ---------- Sprache und Darstellung ---------- */
 var selL=$('#selLang'),selT=$('#selTheme');
-function themeNow(){try{return localStorage.getItem('theme')||'dark'}catch(e){return 'dark'}}
+function themeNow(){try{return localStorage.getItem('theme')||'auto'}catch(e){return 'auto'}}
 function langApply(l,save){
   H.lang=l;if(save)store('lang',l);selL.value=l;
   $$('option[data-de]').forEach(function(o){o.textContent=o.dataset[l]});

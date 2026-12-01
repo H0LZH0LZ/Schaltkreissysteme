@@ -24,7 +24,7 @@ Akzentfarbe hell / dunkel: [z. B. Grün #0a7d44 / #30d158 oder Grau #5f6368 / #a
 - Monospace (ui-monospace, Menlo, Consolas) nur für Code und Messwerte. Ziffern: lining-nums.
 
 # Kopf-Skript (im <head>, vor dem ersten Zeichnen, alles in try/catch)
-- Darstellung aus localStorage 'theme' (auto | light | dark), Standard dark. Gesetzt über html[data-theme] und style.colorScheme.
+- Darstellung aus localStorage 'theme' (auto | light | dark), Standard auto. Gesetzt über html[data-theme] und style.colorScheme.
   Bei auto kein data-theme setzen.
 - Sprache: URL-Parameter ?lang=de|en hat Vorrang und wird nicht gespeichert.
   Sonst localStorage 'lang', sonst navigator.language, Standard de. Gesetzt über html[lang].
