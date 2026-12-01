@@ -232,6 +232,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <a href="#kap2"><span data-l="de">2 Projektierungshinweise</span><span data-l="en">2 Configuration notes</span></a>
   <a class="subnav" href="#kap2-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span><span class="pn">2/1</span></a>
   <a class="subnav" href="#kap2-2"><span data-l="de">Zeitglieder</span><span data-l="en">Timing elements</span><span class="pn">2/2</span></a>
+  <a class="subnav" href="#kap2-3"><span data-l="de">Ablaufsteuerungen</span><span data-l="en">Sequence controls</span><span class="pn">2/3</span></a>
   <a href="#kap3"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></a>
   <a class="subnav" href="#s318" data-l="de">Speicherglieder 6EC1 221<span class="pn">3/18</span></a>
   <a class="subnav" href="#s318-en" data-l="en">Memory element 6EC1 221<span class="pn">3/18</span></a>
@@ -1805,6 +1806,362 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <p>The duration of the time is determined by the charging of a capacitor. It can be set to the required time via the auxiliary terminals XR, XC by selecting particular resistance and capacitance values.</p>
 <p>If inputs B, C are driven with a sequence of signals, a waiting time t<sub>W</sub> must be observed between the end of one signal and the start of a new signal. If the waiting time is not observed, the set time is shortened.</p>
 </div>
+
+<h3 class="mod" id="kap2-3"><span data-l="de">Ablaufsteuerungen</span><span data-l="en">Sequence controls</span></h3>
+<div data-l="de">
+<p>Bei vielen Steuerungsaufgaben steht nicht die statische Zuordnung der Eingangssignale zu den Ausgängen, sondern die zeitliche Folge der Ausgangssignale abhängig von den Eingangssignalen im Vordergrund. Diese Aufgaben werden mit Ablaufsteuerungen gelöst, die Schritt für Schritt die verschiedenen Vorgänge programmgemäß steuern.</p>
+<p>Das Weiterschalten des Programms auf den jeweils folgenden Schritt erfolgt</p>
+<ul>
+<li>prozessabhängig, d. h. abhängig von den Weiterschaltbedingungen, die bestimmte Prozesszustände und damit die Ausführung früher erteilter Befehle signalisieren: prozessabhängige Ablaufsteuerung;</li>
+<li>oder nur von der Zeit abhängig dann, wenn ausschließlich Zeitbedingungen zu berücksichtigen sind: zeitabhängige Ablaufsteuerung.</li>
+</ul>
+<p>Der Aufbau von Ablaufsteuerungen unter Verwendung von Ablaufgliedern hat folgende Vorteile</p>
+<ul>
+<li>einfacher und zeitsparender Schaltungsentwurf;</li>
+<li>übersichtlicher Schaltungsaufbau;</li>
+<li>leichtes Ändern des Funktionsablaufes;</li>
+<li>bei Störungen im Funktionsablauf kann die Fehlerursache schnell erkannt werden.</li>
+</ul>
+<p>Insbesondere die einfache Störungsbeseitigung ist ein Grund, anstelle von Verknüpfungssteuerungen bevorzugt Ablaufsteuerungen einzusetzen. Die Ablaufkette bleibt auf dem letzten ausgeführten Programmschritt stehen, wenn nicht alle benötigten Weiterschaltbedingungen an den Eingängen des nächsten Ablaufschrittes vorhanden sind. Dadurch beschränkt sich die Fehlersuche nur auf die Kontrolle der Signalgeber, die den blockierten Schritt beeinflussen.</p>
+<p>Für die Projektierung von Ablaufsteuerungen wurden Sinnbilder entwickelt, mit denen in einem Funktionsplan der Funktionsablauf der Steuerung einfach und übersichtlich dargestellt werden kann. Das folgende Beispiel erläutert, wie derartige Ablaufsteuerungen aufgebaut werden.</p>
+</div>
+<div data-l="en">
+<p>In many control tasks, the focus is not on the static assignment of input signals to outputs but on the time sequence of the output signals depending on the input signals. These tasks are solved with sequence controls, which control the various operations step by step according to the program.</p>
+<p>The program advances to the next step</p>
+<ul>
+<li>process-dependently, i.e. depending on the step-enabling conditions that signal particular process states and thus the execution of previously issued commands: process-dependent sequence control;</li>
+<li>or depending on time only, when exclusively time conditions have to be taken into account: time-dependent sequence control.</li>
+</ul>
+<p>Building sequence controls with sequence elements has the following advantages</p>
+<ul>
+<li>simple and time-saving circuit design;</li>
+<li>clearly arranged circuit layout;</li>
+<li>easy modification of the functional sequence;</li>
+<li>if faults occur in the functional sequence, the cause can be recognized quickly.</li>
+</ul>
+<p>Simple troubleshooting in particular is a reason for preferring sequence controls to logic controls. The sequence cascade stops at the last executed program step if not all the necessary step-enabling conditions are present at the inputs of the next sequence step. Troubleshooting is thus limited to checking the signal transmitters that affect the blocked step.</p>
+<p>For configuring sequence controls, symbols have been developed with which the functional sequence of the control can be shown simply and clearly in a function chart. The following example explains how such sequence controls are built.</p>
+</div>
+<h4 class="sub"><span data-l="de">Ablaufkette</span><span data-l="en">Sequence cascade</span></h4>
+<div class="figrow">
+<div>
+<p data-l="de">Die Ablaufkette wird dort eingesetzt, wo Maschinen oder Anlagen sich immer wiederholende mechanische Bewegungen in gleicher Reihenfolge ausführen.</p>
+<p data-l="en">The sequence cascade is used where machines or plants carry out repetitive mechanical movements in the same order.</p>
+<p data-l="de">Nebenstehendes Bild zeigt den Ausschnitt eines Funktionsplanes einer Ablaufkette. Innerhalb der Steuerung entspricht jeder Funktionsschritt einem Ablaufglied der Ablaufkette. Der Ausgang des Ablaufgliedes bereitet das Setzen des jeweils folgenden Ablaufgliedes vor und setzt das vorhergehende zurück.</p>
+<p data-l="en">The figure alongside shows an excerpt from the function chart of a sequence cascade. Within the control, each function step corresponds to one sequence element of the cascade. The output of the sequence element prepares the setting of the following sequence element and resets the preceding one.</p>
+</div>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 146 350" role="img" aria-label="Funktionsplan einer Ablaufkette" style="max-width:263px;margin:0 auto;min-width:0">
+  <polyline class="ds" points="14,2 14,40"/>
+  <polyline class="ds" points="14,316 14,346"/>
+  <polyline class="ln" points="14,40 14,52"/>
+  <rect class="blk" x="4" y="52" width="28" height="12"/>
+  <rect class="blk" x="4" y="64" width="28" height="12"/>
+  <text x="18" y="62" text-anchor="middle">3</text>
+  <text x="18" y="74" text-anchor="middle">Y</text>
+  <polyline class="ln" points="26,52 26,28 36,28"/>
+  <text x="38" y="32" class="lb">1</text>
+  <polyline class="ln" points="26,38 36,38"/>
+  <text x="38" y="42" class="lb">2</text>
+  <polyline class="ln" points="32,58 44,58"/>
+  <rect class="bx" x="44" y="52" width="16" height="12"/>
+  <rect class="bx" x="60" y="52" width="64" height="12"/>
+  <rect class="bx" x="124" y="52" width="12" height="12"/>
+  <text x="130" y="62" class="lb" text-anchor="middle">1</text>
+  <text x="52" y="62" class="lb" text-anchor="middle">S</text>
+  <text class="lb" x="63" y="62"><tspan data-l="de">Befehl</tspan><tspan data-l="en">Command</tspan></text>
+  <text x="114" y="62" class="lb" text-anchor="middle">A</text>
+  <rect class="bx" x="44" y="64" width="16" height="12"/>
+  <rect class="bx" x="60" y="64" width="64" height="12"/>
+  <rect class="bx" x="124" y="64" width="12" height="12"/>
+  <text x="130" y="74" class="lb" text-anchor="middle">–</text>
+  <text x="52" y="74" class="lb" text-anchor="middle">NS</text>
+  <text class="lb" x="63" y="74"><tspan data-l="de">Befehl</tspan><tspan data-l="en">Command</tspan></text>
+  <text x="114" y="74" class="lb" text-anchor="middle">B</text>
+  <polyline class="ln" points="14,76 14,128"/>
+  <rect class="blk" x="4" y="128" width="28" height="12"/>
+  <rect class="blk" x="4" y="140" width="28" height="12"/>
+  <text x="18" y="138" text-anchor="middle">4</text>
+  <text x="18" y="150" text-anchor="middle">Y</text>
+  <polyline class="ln" points="26,128 26,114 36,114"/>
+  <text x="38" y="118" class="lb">1</text>
+  <polyline class="ln" points="32,134 44,134"/>
+  <rect class="bx" x="44" y="128" width="16" height="12"/>
+  <rect class="bx" x="60" y="128" width="64" height="12"/>
+  <rect class="bx" x="124" y="128" width="12" height="12"/>
+  <text x="130" y="138" class="lb" text-anchor="middle">1</text>
+  <text x="52" y="138" class="lb" text-anchor="middle">S</text>
+  <text class="lb" x="63" y="138"><tspan data-l="de">Befehl</tspan><tspan data-l="en">Command</tspan></text>
+  <text x="114" y="138" class="lb" text-anchor="middle">C</text>
+  <rect class="bx" x="44" y="140" width="16" height="12"/>
+  <rect class="bx" x="60" y="140" width="64" height="12"/>
+  <rect class="bx" x="124" y="140" width="12" height="12"/>
+  <text x="130" y="150" class="lb" text-anchor="middle">2</text>
+  <text x="52" y="150" class="lb" text-anchor="middle">S</text>
+  <text class="lb" x="63" y="150"><tspan data-l="de">Befehl</tspan><tspan data-l="en">Command</tspan></text>
+  <text x="114" y="150" class="lb" text-anchor="middle">D</text>
+  <polyline class="ln" points="14,152 14,202"/>
+  <rect class="blk" x="4" y="202" width="28" height="12"/>
+  <rect class="blk" x="4" y="214" width="28" height="12"/>
+  <text x="18" y="212" text-anchor="middle">5</text>
+  <text x="18" y="224" text-anchor="middle">Y</text>
+  <polyline class="ln" points="26,202 26,178 36,178"/>
+  <text x="38" y="182" class="lb">1</text>
+  <polyline class="ln" points="26,188 36,188"/>
+  <text x="38" y="192" class="lb">2</text>
+  <polyline class="ln" points="32,208 44,208"/>
+  <rect class="bx" x="44" y="202" width="16" height="12"/>
+  <rect class="bx" x="60" y="202" width="64" height="12"/>
+  <rect class="bx" x="124" y="202" width="12" height="12"/>
+  <text x="130" y="212" class="lb" text-anchor="middle">1</text>
+  <text x="46" y="211" class="lb">t<tspan font-size="8" dy="3">W</tspan></text>
+  <text class="lb" x="63" y="212" font-size="10"><tspan data-l="de">Wartezeit t</tspan><tspan data-l="en">Wait t</tspan><tspan font-size="7" dy="2">1</tspan></text>
+  <rect class="bx" x="44" y="214" width="16" height="12"/>
+  <rect class="bx" x="60" y="214" width="64" height="12"/>
+  <rect class="bx" x="124" y="214" width="12" height="12"/>
+  <text x="130" y="224" class="lb" text-anchor="middle">2</text>
+  <text x="52" y="224" class="lb" text-anchor="middle">S</text>
+  <text class="lb" x="63" y="224"><tspan data-l="de">Befehl</tspan><tspan data-l="en">Command</tspan></text>
+  <text x="114" y="224" class="lb" text-anchor="middle">E</text>
+  <polyline class="ln" points="14,226 14,274"/>
+  <rect class="blk" x="4" y="274" width="28" height="12"/>
+  <rect class="blk" x="4" y="286" width="28" height="12"/>
+  <text x="18" y="284" text-anchor="middle">6</text>
+  <text x="18" y="296" text-anchor="middle">Y</text>
+  <polyline class="ln" points="26,274 26,250 36,250"/>
+  <text x="38" y="254" class="lb">1</text>
+  <polyline class="ln" points="26,260 36,260"/>
+  <text x="38" y="264" class="lb"><tspan data-l="de">Druck erreicht</tspan><tspan data-l="en">Pressure reached</tspan></text>
+  <polyline class="ln" points="32,280 44,280"/>
+  <rect class="bx" x="44" y="274" width="16" height="12"/>
+  <rect class="bx" x="60" y="274" width="64" height="12"/>
+  <rect class="bx" x="124" y="274" width="12" height="12"/>
+  <text x="130" y="284" class="lb" text-anchor="middle">1</text>
+  <text x="52" y="284" class="lb" text-anchor="middle">S</text>
+  <text class="lb" x="63" y="284"><tspan data-l="de">Befehl</tspan><tspan data-l="en">Command</tspan></text>
+  <text x="114" y="284" class="lb" text-anchor="middle">A</text>
+  <polyline class="ln" points="111,275.5 117,275.5"/>
+  <rect class="bx" x="44" y="286" width="16" height="12"/>
+  <rect class="bx" x="60" y="286" width="64" height="12"/>
+  <rect class="bx" x="124" y="286" width="12" height="12"/>
+  <text x="130" y="296" class="lb" text-anchor="middle">2</text>
+  <text x="52" y="296" class="lb" text-anchor="middle">S</text>
+  <text class="lb" x="63" y="296"><tspan data-l="de">Befehl</tspan><tspan data-l="en">Command</tspan></text>
+  <text x="114" y="296" class="lb" text-anchor="middle">C</text>
+  <polyline class="ln" points="111,287.5 117,287.5"/>
+  <rect class="bx" x="44" y="298" width="16" height="12"/>
+  <rect class="bx" x="60" y="298" width="64" height="12"/>
+  <rect class="bx" x="124" y="298" width="12" height="12"/>
+  <text x="130" y="308" class="lb" text-anchor="middle">3</text>
+  <text x="52" y="308" class="lb" text-anchor="middle">S</text>
+  <text class="lb" x="63" y="308"><tspan data-l="de">Befehl</tspan><tspan data-l="en">Command</tspan></text>
+  <text x="114" y="308" class="lb" text-anchor="middle">D</text>
+  <polyline class="ln" points="111,299.5 117,299.5"/>
+  <polyline class="ln" points="14,298 14,316"/>
+  <text x="110" y="330" class="m">43186</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 43186 · Funktionsplan (Ausschnitt)</span><span data-l="en">Figure 43186 · Function chart (excerpt)</span></figcaption>
+</figure>
+</div>
+<div data-l="de">
+<p>Im unteren Teil des Symbols für den Ablaufschritt wird für y der Klartext der Funktion eingetragen. Die Weiterschaltbedingungen sind, sofern nicht anders angegeben, nach UND verknüpft. Bei dem Befehl wird vermerkt, ob diese speichernd (S) oder nichtspeichernd (NS) sind bzw. ob es sich um eine Wartezeit (t<sub>W</sub>) handelt.</p>
+<p>Nach dem Einschalten der Versorgungsspannung wird die Ablaufkette durch einen Richtimpuls in die Grundstellung, z. B. 1. Ablaufschritt gesetzt, gebracht. Nachdem auch die Maschine oder Anlage die Ausgangslage des fertigungstechnischen Ablaufs eingenommen hat, kann der nächste Schritt gesetzt werden.</p>
+<p>Das Weiterschalten der Ablaufkette erfolgt über die Eingänge SB. Es ist abhängig von Weiterschaltbedingungen aus der zu steuernden Einrichtung, die die Ausführung des an den Ausgängen Q2 ausgegebenen Befehls signalisieren. Durch die unterschiedliche Setz- und Löschverzögerung der Ablaufglieder wird der folgende Schritt gesetzt und anschließend der vorhergehende Schritt wieder gelöscht.</p>
+</div>
+<div data-l="en">
+<p>In the lower part of the symbol for the sequence step, the plain-text description of the function is entered for y. Unless stated otherwise, the step-enabling conditions are ANDed. For each command it is noted whether it is latching (S) or non-latching (NS), or whether it is a waiting time (t<sub>W</sub>).</p>
+<p>After the supply voltage is switched on, the sequence cascade is brought into its initial position, e.g. with the 1st sequence step set, by an alignment pulse. When the machine or plant has also reached the initial position of the production sequence, the next step can be set.</p>
+<p>The sequence cascade advances via the inputs SB. This depends on step-enabling conditions from the equipment being controlled, which signal the execution of the command output at outputs Q2. Because of the different set and clear delays of the sequence elements, the following step is set and the preceding step is then cleared again.</p>
+</div>
+<h5><span data-l="de">Schaltplan</span><span data-l="en">Circuit diagram</span></h5>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 -8 756 212" role="img" aria-label="Schaltplan einer Ablaufkette" style="max-width:1361px;margin:0 auto">
+  <polyline class="ln" points="24,39 750,39"/>
+  <text x="20" y="43" text-anchor="end">RI</text>
+  <polyline class="ln" points="24,117 750,117"/>
+  <text x="20" y="121" text-anchor="end">F</text>
+  <polyline class="ref" points="44,16 44,13 740,13 740,16"/>
+  <polyline class="ref" points="397,13 397,10"/>
+  <text x="397" y="7" class="lb" text-anchor="middle"><tspan data-l="de">Eingänge SB für Weiterschaltbedingungen</tspan><tspan data-l="en">Inputs SB for step-enabling conditions</tspan></text>
+  <text x="40" y="62" class="m" text-anchor="end">3</text>
+  <rect class="gt" x="44" y="52" width="60" height="16"/><text x="74" y="64" text-anchor="middle">&amp;</text>
+  <polyline class="ln" points="52,20 52,52"/>
+  <polyline class="ln" points="67,20 67,52"/>
+  <polyline class="ln" points="82,20 82,52"/>
+  <polyline class="ln" points="97,20 97,52"/>
+  <text x="54" y="27" class="m">SB</text>
+  <text x="69" y="27" class="m">‥</text>
+  <text x="84" y="27" class="m">‥</text>
+  <text x="99" y="27" class="m">SB</text>
+  <rect class="gt" x="44" y="68" width="124" height="34"/>
+  <polyline class="gt" points="44,80 168,80"/>
+  <polyline class="gt" points="128,68 128,80"/>
+  <polyline class="ds" points="128,80 128,102"/>
+  <text x="86" y="78" text-anchor="middle">≥1</text>
+  <text x="148" y="78" text-anchor="middle">≥1</text>
+  <text x="86" y="92" text-anchor="middle">S</text>
+  <text x="148" y="92" text-anchor="middle">R</text>
+  <polyline class="ln" points="112,26 112,68"/>
+  <circle class="dot" cx="136" cy="39" r="2.3"/>
+  <polyline class="ln" points="136,39 136,68"/>
+  <polyline class="ln" points="152,26 152,68"/>
+  <polyline class="ln" points="140,102 140,109"/>
+  <polyline class="ln" points="82,102 82,160"/>
+  <circle class="dot" cx="82" cy="126" r="2.3"/>
+  <text x="85" y="158" class="m">Q1</text>
+  <rect class="gt" x="44" y="135" width="30" height="15"/><text x="59" y="146.5" text-anchor="middle">&amp;</text>
+  <circle class="dot" cx="51" cy="117" r="2.3"/>
+  <polyline class="ln" points="51,117 51,135"/>
+  <polyline class="ln" points="67,126 67,135"/>
+  <polyline class="ln" points="59,150 59,168"/>
+  <text x="62" y="166" class="m">Q2</text>
+  <polyline class="ln" points="82,126 67,126"/>
+  <polyline class="ln" points="82,126 170,126 170,46 197,46 197,52"/>
+  <polyline class="ln" points="160,68 160,50 178,50 178,126 222,126"/>
+  <text x="64" y="198" class="lb"><tspan data-l="de">Schritt 3</tspan><tspan data-l="en">Step 3</tspan></text>
+  <text x="180" y="62" class="m" text-anchor="end">4</text>
+  <rect class="gt" x="184" y="52" width="70" height="16"/>
+  <rect class="gt" x="184" y="52" width="26" height="12"/><text x="197" y="62" text-anchor="middle">≥1</text>
+  <text x="232" y="64" text-anchor="middle">&amp;</text>
+  <polyline class="ln" points="218,20 218,52"/>
+  <polyline class="ln" points="230,20 230,52"/>
+  <polyline class="ln" points="242,20 242,52"/>
+  <polyline class="ln" points="250,20 250,52"/>
+  <rect class="gt" x="184" y="68" width="124" height="34"/>
+  <polyline class="gt" points="184,80 308,80"/>
+  <polyline class="gt" points="268,68 268,80"/>
+  <polyline class="ds" points="268,80 268,102"/>
+  <text x="226" y="78" text-anchor="middle">≥1</text>
+  <text x="288" y="78" text-anchor="middle">≥1</text>
+  <text x="226" y="92" text-anchor="middle">S</text>
+  <text x="288" y="92" text-anchor="middle">R</text>
+  <polyline class="ln" points="262,26 262,68"/>
+  <circle class="dot" cx="276" cy="39" r="2.3"/>
+  <polyline class="ln" points="276,39 276,68"/>
+  <polyline class="ln" points="292,26 292,68"/>
+  <polyline class="ln" points="280,102 280,109"/>
+  <polyline class="ln" points="222,102 222,160"/>
+  <circle class="dot" cx="222" cy="126" r="2.3"/>
+  
+  <rect class="gt" x="184" y="135" width="30" height="15"/><text x="199" y="146.5" text-anchor="middle">&amp;</text>
+  <circle class="dot" cx="191" cy="117" r="2.3"/>
+  <polyline class="ln" points="191,117 191,135"/>
+  <polyline class="ln" points="207,126 207,135"/>
+  <polyline class="ln" points="199,150 199,168"/>
+  
+  <circle class="dot" cx="207" cy="126" r="2.3"/>
+  <polyline class="ln" points="222,126 310,126 310,46 337,46 337,52"/>
+  <polyline class="ln" points="300,68 300,50 318,50 318,126 362,126"/>
+  <text x="204" y="198" class="lb"><tspan data-l="de">Schritt 4</tspan><tspan data-l="en">Step 4</tspan></text>
+  <text x="320" y="62" class="m" text-anchor="end">5</text>
+  <rect class="gt" x="324" y="52" width="70" height="16"/>
+  <rect class="gt" x="324" y="52" width="26" height="12"/><text x="337" y="62" text-anchor="middle">≥1</text>
+  <text x="372" y="64" text-anchor="middle">&amp;</text>
+  <polyline class="ln" points="358,20 358,52"/>
+  <polyline class="ln" points="370,20 370,52"/>
+  <polyline class="ln" points="382,20 382,52"/>
+  <polyline class="ln" points="390,20 390,52"/>
+  <rect class="gt" x="324" y="68" width="124" height="34"/>
+  <polyline class="gt" points="324,80 448,80"/>
+  <polyline class="gt" points="408,68 408,80"/>
+  <polyline class="ds" points="408,80 408,102"/>
+  <text x="366" y="78" text-anchor="middle">≥1</text>
+  <text x="428" y="78" text-anchor="middle">≥1</text>
+  <text x="366" y="92" text-anchor="middle">S</text>
+  <text x="428" y="92" text-anchor="middle">R</text>
+  <polyline class="ln" points="402,26 402,68"/>
+  <circle class="dot" cx="416" cy="39" r="2.3"/>
+  <polyline class="ln" points="416,39 416,68"/>
+  <polyline class="ln" points="432,26 432,68"/>
+  <polyline class="ln" points="420,102 420,109"/>
+  <polyline class="ln" points="362,102 362,160"/>
+  <circle class="dot" cx="362" cy="126" r="2.3"/>
+  
+  <rect class="gt" x="324" y="135" width="30" height="15"/><text x="339" y="146.5" text-anchor="middle">&amp;</text>
+  <circle class="dot" cx="331" cy="117" r="2.3"/>
+  <polyline class="ln" points="331,117 331,135"/>
+  <polyline class="ln" points="347,126 347,135"/>
+  <polyline class="ln" points="339,150 339,168"/>
+  
+  <circle class="dot" cx="347" cy="126" r="2.3"/>
+  <polyline class="ln" points="362,126 450,126 450,46 477,46 477,52"/>
+  <polyline class="ln" points="440,68 440,50 458,50 458,126 502,126"/>
+  <text x="344" y="198" class="lb"><tspan data-l="de">Schritt 5</tspan><tspan data-l="en">Step 5</tspan></text>
+  <text x="460" y="62" class="m" text-anchor="end">6</text>
+  <rect class="gt" x="464" y="52" width="70" height="16"/>
+  <rect class="gt" x="464" y="52" width="26" height="12"/><text x="477" y="62" text-anchor="middle">≥1</text>
+  <text x="512" y="64" text-anchor="middle">&amp;</text>
+  <polyline class="ln" points="498,20 498,52"/>
+  <polyline class="ln" points="510,20 510,52"/>
+  <polyline class="ln" points="522,20 522,52"/>
+  <polyline class="ln" points="530,20 530,52"/>
+  <rect class="gt" x="464" y="68" width="124" height="34"/>
+  <polyline class="gt" points="464,80 588,80"/>
+  <polyline class="gt" points="548,68 548,80"/>
+  <polyline class="ds" points="548,80 548,102"/>
+  <text x="506" y="78" text-anchor="middle">≥1</text>
+  <text x="568" y="78" text-anchor="middle">≥1</text>
+  <text x="506" y="92" text-anchor="middle">S</text>
+  <text x="568" y="92" text-anchor="middle">R</text>
+  <polyline class="ln" points="542,26 542,68"/>
+  <circle class="dot" cx="556" cy="39" r="2.3"/>
+  <polyline class="ln" points="556,39 556,68"/>
+  <polyline class="ln" points="572,26 572,68"/>
+  <polyline class="ln" points="560,102 560,109"/>
+  <polyline class="ln" points="502,102 502,160"/>
+  <circle class="dot" cx="502" cy="126" r="2.3"/>
+  
+  <rect class="gt" x="464" y="135" width="30" height="15"/><text x="479" y="146.5" text-anchor="middle">&amp;</text>
+  <circle class="dot" cx="471" cy="117" r="2.3"/>
+  <polyline class="ln" points="471,117 471,135"/>
+  <polyline class="ln" points="487,126 487,135"/>
+  <polyline class="ln" points="479,150 479,168"/>
+  
+  <circle class="dot" cx="487" cy="126" r="2.3"/>
+  <polyline class="ln" points="502,126 590,126 590,46 617,46 617,52"/>
+  <polyline class="ln" points="580,68 580,50 598,50 598,126 642,126"/>
+  <text x="484" y="198" class="lb"><tspan data-l="de">Schritt 6</tspan><tspan data-l="en">Step 6</tspan></text>
+  <text x="600" y="62" class="m" text-anchor="end">7</text>
+  <rect class="gt" x="604" y="52" width="70" height="16"/>
+  <rect class="gt" x="604" y="52" width="26" height="12"/><text x="617" y="62" text-anchor="middle">≥1</text>
+  <text x="652" y="64" text-anchor="middle">&amp;</text>
+  <polyline class="ln" points="638,20 638,52"/>
+  <polyline class="ln" points="650,20 650,52"/>
+  <polyline class="ln" points="662,20 662,52"/>
+  <polyline class="ln" points="670,20 670,52"/>
+  <rect class="gt" x="604" y="68" width="124" height="34"/>
+  <polyline class="gt" points="604,80 728,80"/>
+  <polyline class="gt" points="688,68 688,80"/>
+  <polyline class="ds" points="688,80 688,102"/>
+  <text x="646" y="78" text-anchor="middle">≥1</text>
+  <text x="708" y="78" text-anchor="middle">≥1</text>
+  <text x="646" y="92" text-anchor="middle">S</text>
+  <text x="708" y="92" text-anchor="middle">R</text>
+  <polyline class="ln" points="682,26 682,68"/>
+  <circle class="dot" cx="696" cy="39" r="2.3"/>
+  <polyline class="ln" points="696,39 696,68"/>
+  <polyline class="ln" points="712,26 712,68"/>
+  <polyline class="ln" points="700,102 700,109"/>
+  <polyline class="ln" points="642,102 642,160"/>
+  <circle class="dot" cx="642" cy="126" r="2.3"/>
+  
+  <rect class="gt" x="604" y="135" width="30" height="15"/><text x="619" y="146.5" text-anchor="middle">&amp;</text>
+  <circle class="dot" cx="611" cy="117" r="2.3"/>
+  <polyline class="ln" points="611,117 611,135"/>
+  <polyline class="ln" points="627,126 627,135"/>
+  <polyline class="ln" points="619,150 619,168"/>
+  
+  <circle class="dot" cx="627" cy="126" r="2.3"/>
+  <polyline class="ln" points="642,126 730,126 730,46 750,46"/>
+  <polyline class="ln" points="720,68 720,50 750,50"/>
+  <text x="624" y="198" class="lb"><tspan data-l="de">Schritt 7</tspan><tspan data-l="en">Step 7</tspan></text>
+  <polyline class="ref" points="44,168 44,172 740,172 740,168"/>
+  <polyline class="ref" points="397,172 397,175"/>
+  <text x="397" y="185" class="lb" text-anchor="middle"><tspan data-l="de">Ausgänge Q2 für Befehlsausgaben</tspan><tspan data-l="en">Outputs Q2 for command outputs</tspan></text>
+  <text x="720" y="198" class="m">32587</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32587 · Ablaufkette aus Ablaufgliedern, Schritt 3 bis 7 · RI Richtimpuls, F Freigabe der Befehlsausgänge Q2</span><span data-l="en">Figure 32587 · Sequence cascade of sequence elements, steps 3 to 7 · RI alignment pulse, F enable for command outputs Q2</span></figcaption>
+</figure>
 </section>
 </div>
 

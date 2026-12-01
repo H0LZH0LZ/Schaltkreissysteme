@@ -256,15 +256,29 @@
       "datei": "index.html",
       "runde": 2,
       "notiz": "14 Grafiken als SVG gezeichnet, PNGs gelöscht"
+    },
+    {
+      "pdf": 9,
+      "katalog": [
+        "2/3"
+      ],
+      "datei": "index.html",
+      "runde": 1
     }
   ],
-  "naechste_pdf_seite": 9,
+  "naechste_pdf_seite": 10,
   "offen": [
     {
       "datei": "index.html",
       "katalog": "1/3",
       "stelle": "Bildnummer der Belastbarkeits-Skizze",
       "notiz": "Erste Ziffer im Scan undeutlich, als 36990 übernommen (35990 möglich). Beschriftung im Bild „IQ2“ evtl. „IQ0“ – in Runde 2 prüfen."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "2/3",
+      "stelle": "Bildnummer Schaltplan Ablaufkette",
+      "notiz": "Im Scan als 32587 gelesen, zweite Ziffer undeutlich (32187 möglich)."
     }
   ]
 }
