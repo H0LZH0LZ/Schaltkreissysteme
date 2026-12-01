@@ -374,9 +374,18 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "nur Text"
+    },
+    {
+      "pdf": 16,
+      "katalog": [
+        "2/10"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Tabellen Zulässige Leitungslängen C1/C2"
     }
   ],
-  "naechste_pdf_seite": 16,
+  "naechste_pdf_seite": 17,
   "offen": [
     {
       "datei": "index.html",
