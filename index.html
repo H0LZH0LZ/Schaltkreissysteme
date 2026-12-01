@@ -227,6 +227,33 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   .dbl .drow.r2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
   .dbl .drow.rb{grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr)}
 }
+
+/* Tabellen: umbrechen statt abschneiden; Schatten zeigen, wenn seitlich mehr kommt */
+.doc th,.doc td{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.doc .tw{background:linear-gradient(to right,var(--card) 30%,transparent) left/40px 100% no-repeat local,
+  linear-gradient(to left,var(--card) 30%,transparent) right/40px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.18),transparent) left/12px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.18),transparent) right/12px 100% no-repeat scroll}
+.doc .tw table{background:transparent}
+.doc .tw th{background:color-mix(in srgb,var(--card2) 85%,transparent)}
+.grp>section.doc{container-type:inline-size}
+@container (max-width:700px){
+  .doc table{font-size:13px}
+  .doc th,.doc td{padding:6px 7px}
+  .doc td .num,.doc td.num{white-space:normal}
+  .doc th,.doc td{min-width:4.5em}
+  .doc td:first-child{min-width:8em}
+}
+/* Zeichnungen im Fließtext nicht über ihre natürliche Größe hinaus aufblasen (Breite setzt das Skript) */
+figure.fig.fit{width:fit-content;max-width:100%;min-width:min(100%,320px);margin-left:auto;margin-right:auto}
+
+.grp>section::after{content:"";display:block;clear:both}
+.pair{display:flow-root}
+/* Ab mittlerer Breite stehen solche Zeichnungen rechts neben dem Text, wie in der Spalte des Katalogs */
+@container (min-width:560px){
+  figure.fig.fit.flt{float:right;clear:right;max-width:50%;min-width:0;margin:4px 0 14px 20px}
+  .doc h3,.doc h4,.doc h5,.doc .tw,.doc .figrow,.doc .dbl,.doc figure.fig:not(.fit),.doc .clr2{clear:both}
+}
 </style>
 </head>
 <body>
@@ -6833,6 +6860,23 @@ stage.addEventListener('pointermove',function(e){var p=ptr[e.pointerId];if(!p)re
 function up(e){delete ptr[e.pointerId];pd=null;if(!Object.keys(ptr).length)stage.classList.remove('drag')}
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
 addEventListener('resize',function(){if(zv.classList.contains('open'))zFit()});
+
+/* ---------- Zeichnungen im Fließtext auf natürliche Größe begrenzen ---------- */
+$$('figure.fig').forEach(function(f){
+  if(f.closest('.dbl')||f.classList.contains('figfloat'))return;
+  var v=$('.pic>svg',f);if(!v||!v.viewBox||!v.viewBox.baseVal||!v.viewBox.baseVal.width)return;
+  v.style.maxWidth=Math.round(v.viewBox.baseVal.width*1.35)+'px';
+  if(f.closest('.figrow')){v.style.marginLeft=v.style.marginRight='auto';return}
+  f.classList.add('fit');
+  // Nur neben Text stellen, wenn danach genug Fließtext folgt (sonst mittig)
+  var n=f.nextElementSibling;while(n&&n.offsetParent===null&&n.hasAttribute('data-l'))n=n.nextElementSibling;
+  if(n&&/^(P|UL|OL|DIV)$/.test(n.tagName)&&!n.matches('.tw,.figrow,.dbl,.clr')&&n.textContent.trim().length>=150){
+    f.classList.add('flt');
+    // Bild und den zugehörigen Text bis zum nächsten Bild/Abschnitt zusammenfassen, damit jedes Bild neben seinem Text steht
+    var w=D.createElement('div');w.className='pair';f.parentNode.insertBefore(w,f);w.appendChild(f);
+    while(w.nextElementSibling&&/^(P|UL|OL)$/.test(w.nextElementSibling.tagName))w.appendChild(w.nextElementSibling);
+  }
+});
 
 /* ---------- Start ---------- */
 langApply(L(),false);
