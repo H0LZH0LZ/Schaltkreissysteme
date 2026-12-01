@@ -52,6 +52,12 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Prüfen: nach dem Rendern muss jedes Blatt `data-over="0"` haben; Bilder unter ca. 30 % (`data-fig`) deuten auf zu viel
   Inhalt für die Seite hin → Seitenzuordnung prüfen. Tabellen mit vier oder mehr Spalten laufen automatisch über beide Spalten.
   Auf dem Handy (unter 700 px) stehen die Spalten untereinander, die Blätter wachsen mit.
+- **Ansichten** (Auswahl „Ansicht“ oben im Menü, gespeichert in `localStorage.view`):
+  *Leseansicht* = die A4-Blätter untereinander; *Seitenansicht* (`html.pv`) = alle Blätter verkleinert als Raster wie
+  Miniaturen im PDF-Programm: erst 1 Seite ganz sichtbar, beim Herauszoomen 2, 3, 4 … Spalten (Leiste −/+, Strg+Mausrad,
+  zwei Finger; gespeichert in `localStorage.pvcols`). Klick auf ein Blatt öffnet es in der Leseansicht. Die Klasse
+  `html.a4` (A4-Format fest) setzt das Skript in der Seitenansicht immer, in der Leseansicht ab 700 px Breite.
+  Neue Blätter brauchen dafür nichts Zusätzliches – sie erscheinen automatisch in beiden Ansichten.
 - **Datenblatt-Raster (Pflicht für jedes Datenblatt, wie im Original-Katalog):** nach Überschrift, „SIMATIC C1 …“ und
   Bestell-Nummern folgt
   ```html

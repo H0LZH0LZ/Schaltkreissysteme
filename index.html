@@ -14,6 +14,7 @@
   }catch(e){}
   d.lang='de'; // nur Deutsch
   try{if(localStorage.getItem('navoff')==='1')d.classList.add('navoff');}catch(e){}
+  try{if(localStorage.getItem('view')==='seiten')d.classList.add('pv');}catch(e){}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -309,16 +310,12 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 .sh-cols .span{column-span:all}
 .sheet .note,.sheet .warn{padding:5px 8px;margin:0 0 7px}.sheet .warn p{margin:0 0 3px}
 .sheet .src{display:none}
-@media (min-width:700px){
-  .sheet{width:960px;max-width:none;height:1358px;min-height:0;flex:none;overflow:hidden}
-  .sh-body{overflow:hidden}
-}
-@media (max-width:699px){
-  .sheet{padding:16px 14px 12px}
-  .sh-cols{column-count:1}
-  .sh-head{flex-direction:column;gap:4px}.sh-tit{text-align:left}
-  .sh-toc{width:100%}
-}
+html.a4 .sheet{width:960px;max-width:none;height:1358px;min-height:0;flex:none;overflow:hidden}
+html.a4 .sh-body{overflow:hidden}
+html:not(.a4) .sheet{padding:16px 14px 12px}
+html:not(.a4) .sh-cols{column-count:1}
+html:not(.a4) .sh-head{flex-direction:column;gap:4px}html:not(.a4) .sh-tit{text-align:left}
+html:not(.a4) .sh-toc{width:100%}
 
 /* Blätter: Abbildungen ohne Rahmen, Bildunterschrift einzeilig, Zoom-Knopf als kleines Symbol in der Ecke */
 .sheet figure.fig{border:0;background:none;border-radius:0}
@@ -341,11 +338,9 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 .sh-toc a{color:inherit;text-decoration:none;display:block}
 .sh-toc a:hover{color:var(--acc);text-decoration:underline}
 .sh-toc tr:hover td{background:var(--hov)}
-@media (max-width:699px){
-  .grp>section.sheets{overflow-x:hidden}
-  .sheet{min-width:0;max-width:100%}
-  .sheet .tw{overflow-x:auto}
-}
+html:not(.a4) .grp>section.sheets{overflow-x:hidden}
+html:not(.a4) .sheet{min-width:0;max-width:100%}
+html:not(.a4) .sheet .tw{overflow-x:auto}
 /* Zoom-Leiste: dezent, nur am Rechner */
 .zoombar{position:fixed;right:calc(16px + env(safe-area-inset-right,0));bottom:calc(16px + env(safe-area-inset-bottom,0));z-index:40;display:none;gap:2px;align-items:center;
   background:var(--card);border:1px solid var(--line);border-radius:22px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.12);opacity:.55;transition:opacity .2s}
@@ -354,6 +349,20 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 .zoombar button:hover{background:var(--hov)}
 #pzVal{min-width:48px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
 @media (pointer:fine) and (min-width:900px){.zoombar{display:flex}}
+
+/* ===== Seitenansicht: alle Seiten verkleinert als Raster (wie die Miniaturen in einem PDF-Programm) ===== */
+html.pv #projekt,html.pv .tools,html.pv .grp:not(:has(>section.sheets)){display:none}
+html.pv .grp.closed>section{display:flex}
+html.pv .grp>h2{cursor:default;pointer-events:none;min-height:40px;font-size:16px}
+html.pv .grp>h2::before{display:none}
+@media (min-width:1000px){html.pv main .wrap{max-width:1500px}}
+html.pv .grp>section.sheets{flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:var(--pvgap,16px);overflow:visible;padding:2px 0 12px}
+html.pv .sheet{cursor:zoom-in;box-shadow:0 1px 6px rgba(0,0,0,.18);transition:outline-color .15s;outline:6px solid transparent;outline-offset:0}
+html.pv .sheet:hover,html.pv .sheet:focus-visible{outline-color:var(--acc)}
+html.pv .sheet *{pointer-events:none}
+html.pv .zoombar{display:flex;opacity:.85}
+html.pv #pzVal{min-width:76px}
+html.pv #pzFit{display:none}
 </style>
 </head>
 <body>
@@ -364,6 +373,8 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 
 <nav id="nav" aria-hidden="true">
   <select id="selLang" hidden><option value="de">Deutsch</option></select>
+  <label for="selView">Ansicht</label>
+  <select id="selView"><option value="lesen">Leseansicht</option><option value="seiten">Seitenansicht</option></select>
   <label for="selTheme"><span data-l="de">Darstellung</span></label>
   <select id="selTheme">
     <option value="auto">Automatisch</option>
@@ -6787,11 +6798,11 @@ $$('.sheet figure.fig .pic>svg').forEach(function(v){var w=v.viewBox&&v.viewBox.
   shNat.set(v,parseFloat(v.style.maxWidth)||w*1.35);v.style.minWidth='0'});
 $$('.sheet .dbl figure.fig .pic>svg').forEach(function(v){if(shNat.has(v))shNat.set(v,Math.min(shNat.get(v),v.viewBox.baseVal.width*1.2))});
 function sheetOver(c){return Math.max(c.scrollHeight-c.clientHeight,c.scrollWidth>c.clientWidth+2?999:0)}
-function sheetSpans(){var a4=matchMedia('(min-width:700px)').matches;
+function sheetSpans(){var a4=isA4();
   $$('.sh-cols>.tw,.sh-cols>.figrow').forEach(function(t){t.classList.remove('span');var p=t.previousElementSibling;if(p&&/^H[3-5]$/.test(p.tagName))p.classList.remove('span')});
   if(!a4)return;
   $$('.sh-cols>.tw,.sh-cols>.figrow').forEach(function(t){var tb=$('table',t),nc=0;if(tb)$$('tr',tb).forEach(function(r){var k=0;$$('td,th',r).forEach(function(c){k+=c.colSpan||1});nc=Math.max(nc,k)});if(nc>=4||t.scrollWidth>t.clientWidth+2){t.classList.add('span');var p=t.previousElementSibling;if(p&&/^H[3-5]$/.test(p.tagName))p.classList.add('span')}})}
-function fitSheets(){var a4=matchMedia('(min-width:700px)').matches;sheetSpans();
+function fitSheets(){var a4=isA4();sheetSpans();
   $$('.sheet').forEach(function(sh){if(sh.offsetParent===null)return;var c=$('.sh-cols,.sh-full',sh),svgs=$$('figure.fig .pic>svg',sh).filter(function(v){return shNat.has(v)}),f=1;
     // Erst die größten Bilder verkleinern (Obergrenze sinkt schrittweise), kleine bleiben möglichst unverändert
     var mx=0;svgs.forEach(function(v){mx=Math.max(mx,shNat.get(v))});var cap=mx;
@@ -6799,13 +6810,37 @@ function fitSheets(){var a4=matchMedia('(min-width:700px)').matches;sheetSpans()
     if(a4){for(var i=0;i<30&&sheetOver(c)>2&&cap>90;i++){cap=Math.max(90,cap*.93);ap()}}
     sh.dataset.fig=mx?Math.round(cap/mx*100):100;sh.dataset.over=a4?sheetOver(c):0})}
 /* Zoom: Blätter (960 px) werden an die Breite angepasst; Zoom-Leiste multipliziert */
-var uz=1;
-function sheetZoom(){var a4=matchMedia('(min-width:700px)').matches;
-  $$('.grp>section.sheets').forEach(function(sec){var w=sec.clientWidth||$('main .wrap').clientWidth,b=a4?Math.min(1,(w-4)/962):1;
-    $$('.sheet',sec).forEach(function(sh){sh.style.zoom=a4?b*uz:''})});
-  var v=$('#pzVal');if(v)v.textContent=Math.round(uz*100)+' %'}
+var uz=1,pvc=1;try{pvc=Math.max(1,Math.min(12,+localStorage.getItem('pvcols')||1))}catch(e){}
+function isA4(){return H.classList.contains('pv')||innerWidth>=700}
+function a4Sync(){H.classList.toggle('a4',isA4())}
+a4Sync();
+function sheetZoom(){a4Sync();var a4=isA4(),pv=H.classList.contains('pv');
+  $$('.grp>section.sheets').forEach(function(sec){var w=sec.clientWidth||$('main .wrap').clientWidth,z;
+    if(pv){ // Raster: 1 Seite ganz sichtbar, dann 2, 3, 4 … nebeneinander
+      var gap=w<500?10:16,cols=pvc,tw=(w-gap*(cols-1))/cols-1;
+      if(cols===1){var vh=innerHeight-$('header').getBoundingClientRect().bottom-70;tw=Math.min(tw,vh*960/1358)}
+      sec.style.setProperty('--pvgap',gap+'px');sec.style.justifyContent=cols===1?'center':'flex-start';z=tw/960}
+    else z=a4?Math.min(1,(w-4)/962)*uz:'';
+    $$('.sheet',sec).forEach(function(sh){sh.style.zoom=z})});
+  var v=$('#pzVal');if(v)v.textContent=pv?(pvc===1?'1 Seite':pvc+' Spalten'):Math.round(uz*100)+' %'}
 function pz(n){uz=Math.max(.5,Math.min(3,Math.round(n*10)/10));sheetZoom()}
-if($('#pzIn')){$('#pzIn').onclick=function(){pz(uz+.1)};$('#pzOut').onclick=function(){pz(uz-.1)};$('#pzFit').onclick=function(){pz(1)}}
+function pcols(n){pvc=Math.max(1,Math.min(12,n));try{localStorage.setItem('pvcols',pvc)}catch(e){}sheetZoom()}
+if($('#pzIn')){$('#pzIn').onclick=function(){if(H.classList.contains('pv'))pcols(pvc-1);else pz(uz+.1)};$('#pzOut').onclick=function(){if(H.classList.contains('pv'))pcols(pvc+1);else pz(uz-.1)};$('#pzFit').onclick=function(){pz(1)}}
+/* Ansicht umschalten: Leseansicht (A4-Blätter) / Seitenansicht (Raster) */
+var selV=$('#selView');
+function setView(v,keep){H.classList.toggle('pv',v==='seiten');if(selV)selV.value=v;try{localStorage.setItem('view',v)}catch(e){}
+  sheetZoom();fitSheets();if(keep)requestAnimationFrame(function(){keep.scrollIntoView({block:'start'});spy()});else spy()}
+if(selV){selV.value=H.classList.contains('pv')?'seiten':'lesen';selV.addEventListener('change',function(){
+  var cur=$$('.sheet').find(function(sh){var r=sh.getBoundingClientRect();return r.bottom>90});setView(selV.value,cur)})}
+$$('.sheet').forEach(function(sh){sh.tabIndex=-1;sh.addEventListener('click',function(){if(H.classList.contains('pv')){setView('lesen',sh)}})});
+/* Seitenansicht: Strg/⌘ + Mausrad ändert die Miniaturgröße */
+var wacc=0;addEventListener('wheel',function(e){if(H.classList.contains('pv')&&(e.ctrlKey||e.metaKey)){e.preventDefault();wacc+=e.deltaY;if(Math.abs(wacc)>60){pcols(pvc+(wacc>0?1:-1));wacc=0}}},{passive:false});
+/* Seitenansicht auf Touch: Zwei-Finger-Geste schaltet die Spaltenzahl (auseinander = größer, zusammen = mehr Seiten) */
+(function(){var d0=0;function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
+  addEventListener('touchstart',function(e){if(H.classList.contains('pv')&&e.touches.length===2)d0=dist(e.touches)},{passive:true});
+  addEventListener('touchmove',function(e){if(!d0||e.touches.length!==2||!H.classList.contains('pv'))return;e.preventDefault();var r=dist(e.touches)/d0;
+    if(r>1.35){pcols(pvc-1);d0=dist(e.touches)}else if(r<.74){pcols(pvc+1);d0=dist(e.touches)}},{passive:false});
+  addEventListener('touchend',function(e){if(e.touches.length<2)d0=0},{passive:true})})();
 addEventListener('resize',function(){sheetZoom();fitSheets()});
 addEventListener('load',function(){sheetZoom();fitSheets()});
 
