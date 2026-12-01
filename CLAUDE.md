@@ -36,10 +36,11 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   <div class="dbl">
     <div class="dsch"><h4>Schaltung der Baugruppe</h4> … .figrow mit Schaltung + Stromversorgung … </div>
     <div class="drow r3">            <!-- drei Spalten wie im Katalog -->
-      <div><h4>Kurzbeschreibung</h4> … Zu beachten, Stromaufnahme, ggf. <h4>Technische Daten</h4> … </div>
+      <div><h4>Kurzbeschreibung</h4> … Stromaufnahme, ggf. <h4>Technische Daten</h4> … </div>
       <div><h4>Ein- und Ausgänge</h4> … </div>
       <div><h4>Wirkungsweise</h4> … </div>
     </div>
+    <div class="warn dwide"> … Zu beachten (falls vorhanden) … </div>
     <div class="drow rb">            <!-- nur wenn vorhanden -->
       <div><h4>Signalzeiten</h4> … </div>
       <div><h4>Funktionsdiagramm</h4> … </div>
@@ -84,6 +85,12 @@ Absätze werden zu `.pair` zusammengefasst). Breitere Bilder stehen mittig in na
 denselben Maßstab. Direkt aufeinanderfolgende Bilder stehen nebeneinander (`.figset`), wie im Katalog.
 Deshalb: jedes Bild direkt **vor** den Text setzen, der es erklärt, und die viewBox eng um die Zeichnung legen.
 Tabellen brechen auf schmalen Bildschirmen um; sehr breite Tabellen scrollen seitlich mit Schattenhinweis.
+**Tabellen:** keine `<br>`-Stapel in Zellen, deren Werte zu Beschriftungen in der Nachbarspalte gehören – stattdessen je
+Angabe eine eigene Zeile (`<tr class="cont">` für alle Unterzeilen außer der letzten, gemeinsame Zellen mit `rowspan`).
+Kurze Zahlenwerte als `td.num` (brechen nicht um), längere Werte oder Texte in Zahlenspalten als `td.num.numw`.
+**Hinweiskästen** („Zu beachten“, `.warn`) im Datenblatt nicht in eine Spalte, sondern direkt nach der `drow`-Zeile
+über die ganze Breite: `<div class="warn dwide">`. Bild + Tabelle nebeneinander (`.figrow` mit `.tw`) stapelt das CSS
+automatisch, wenn die Tabelle zu wenig Platz hätte.
 **Produktfotos** bleiben Rasterbilder (`bilder/sKK-SS_n.jpg`, zugeschnitten).
 Die Einträge „Grafiken Kapitel N“ in `plan` werden zusammen mit dem Kapitel auf `"fertig"` gesetzt.
 

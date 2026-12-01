@@ -240,7 +240,6 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 @container (max-width:700px){
   .doc table{font-size:13px}
   .doc th,.doc td{padding:6px 7px}
-  .doc td .num,.doc td.num{white-space:normal}
   .doc th,.doc td{min-width:4.5em}
   .doc td:first-child{min-width:8em}
 }
@@ -256,6 +255,23 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 @container (min-width:560px){
   .doc h3,.doc h4,.doc h5,.doc .tw,.doc .figrow,.doc .dbl,.doc figure.fig:not(.fit),.doc .clr2{clear:both}
 }
+
+/* Lesbarkeit von Tabellen */
+.doc table{line-height:1.4}
+.doc td .num,.doc td.num{white-space:nowrap}
+.doc td.numw{white-space:normal}
+/* Hinweiskästen im Datenblatt über die ganze Breite */
+.dbl .warn.dwide{margin:6px 0 14px}
+/* Kombinierte Tabelle „Ein- und Ausgänge, Wirkungsweise“ erst bei voller Breite neben die Kurzbeschreibung */
+@container (max-width:819px){.dbl .drow.r2{grid-template-columns:minmax(0,1fr)}}
+
+/* Unterzeilen (aus gestapelten Angaben) ohne Trennlinie */
+.doc tr.cont>td{border-bottom-color:transparent;padding-bottom:2px}
+.doc tr.cont+tr>td{padding-top:2px}
+
+/* Bild + Tabelle nebeneinander nur, wenn die Tabelle genug Platz hat */
+@container (max-width:819px){.doc .figrow:has(.tw){grid-template-columns:minmax(0,1fr)}}
+@container (min-width:820px){.doc .figrow:has(.tw){grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr)}}
 </style>
 </head>
 <body>
@@ -701,16 +717,16 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <tr><td colspan="3"><b><span data-l="de">Ausgang:</span><span data-l="en">Output:</span></b></td></tr>
 <tr><td rowspan="2"><span data-l="de">Signal „0“</span><span data-l="en">Signal “0”</span></td><td>U<sub>Q0 min</sub></td><td class="num">0 V</td></tr>
 <tr><td>U<sub>Q0 max</sub></td><td class="num"><span data-l="de">+1,75 V</span><span data-l="en">+1.75 V</span></td></tr>
-<tr><td rowspan="2"><span data-l="de">Signal „1“</span><span data-l="en">Signal “1”</span></td><td>U<sub>Q1 min</sub></td><td class="num">+19 V<br><span data-l="de">(bei Up +24 V)</span><span data-l="en">(at Up +24 V)</span></td></tr>
-<tr><td>U<sub>Q1 max</sub></td><td class="num"><span data-l="de">+23,5 V<br>(bei Up +24 V)</span><span data-l="en">+23.5 V<br>(at Up +24 V)</span></td></tr>
+<tr><td rowspan="2"><span data-l="de">Signal „1“</span><span data-l="en">Signal “1”</span></td><td>U<sub>Q1 min</sub></td><td class="num numw">+19 V<br><span data-l="de">(bei Up +24 V)</span><span data-l="en">(at Up +24 V)</span></td></tr>
+<tr><td>U<sub>Q1 max</sub></td><td class="num numw"><span data-l="de">+23,5 V<br>(bei Up +24 V)</span><span data-l="en">+23.5 V<br>(at Up +24 V)</span></td></tr>
 </tbody></table></div>
 </div>
 </div>
 <p data-l="de">Um bei Verwendung externer elektronischer Geber oder bei Eingangssignalen von anderen elektronischen Systemen einen ausreichenden Störabstand zu erreichen, wird empfohlen, die nachstehenden Signalpegel einzuhalten.</p>
 <p data-l="en">To achieve an adequate noise margin when using external electronic transmitters or input signals from other electronic systems, it is recommended to keep to the following signal levels.</p>
 <div class="tw"><table><tbody>
-<tr><td><span data-l="de">Signal „0“</span><span data-l="en">Signal “0”</span></td><td class="num">U<sub>I0</sub> = −2 V … +5 V</td></tr>
-<tr><td><span data-l="de">Signal „1“</span><span data-l="en">Signal “1”</span></td><td class="num">U<sub>I1</sub> = +15 V … +30 V <span data-l="de">(bei Up = 24 V)</span><span data-l="en">(at Up = 24 V)</span></td></tr>
+<tr><td><span data-l="de">Signal „0“</span><span data-l="en">Signal “0”</span></td><td class="num numw">U<sub>I0</sub> = −2 V … +5 V</td></tr>
+<tr><td><span data-l="de">Signal „1“</span><span data-l="en">Signal “1”</span></td><td class="num numw">U<sub>I1</sub> = +15 V … +30 V <span data-l="de">(bei Up = 24 V)</span><span data-l="en">(at Up = 24 V)</span></td></tr>
 </tbody></table></div>
 
 <h4 class="sub"><span data-l="de">Belastbarkeit</span><span data-l="en">Loading capacity</span></h4>
@@ -758,9 +774,9 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <figcaption><span data-l="de">Bild 36990 · Ströme zwischen Ausgang und angesteuertem Eingang</span><span data-l="en">Figure 36990 · Currents between output and driven input</span></figcaption>
 </figure>
 <div class="tw"><table><tbody>
-<tr><td><b><span data-l="de">Eingang</span><span data-l="en">Input</span></b><br><span data-l="de">Stromaufnahme</span><span data-l="en">Current consumption</span></td><td class="num"><span data-l="de">1 S-Belastung<br>≙ +0,2 … 0,85 mA<br>0,5 mA (typ. Wert)</span><span data-l="en">1 S-load<br>≙ +0.2 … 0.85 mA<br>0.5 mA (typ. value)</span></td></tr>
-<tr><td><b><span data-l="de">Ausgang</span><span data-l="en">Output</span></b><br><span data-l="de">Signal „1“ I<sub>Q1</sub> (Stromabgabe)</span><span data-l="en">Signal “1” I<sub>Q1</sub> (current output)</span></td><td class="num"><span data-l="de">10 S-Belastungen<br>≙ +8,5 mA</span><span data-l="en">10 S-loads<br>≙ +8.5 mA</span></td></tr>
-<tr><td><span data-l="de">Signal „0“ I<sub>Q0</sub> (Stromaufnahme)</span><span data-l="en">Signal “0” I<sub>Q0</sub> (current input)</span></td><td class="num">−5 mA (U<sub>Q0</sub> ≦3,5 V)</td></tr>
+<tr><td><b><span data-l="de">Eingang</span><span data-l="en">Input</span></b><br><span data-l="de">Stromaufnahme</span><span data-l="en">Current consumption</span></td><td class="num numw"><span data-l="de">1 S-Belastung<br>≙ +0,2 … 0,85 mA<br>0,5 mA (typ. Wert)</span><span data-l="en">1 S-load<br>≙ +0.2 … 0.85 mA<br>0.5 mA (typ. value)</span></td></tr>
+<tr><td><b><span data-l="de">Ausgang</span><span data-l="en">Output</span></b><br><span data-l="de">Signal „1“ I<sub>Q1</sub> (Stromabgabe)</span><span data-l="en">Signal “1” I<sub>Q1</sub> (current output)</span></td><td class="num numw"><span data-l="de">10 S-Belastungen<br>≙ +8,5 mA</span><span data-l="en">10 S-loads<br>≙ +8.5 mA</span></td></tr>
+<tr><td><span data-l="de">Signal „0“ I<sub>Q0</sub> (Stromaufnahme)</span><span data-l="en">Signal “0” I<sub>Q0</sub> (current input)</span></td><td class="num numw">−5 mA (U<sub>Q0</sub> ≦3,5 V)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -810,8 +826,8 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <div class="tw"><table>
 <thead><tr><th colspan="2"><span data-l="de">Kurzschlussströme</span><span data-l="en">Short-circuit currents</span></th></tr></thead>
 <tbody>
-<tr><td><span data-l="de">Signalzustand „0“</span><span data-l="en">Signal state “0”</span></td><td class="num"><span data-l="de">10 mA (typ. Wert)</span><span data-l="en">10 mA (typ. value)</span></td></tr>
-<tr><td><span data-l="de">Signalzustand „1“</span><span data-l="en">Signal state “1”</span></td><td class="num"><span data-l="de">16 mA (typ. Wert)</span><span data-l="en">16 mA (typ. value)</span></td></tr>
+<tr><td><span data-l="de">Signalzustand „0“</span><span data-l="en">Signal state “0”</span></td><td class="num numw"><span data-l="de">10 mA (typ. Wert)</span><span data-l="en">10 mA (typ. value)</span></td></tr>
+<tr><td><span data-l="de">Signalzustand „1“</span><span data-l="en">Signal state “1”</span></td><td class="num numw"><span data-l="de">16 mA (typ. Wert)</span><span data-l="en">16 mA (typ. value)</span></td></tr>
 </tbody></table></div>
 </div>
 
@@ -910,10 +926,10 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <p>All other elements operate at the switching speed given by the technology and design of the integrated circuits.</p>
 </div>
 <div class="tw"><table><tbody>
-<tr><td><span data-l="de">Schaltzeiten (Anstieg- und Abfallzeit des Signals)</span><span data-l="en">Switching times (rise and fall time of the signal)</span></td><td></td><td class="num"><span data-l="de">1 µs (bei einer kapazitiven Ausgangsbelastung von 150 pF)</span><span data-l="en">1 µs (with a capacitive output load of 150 pF)</span></td></tr>
+<tr><td><span data-l="de">Schaltzeiten (Anstieg- und Abfallzeit des Signals)</span><span data-l="en">Switching times (rise and fall time of the signal)</span></td><td></td><td class="num numw"><span data-l="de">1 µs (bei einer kapazitiven Ausgangsbelastung von 150 pF)</span><span data-l="en">1 µs (with a capacitive output load of 150 pF)</span></td></tr>
 <tr><td><span data-l="de">Verzögerungszeit bei Verknüpfungsgliedern</span><span data-l="en">Delay time of logic elements</span></td><td></td><td class="num"><span data-l="de">1,8 µs max.</span><span data-l="en">1.8 µs max.</span></td></tr>
-<tr><td rowspan="2"><span data-l="de">Verzögerungszeit bei Speichergliedern,</span><span data-l="en">Delay time of memory elements,</span></td><td>SIMATIC&nbsp;C1</td><td class="num"><span data-l="de">3 ms (typ. Wert)</span><span data-l="en">3 ms (typ. value)</span></td></tr>
-<tr><td>SIMATIC&nbsp;C2</td><td class="num"><span data-l="de">20 µs (typ. Wert)</span><span data-l="en">20 µs (typ. value)</span></td></tr>
+<tr><td rowspan="2"><span data-l="de">Verzögerungszeit bei Speichergliedern,</span><span data-l="en">Delay time of memory elements,</span></td><td>SIMATIC&nbsp;C1</td><td class="num numw"><span data-l="de">3 ms (typ. Wert)</span><span data-l="en">3 ms (typ. value)</span></td></tr>
+<tr><td>SIMATIC&nbsp;C2</td><td class="num numw"><span data-l="de">20 µs (typ. Wert)</span><span data-l="en">20 µs (typ. value)</span></td></tr>
 <tr><td rowspan="2"><span data-l="de">Höchste Schaltfrequenz für Zähler, Schieberegister usw.,</span><span data-l="en">Maximum switching frequency for counters, shift registers etc.,</span></td><td>SIMATIC&nbsp;C1</td><td class="num">80 Hz</td></tr>
 <tr><td>SIMATIC&nbsp;C2</td><td class="num">10 kHz</td></tr>
 </tbody></table></div>
@@ -925,15 +941,15 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <p data-l="en">The elements comply with the VDE 0160 regulations. The insulation of the modules and the clearances and creepage distances from pin to pin or from conductor to conductor are rated according to VDE 0110.</p>
 <div class="tw"><table>
 <thead><tr><th><span data-l="de">Flachbaugruppe</span><span data-l="en">Printed-circuit module</span></th><th><span data-l="de">Block, Großblock</span><span data-l="en">Block, large block</span></th><th><span data-l="de">Kleinblock (nicht eingelötet)</span><span data-l="en">Small block (not soldered in)</span></th></tr></thead>
-<tbody><tr><td class="num"><span data-l="de">IGr Ao/60 oder A/30</span><span data-l="en">IGr Ao/60 or A/30</span></td><td class="num">IGr C/250</td><td class="num">IGr A/250</td></tr></tbody></table></div>
+<tbody><tr><td class="num numw"><span data-l="de">IGr Ao/60 oder A/30</span><span data-l="en">IGr Ao/60 or A/30</span></td><td class="num">IGr C/250</td><td class="num">IGr A/250</td></tr></tbody></table></div>
 
 <h4 class="sub"><span data-l="de">Klimatische Bedingungen</span><span data-l="en">Climatic conditions</span></h4>
 <p data-l="de">Die Kennzeichnung der klimatischen Bedingungen erfolgt nach DIN 40040.</p>
 <p data-l="en">The climatic conditions are designated according to DIN 40040.</p>
 <div class="tw"><table><tbody>
 <tr><td rowspan="2"><span data-l="de">Umgebungstemperaturbereich am Einbauort im Betrieb</span><span data-l="en">Ambient temperature range at the place of installation in operation</span></td><td><span data-l="de">Normalausführung</span><span data-l="en">Standard version</span></td><td class="num">0 °C … +70 °C</td></tr>
-<tr><td><span data-l="de">Sonderausführung<sup>4)</sup></span><span data-l="en">Special version<sup>4)</sup></span></td><td class="num">−25 °C … +70 °C</td></tr>
-<tr><td colspan="2"><span data-l="de">bei Lagerung und Transport</span><span data-l="en">during storage and transport</span></td><td class="num">−55 °C … +85 °C</td></tr>
+<tr><td><span data-l="de">Sonderausführung<sup>4)</sup></span><span data-l="en">Special version<sup>4)</sup></span></td><td class="num numw">−25 °C … +70 °C</td></tr>
+<tr><td colspan="2"><span data-l="de">bei Lagerung und Transport</span><span data-l="en">during storage and transport</span></td><td class="num numw">−55 °C … +85 °C</td></tr>
 <tr><td colspan="2"><span data-l="de">zulässige Feuchtebeanspruchung</span><span data-l="en">Permissible humidity stress</span></td><td><span data-l="de">Kennbuchstabe F nach DIN 40040</span><span data-l="en">Code letter F to DIN 40040</span></td></tr>
 <tr><td colspan="3"><span data-l="de">Höchstwerte der relativen Luftfeuchte am Einbauort</span><span data-l="en">Maximum values of relative humidity at the place of installation</span></td></tr>
 <tr><td colspan="2"><span data-l="de">im Jahresmittel</span><span data-l="en">annual mean</span></td><td class="num">≦75%</td></tr>
@@ -1138,8 +1154,8 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <p>The space requirement, i.e. the mounting width of a module, is given in “standard mounting positions” (SEP). Unless stated otherwise in the data sheets under “Please note”, a printed-circuit module requires one standard mounting position (1 SEP).</p>
 </div>
 <div class="tw"><table><tbody>
-<tr><td><span data-l="de">Flachbaugruppe mit 1 SEP entspricht</span><span data-l="en">Printed-circuit module with 1 SEP corresponds to</span></td><td class="num"><span data-l="de">15,24 mm Breite</span><span data-l="en">15.24 mm width</span></td></tr>
-<tr><td><span data-l="de">Flachbaugruppe mit 2 SEP entspricht</span><span data-l="en">Printed-circuit module with 2 SEP corresponds to</span></td><td class="num"><span data-l="de">30,48 mm Breite</span><span data-l="en">30.48 mm width</span></td></tr>
+<tr><td><span data-l="de">Flachbaugruppe mit 1 SEP entspricht</span><span data-l="en">Printed-circuit module with 1 SEP corresponds to</span></td><td class="num numw"><span data-l="de">15,24 mm Breite</span><span data-l="en">15.24 mm width</span></td></tr>
+<tr><td><span data-l="de">Flachbaugruppe mit 2 SEP entspricht</span><span data-l="en">Printed-circuit module with 2 SEP corresponds to</span></td><td class="num numw"><span data-l="de">30,48 mm Breite</span><span data-l="en">30.48 mm width</span></td></tr>
 </tbody></table></div>
 <div data-l="de">
 <h5>Einbau</h5>
@@ -2621,8 +2637,8 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <div class="tw"><table>
 <thead><tr><th><span data-l="de">Zähler</span><span data-l="en">Counter</span> <span class="num">6EC1 300</span></th><th><span data-l="de">Zähler</span><span data-l="en">Counter</span> <span class="num">6EC2 300</span></th></tr></thead>
 <tbody>
-<tr><td>t ≧ t<sub>Pmax</sub> <span data-l="de">Zähler</span><span data-l="en">counter</span> − t<sub>Pmin</sub> <span data-l="de">Zeitglied</span><span data-l="en">timing element</span> =<br><span data-l="de">4,9 ms − 1,8 ms = 3,1 ms</span><span data-l="en">4.9 ms − 1.8 ms = 3.1 ms</span></td>
-<td>t ≧ t<sub>Pmax</sub> <span data-l="de">Zähler</span><span data-l="en">counter</span> − t<sub>Pmin</sub> <span data-l="de">Zeitglied</span><span data-l="en">timing element</span> =<br>35 µs − 10 µs = 25 µs</td></tr>
+<tr class="cont"><td>t ≧ t<sub>Pmax</sub> <span data-l="de">Zähler</span><span data-l="en">counter</span> − t<sub>Pmin</sub> <span data-l="de">Zeitglied</span><span data-l="en">timing element</span> =</td><td>t ≧ t<sub>Pmax</sub> <span data-l="de">Zähler</span><span data-l="en">counter</span> − t<sub>Pmin</sub> <span data-l="de">Zeitglied</span><span data-l="en">timing element</span> =</td></tr>
+<tr><td><span data-l="de">4,9 ms − 1,8 ms = 3,1 ms</span><span data-l="en">4.9 ms − 1.8 ms = 3.1 ms</span></td><td>35 µs − 10 µs = 25 µs</td></tr>
 <tr><td><span data-l="de">t ≧ 3,1 ms</span><span data-l="en">t ≧ 3.1 ms</span></td><td>t ≧ 25 µs</td></tr>
 </tbody></table></div>
 <h3 class="mod" id="kap2-6"><span data-l="de">Signaleingabe (SIMATIC-C2-Steuerungen)</span><span data-l="en">Signal input (SIMATIC&nbsp;C2 controls)</span></h3>
@@ -3650,10 +3666,13 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <tr><th><span data-l="de"><b>ohne</b> Schirm<sup>1)</sup></span><span data-l="en"><b>without</b> screen<sup>1)</sup></span><br>m</th><th><span data-l="de"><b>mit</b> Schirm</span><span data-l="en"><b>with</b> screen</span><br>m</th></tr></thead>
 <tbody>
 <tr><td colspan="3"><b><span data-l="de">Eingangsleitungen<sup>2)</sup></span><span data-l="en">Input lines<sup>2)</sup></span></b></td><td><span data-l="de">Ausnahmen: Eingänge für Spannungen &lt; 10 V (siehe Datenblätter)</span><span data-l="en">Exceptions: inputs for voltages &lt; 10 V (see data sheets)</span></td></tr>
-<tr><td><span data-l="de">Standard-Eingänge</span><span data-l="en">Standard inputs</span><br><span data-l="de"><b>ohne</b> Belastungswiderstand</span><span data-l="en"><b>without</b> load resistor</span><br><span data-l="de"><b>mit</b> Belastungswiderstand</span><span data-l="en"><b>with</b> load resistor</span></td><td class="num"><br>100<br>200<sup>3)</sup></td><td class="num"><br>100<br>1000</td><td><br><br><span data-l="de">Baugruppe mit Belastungswiderständen: 6EC1 600, 6EC1 603, 6EC1 604, 6EC1 605</span><span data-l="en">Module with load resistors: 6EC1 600, 6EC1 603, 6EC1 604, 6EC1 605</span></td></tr>
+<tr class="cont"><td><span data-l="de">Standard-Eingänge</span><span data-l="en">Standard inputs</span></td><td class="num"></td><td class="num"></td><td></td></tr>
+<tr class="cont"><td><span data-l="de"><b>ohne</b> Belastungswiderstand</span><span data-l="en"><b>without</b> load resistor</span></td><td class="num">100</td><td class="num">100</td><td></td></tr>
+<tr><td><span data-l="de"><b>mit</b> Belastungswiderstand</span><span data-l="en"><b>with</b> load resistor</span></td><td class="num">200<sup>3)</sup></td><td class="num">1000</td><td><span data-l="de">Baugruppe mit Belastungswiderständen: 6EC1 600, 6EC1 603, 6EC1 604, 6EC1 605</span><span data-l="en">Module with load resistors: 6EC1 600, 6EC1 603, 6EC1 604, 6EC1 605</span></td></tr>
 <tr><td><span data-l="de">mit Optokopplern</span><span data-l="en">with optocouplers</span></td><td class="num">300</td><td class="num">300</td><td><span data-l="de">Baugruppen mit Optokoppler: 6EC1 607</span><span data-l="en">Modules with optocoupler: 6EC1 607</span></td></tr>
 <tr><td colspan="4"><b><span data-l="de">Ausgabeleitungen<sup>2)</sup></span><span data-l="en">Output lines<sup>2)</sup></span></b></td></tr>
-<tr><td><span data-l="de">Signalausgänge (10 S-Bel.)</span><span data-l="en">Signal outputs (10 S loads)</span><br><span data-l="de">verstärkte Signalausgänge (60 S-Bel.)</span><span data-l="en">amplified signal outputs (60 S loads)</span></td><td class="num">10<br>200<sup>3)</sup></td><td class="num">200<br>1000</td><td><span data-l="de">Signalausgangsleitungen dürfen auf einer Länge von 10 m im selben Kabel/Leitungskanal mit allen anderen SIMATIC-Leitungen liegen.</span><span data-l="en">Signal output lines may run for a length of 10 m in the same cable/cable duct with all other SIMATIC lines.</span></td></tr>
+<tr class="cont"><td><span data-l="de">Signalausgänge (10 S-Bel.)</span><span data-l="en">Signal outputs (10 S loads)</span></td><td class="num">10</td><td class="num">200</td><td rowspan="2"><span data-l="de">Signalausgangsleitungen dürfen auf einer Länge von 10 m im selben Kabel/Leitungskanal mit allen anderen SIMATIC-Leitungen liegen.</span><span data-l="en">Signal output lines may run for a length of 10 m in the same cable/cable duct with all other SIMATIC lines.</span></td></tr>
+<tr><td><span data-l="de">verstärkte Signalausgänge (60 S-Bel.)</span><span data-l="en">amplified signal outputs (60 S loads)</span></td><td class="num">200<sup>3)</sup></td><td class="num">1000</td></tr>
 <tr><td><span data-l="de">Leistungsausgänge</span><span data-l="en">Power outputs</span></td><td class="num">200</td><td class="num">500</td><td><span data-l="de">Bei Leistungsausgangsleitungen ist der maximal zulässige Kurzschlusswiderstand und Spannungsfall zu beachten.</span><span data-l="en">For power output lines, the maximum permissible short-circuit resistance and voltage drop must be observed.</span></td></tr>
 <tr><td><span data-l="de">Hilfsanschlussleitungen für XR, XC</span><span data-l="en">Auxiliary connection lines for XR, XC</span></td><td class="num"><span data-l="de">0,1</span><span data-l="en">0.1</span></td><td class="num">—</td><td><span data-l="de">Größere Leitungslängen für XR siehe Datenblätter</span><span data-l="en">Longer line lengths for XR see data sheets</span></td></tr>
 <tr><td><span data-l="de">Stromversorgungsleitungen</span><span data-l="en">Power supply lines</span></td><td class="num">10</td><td class="num">10</td><td><span data-l="de">Für größere Leitungslängen sind an den Baugruppen Stützkondensatoren, etwa 100 µF/A, vorzusehen.</span><span data-l="en">For longer line lengths, backup capacitors of about 100 µF/A are to be provided at the modules.</span></td></tr>
@@ -3664,14 +3683,19 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <tr><th><span data-l="de"><b>ohne</b> Schirm<sup>1)</sup></span><span data-l="en"><b>without</b> screen<sup>1)</sup></span><br>m</th><th><span data-l="de"><b>mit</b> Schirm</span><span data-l="en"><b>with</b> screen</span><br>m</th><th><span data-l="de"><b>mit</b> Schirm, Adern paarweise mit M verdrillt</span><span data-l="en"><b>with</b> screen, cores twisted in pairs with M</span><br>m</th></tr></thead>
 <tbody>
 <tr><td colspan="5"><span data-l="de"><b>Eingabeleitungen</b> (durch Geber bestimmte maximal zulässige Leitungslänge beachten)</span><span data-l="en"><b>Input lines</b> (observe the maximum permissible line length determined by the sensor)</span></td></tr>
-<tr><td><b>6EC2 603</b><br><span data-l="de"><b>ohne</b> Belastungswiderstand</span><span data-l="en"><b>without</b> load resistor</span><br><span data-l="de"><b>mit</b> Belastungswiderstand</span><span data-l="en"><b>with</b> load resistor</span></td><td class="num"><br>200<br>1000</td><td class="num"><br>1000<br>1000</td><td class="num"><br>—<br>—</td><td><span data-l="de">max. Signalfrequenz 20 Hz<br>Baugruppen mit Belastungswiderständen 6EC1 600, 6EC1 603, 6EC1 604, 6EC1 605</span><span data-l="en">max. signal frequency 20 Hz<br>Modules with load resistors 6EC1 600, 6EC1 603, 6EC1 604, 6EC1 605</span></td></tr>
-<tr><td><b>6EC2 220, 6EC2 380, 6EC2 382</b><br><span data-l="de"><b>ohne</b> Belastungswiderstand</span><span data-l="en"><b>without</b> load resistor</span><br><span data-l="de"><b>mit</b> Belastungswiderstand</span><span data-l="en"><b>with</b> load resistor</span></td><td class="num"><br>—<br>—</td><td class="num"><br><span data-l="de">0,5 (… 100)<br>5 (… 1000)</span><span data-l="en">0.5 (… 100)<br>5 (… 1000)</span></td><td class="num"><br>2 (… 500)<br>20 (… 1000)</td><td><span data-l="de">max. Signalfrequenz 10 kHz<br>Durch Einlöten von Zusatzkondensatoren kann die Verzögerungszeit der Signalfrequenz angepasst werden (siehe Datenblätter).<br>Für C<sub>max</sub> = 22 nF ergeben sich die in Klammern angegebenen Leitungslängen.<br>Werden Baugruppen mit Belastungswiderständen benötigt, so sind diese direkt neben den zu beschaltenden Baugruppen anzuordnen.</span><span data-l="en">max. signal frequency 10 kHz<br>The delay time can be matched to the signal frequency by soldering in additional capacitors (see data sheets).<br>For C<sub>max</sub> = 22 nF, the line lengths given in brackets result.<br>If modules with load resistors are required, they are to be arranged directly next to the modules to be connected.</span></td></tr>
+<tr class="cont"><td><b>6EC2 603</b></td><td class="num"></td><td class="num"></td><td class="num"></td><td rowspan="3"><span data-l="de">max. Signalfrequenz 20 Hz<br>Baugruppen mit Belastungswiderständen 6EC1 600, 6EC1 603, 6EC1 604, 6EC1 605</span><span data-l="en">max. signal frequency 20 Hz<br>Modules with load resistors 6EC1 600, 6EC1 603, 6EC1 604, 6EC1 605</span></td></tr>
+<tr class="cont"><td><span data-l="de"><b>ohne</b> Belastungswiderstand</span><span data-l="en"><b>without</b> load resistor</span></td><td class="num">200</td><td class="num">1000</td><td class="num">—</td></tr>
+<tr><td><span data-l="de"><b>mit</b> Belastungswiderstand</span><span data-l="en"><b>with</b> load resistor</span></td><td class="num">1000</td><td class="num">1000</td><td class="num">—</td></tr>
+<tr class="cont"><td><b>6EC2 220, 6EC2 380, 6EC2 382</b></td><td class="num"></td><td class="num"></td><td class="num"></td><td rowspan="3"><span data-l="de">max. Signalfrequenz 10 kHz<br>Durch Einlöten von Zusatzkondensatoren kann die Verzögerungszeit der Signalfrequenz angepasst werden (siehe Datenblätter).<br>Für C<sub>max</sub> = 22 nF ergeben sich die in Klammern angegebenen Leitungslängen.<br>Werden Baugruppen mit Belastungswiderständen benötigt, so sind diese direkt neben den zu beschaltenden Baugruppen anzuordnen.</span><span data-l="en">max. signal frequency 10 kHz<br>The delay time can be matched to the signal frequency by soldering in additional capacitors (see data sheets).<br>For C<sub>max</sub> = 22 nF, the line lengths given in brackets result.<br>If modules with load resistors are required, they are to be arranged directly next to the modules to be connected.</span></td></tr>
+<tr class="cont"><td><span data-l="de"><b>ohne</b> Belastungswiderstand</span><span data-l="en"><b>without</b> load resistor</span></td><td class="num">—</td><td class="num"><span data-l="de">0,5 (… 100)</span><span data-l="en">0.5 (… 100)</span></td><td class="num">2 (… 500)</td></tr>
+<tr><td><span data-l="de"><b>mit</b> Belastungswiderstand</span><span data-l="en"><b>with</b> load resistor</span></td><td class="num">—</td><td class="num">5 (… 1000)</td><td class="num">20 (… 1000)</td></tr>
 <tr><td colspan="5"><b><span data-l="de">Interne Leitungen</span><span data-l="en">Internal lines</span></b></td></tr>
 <tr><td><span data-l="de">Leitungen im Bereich der Signalverarbeitung mit SIMATIC-C2-Baugruppen und SIMATIC-C1-Verknüpfungsgliedern</span><span data-l="en">Lines in the signal-processing area with SIMATIC&nbsp;C2 modules and SIMATIC&nbsp;C1 logic elements</span></td><td class="num">10</td><td class="num">—</td><td class="num">—</td><td><span data-l="de">Auf möglichst geringe Kopplung zwischen internen Leitungen und Eingabe-/Ausgabeleitungen achten.</span><span data-l="en">Ensure the lowest possible coupling between internal lines and input/output lines.</span></td></tr>
 <tr><td><span data-l="de">Leitungen zu Takteingängen T1, T2 (Baugruppen 6EC2 380, 6EC2 382)</span><span data-l="en">Lines to clock inputs T1, T2 (modules 6EC2 380, 6EC2 382)</span></td><td class="num">5</td><td class="num">—</td><td class="num">—</td><td><span data-l="de">Hilfstaktgeber 6EC2 383 möglichst direkt neben den Baugruppen 6EC2 380, 6EC2 382 anordnen.</span><span data-l="en">Arrange auxiliary clock generator 6EC2 383 as close as possible to modules 6EC2 380, 6EC2 382.</span></td></tr>
 <tr><td><span data-l="de">Hilfsanschlüsse X, XR, XC</span><span data-l="en">Auxiliary terminals X, XR, XC</span></td><td class="num"><span data-l="de">0,1</span><span data-l="en">0.1</span></td><td class="num">—</td><td class="num">—</td><td></td></tr>
 <tr><td colspan="5"><span data-l="de"><b>Ausgabeleitungen</b> von</span><span data-l="en"><b>Output lines</b> of</span></td></tr>
-<tr><td><span data-l="de">Signalausgänge (10 S-Belast.)</span><span data-l="en">signal outputs (10 S loads)</span><br><span data-l="de">verstärkte Signalausgänge (60 S-Belast.)</span><span data-l="en">amplified signal outputs (60 S loads)</span></td><td class="num">10<br>200<sup>3)</sup></td><td class="num">200<br>1000</td><td class="num">—<br>—</td><td><span data-l="de">Signalausgabeleitungen dürfen nicht mit internen Eingängen verbunden sein.</span><span data-l="en">Signal output lines must not be connected to internal inputs.</span></td></tr>
+<tr class="cont"><td><span data-l="de">Signalausgänge (10 S-Belast.)</span><span data-l="en">signal outputs (10 S loads)</span></td><td class="num">10</td><td class="num">200</td><td class="num">—</td><td rowspan="2"><span data-l="de">Signalausgabeleitungen dürfen nicht mit internen Eingängen verbunden sein.</span><span data-l="en">Signal output lines must not be connected to internal inputs.</span></td></tr>
+<tr><td><span data-l="de">verstärkte Signalausgänge (60 S-Belast.)</span><span data-l="en">amplified signal outputs (60 S loads)</span></td><td class="num">200<sup>3)</sup></td><td class="num">1000</td><td class="num">—</td></tr>
 <tr><td colspan="5"><b><span data-l="de">Leitungen der Stromversorgung</span><span data-l="en">Power supply lines</span></b></td></tr>
 <tr><td><span data-l="de">zwischen Netzgerät bzw. Batterie und Baugruppen</span><span data-l="en">between power supply unit or battery and modules</span></td><td class="num">10</td><td class="num">10</td><td class="num">—</td><td><span data-l="de">Bei größeren Leitungslängen sind an den Baugruppen Stützkondensatoren, etwa 100 µF/A, vorzusehen.</span><span data-l="en">For longer line lengths, backup capacitors of about 100 µF/A are to be provided at the modules.</span></td></tr>
 </tbody></table></div>
@@ -4580,8 +4604,6 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
 <div data-l="de"><p>ODER-Vorsätze verknüpfen die Eingangssignale nach der ODER-Bedingung.<br>Die Anzahl der ODER-Eingänge kann nur durch Parallelschalten der Ausgänge mehrerer ODER-Vorsätze 6EC1 012 erweitert werden (max. 30 Ausgänge).</p><p>Die ODER-Bedingung entspricht der Parallelschaltung von Schließern.</p></div>
 <div data-l="en"><p>OR expanders combine the input signals according to the OR condition.<br>The number of OR inputs can only be extended by connecting the outputs of several OR expanders 6EC1 012 in parallel (max. 30 outputs).</p><p>The OR condition corresponds to the parallel connection of make contacts.</p></div>
-<div class="warn"><span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
-<div data-l="de"><p>Der ODER-Vorsatz darf nur in SIMATIC-Steuerungen im Versorgungsspannungsbereich von 20 V bis 30 V eingesetzt werden. Die Ausgänge von ODER-Vorsätzen dürfen nicht mit Eingängen anderer ODER-Vorsätze verbunden werden.</p></div><div data-l="en"><p>The OR expander may only be used in SIMATIC controls in the supply voltage range from 20 V to 30 V. The outputs of OR expanders must not be connected to inputs of other OR expanders.</p></div></div>
 <p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">—</span></p>
 </div>
 <div>
@@ -4599,6 +4621,9 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <div data-l="en"><p>Signal “1” appears at the output when at least one of the inputs has signal “1”: Q = A ∨ B</p><p>Signal “0” appears at the output when all inputs have signal state “0” at the same time: <span class="ov">Q</span> = <span class="ov">A</span> ∧ <span class="ov">B</span></p><p>In the graphical symbol the output is identified by the letter E as an expansion output. Only one input of an active switching element may be connected to an E output. The E outputs may be connected in parallel.</p></div>
 </div>
 </div>
+<div class="warn dwide"><span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
+<div data-l="de"><p>Der ODER-Vorsatz darf nur in SIMATIC-Steuerungen im Versorgungsspannungsbereich von 20 V bis 30 V eingesetzt werden. Die Ausgänge von ODER-Vorsätzen dürfen nicht mit Eingängen anderer ODER-Vorsätze verbunden werden.</p></div><div data-l="en"><p>The OR expander may only be used in SIMATIC controls in the supply voltage range from 20 V to 30 V. The outputs of OR expanders must not be connected to inputs of other OR expanders.</p></div></div>
+
 </div>
 <h3 class="mod" id="s304a"><span data-l="de">4 NOR-Glieder mit je 2 Eingängen · 6EC1&nbsp;040</span><span data-l="en">4 NOR elements with 2 inputs each · 6EC1&nbsp;040</span></h3>
 <div class="src">SIMATIC&nbsp;C1</div>
@@ -4972,9 +4997,6 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
 <div data-l="de"><p>Zeitglied zum Verkürzen, Verlängern, Verzögern von binären Signalen, siehe Betriebsarten.</p><p>4 feste Laufzeiten im Bereich von<br>3 ms … 300 ms beim Zeitglied 6EC1 110,<br>20 µs … 3 ms beim Zeitglied 6EC2 110<br>werden durch eingebaute Widerstände erreicht. Wird eine Feineinstellung der Laufzeit gewünscht, Zeitglied in Verbindung mit RC-Zusatz 6EC1 111 verwenden.</p></div>
 <div data-l="en"><p>Timing element for shortening, extending and delaying binary signals, see operating modes.</p><p>4 fixed times in the range<br>3 ms … 300 ms for timing element 6EC1 110,<br>20 µs … 3 ms for timing element 6EC2 110<br>are obtained with built-in resistors. If fine adjustment of the time is required, use the timing element together with RC add-on 6EC1 111.</p></div>
-<div class="warn"><span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
-<div data-l="de"><p>Zusatzkondensatoren bzw. -widerstände, angeschlossen an XC bzw. XR, müssen direkt neben dem Zeitglied in einem Leerblock untergebracht werden.</p><p><b>Zulässige Leitungslänge</b> ≦10 cm.<br>Bei Verwendung einer geschirmten Leitung mit verdrillten Adern ist für ein an XR angeschlossenes Potentiometer eine <b>Leitungslänge</b> ≦5 m zulässig.</p></div>
-<div data-l="en"><p>Additional capacitors or resistors connected to XC or XR must be accommodated directly next to the timing element in a blank block.</p><p><b>Permissible line length</b> ≦10 cm.<br>When a shielded cable with twisted conductors is used, a <b>line length</b> ≦5 m is permissible for a potentiometer connected to XR.</p></div></div>
 <p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">20 mA</span></p>
 </div>
 <div>
@@ -4990,6 +5012,10 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 </tbody></table></div>
 </div>
 </div>
+<div class="warn dwide"><span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
+<div data-l="de"><p>Zusatzkondensatoren bzw. -widerstände, angeschlossen an XC bzw. XR, müssen direkt neben dem Zeitglied in einem Leerblock untergebracht werden.</p><p><b>Zulässige Leitungslänge</b> ≦10 cm.<br>Bei Verwendung einer geschirmten Leitung mit verdrillten Adern ist für ein an XR angeschlossenes Potentiometer eine <b>Leitungslänge</b> ≦5 m zulässig.</p></div>
+<div data-l="en"><p>Additional capacitors or resistors connected to XC or XR must be accommodated directly next to the timing element in a blank block.</p><p><b>Permissible line length</b> ≦10 cm.<br>When a shielded cable with twisted conductors is used, a <b>line length</b> ≦5 m is permissible for a potentiometer connected to XR.</p></div></div>
+
 <div class="drow">
 <div>
 <h4><span data-l="de">Signalzeiten</span><span data-l="en">Signal times</span></h4>
@@ -5002,12 +5028,13 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <tr><td>t<sub>P typ</sub></td><td class="num">3 ms</td><td class="num">20 µs</td></tr>
 <tr><td>t<sub>P max</sub></td><td class="num"><span data-l="de">4,9 ms</span><span data-l="en">4.9 ms</span></td><td class="num">30 µs</td></tr>
 <tr><td><b><span data-l="de">Laufzeitbereich,</span><span data-l="en">Time range,</span></b> <span data-l="de">minimal</span><span data-l="en">minimum</span></td><td class="num">3 ms … 250 s</td><td class="num">20 µs … 250 s</td></tr>
-<tr><td><b><span data-l="de">Laufzeit t<sub>typ</sub></span><span data-l="en">Time t<sub>typ</sub></span></b><sup>1)</sup></td><td class="num"><span data-l="de">2,74 (R+27) (C+0,033)</span><span data-l="en">2.74 (R+27) (C+0.033)</span><br>t [ms]; R [kΩ]; C [µF]</td><td class="num"><span data-l="de">2,74 (R+27) (C+0,29)</span><span data-l="en">2.74 (R+27) (C+0.29)</span><br>t [µs]; R [kΩ]; C [nF]</td></tr>
+<tr class="cont"><td rowspan="2"><b><span data-l="de">Laufzeit t<sub>typ</sub></span><span data-l="en">Time t<sub>typ</sub></span></b><sup>1)</sup></td><td class="num numw"><span data-l="de">2,74 (R+27) (C+0,033)</span><span data-l="en">2.74 (R+27) (C+0.033)</span></td><td class="num numw"><span data-l="de">2,74 (R+27) (C+0,29)</span><span data-l="en">2.74 (R+27) (C+0.29)</span></td></tr>
+<tr><td class="num numw">t [ms]; R [kΩ]; C [µF]</td><td class="num numw">t [µs]; R [kΩ]; C [nF]</td></tr>
 <tr><td colspan="3"><b><span data-l="de">Laufzeitänderung</span><span data-l="en">Change in time</span></b> <span data-l="de">durch</span><span data-l="en">due to</span></td></tr>
 <tr><td><span data-l="de">Temperatureinfluss</span><span data-l="en">Temperature</span></td><td class="num" colspan="2">&lt;1%/10 K</td></tr>
-<tr><td><span data-l="de">Spannungseinfluss</span><span data-l="en">Voltage</span></td><td class="num" colspan="2"><span data-l="de">&lt;2% im zulässigen Spannungsbereich</span><span data-l="en">&lt;2% in the permissible voltage range</span></td></tr>
+<tr><td><span data-l="de">Spannungseinfluss</span><span data-l="en">Voltage</span></td><td class="num numw" colspan="2"><span data-l="de">&lt;2% im zulässigen Spannungsbereich</span><span data-l="en">&lt;2% in the permissible voltage range</span></td></tr>
 <tr><td><span data-l="de">Wiederholgenauigkeit</span><span data-l="en">Repeat accuracy</span></td><td class="num" colspan="2">≦1%</td></tr>
-<tr><td><b><span data-l="de">Wartezeit</span><span data-l="en">Waiting time</span></b><sup>2)</sup> t<sub>W</sub></td><td class="num" colspan="2">≦1% · t + t<sub>P max</sub></td></tr>
+<tr><td><b><span data-l="de">Wartezeit</span><span data-l="en">Waiting time</span></b><sup>2)</sup> t<sub>W</sub></td><td class="num numw" colspan="2">≦1% · t + t<sub>P max</sub></td></tr>
 </tbody></table></div>
 <div class="fn"><span data-l="de">1) Toleranz +50%, −40% (einschließlich ±20% Toleranz der zeitbestimmenden Bauteile).<br>2) Zeit zwischen Ende des Signals „1“ an den Eingängen B oder C und einer erneuten Ansteuerung.</span><span data-l="en">1) Tolerance +50%, −40% (including ±20% tolerance of the timing components).<br>2) Time between the end of signal “1” at inputs B or C and renewed triggering.</span></div>
 </div>
@@ -5991,7 +6018,6 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
 <p data-l="de">Der RC-Zusatz wird in Verbindung mit einem Zeitglied für die Laufzeiteinstellung verwendet. Er enthält einen Festwiderstand, ein Potentiometer und drei Kondensatoren unterschiedlicher Kapazitäten.<br>Der RC-Zusatz muss direkt neben dem zu beschaltenden Zeitglied eingebaut werden. Die Leitungslängen zwischen den Anschlüssen XR, XC des Zeitgliedes und den Anschlüssen XR, XC des RC-Zusatzes dürfen 10 cm nicht überschreiten.</p>
 <p data-l="en">The RC add-on is used together with a timing element for setting the time. It contains a fixed resistor, a potentiometer and three capacitors of different capacitance.<br>The RC add-on must be mounted directly next to the timing element to be wired. The line lengths between terminals XR, XC of the timing element and terminals XR, XC of the RC add-on must not exceed 10 cm.</p>
-<div class="warn"><span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span><p><b><span data-l="de">2-fache Einbaubreite</span><span data-l="en">Double mounting width</span></b> = <span data-l="de">20,32 mm (Zweifachblock)</span><span data-l="en">20.32 mm (double block)</span></p></div>
 </div>
 <div>
 <h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
@@ -6002,6 +6028,8 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 </tbody></table></div>
 </div>
 </div>
+<div class="warn dwide"><span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span><p><b><span data-l="de">2-fache Einbaubreite</span><span data-l="en">Double mounting width</span></b> = <span data-l="de">20,32 mm (Zweifachblock)</span><span data-l="en">20.32 mm (double block)</span></p></div>
+
 </div>
 <h4 class="sub"><span data-l="de">Einstellen der Laufzeit beim Zeitglied 6EC1&nbsp;110 bzw. 6EC2&nbsp;110 mit RC-Zusatz</span><span data-l="en">Setting the time of timing element 6EC1&nbsp;110 or 6EC2&nbsp;110 with RC add-on</span></h4>
 <div data-l="de"><p>Für die Laufzeiteinstellung mit RC-Zusatz sind folgende Verbindungen zwischen dem Zeitglied und dem RC-Zusatz herzustellen:</p><p>Vom Zeitglied Stift Nr. 3 nach RC-Zusatz Stift Nr. 3; vom Zeitglied Stift Nr. 9 nach RC-Zusatz Stift Nr. 9. Die Stifte Nr. 4 und Nr. 10 des RC-Zusatzes sind fest mit M verbunden, siehe Anwendungsbeispiel.</p><p>Durch wahlweises Verbinden der Stifte Nr. 5, 6, 7 oder 8 des RC-Zusatzes mit M lässt sich ein Laufzeitbereich nach folgender Tabelle wählen. Die genaue Laufzeit kann dann mit dem im RC-Zusatz eingebauten Potentiometer eingestellt werden.</p></div>
@@ -6216,9 +6244,6 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
 <div data-l="de"><p>Zeitglied zum Verkürzen, Verlängern, Verzögern von binären Signalen, siehe Betriebsarten.</p><p>5 feste Laufzeiten im Bereich von 10 ms … 900 ms werden durch eingebaute Widerstände erreicht. Laufzeiten bis etwa 250 s können durch externes Beschalten mit Kondensatoren erreicht werden. Wird eine Feineinstellung der Laufzeit gewünscht, kann der RC-Zusatz für Zeitglieder 6EC1 111 oder ein zusätzliches Potentiometer, eingebaut in einen Leerblock 6EC1 802, verwendet werden. Dieses einfache Zeitglied hat eine längere Wartezeit t<sub>W</sub>.</p><p>Wird eine kurze Wartezeit benötigt, ist das Zeitglied 6EC1 110 zu verwenden.</p></div>
 <div data-l="en"><p>Timing element for shortening, extending and delaying binary signals, see operating modes.</p><p>5 fixed times in the range 10 ms … 900 ms are obtained with built-in resistors. Times up to about 250 s can be obtained by external wiring with capacitors. If fine adjustment of the time is required, the RC add-on for timing elements 6EC1 111 or an additional potentiometer mounted in a blank block 6EC1 802 can be used. This simple timing element has a longer waiting time t<sub>W</sub>.</p><p>If a short waiting time is required, timing element 6EC1 110 must be used.</p></div>
-<div class="warn"><span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
-<div data-l="de"><p>Kurze Signallaufzeit (1,8 µs) von den Eingängen A, B zum Ausgang Q1. Bei Rückkopplung des Ausgangs Q1 auf den Eingang X wirkt sich die Rückkopplung erst nach ≧4,9 ms aus.</p><p>Längere Wartezeit t<sub>W</sub>.<br>An XC bzw. XR angeschlossene Zusatzkondensatoren bzw. -widerstände müssen direkt neben dem Zeitglied in einem Leerblock angeordnet werden.</p><p><b>Zulässige Leitungslänge</b> ≦10 cm<br>Bei Verwendung einer geschirmten Leitung mit verdrillten Adern ist für ein an XR angeschlossenes Potentiometer eine <b>Leitungslänge</b> ≦5 m zulässig.</p></div>
-<div data-l="en"><p>Short propagation delay (1.8 µs) from inputs A, B to output Q1. If output Q1 is fed back to input X, the feedback only takes effect after ≧4.9 ms.</p><p>Longer waiting time t<sub>W</sub>.<br>Additional capacitors or resistors connected to XC or XR must be arranged directly next to the timing element in a blank block.</p><p><b>Permissible line length</b> ≦10 cm<br>When a shielded cable with twisted conductors is used, a <b>line length</b> ≦5 m is permissible for a potentiometer connected to XR.</p></div></div>
 <p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">10 mA</span></p>
 </div>
 <div>
@@ -6241,6 +6266,10 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 </tbody></table></div>
 </div>
 </div>
+<div class="warn dwide"><span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
+<div data-l="de"><p>Kurze Signallaufzeit (1,8 µs) von den Eingängen A, B zum Ausgang Q1. Bei Rückkopplung des Ausgangs Q1 auf den Eingang X wirkt sich die Rückkopplung erst nach ≧4,9 ms aus.</p><p>Längere Wartezeit t<sub>W</sub>.<br>An XC bzw. XR angeschlossene Zusatzkondensatoren bzw. -widerstände müssen direkt neben dem Zeitglied in einem Leerblock angeordnet werden.</p><p><b>Zulässige Leitungslänge</b> ≦10 cm<br>Bei Verwendung einer geschirmten Leitung mit verdrillten Adern ist für ein an XR angeschlossenes Potentiometer eine <b>Leitungslänge</b> ≦5 m zulässig.</p></div>
+<div data-l="en"><p>Short propagation delay (1.8 µs) from inputs A, B to output Q1. If output Q1 is fed back to input X, the feedback only takes effect after ≧4.9 ms.</p><p>Longer waiting time t<sub>W</sub>.<br>Additional capacitors or resistors connected to XC or XR must be arranged directly next to the timing element in a blank block.</p><p><b>Permissible line length</b> ≦10 cm<br>When a shielded cable with twisted conductors is used, a <b>line length</b> ≦5 m is permissible for a potentiometer connected to XR.</p></div></div>
+
 <div class="drow">
 <div>
 <h4><span data-l="de">Signalzeiten</span><span data-l="en">Signal times</span></h4>
@@ -6252,12 +6281,12 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <tr><td>t<sub>P typ</sub></td><td class="num">3 ms</td></tr>
 <tr><td>t<sub>P max</sub></td><td class="num"><span data-l="de">4,9 ms</span><span data-l="en">4.9 ms</span></td></tr>
 <tr><td colspan="2"><b><span data-l="de">Laufzeitbereich,</span><span data-l="en">Time range,</span></b> <span data-l="de">minimal</span><span data-l="en">minimum</span></td><td class="num">10 ms … 250 s</td></tr>
-<tr><td colspan="2"><b><span data-l="de">Laufzeit t<sub>typ</sub></span><span data-l="en">Time t<sub>typ</sub></span></b><sup>1)</sup></td><td class="num"><span data-l="de">2,74 (R+27) · (C+0,1)</span><span data-l="en">2.74 (R+27) · (C+0.1)</span><br>t [ms]; R [kΩ]; C [µF]</td></tr>
+<tr><td colspan="2"><b><span data-l="de">Laufzeit t<sub>typ</sub></span><span data-l="en">Time t<sub>typ</sub></span></b><sup>1)</sup></td><td class="num numw"><span data-l="de">2,74 (R+27) · (C+0,1)</span><span data-l="en">2.74 (R+27) · (C+0.1)</span><br>t [ms]; R [kΩ]; C [µF]</td></tr>
 <tr><td colspan="3"><b><span data-l="de">Laufzeitänderung</span><span data-l="en">Change in time</span></b> <span data-l="de">durch</span><span data-l="en">due to</span></td></tr>
 <tr><td colspan="2"><span data-l="de">Temperatureinfluss</span><span data-l="en">Temperature</span></td><td class="num">&lt;1%/10 K</td></tr>
-<tr><td colspan="2"><span data-l="de">Spannungseinfluss</span><span data-l="en">Voltage</span></td><td class="num"><span data-l="de">2% im zulässigen Spannungsbereich</span><span data-l="en">2% in the permissible voltage range</span></td></tr>
+<tr><td colspan="2"><span data-l="de">Spannungseinfluss</span><span data-l="en">Voltage</span></td><td class="num numw"><span data-l="de">2% im zulässigen Spannungsbereich</span><span data-l="en">2% in the permissible voltage range</span></td></tr>
 <tr><td colspan="2"><span data-l="de">Wiederholgenauigkeit</span><span data-l="en">Repeat accuracy</span></td><td class="num">≦1%</td></tr>
-<tr><td colspan="2"><b><span data-l="de">Wartezeit</span><span data-l="en">Waiting time</span></b><sup>2)</sup> t<sub>W</sub></td><td class="num">&lt;350 · C &nbsp; t<sub>W</sub> [ms]; C [µF]</td></tr>
+<tr><td colspan="2"><b><span data-l="de">Wartezeit</span><span data-l="en">Waiting time</span></b><sup>2)</sup> t<sub>W</sub></td><td class="num numw">&lt;350 · C &nbsp; t<sub>W</sub> [ms]; C [µF]</td></tr>
 </tbody></table></div>
 <div class="fn"><span data-l="de">1) Toleranz +50%, −40% (einschließlich ±20% Toleranz der zeitbestimmenden Bauteile).<br>2) Zeit zwischen Ende des Signales „1“ an den Eingängen B oder C und einer erneuten Ansteuerung.</span><span data-l="en">1) Tolerance +50%, −40% (including ±20% tolerance of the timing components).<br>2) Time between the end of signal “1” at inputs B or C and renewed triggering.</span></div>
 </div>
@@ -6457,17 +6486,6 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 <p>The signal state present at the outputs of the RS memory element is stored by a latching relay, so the last signal state is retained in the event of a power failure. When the supply voltage returns, the alignment pulse restores the previous signal state at outputs Q and <span class="ov">Q</span>. All inputs are disabled during this time.</p>
 <p>Mechanical service life of the built-in retentive relay: 10<sup>9</sup> operations.</p>
 </div>
-<div class="warn">
-  <span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
-  <div data-l="de">
-  <p><b>6EC1 221-3A: 2-fache Einbaubreite</b> = 20,32 mm (Zweifachblock)</p>
-  <p>Die Eingänge RI der Speicherglieder mit Remanenz dürfen nur direkt mit dem Ausgang RI des Richtimpulsgebers verbunden werden (keine Signalverstärker zwischen Richtimpulsgeber und Eingang RI schalten!). Mindestabstand von induktiven Geräten (z. B. Transformer, Luftschütz usw.) ≧ 140 mm.</p>
-  </div>
-  <div data-l="en">
-  <p><b>6EC1 221-3A: double mounting width</b> = 20.32 mm (double block)</p>
-  <p>The RI inputs of retentive memory elements may only be connected directly to the RI output of the alignment pulse generator (do not insert signal amplifiers between the pulse generator and input RI!). Minimum distance from inductive equipment (e.g. transformers, air-break contactors etc.) ≧ 140 mm.</p>
-  </div>
-</div>
 <p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">40 mA</span></p>
 </div>
 <div>
@@ -6492,6 +6510,18 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 </tbody></table></div>
 </div>
 </div>
+<div class="warn dwide">
+  <span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
+  <div data-l="de">
+  <p><b>6EC1 221-3A: 2-fache Einbaubreite</b> = 20,32 mm (Zweifachblock)</p>
+  <p>Die Eingänge RI der Speicherglieder mit Remanenz dürfen nur direkt mit dem Ausgang RI des Richtimpulsgebers verbunden werden (keine Signalverstärker zwischen Richtimpulsgeber und Eingang RI schalten!). Mindestabstand von induktiven Geräten (z. B. Transformer, Luftschütz usw.) ≧ 140 mm.</p>
+  </div>
+  <div data-l="en">
+  <p><b>6EC1 221-3A: double mounting width</b> = 20.32 mm (double block)</p>
+  <p>The RI inputs of retentive memory elements may only be connected directly to the RI output of the alignment pulse generator (do not insert signal amplifiers between the pulse generator and input RI!). Minimum distance from inductive equipment (e.g. transformers, air-break contactors etc.) ≧ 140 mm.</p>
+  </div>
+</div>
+
 <div class="drow rb">
 <div>
 <h4><span data-l="de">Signalzeiten</span><span data-l="en">Signal times</span></h4>
