@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Schaltkreissysteme SIMATIC&nbsp;C1, C2 – Katalog ST 11 · 1981</title>
+<title>Schaltkreissysteme SIMATIC</title>
 <script>
 // Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen
 (function(){
@@ -2909,7 +2909,7 @@ function langApply(l,save){
   $$('option[data-de]').forEach(function(o){o.textContent=o.dataset[l]});
   $$('[data-de][aria-label]').forEach(function(b){b.setAttribute('aria-label',b.dataset[l])});
   $$('[data-de][title]').forEach(function(b){b.title=b.dataset[l]});
-  D.title=l==='de'?'Schaltkreissysteme SIMATIC&nbsp;C1, C2 – Katalog ST 11 · 1981':'SIMATIC&nbsp;C1, C2 Circuit Systems – Catalog ST 11 · 1981';
+  D.title=l==='de'?'Schaltkreissysteme SIMATIC':'SIMATIC Circuit Systems';
   navSync();allSync();spy();
 }
 selL.addEventListener('change',function(){langApply(selL.value,true)});
