@@ -146,7 +146,8 @@ Arbeitseinheit ist **ein ganzes Kapitel** (Text, Tabellen und Grafiken).
    In `index.html` nur den Abschnitt des gerade bearbeiteten Kapitels (`#kapN`) und seine Menü-Einträge lesen und ändern.
 3. Je Katalogseite ein `article.sheet` anlegen (Kopf-/Fußzeile, `sh-cols` oder `sh-full`), Inhalt nur auf Deutsch im Stil
    von Kapitel 3 einbauen, Menü-Einträge ergänzen (ohne Seitenzahl/Bestellnummer), Inhaltsverzeichnis auf der ersten Kapitelseite mit Seitenzahlen, Grafiken als SVG, „Folgt“-Hinweis des Kapitels entfernen.
-   **Layout gegen das Original prüfen (Pflicht, je Katalogseite):** `python3 tools/layoutpruefung.py pN-M quelle/<PDF> <PDF-Seite>`
+   **Layout gegen das Original prüfen (Pflicht, je Katalogseite):** `python3 tools/layoutpruefung.py pN-M quelle/<PDF> <PDF-Seite> [links|rechts]`
+   (ST11-PDF: meist A3-Doppelseiten, gerade Katalogseite links, ungerade rechts)
    meldet Überlauf, zu kleine Bilder, geteilte Absätze und Überschriften am Spaltenende und legt in `/tmp/vergleich_pN-M.png`
    Webseite und Originalseite nebeneinander. Das Bild ansehen und angleichen: Abschnitt beginnt im Original oben rechts →
    `colbr`; Überschrift über beide Spalten → `span`; kleine Zeichnungen im Original nebeneinander → `figrow.fsmall` mit
