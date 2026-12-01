@@ -127,7 +127,7 @@ Kurze Zahlenwerte als `td.num` (brechen nicht um), längere Werte oder Texte in 
 über die ganze Breite: `<div class="warn dwide">`. Bild + Tabelle nebeneinander (`.figrow` mit `.tw`) stapelt das CSS
 automatisch, wenn die Tabelle zu wenig Platz hätte.
 **Produktfotos** bleiben Rasterbilder, zugeschnitten und **freigestellt** (weißer Hintergrund durchsichtig):
-erst den Rasterdruck des 1-Bit-Scans glätten und doppelt auflösen (`python3 tools/entrastern.py seite.png x y b h roh.png`, Ausschnitt aus dem nativen Seitenbild von `pdfimages -png`), dann `python3 tools/freistellen.py roh.png ziel.png`; im `<img>` `width`/`height` = halbe Pixelgröße (scharf auf Retina), danach als WebP mit Alpha speichern (`bilder/sKK-SS_n.webp`, Qualität 82).
+erst den Rasterdruck des 1-Bit-Scans glätten und doppelt auflösen (`python3 tools/entrastern.py seite.png x y b h roh.png --ki EDSR_x4.pb` – KI-Hochrechnung, Modell und Voraussetzungen im Skriptkopf; ohne `--ki` einfache Glättung), Ausschnitt aus dem nativen Seitenbild von `pdfimages -png`), dann `python3 tools/freistellen.py roh.png ziel.png`; im `<img>` `width`/`height` = halbe Pixelgröße (scharf auf Retina), danach als WebP mit Alpha speichern (`bilder/sKK-SS_n.webp`, Qualität 82).
 Die Einträge „Grafiken Kapitel N“ in `plan` werden zusammen mit dem Kapitel auf `"fertig"` gesetzt.
 
 ## Ablauf je Lauf (geplante Aufgabe, werktags nachts)
