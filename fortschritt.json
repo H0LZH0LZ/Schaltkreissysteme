@@ -51,7 +51,8 @@
         23,
         24,
         25,
-        30
+        30,
+        26
       ]
     },
     {
@@ -419,9 +420,19 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafiken als SVG (32878c, 33002)"
+    },
+    {
+      "pdf": 26,
+      "katalog": [
+        "3/10",
+        "3/11"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafiken als SVG (32855a, 36993, 36656, 36659, 36657, 32190–32192, 40749, 37084a)"
     }
   ],
-  "naechste_pdf_seite": 26,
+  "naechste_pdf_seite": 27,
   "offen": [
     {
       "datei": "index.html",
