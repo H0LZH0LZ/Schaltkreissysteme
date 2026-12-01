@@ -26,7 +26,8 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
 ## Dateien
 - `index.html` – **die ganze Webseite auf einer Seite** (wie die Stilvorbilder in `docs/STIL.md`), keine eigenen Kapitelseiten.
   Abschnitte (`.grp`, aufklappbar, h2) in dieser Reihenfolge: Einstieg (`#projekt`, Titelbild), „Links & Dokumente“ (`#links`),
-  „Zur Digitalisierung“ (`#about`), „Katalogübersicht“ (`#vorspann`), dann die Kapitel „1 Systembeschreibung“ … „9 …“
+  „Zur Digitalisierung“ (`#about`), „Titel und Vorspann“ (`#vorspann`: Blätter Umschlag, U2 mit Katalogübersicht,
+  Titelblatt mit anklickbarem Register 1–9, Seite 2), dann die Kapitel „1 Systembeschreibung“ … „9 …“
   (`#kap1` … `#kap9`). Noch nicht digitalisierte Kapitel enthalten nur den Hinweis „Folgt“.
   Im Kapitel: Einträge des Katalog-Inhalts bzw. Produktgruppen als `h3.mod` (Anker `#kapN-M`), darunter `h4.sub`, dann `h5`.
   Datenblätter (Kap. 3–5) als `h3.mod` wie 3/18 (Anker `#sKKSS`).
@@ -57,7 +58,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Miniaturen im PDF-Programm: erst 1 Seite ganz sichtbar, beim Herauszoomen 2, 3, 4 … Spalten (Leiste −/+, Strg+Mausrad,
   zwei Finger; gespeichert in `localStorage.pvcols`). Klick auf ein Blatt öffnet es in der Leseansicht. Die Klasse
   `html.a4` (A4-Format fest) setzt das Skript in der Seitenansicht immer, in der Leseansicht ab 700 px Breite.
-  Neue Blätter brauchen dafür nichts Zusätzliches – sie erscheinen automatisch in beiden Ansichten.
+  Blätter ohne Kopf-/Fußzeile (Umschlag, Titelblatt): `article.sheet.plain`. Neue Blätter brauchen dafür nichts Zusätzliches – sie erscheinen automatisch in beiden Ansichten.
 - **Datenblatt-Raster (Pflicht für jedes Datenblatt, wie im Original-Katalog):** nach Überschrift, „SIMATIC C1 …“ und
   Bestell-Nummern folgt
   ```html
@@ -81,7 +82,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Fehlt ein Teil, entfällt seine Spalte. Weiterführende Abschnitte des Datenblatts (`h4.sub`, z. B. „Einstellen der Laufzeit“)
   stehen nach dem Raster im normalen Textfluss. Die Spaltenzahl richtet das CSS nach der Breite des Inhalts
   (Container-Abfrage): ab 820 px drei Spalten, ab 600 px zwei (Wirkungsweise darunter), sonst untereinander.
-- **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Katalogübersicht, dann je Kapitel
+- **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Titel und Vorspann, dann je Kapitel
   ein Hauptpunkt („1 Systembeschreibung“) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts. Bei Datenblatt-Kapiteln
   darunter je Datenblatt ein Punkt `<a class="subnav sub2" href="#s309"><span>1 Zeitglied 10 ms … 250 s</span></a>`.
   **Im Menü keine Seitenzahlen und keine Bestellnummern** (Übersichtlichkeit); die stehen auf den Blättern selbst.

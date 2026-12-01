@@ -350,6 +350,37 @@ html:not(.a4) .sheet .tw{overflow-x:auto}
 #pzVal{min-width:48px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
 @media (pointer:fine) and (min-width:900px){.zoombar{display:flex}}
 
+
+/* ===== Umschlag, Vorspann, Titelblatt ===== */
+.sheet.plain .sh-body{display:flex;flex-direction:column}
+.cover .sh-full{display:flex;flex-direction:column}
+.cv-logo{font-weight:700;font-size:30px;letter-spacing:.06em;margin:6px 0 64px}
+.cv-tit{font-weight:700;font-size:38px;line-height:1.15;margin-bottom:34px}
+.cv-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:26px}
+.cv-kat{font-weight:700;font-size:28px}.cv-nd{font-weight:600;font-size:16px}
+.cv-pic{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start}
+.cv-pic img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.u2{display:flex;flex-direction:column;justify-content:space-between}
+.u2-list{margin-top:34%;max-width:560px}
+.u2-h{font-size:12px;border-bottom:1px solid var(--fg);padding-bottom:3px;margin-bottom:2px}
+.u2 .tw{border:0}.u2 table{font-size:11.5px}.u2 td{padding:1px 6px 1px 0;border:0}.u2 td.k{font-weight:700;width:3.5em}
+.u2-lit{font-size:10.5px;max-width:560px;border-top:1px solid var(--fg);padding-top:4px}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:0 30px}
+.tb-left{display:flex;flex-direction:column}
+.tb-tit{font-weight:700;font-size:30px;line-height:1.15;margin-top:26%}
+.tb-kat{font-weight:700;font-size:24px;margin-top:40px}
+.tb-ag{margin-top:auto;font-size:12px;font-weight:600}
+.tb-regs{display:flex;flex-direction:column;justify-content:center;gap:0;margin-top:14%}
+.tb-reg{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;min-height:70px;padding:8px 0 6px;border-bottom:1.5px solid var(--fg);color:var(--fg);text-decoration:none;font-size:12.5px;line-height:1.25}
+.tb-reg b{font-size:24px;font-weight:400;line-height:1}
+.tb-reg:hover{color:var(--acc)}
+.p2{display:flex;flex-direction:column;justify-content:flex-end}
+.p2-wz{font-size:10.5px;max-width:560px}
+html:not(.a4) .tb{grid-template-columns:minmax(0,1fr)}
+html:not(.a4) .tb-tit{margin-top:24px}html:not(.a4) .u2-list{margin-top:10px}
+html:not(.a4) .tb-regs{margin-top:24px}html:not(.a4) .tb-reg{min-height:44px}
+html:not(.a4) .cv-logo{margin-bottom:24px}html:not(.a4) .cv-tit{font-size:28px}
+html:not(.a4) .sheet.plain{min-height:0}html:not(.a4) #p-2{display:none}
 /* ===== Seitenansicht: alle Seiten verkleinert als Raster (wie die Miniaturen in einem PDF-Programm) ===== */
 html.pv #projekt,html.pv .tools,html.pv .grp:not(:has(>section.sheets)){display:none}
 html.pv .grp.closed>section{display:flex}
@@ -385,7 +416,7 @@ html.pv #pzFit{display:none}
   <a href="#projekt"><span data-l="de">Projekt</span></a>
   <a href="#links"><span data-l="de">Links &amp; Dokumente</span></a>
   <a href="#about"><span data-l="de">Zur Digitalisierung</span></a>
-  <a href="#vorspann"><span data-l="de">Katalogübersicht</span></a>
+  <a href="#vorspann"><span data-l="de">Titel und Vorspann</span></a>
   <a href="#kap1"><span data-l="de">1 Systembeschreibung</span></a>
   <a class="subnav" href="#kap1-1"><span data-l="de">Integrierte Bausteinsysteme SIMATIC</span></a>
   <a class="subnav" href="#kap1-2"><span data-l="de">Übersicht der Schaltkreissysteme</span></a>
@@ -481,10 +512,19 @@ html.pv #pzFit{display:none}
 
 <!-- ============ Katalogübersicht ============ -->
 <div class="grp" id="vorspann">
-<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Katalogübersicht</span></h2>
-<section class="card doc">
-
-<h3>Übersicht über die Kataloge der elektronischen Steuerungstechnik</h3>
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Titel und Vorspann</span></h2>
+<section class="card doc sheets">
+<article class="sheet plain cover" id="p-u1" data-page="Umschlag">
+<div class="sh-body"><div class="sh-full">
+<div class="cv-logo">SIEMENS</div>
+<div class="cv-tit">Schaltkreissysteme<br>SIMATIC&nbsp;C1, C2</div>
+<div class="cv-row"><span class="cv-kat">Katalog ST 11 · 1981</span><span class="cv-nd">Nachdruck mit Änd. 2.84</span></div>
+<div class="cv-pic"><img src="bilder/titel.jpg" width="1455" height="1448" alt="Block, Großblock, Flachbaugruppe und Kleinblöcke"></div>
+</div></div>
+</article>
+<article class="sheet plain" id="p-u2" data-page="U2">
+<div class="sh-body"><div class="sh-full u2">
+<div class="u2-list"><div class="u2-h">Übersicht über die Kataloge der elektronischen Steuerungstechnik</div>
 <div class="tw"><table><tbody>
 <tr><td class="k">ST 11</td><td>Schaltkreissysteme SIMATIC&nbsp;C1, C2</td></tr>
 <tr><td class="k">ST 13</td><td>Schaltkreissystem SIMATIC&nbsp;C3</td></tr>
@@ -503,11 +543,23 @@ html.pv #pzFit{display:none}
 <tr><td class="k">ST 55</td><td>SIMATIC&nbsp;S5, Automatisierungsgeräte S5–150</td></tr>
 <tr><td class="k">ST 56</td><td>SIMATIC&nbsp;S5, Standard-Funktionsbausteine<br>für Automatisierungsgeräte S5</td></tr>
 <tr><td class="k">ST 58</td><td>Mikrocomputersystem S5–210</td></tr>
-</tbody></table></div>
-<h4>Literaturhinweis</h4>
-<p>Eine ausführliche Erklärung und Beschreibung des Aufbaus und der Wirkungsweise der Schaltkreissysteme SIMATIC sind in dem Buch „Elektronische Bausteinsysteme SIMATIC“ von Rolf Hahn enthalten, das über die Geschäftsstellen der Siemens AG oder vom Fachbuchhandel bezogen werden kann.</p>
-<p class="src">Die in diesem Katalog aufgeführten Bezeichnungen BERO, SILIFTRONIC, SIMADYN und SIMATIC sind eingetragene Warenzeichen und gesetzlich geschützt.</p>
-
+</tbody></table></div></div>
+<div class="u2-lit"><b>Literaturhinweis:</b><br>Eine ausführliche Erklärung und Beschreibung des Aufbaus und der Wirkungsweise der Schaltkreissysteme SIMATIC sind in dem Buch „Elektronische Bausteinsysteme SIMATIC“ von Rolf Hahn enthalten, das über die Geschäftsstellen der Siemens AG oder vom Fachbuchhandel bezogen werden kann.</div>
+</div></div>
+</article>
+<article class="sheet plain" id="p-titel" data-page="Titelblatt">
+<div class="sh-body"><div class="sh-full tb">
+<div class="tb-left"><div class="cv-logo">SIEMENS</div>
+<div class="tb-tit">Schaltkreissysteme<br>SIMATIC&nbsp;C1, C2</div>
+<div class="tb-kat">Katalog ST 11 · 1981</div>
+<div class="tb-ag">SIEMENS AKTIENGESELLSCHAFT</div></div>
+<nav class="tb-regs" aria-label="Register"><a class="tb-reg" href="#kap1"><span>Systembeschreibung</span><b>1</b></a><a class="tb-reg" href="#kap2"><span>Projektierungshinweise</span><b>2</b></a><a class="tb-reg" href="#kap3"><span>Datenblätter<br>Blöcke<br>Großblöcke</span><b>3</b></a><a class="tb-reg" href="#kap4"><span>Datenblätter<br>Flachbaugruppen</span><b>4</b></a><a class="tb-reg" href="#kap5"><span>Datenblätter<br>Kleinblöcke</span><b>5</b></a><a class="tb-reg" href="#kap6"><span>Sicherheitsgerichtete<br>SIMATIC-Steuerungen</span><b>6</b></a><a class="tb-reg" href="#kap7"><span>Zubehör</span><b>7</b></a><a class="tb-reg" href="#kap8"><span>Signalgeber</span><b>8</b></a><a class="tb-reg" href="#kap9"><span>Bestelldaten</span><b>9</b></a><a class="tb-reg" href="#kap9"><span>Sachverzeichnis<br>Geschäftsstellenverzeichnis</span><b></b></a></nav>
+</div></div>
+</article>
+<article class="sheet plain" id="p-2" data-page="2">
+<div class="sh-body"><div class="sh-full p2"><p class="p2-wz">Die in diesem Katalog aufgeführten Bezeichnungen BERO, SILIFTRONIC, SIMADYN und SIMATIC sind eingetragene Warenzeichen und gesetzlich geschützt.</p></div></div>
+<div class="sh-foot"><span class="sh-pn">2</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
 </section>
 </div>
 
