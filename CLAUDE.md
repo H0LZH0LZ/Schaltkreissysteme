@@ -30,6 +30,27 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Im Kapitel: Einträge des Katalog-Inhalts bzw. Produktgruppen als `h3.mod` (Anker `#kapN-M`), darunter `h4.sub`, dann `h5`.
   Keine Zeilen „Katalogseite X/Y“ im Text (auch nicht in `.src`); Katalogseiten stehen nur im Seitenmenü (`.pn`).
   Datenblätter (Kap. 3–5) als `h3.mod` wie 3/18 (Anker `#sKKSS` / `#sKKSS-en` erlaubt).
+- **Datenblatt-Raster (Pflicht für jedes Datenblatt, wie im Original-Katalog):** nach Überschrift, „SIMATIC C1 …“ und
+  Bestell-Nummern folgt
+  ```html
+  <div class="dbl">
+    <div class="dsch"><h4>Schaltung der Baugruppe</h4> … .figrow mit Schaltung + Stromversorgung … </div>
+    <div class="drow r3">            <!-- drei Spalten wie im Katalog -->
+      <div><h4>Kurzbeschreibung</h4> … Zu beachten, Stromaufnahme, ggf. <h4>Technische Daten</h4> … </div>
+      <div><h4>Ein- und Ausgänge</h4> … </div>
+      <div><h4>Wirkungsweise</h4> … </div>
+    </div>
+    <div class="drow rb">            <!-- nur wenn vorhanden -->
+      <div><h4>Signalzeiten</h4> … </div>
+      <div><h4>Funktionsdiagramm</h4> … </div>
+    </div>
+  </div>
+  ```
+  Varianten: Wirkungsweise sehr lang (über ca. 1400 Zeichen) oder Ein-/Ausgänge und Wirkungsweise in einer Tabelle →
+  `drow r2` (links Kurzbeschreibung [+ Ein-/Ausgänge], rechts Wirkungsweise). Signalzeiten-Tabelle mit mehreren
+  Spalten oder vielen Zeilen → `drow` ohne Zusatz (Signalzeiten und Funktionsdiagramm untereinander).
+  Fehlt ein Teil, entfällt seine Spalte. Weiterführende Abschnitte des Datenblatts (`h4.sub`, z. B. „Einstellen der Laufzeit“)
+  stehen nach dem Raster im normalen Textfluss. Unter 900 px stapelt das CSS alles automatisch.
 - **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Katalogübersicht, dann je Kapitel
   ein Hauptpunkt („1 Systembeschreibung“) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts bzw. Datenblätter,
   rechts die Katalogseite als `<span class="pn">1/4</span>`. Das Inhaltsverzeichnis eines Kapitels (Tabelle „Inhalt“
