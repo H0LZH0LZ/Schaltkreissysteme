@@ -24,6 +24,14 @@ Stand der Recherche: 01.12.2026
 - Kopie auf Scribd („Siemens C1 & C2“, 166 Seiten):
   https://www.scribd.com/document/620206707/Siemens-C1-C2
 
+## Katalog K2 „Projektierungshinweise“ – `Katalog_K2_Projektierungshinweise.pdf`
+
+Sonderdruck des Kapitels 2 „Projektierungshinweise“ aus dem Katalog ST 11 · 1981 (14 PDF-Seiten = Katalogseiten 2/1 … 2/14),
+schärferer Scan (400 dpi, 1 Bit). Inhaltlich gleich wie ST 11 Kapitel 2, aber besser lesbar.
+
+- Direkter PDF-Download (Siemens):
+  https://cache.industry.siemens.com/dl/files/485/43713485/att_89591/v1/Simatic_C_Katalog_K2_Projektierungshinweise__20100705131712405.pdf
+
 ## Verwandte Dokumente bei Siemens
 
 - „Ausgabeglieder des Schaltkreissystems SIMATIC C1“, Beitrags-ID 43714546:

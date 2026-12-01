@@ -32,7 +32,8 @@
         7,
         20
       ],
-      "status": "begonnen"
+      "status": "begonnen",
+      "hinweis": "Schärferer Scan des ganzen Kapitels in quelle/Katalog_K2_Projektierungshinweise.pdf (PDF-Seite n = 2/n)."
     },
     {
       "runde": 1,
@@ -337,12 +338,6 @@
       "katalog": "1/3",
       "stelle": "Bildnummer der Belastbarkeits-Skizze",
       "notiz": "Erste Ziffer im Scan undeutlich, als 36990 übernommen (35990 möglich). Beschriftung im Bild „IQ2“ evtl. „IQ0“ – in Runde 2 prüfen."
-    },
-    {
-      "datei": "index.html",
-      "katalog": "2/3",
-      "stelle": "Bildnummer Schaltplan Ablaufkette",
-      "notiz": "Im Scan als 32587 gelesen, zweite Ziffer undeutlich (32187 möglich)."
     },
     {
       "datei": "index.html",

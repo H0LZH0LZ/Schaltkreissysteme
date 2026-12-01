@@ -59,6 +59,8 @@ Arbeitseinheit ist **ein ganzes Kapitel** (Text, Tabellen und Grafiken).
 1. `fortschritt.json` lesen, den ersten Eintrag in `plan` mit `"status"` ungleich `"fertig"` nehmen
    (bei `"begonnen"` ab `naechste_pdf_seite` weitermachen).
 2. Je PDF-Seite: `pdftoppm -r 300 -gray -f N -l N quelle/ST11_Katalog_1981.pdf` rendern, Bereiche als Ausschnitte genau lesen.
+   **Kapitel 2:** zusätzlich den schärferen Scan `quelle/Katalog_K2_Projektierungshinweise.pdf` lesen (PDF-Seite n = Katalogseite 2/n,
+   `pdfimages -png -f n -l n`), vor allem für kleine Beschriftungen und Bildnummern.
    In `index.html` nur den Abschnitt des gerade bearbeiteten Kapitels (`#kapN`) und seine Menü-Einträge lesen und ändern.
 3. Inhalt im Stil von Kapitel 3 einbauen (DE und EN, Menü-Einträge, Grafiken als SVG), „Folgt“-Hinweis des Kapitels entfernen.
 4. Nach **jeder** PDF-Seite committen und pushen („Katalog: Seiten X–Y“), `fortschritt.json` mitführen
