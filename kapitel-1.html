@@ -78,6 +78,7 @@ html.navopen #shade{opacity:1;pointer-events:auto}
 #nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--rad);color:var(--fg);text-decoration:none;font-weight:400}
 #nav a:hover{background:var(--hov)}
 #nav a.subnav{min-height:34px;padding-left:28px;font-size:14px;color:var(--mute)}
+#nav a .pn{margin-left:auto;padding-left:10px;font-size:13px;color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace}
 #nav a.cur{background:var(--hov);color:var(--acc)}
 @media (min-width:1100px){
   #nav{top:calc(var(--hh) + env(safe-area-inset-top,0));width:280px;padding-top:12px;transform:none}
@@ -230,28 +231,28 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   </select>
   <div class="nh"><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></div>
   <a href="index.html"><span data-l="de">← Übersicht</span><span data-l="en">← Overview</span></a>
-  <a href="#k1-1"><span data-l="de">Integrierte Bausteinsysteme</span><span data-l="en">Integrated modular systems</span></a>
-  <a class="subnav" href="#s01-01" data-l="de">1/1 · Inhalt, Bausteinsysteme</a>
-  <a class="subnav" href="#s01-01-en" data-l="en">1/1 · Contents, modular systems</a>
-  <a href="#k1-2"><span data-l="de">Merkmale der Schaltkreissysteme</span><span data-l="en">Features of the circuit systems</span></a>
+  <a href="#k1-1"><span data-l="de">Integrierte Bausteinsysteme</span><span data-l="en">Integrated modular systems</span><span class="pn">1/1</span></a>
+  <a class="subnav" href="#s01-01" data-l="de">1/1 · Bausteinsysteme SIMATIC</a>
+  <a class="subnav" href="#s01-01-en" data-l="en">1/1 · SIMATIC modular systems</a>
+  <a href="#k1-2"><span data-l="de">Merkmale der Schaltkreissysteme</span><span data-l="en">Features of the circuit systems</span><span class="pn">1/2</span></a>
   <a class="subnav" href="#s01-02" data-l="de">1/2 · SIMATIC C1, C2, C3</a>
   <a class="subnav" href="#s01-02-en" data-l="en">1/2 · SIMATIC C1, C2, C3</a>
-  <a href="#k1-3"><span data-l="de">Systemdaten</span><span data-l="en">System data</span></a>
+  <a href="#k1-3"><span data-l="de">Systemdaten</span><span data-l="en">System data</span><span class="pn">1/2</span></a>
   <a class="subnav" href="#s01-02b" data-l="de">1/2 · Versorgungsspannung</a>
   <a class="subnav" href="#s01-02b-en" data-l="en">1/2 · Supply voltage</a>
   <a class="subnav" href="#s01-03" data-l="de">1/3 · Signale, Kurzschlußschutz</a>
   <a class="subnav" href="#s01-03-en" data-l="en">1/3 · Signals, short-circuit protection</a>
   <a class="subnav" href="#s01-04" data-l="de">1/4 · Überspannung, Signalzeiten, Isolation</a>
   <a class="subnav" href="#s01-04-en" data-l="en">1/4 · Overvoltage, signal times, insulation</a>
-  <a href="#k1-4"><span data-l="de">Baugruppen</span><span data-l="en">Modules</span></a>
+  <a href="#k1-4"><span data-l="de">Baugruppen</span><span data-l="en">Modules</span><span class="pn">1/4</span></a>
   <a class="subnav" href="#s01-04b" data-l="de">1/4 · Verknüpfungs- bis Speicherglieder</a>
   <a class="subnav" href="#s01-04b-en" data-l="en">1/4 · Logic to memory elements</a>
   <a class="subnav" href="#s01-05" data-l="de">1/5 · Zähler bis Netzgeräte</a>
   <a class="subnav" href="#s01-05-en" data-l="en">1/5 · Counters to power supplies</a>
-  <a href="#k1-5"><span data-l="de">Kompatible Baugruppen</span><span data-l="en">Compatible modules</span></a>
+  <a href="#k1-5"><span data-l="de">Kompatible Baugruppen</span><span data-l="en">Compatible modules</span><span class="pn">1/5</span></a>
   <a class="subnav" href="#s01-05b" data-l="de">1/5 · SIMATIC S1, S2, MS3</a>
   <a class="subnav" href="#s01-05b-en" data-l="en">1/5 · SIMATIC S1, S2, MS3</a>
-  <a href="#k1-6"><span data-l="de">Bauformen</span><span data-l="en">Designs</span></a>
+  <a href="#k1-6"><span data-l="de">Bauformen</span><span data-l="en">Designs</span><span class="pn">1/6</span></a>
   <a class="subnav" href="#s01-06" data-l="de">1/6 · Block, Großblock, Flachbaugruppe</a>
   <a class="subnav" href="#s01-06-en" data-l="en">1/6 · Block, large block, PC module</a>
   <a class="subnav" href="#s01-07" data-l="de">1/7 · Kleinblock</a>
@@ -278,18 +279,6 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <!-- ---------- 1/1 ---------- -->
 <div class="pg" id="s01-01" data-l="de">Katalogseite 1/1</div>
 <div class="pg" id="s01-01-en" data-l="en">Catalog page 1/1</div>
-<h3><span data-l="de">Inhalt</span><span data-l="en">Contents</span></h3>
-<div class="tw"><table>
-<thead><tr><th data-l="de">Benennung</th><th data-l="en">Title</th><th data-l="de">Seite</th><th data-l="en">Page</th></tr></thead>
-<tbody>
-<tr><td><a href="#s01-01" data-l="de">Integrierte Bausteinsysteme SIMATIC</a><a href="#s01-01-en" data-l="en">SIMATIC integrated modular systems</a></td><td class="num">1/1</td></tr>
-<tr><td><a href="#s01-02" data-l="de">Übersicht der Schaltkreissysteme</a><a href="#s01-02-en" data-l="en">Overview of the circuit systems</a></td><td class="num">1/2</td></tr>
-<tr><td><a href="#k1-3" data-l="de">Systemdaten</a><a href="#k1-3" data-l="en">System data</a></td><td class="num">1/2</td></tr>
-<tr><td><a href="#k1-4" data-l="de">Baugruppen</a><a href="#k1-4" data-l="en">Modules</a></td><td class="num">1/4</td></tr>
-<tr><td><a href="#k1-5" data-l="de">Kompatible Baugruppen aus anderen SIMATIC-Systemen</a><a href="#k1-5" data-l="en">Compatible modules from other SIMATIC systems</a></td><td class="num">1/5</td></tr>
-<tr><td><a href="#k1-6" data-l="de">Bauformen</a><a href="#k1-6" data-l="en">Designs</a></td><td class="num">1/6</td></tr>
-</tbody></table></div>
-
 <div data-l="de">
 <h3>Integrierte Bausteinsysteme SIMATIC</h3>
 <p>Zur Verarbeitung von binären Signalen und allen Informationen, die durch Kombination binärer Signale digital, d. h. zahlenmäßig dargestellt werden.</p>
