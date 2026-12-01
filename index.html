@@ -176,20 +176,6 @@ svg.sch .grid{stroke:var(--mute);stroke-width:.5;stroke-dasharray:2 2;fill:none;
 svg.sch .sig{stroke:var(--fg);stroke-width:2;fill:none;stroke-linejoin:miter}
 svg.sch .hi{fill:var(--hi);stroke:none}
 
-/* Ausprobieren */
-.sim{border:1px solid var(--line);border-radius:var(--rad);padding:12px;margin:0 0 12px;background:var(--card2)}
-.sim .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sim .sw{min-height:44px;min-width:56px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);
-  cursor:pointer;font-weight:600}
-.sim .sw[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
-.sim .sw:hover{filter:brightness(.97)}
-.sim .out{display:flex;gap:14px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.lamp{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.lamp i{width:18px;height:18px;border-radius:50%;border:2px solid var(--mute);display:inline-block}
-.lamp.on i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 8px var(--acc)}
-.sim .st{font-size:13px;color:var(--mute);margin-top:8px;min-height:1.45em}
-.sim .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
-
 /* Kacheln */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);
@@ -1264,18 +1250,6 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <figcaption><span data-l="de">Bild 31317 · schattiert = Signal „1“</span><span data-l="en">Figure 31317 · shaded = signal “1”</span></figcaption>
 </figure>
 
-<h4><span data-l="de">Ausprobieren</span><span data-l="en">Try it</span></h4>
-<div class="sim" data-sim="221">
-  <div class="row">
-    <button class="sw" data-k="pwr" aria-pressed="true"><span data-l="de">24 V ein</span><span data-l="en">24 V on</span></button>
-    <span class="sep"></span>
-    <button class="sw" data-k="S" aria-pressed="false">S</button>
-    <button class="sw" data-k="R" aria-pressed="false">R</button>
-  </div>
-  <div class="out"><span class="lamp" data-o="Q"><i></i>Q</span><span class="lamp" data-o="Qn"><i></i><span class="ov">Q</span></span></div>
-  <div class="st" aria-live="polite"></div>
-</div>
-
 <!-- ---------- 3/19 ---------- -->
 <h3 class="mod" id="s319" data-l="de">2 RS-Speicherglieder · 6EC1 230</h3>
 <h3 class="mod" id="s319-en" data-l="en">2 RS memory elements · 6EC1 230</h3>
@@ -1355,18 +1329,6 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <figcaption><span data-l="de">Bild 36026 · schattiert = Signal „1“</span><span data-l="en">Figure 36026 · shaded = signal “1”</span></figcaption>
 </figure>
 
-<h4><span data-l="de">Ausprobieren</span><span data-l="en">Try it</span></h4>
-<div class="sim" data-sim="230">
-  <div class="row">
-    <button class="sw" data-k="pwr" aria-pressed="true"><span data-l="de">24 V ein</span><span data-l="en">24 V on</span></button>
-    <span class="sep"></span>
-    <button class="sw" data-k="S" aria-pressed="false">S</button>
-    <button class="sw" data-k="R" aria-pressed="false">R</button>
-    <button class="sw" data-k="Rn" aria-pressed="false"><span class="ov">R</span></button>
-  </div>
-  <div class="out"><span class="lamp" data-o="Q"><i></i>Q</span></div>
-  <div class="st" aria-live="polite"></div>
-</div>
 </section>
 </div>
 
@@ -1511,7 +1473,7 @@ function langApply(l,save){
   $$('[data-de][aria-label]').forEach(function(b){b.setAttribute('aria-label',b.dataset[l])});
   $$('[data-de][title]').forEach(function(b){b.title=b.dataset[l]});
   D.title=l==='de'?'Schaltkreissysteme SIMATIC C1, C2 – Katalog ST 11 · 1981':'SIMATIC C1, C2 Circuit Systems – Catalog ST 11 · 1981';
-  navSync();allSync();sims.forEach(function(f){f()});spy();
+  navSync();allSync();spy();
 }
 selL.addEventListener('change',function(){langApply(selL.value,true)});
 selT.value=themeNow();
@@ -1586,41 +1548,6 @@ $$('svg.td').forEach(function(s){
     if(r.ov)ovText(g,x0-14,yl-2,r.s);else el('text',{x:x0-14,y:yl-2,'text-anchor':'middle'},g,r.s);
     el('text',{'class':'m',x:x1+5,y:yh+3},g,'1');el('text',{'class':'m',x:x1+5,y:yl+3},g,'0');
   });
-});
-
-/* ---------- Inhalte: Ausprobieren ---------- */
-var sims=[];
-$$('.sim').forEach(function(box){
-  var typ=box.dataset.sim,k={pwr:1,S:0,R:0,Rn:0},q=0,mem=0,ri=0,riT=null;
-  var st=$('.st',box),T={
-    de:{off:'Versorgung aus – Ausgänge ohne Signal.',ri221:'Richtimpuls: gespeicherter Zustand aus dem Haftrelais wird gesetzt, Eingänge gesperrt.',
-        ri230:'Richtimpuls: Speicherglied in Ausgangslage (Q = 0).',mem:'Haftrelais speichert: ',rn:'R̄ hat Signal 0 – Q wird auf 0 gehalten.',ok:'Bereit.'},
-    en:{off:'Supply off – outputs carry no signal.',ri221:'Alignment pulse: state stored in the latching relay is restored, inputs disabled.',
-        ri230:'Alignment pulse: memory element in initial state (Q = 0).',mem:'Latching relay holds: ',rn:'R̄ has signal 0 – Q is held at 0.',ok:'Ready.'}};
-  function calc(){
-    if(!k.pwr)return;
-    if(ri){q=typ==='221'?mem:0;return}
-    if(k.R||(typ==='230'&&!k.Rn))q=0;else if(k.S)q=1;
-    if(typ==='221')mem=q;
-  }
-  function draw(){
-    calc();var t=T[L()],on=!!k.pwr;
-    $$('.sw',box).forEach(function(b){b.setAttribute('aria-pressed',!!k[b.dataset.k])});
-    var lq=$('[data-o="Q"]',box),ln=$('[data-o="Qn"]',box);
-    lq.classList.toggle('on',on&&q===1);if(ln)ln.classList.toggle('on',on&&q===0);
-    var m=!on?t.off:ri?t['ri'+typ]:(typ==='230'&&!k.Rn)?t.rn:t.ok;
-    if(typ==='221')m+=' '+t.mem+mem;
-    st.textContent=m;
-  }
-  $$('.sw',box).forEach(function(b){b.addEventListener('click',function(){
-    var n=b.dataset.k;k[n]=k[n]?0:1;
-    if(n==='pwr'){
-      clearTimeout(riT);
-      if(k.pwr){ri=1;riT=setTimeout(function(){ri=0;draw()},900)}else{ri=0;if(typ==='230')q=0}
-    }
-    draw();
-  })});
-  sims.push(draw);draw();
 });
 
 /* ---------- Inhalte: Zoom-Ansicht ---------- */
