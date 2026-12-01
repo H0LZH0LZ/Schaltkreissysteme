@@ -59,7 +59,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Inhalt für die Seite hin → Seitenzuordnung prüfen. Tabellen mit vier oder mehr Spalten laufen automatisch über beide Spalten.
   Auf dem Handy (unter 700 px) stehen die Spalten untereinander, die Blätter wachsen mit.
 - **Zoom statt Ansichten** (kein Auswahlfeld): eine Skala, gespeichert in `localStorage.zlevel`. Stufe 0 = Lesegröße
-  (Blätter in Inhaltsbreite), −1 … −4 = 125–200 %, 1 = eine ganze Seite im Bild, n = n Seiten nebeneinander als Raster
+  (Blätter in Inhaltsbreite, höchstens 100 %, nicht weiter vergrößerbar), 1 = eine ganze Seite im Bild, n = n Seiten nebeneinander als Raster
   (`html.pv`, wie Miniaturen im PDF-Programm). Steuerung: Leiste unten rechts (−/+), Strg/⌘+Mausrad, zwei Finger
   (Browser-Zoom ist im Viewport abgeschaltet). Klick auf ein verkleinertes Blatt → Stufe 0 an dieser Seite.
   `html.a4` (A4 fest) gilt im Raster immer, sonst ab 700 px Breite. Neue Blätter brauchen nichts Zusätzliches.
