@@ -16,7 +16,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
 - Bildnummern der Vorlage (z. B. 32139a) als Bildunterschrift übernehmen.
 - Kein „Ausprobieren“ (keine Schalter-Tests oder Simulationen) – nirgends erstellen.
 - Keine Links zu anderen Projekten von Christian Holz (z. B. Oscilloscope Clock, Mini CPU). Diese Seiten sind nur
-  Stilvorbilder in `docs/STIL.md`. „Links & Dokumente“ enthält nur Themenbezogenes (Siemens-Katalog, dieses Repo), keine Betriebsanleitungen.
+  Stilvorbilder in `docs/STIL.md`. „Links & Dokumente“ enthält nur Themenbezogenes: Siemens-Katalog ST 11 (ID 43713687), Betriebsanleitung C1, C2 bei Siemens (ID 43713943), dieses Repo.
 - Externe Links öffnen in einem neuen Tab: `target="_blank" rel="noopener"`.
 - Unleserliche Stellen nicht raten: im Text `<span class="unklar">[?]</span>` und in `fortschritt.json` unter `offen` notieren.
 

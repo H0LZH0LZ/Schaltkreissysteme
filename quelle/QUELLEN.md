@@ -17,8 +17,8 @@ Stand der Recherche: 01.12.2026
 
 „Betriebsanleitung Schaltkreissysteme SIMATIC C1, C2“, Siemens AG (166 PDF-Seiten).
 
-- Ursprünglich vom Siemens-Server cache.automation.siemens.com verteilt. Ein aktueller Link im
-  Siemens Industry Online Support wurde bei der Recherche nicht gefunden.
+- Siemens Industry Online Support, Beitrags-ID **43713943**:
+  https://support.industry.siemens.com/cs/document/43713943/betriebsanleitung-schaltkreissysteme-simatic-c1-c2?dti=0&lc=de-DE
 - Kopie auf Yumpu (166 Seiten, eingestellt 16.12.2013, Herkunft laut Schlagworten cache.automation.siemens.com):
   https://www.yumpu.com/de/document/view/21912174/betriebsanleitung-schaltkreissysteme-simatic-c1-c2-siemens
 - Kopie auf Scribd („Siemens C1 & C2“, 166 Seiten):
