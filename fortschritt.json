@@ -329,9 +329,18 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafiken als SVG"
+    },
+    {
+      "pdf": 11,
+      "katalog": [
+        "2/5"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafiken als SVG (37144a, 37143b, 37136b, 37137a, 37138a)"
     }
   ],
-  "naechste_pdf_seite": 11,
+  "naechste_pdf_seite": 12,
   "offen": [
     {
       "datei": "index.html",
@@ -386,6 +395,12 @@
       "katalog": "3/9",
       "stelle": "6EC1 112, Zu beachten",
       "notiz": "Original „von den Eingängen A, B zum Ausgang Q1“ – das Zeitglied 6EC1 112 hat die Eingänge B, C; so übernommen."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "2/5",
+      "stelle": "Bild 37143b, Eingänge 6EC2 382-0A",
+      "notiz": "Eingangsbezeichnungen im Scan als „J+C“/„J−C“ gelesen (erstes Zeichen könnte auch „]“ sein); als J übernommen."
     }
   ]
 }

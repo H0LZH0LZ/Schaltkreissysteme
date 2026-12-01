@@ -238,6 +238,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <a class="subnav" href="#kap2-3"><span data-l="de">Ablaufsteuerungen</span><span data-l="en">Sequence controls</span><span class="pn">2/3</span></a>
   <a class="subnav" href="#kap2-4"><span data-l="de">RS-Speicherglieder</span><span data-l="en">RS memory elements</span><span class="pn">2/4</span></a>
   <a class="subnav" href="#kap2-5"><span data-l="de">Zähler und Register</span><span data-l="en">Counters and registers</span><span class="pn">2/4</span></a>
+  <a class="subnav" href="#kap2-6"><span data-l="de">Signaleingabe (SIMATIC-C2-Steuerung)</span><span data-l="en">Signal input (SIMATIC&nbsp;C2 control)</span><span class="pn">2/5</span></a>
   <a href="#kap3"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></a>
   <a class="subnav" href="#kap3-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span><span class="pn">3/2</span></a>
   <a class="subnav" href="#kap3-2"><span data-l="de">Zeitglieder</span><span data-l="en">Timing elements</span><span class="pn">3/5</span></a>
@@ -2564,6 +2565,384 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <td>t ≧ t<sub>Pmax</sub> <span data-l="de">Zähler</span><span data-l="en">counter</span> − t<sub>Pmin</sub> <span data-l="de">Zeitglied</span><span data-l="en">timing element</span> =<br>35 µs − 10 µs = 25 µs</td></tr>
 <tr><td><span data-l="de">t ≧ 3,1 ms</span><span data-l="en">t ≧ 3.1 ms</span></td><td>t ≧ 25 µs</td></tr>
 </tbody></table></div>
+<h3 class="mod" id="kap2-6"><span data-l="de">Signaleingabe (SIMATIC-C2-Steuerungen)</span><span data-l="en">Signal input (SIMATIC&nbsp;C2 controls)</span></h3>
+<p data-l="de">Die Eingabesignale von SIMATIC-C2-Steuerungen müssen entstört und gegebenenfalls an den Signalpegel der SIMATIC-C2-Schaltkreise angepasst werden. Folgende Baugruppen stehen für die Signaleingabe zur Verfügung.</p>
+<p data-l="en">The input signals of SIMATIC&nbsp;C2 controls must be interference-suppressed and, if necessary, matched to the signal level of the SIMATIC&nbsp;C2 circuits. The following modules are available for signal input.</p>
+<h4 class="sub"><span data-l="de">24-V-Signale</span><span data-l="en">24 V signals</span></h4>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 25 525 395" role="img" aria-label="24-V-Signale" style="max-width:945px;margin:0 auto">
+  <text x="15" y="40"><tspan data-l="de">Geber-</tspan><tspan data-l="en">Sensor</tspan></text>
+  <text x="15" y="52"><tspan data-l="de">Kontakte</tspan><tspan data-l="en">contacts</tspan></text>
+  <text x="100" y="40"><tspan data-l="de">kontaktlose</tspan><tspan data-l="en">Contactless</tspan></text>
+  <text x="100" y="52"><tspan data-l="de">Geber</tspan><tspan data-l="en">sensors</tspan></text>
+  <text x="100" y="64"><tspan data-l="de">(Initiatoren)</tspan><tspan data-l="en">(initiators)</tspan></text>
+  <text x="207.5" y="40">SIMATIC N</text>
+  <text x="207.5" y="52"><tspan data-l="de"><tspan font-weight="700">mit</tspan> P-Schalter</tspan><tspan data-l="en"><tspan font-weight="700">with</tspan> P switch</tspan></text>
+  <text x="341" y="40">SIMATIC C1,</text>
+  <text x="341" y="52">SIMATIC S1, S2, S3 <tspan data-l="de">usw.</tspan><tspan data-l="en">etc.</tspan></text>
+  <text x="14" y="81">+24V</text>
+  <polyline class="ln" points="46,77.5 72.5,77.5"/>
+  <circle class="dot" cx="56" cy="77.5" r="2.3"/>
+  <polyline class="ln" points="56,77.5 56,102.5"/>
+  <polyline class="ln" points="56,126 63,103"/>
+  <polyline class="ds" points="56,126 56,190"/>
+  <rect class="ds" x="100" y="78.5" width="80" height="47.5"/>
+  <circle class="gt" cx="136" cy="113.5" r="9.5"/>
+  <polyline class="ln" points="131,108 141,108"/>
+  <polyline class="ln" points="136,108 136,104"/>
+  <polyline class="ln" points="133,108 129,118 129,150"/>
+  <polyline class="ds" points="129,150 129,190"/>
+  <polyline class="ln" points="139,108 143,116"/>
+  <polygon class="dot" points="143,116.5 139.5,114.5 143,113"/>
+  <polyline class="ln" points="143,116 148,120 170,120"/>
+  <text x="150" y="117" text-anchor="start" class="m">+24V</text>
+  <text x="133" y="150" text-anchor="start" class="m"><tspan data-l="de">z.B. Beros</tspan><tspan data-l="en">e.g. Beros</tspan></text>
+  <text x="133" y="161" text-anchor="start" class="m">3SG32…</text>
+  <rect class="ds" x="207.5" y="78.5" width="105" height="50"/>
+  <path class="gt" d="M218,95 h26 a13,13 0 0 1 -26,0 z"/>
+  <polyline class="ln" points="222,87.5 222,95"/>
+  <polyline class="ln" points="237.5,87.5 237.5,95"/>
+  <circle class="dot" cx="230" cy="107" r="2.3"/>
+  <polyline class="ln" points="230,107 230,117.5"/>
+  <rect class="gt" x="254" y="91" width="36" height="14"/>
+  <polyline class="bx" points="256,96 288,96"/>
+  <polygon class="gt" points="269,96 274,96 271.5,100.5"/>
+  <polyline class="ds" points="271.5,100.5 271.5,105"/>
+  <polyline class="ln" points="262.5,87 262.5,91"/>
+  <polyline class="ln" points="272.5,87 272.5,91"/>
+  <polyline class="ln" points="280,87 280,91"/>
+  <polyline class="ln" points="262.5,105 262.5,117.5"/>
+  <polyline class="ln" points="281,105 281,117.5"/>
+  <text x="292" y="100" text-anchor="start" class="m"><tspan data-l="de">usw.</tspan><tspan data-l="en">etc.</tspan></text>
+  <polyline class="ln" points="260,128.5 260,137.5"/>
+  <path class="gt" d="M245,137.5 h29 a14.5,11 0 0 1 -29,0 z"/>
+  <polyline class="ln" points="260,148.5 260,160"/>
+  <polyline class="ds" points="260,160 260,190"/>
+  <text x="278" y="146.5" text-anchor="start" class="m"><tspan data-l="de">P-Schalter</tspan><tspan data-l="en">P switch</tspan></text>
+  <text x="278" y="158" text-anchor="start" class="m">C71458-A1230-A2</text>
+  <rect class="ds" x="341" y="78.5" width="128" height="47.5"/>
+  <rect class="gt" x="350" y="95" width="21" height="11"/>
+  <text x="360.5" y="103" text-anchor="middle">≥1</text>
+  <polyline class="ln" points="355,88 355,95"/>
+  <polyline class="ln" points="366,88 366,95"/>
+  <polyline class="ln" points="360.5,106 360.5,117.5"/>
+  <rect class="gt" x="390" y="95" width="16" height="11"/>
+  <text x="398" y="103" text-anchor="middle">&amp;</text>
+  <polyline class="ln" points="394,88 394,95"/>
+  <polyline class="ln" points="402,88 402,95"/>
+  <polyline class="ln" points="398,106 398,117.5"/>
+  <rect class="gt" x="422.5" y="93" width="37.5" height="13"/>
+  <polyline class="ds" points="442,93 442,106"/>
+  <polyline class="ln" points="428.5,86 428.5,93"/>
+  <polyline class="ln" points="436,86 436,93"/>
+  <polyline class="ln" points="447.5,86 447.5,93"/>
+  <polyline class="ln" points="455,86 455,93"/>
+  <polyline class="ln" points="431,106 431,117.5"/>
+  <polyline class="ln" points="450,106 450,117.5"/>
+  <text x="463" y="101.5" text-anchor="start" class="m"><tspan data-l="de">usw.</tspan><tspan data-l="en">etc.</tspan></text>
+  <polyline class="ln" points="411,126 411,150"/>
+  <polyline class="ds" points="411,150 411,190"/>
+  <path class="ln" d="M47.5,186 q0,6 6,6 H226.5 q6,0 6,6 q0,-6 6,-6 H409 q6,0 6,-6"/>
+  <polyline class="ln" points="232.5,198 232.5,210"/>
+  <polygon class="dot" points="232.5,214 230,209 235,209"/>
+  <path class="ln" d="M57.5,226 q0,-6 6,-6 H226.5 q6,0 6,-6 q0,6 6,6 H404 q6,0 6,6"/>
+  <polyline class="ds" points="75,227.5 75,242.5"/>
+  <circle class="dot" cx="75" cy="242.5" r="2.3"/>
+  <polyline class="ln" points="75,242.5 89,242.5"/>
+  <rect class="ds" x="88" y="236" width="29" height="13"/>
+  <rect class="bx" x="93" y="239.2" width="19" height="6.5"/>
+  <polyline class="ln" points="89,242.5 93,242.5"/>
+  <polyline class="ln" points="112,242.5 126,242.5"/>
+  <text x="129" y="246">M</text>
+  <text x="86" y="261" text-anchor="start" class="m">6EC1 605-5A</text>
+  <polyline class="ln" points="75,242.5 75,302.5"/>
+  <rect class="blk" x="40" y="302.5" width="50" height="73.5"/>
+  <polyline class="ln" points="40,376 90,302.5"/>
+  <path class="ln" d="M47,322 q3,-6 6,0 t6,0"/>
+  <polyline class="ln" points="61,358 67.3,358 67.3,350 75,350"/>
+  <polyline class="ln" points="52.5,302.5 52.5,292"/>
+  <polyline class="ln" points="46,292 59,292"/>
+  <circle class="bub" cx="52.5" cy="286.5" r="4"/>
+  <polyline class="ln" points="64,376 64,400"/>
+  <text x="69" y="390" text-anchor="start" class="m">6EC2 603-0A</text>
+  <polyline class="ds" points="242.5,227.5 242.5,242.5"/>
+  <circle class="dot" cx="242.5" cy="242.5" r="2.3"/>
+  <polyline class="ln" points="242.5,242.5 255,242.5"/>
+  <rect class="ds" x="251" y="236" width="32" height="13"/>
+  <rect class="bx" x="257" y="239.2" width="21" height="6.5"/>
+  <polyline class="ln" points="278,242.5 295,242.5"/>
+  <text x="298" y="246">M</text>
+  <text x="277.5" y="261" text-anchor="start" class="m">6EC1 605-5A</text>
+  <polyline class="ln" points="242.5,242.5 242.5,305"/>
+  <rect class="gt" x="171" y="268.5" width="26.5" height="10"/>
+  <text x="184" y="276" text-anchor="middle">≥1</text>
+  <polyline class="ln" points="177.5,256 177.5,268.5"/>
+  <polyline class="ln" points="191,256 191,268.5"/>
+  <polyline class="ln" points="184.5,278.5 184.5,305"/>
+  <circle class="dot" cx="184.5" cy="291" r="2.3"/>
+  <polyline class="ln" points="184.5,291 295,291"/>
+  <text x="257" y="260" text-anchor="start">P</text>
+  <polyline class="ln" points="255,256 255,266"/>
+  <rect class="gt" x="247" y="266" width="16.5" height="12.5"/>
+  <text x="255" y="275.5" text-anchor="middle">1</text>
+  <circle class="bub" cx="255" cy="281.5" r="2.8"/>
+  <polyline class="ln" points="255,284.5 255,320"/>
+  <circle class="dot" cx="255" cy="298.5" r="2.3"/>
+  <polyline class="ln" points="255,298.5 295,298.5"/>
+  <polyline class="ln" points="180,300 189,300"/>
+  <polyline class="ln" points="200.5,300 209.5,300"/>
+  <polyline class="ln" points="212,300 221,300"/>
+  <polyline class="ln" points="205,296 205,305"/>
+  <polyline class="ln" points="216.5,296 216.5,305"/>
+  <polyline class="ln" points="229.5,295 229.5,305"/>
+  <rect class="gt" x="171" y="305" width="77.5" height="15"/>
+  <text x="210" y="315" text-anchor="middle">≥1</text>
+  <rect class="blk" x="171" y="320" width="91.5" height="57.5"/>
+  <polyline class="ln" points="171,377.5 262.5,320"/>
+  <path class="ln" d="M187,340.5 q3,-6 6,0 t6,0"/>
+  <polyline class="ln" points="235,358 241.3,358 241.3,350 249,350"/>
+  <text x="241" y="334" text-anchor="end">X</text>
+  <polyline class="ln" points="262.5,347.5 280,347.5 280,356"/>
+  <circle class="bub" cx="280" cy="360" r="3"/>
+  <polyline class="bx" points="278,363 282,357"/>
+  <polyline class="ln" points="280,363 280,370"/>
+  <polyline class="ln" points="274,370 286,370"/>
+  <polyline class="ln" points="274,374 286,374"/>
+  <polyline class="ln" points="280,374 280,384"/>
+  <circle class="bub" cx="280" cy="387.5" r="3"/>
+  <polyline class="bx" points="278,390.5 282,384.5"/>
+  <polyline class="ln" points="280,390.5 280,400"/>
+  <text x="283" y="400" text-anchor="start">M</text>
+  <circle class="bub" cx="188.5" cy="380.5" r="2.8"/>
+  <polyline class="ln" points="188.5,383.5 188.5,402.5"/>
+  <polyline class="ln" points="242.5,377.5 242.5,402.5"/>
+  <text x="270" y="412.5" text-anchor="start" class="m">6EC2 220-0B</text>
+  <text class="m" transform="translate(385 260) rotate(-90)">37144a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37144a · 24-V-Signale</span><span data-l="en">Figure 37144a · 24 V signals</span></figcaption>
+</figure>
+<p data-l="de">Die Baugruppe 6EC2 603-0A kann bis zu einer maximalen Eingangsfrequenz von 20 Hz eingesetzt werden. Bei höheren Eingangsfrequenzen bis max. 10 kHz ist die Baugruppe 6EC2 220-0B (RS-Speicherglied) in der Betriebsart „Verzögertes ODER-Glied“ zu verwenden. Durch Einlöten von Zusatzkondensatoren kann die Verzögerungszeit der Signalfrequenz optimal angepasst werden.</p>
+<p data-l="en">Module 6EC2 603-0A can be used up to a maximum input frequency of 20 Hz. For higher input frequencies up to max. 10 kHz, module 6EC2 220-0B (RS memory element) is to be used in the “delayed OR element” mode. By soldering in additional capacitors, the delay time can be optimally matched to the signal frequency.</p>
+<p data-l="de">Für Eingangsleitungen von Geberkontakten sind, um eine ausreichende Kontaktbelastung zu erreichen, Belastungswiderstände (Baugruppe 6EC1 605-5A) vorzusehen. Durch die Belastungswiderstände erhöht sich außerdem die Störsicherheit, deshalb empfiehlt es sich, für alle Eingangsleitungen Belastungswiderstände vorzusehen.</p>
+<p data-l="en">To achieve sufficient contact loading, load resistors (module 6EC1 605-5A) are to be provided for input lines from sensor contacts. The load resistors also increase the noise immunity; it is therefore advisable to provide load resistors for all input lines.</p>
+<h4 class="sub"><span data-l="de">Signale von inkrementalen Gebern</span><span data-l="en">Signals from incremental encoders</span></h4>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 10 395 448" role="img" aria-label="Signale von inkrementalen Gebern" style="max-width:711px;margin:0 auto">
+  <rect class="blk" x="152.5" y="15" width="80" height="82.5"/>
+  <polyline class="ln" points="152.5,97.5 232.5,15"/>
+  <polyline class="ln" points="165,47.5 193,47.5"/>
+  <polyline class="ln" points="165,47.5 186,31"/>
+  <path class="ln" d="M183,35 a18,18 0 0 1 4,12.5"/>
+  <polyline class="ln" points="192.5,80 200,80 200,70 210,70 210,80 217.5,80"/>
+  <text x="241" y="26"><tspan data-l="de">Winkelschrittgeber</tspan><tspan data-l="en">Angular increment encoder</tspan></text>
+  <text x="241" y="40"><tspan data-l="de">mit Anpassverstärker</tspan><tspan data-l="en">with matching amplifier</tspan></text>
+  <polyline class="ln" points="176,97.5 176,111"/>
+  <polyline class="ln" points="210,97.5 210,111"/>
+  <text x="179" y="108" text-anchor="start" class="m">Q</text>
+  <text x="213" y="108" text-anchor="start" class="m">Q</text>
+  <polyline class="bx" points="212.5,98.5 218.5,98.5"/>
+  <path class="ln" d="M172.5,111 q0,4 4,4 H189.5 q4,0 4,4 q0,-4 4,-4 H211 q4,0 4,-4"/>
+  <polyline class="ln" points="193.5,119 193.5,131"/>
+  <rect class="gt" x="169" y="127.5" width="47" height="70"/>
+  <path class="ln" d="M192.5,131 q-11,4.4 0,8.8 M192.5,131 q11,4.4 0,8.8"/>
+  <path class="ln" d="M192.5,139.8 q-11,4.4 0,8.8 M192.5,139.8 q11,4.4 0,8.8"/>
+  <path class="ln" d="M192.5,148.5 q-11,4.4 0,8.8 M192.5,148.5 q11,4.4 0,8.8"/>
+  <path class="ln" d="M192.5,157.2 q-11,4.4 0,8.8 M192.5,157.2 q11,4.4 0,8.8"/>
+  <path class="ln" d="M192.5,166 q-11,4.4 0,8.8 M192.5,166 q11,4.4 0,8.8"/>
+  <path class="ln" d="M192.5,174.8 q-11,4.4 0,8.8 M192.5,174.8 q11,4.4 0,8.8"/>
+  <path class="ln" d="M192.5,183.5 q-11,4.4 0,8.8 M192.5,183.5 q11,4.4 0,8.8"/>
+  <polyline class="ln" points="193.5,119 193.5,127.5"/>
+  <polyline class="ln" points="192.5,127.5 192.5,131"/>
+  <polyline class="ln" points="192.5,192.2 186,197.5"/>
+  <polyline class="ln" points="192.5,192.2 199,197.5"/>
+  <polyline class="ln" points="186,197.5 186,216 133,216"/>
+  <polyline class="ln" points="169,197.5 169,216"/>
+  <circle class="dot" cx="169" cy="216" r="2.3"/>
+  <polyline class="ln" points="199,197.5 199,262.5"/>
+  <circle class="dot" cx="199" cy="234" r="2.3"/>
+  <polyline class="ln" points="133,114 133,245"/>
+  <text x="133" y="108" text-anchor="middle">M</text>
+  <text x="133" y="258" text-anchor="middle">M</text>
+  <circle class="dot" cx="133" cy="216" r="2.3"/>
+  <polyline class="ln" points="133,234 152.5,234"/>
+  <rect class="ds" x="148.5" y="226" width="31.5" height="16.5"/>
+  <rect class="bx" x="156" y="230.8" width="18" height="6.5"/>
+  <polyline class="ln" points="152.5,234 156,234"/>
+  <polyline class="ln" points="174,234 199,234"/>
+  <text x="127.5" y="238" text-anchor="end" class="m">6EC1 605-5A</text>
+  <path class="ln" d="M7.5,274 q0,-5 5,-5 H188.5 q5,0 5,-5 q0,5 5,5 H376 q5,0 5,5"/>
+  <polyline class="ds" points="10,280 10,305"/>
+  <polyline class="ds" points="31,280 31,305"/>
+  <polyline class="ds" points="60,280 60,305"/>
+  <polyline class="ds" points="210,280 210,305"/>
+  <polyline class="ds" points="232.5,280 232.5,305"/>
+  <polyline class="ln" points="60,305 60,349.5"/>
+  <polyline class="ln" points="31,305 31,376 45,376"/>
+  <polyline class="ln" points="10,305 10,420 45,420"/>
+  <rect class="blk" x="45" y="349.5" width="137" height="93"/>
+  <polyline class="ln" points="45,442.5 182,349.5"/>
+  <text x="61" y="359" text-anchor="middle" class="m">C</text>
+  <text x="48.5" y="379" text-anchor="start" class="m">A<tspan font-size="7" dy="2">C</tspan></text>
+  <text x="48.5" y="423" text-anchor="start" class="m">B<tspan font-size="7" dy="2">C</tspan></text>
+  <text x="90" y="379" text-anchor="middle">f</text>
+  <text x="130" y="423" text-anchor="middle">n · f</text>
+  <polyline class="bx" points="163,372 167.5,372 167.5,379.5"/>
+  <polyline class="bx" points="163,416 167.5,416 167.5,423.5"/>
+  <text x="179" y="379" text-anchor="end" class="m">I+</text>
+  <text x="179" y="423" text-anchor="end" class="m">I−</text>
+  <polyline class="ln" points="182,376 191,376"/>
+  <polyline class="ln" points="182,420 191,420"/>
+  <polyline class="ln" points="120,299 177.5,299"/>
+  <text x="181" y="302" text-anchor="start">P</text>
+  <polyline class="ln" points="120,299 120,313.5"/>
+  <circle class="bub" cx="120" cy="316" r="2.5"/>
+  <circle class="bub" cx="120" cy="331" r="2.5"/>
+  <polyline class="ln" points="120,333.5 120,349.5"/>
+  <circle class="dot" cx="132.5" cy="299" r="2.3"/>
+  <polyline class="ln" points="132.5,299 132.5,313.5"/>
+  <circle class="bub" cx="132.5" cy="316" r="2.5"/>
+  <circle class="bub" cx="132.5" cy="331" r="2.5"/>
+  <polyline class="ln" points="132.5,333.5 132.5,349.5"/>
+  <circle class="dot" cx="144.5" cy="299" r="2.3"/>
+  <polyline class="ln" points="144.5,299 144.5,313.5"/>
+  <circle class="bub" cx="144.5" cy="316" r="2.5"/>
+  <circle class="bub" cx="144.5" cy="331" r="2.5"/>
+  <polyline class="ln" points="144.5,333.5 144.5,349.5"/>
+  <circle class="dot" cx="157" cy="299" r="2.3"/>
+  <polyline class="ln" points="157,299 157,313.5"/>
+  <circle class="bub" cx="157" cy="316" r="2.5"/>
+  <circle class="bub" cx="157" cy="331" r="2.5"/>
+  <polyline class="ln" points="157,333.5 157,349.5"/>
+  <text x="45" y="452.5" text-anchor="start" class="m">6EC2 380-0A</text>
+  <rect class="blk" x="246" y="349.5" width="121.5" height="93"/>
+  <polyline class="ln" points="270,334 270,349.5"/>
+  <text x="270" y="359" text-anchor="middle" class="m">RI</text>
+  <polyline class="ln" points="306,334 306,349.5"/>
+  <text x="306" y="359" text-anchor="middle" class="m">C</text>
+  <polyline class="ln" points="342.5,334 342.5,349.5"/>
+  <text x="342.5" y="359" text-anchor="middle" class="m">T<tspan font-size="7" dy="2">C</tspan></text>
+  <polyline class="ln" points="232.5,305 232.5,376 246,376"/>
+  <polyline class="ln" points="210,305 210,420 246,420"/>
+  <text x="249" y="379" text-anchor="start" class="m">J+<tspan font-size="7" dy="2">C</tspan></text>
+  <text x="249" y="423" text-anchor="start" class="m">J−<tspan font-size="7" dy="2">C</tspan></text>
+  <polyline class="bx" points="341.5,372 346,372 346,379.5"/>
+  <polyline class="bx" points="341.5,416 346,416 346,423.5"/>
+  <text x="364.5" y="379" text-anchor="end" class="m">QI+</text>
+  <text x="364.5" y="423" text-anchor="end" class="m">QI−</text>
+  <polyline class="ln" points="367.5,376 382.5,376"/>
+  <polyline class="ln" points="367.5,420 382.5,420"/>
+  <text x="246" y="452.5" text-anchor="start" class="m">6EC2 382-0A</text>
+  <text class="m" transform="translate(385 320) rotate(-90)">37143b</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37143b · Anschluss eines Winkelschrittgebers</span><span data-l="en">Figure 37143b · Connecting an angular increment encoder</span></figcaption>
+</figure>
+<p data-l="de">Inkrementale Geber (z. B. Winkelschrittgeber) liefern Ausgangssignale mit einer zum Teil hohen Frequenz. Die Baugruppen 6EC2 380-0A (Impulsauswertung) und 6EC2 382-0A (Impulsabfrage) können mit diesen Signalen direkt angesteuert werden. Durch Einlöten von Zusatzkondensatoren kann die Verzögerungszeit der mit RC-Gliedern ausgerüsteten Eingänge der Signalfrequenz angepasst werden.</p>
+<p data-l="en">Incremental encoders (e.g. angular increment encoders) supply output signals, some of them at a high frequency. Modules 6EC2 380-0A (pulse evaluation) and 6EC2 382-0A (pulse interrogation) can be driven directly with these signals. By soldering in additional capacitors, the delay time of the inputs equipped with RC elements can be matched to the signal frequency.</p>
+<p data-l="de">Wegen der meist höheren Signalfrequenzen sind für die Eingangsleitungen geschirmte Kabel zu verwenden und die Signaladern müssen paarweise mit dem Bezugspotential M verdrillt werden.</p>
+<p data-l="en">Because of the mostly higher signal frequencies, shielded cables are to be used for the input lines, and the signal wires must be twisted in pairs with the reference potential M.</p>
+<h4 class="sub"><span data-l="de">48-V-Signale</span><span data-l="en">48 V signals</span></h4>
+<figure class="fig figfloat"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 20 140 280" role="img" aria-label="48-V-Signale" style="max-width:224px;margin:0 auto;min-width:0">
+  <text x="9" y="40">+24V</text>
+  <polyline class="ln" points="42,36 82.5,36"/>
+  <circle class="dot" cx="61" cy="36" r="2.3"/>
+  <polyline class="ln" points="61,36 61,59"/>
+  <polyline class="ln" points="61,82.5 67,61"/>
+  <polyline class="ln" points="61,82.5 61,131"/>
+  <rect class="ds" x="47.5" y="102.5" width="85" height="46.5"/>
+  <circle class="dot" cx="61" cy="118" r="2.3"/>
+  <polyline class="ln" points="61,118 80,118"/>
+  <rect class="bx" x="80" y="114.5" width="25" height="7"/>
+  <polyline class="ln" points="105,118 125,118"/>
+  <text x="106" y="134" text-anchor="start" class="m">−24V</text>
+  <polygon class="gt" points="54,131 68,131 61,142.5"/>
+  <polyline class="ln" points="54,142.5 68,142.5"/>
+  <polyline class="ln" points="61,142.5 61,187.5"/>
+  <text x="70" y="165" text-anchor="start" class="m">6EC1 604-5B</text>
+  <rect class="blk" x="24" y="187.5" width="51" height="80"/>
+  <polyline class="ln" points="24,267.5 75,187.5"/>
+  <path class="ln" d="M33,204.5 q3,-6 6,0 t6,0"/>
+  <polyline class="ln" points="42,254 48.3,254 48.3,246 56,246"/>
+  <polyline class="ln" points="35,187.5 35,177"/>
+  <polyline class="ln" points="28,177 42,177"/>
+  <circle class="bub" cx="35" cy="171.5" r="4"/>
+  <polyline class="ln" points="49,267.5 49,292.5"/>
+  <text x="56" y="282.5" text-anchor="start" class="m">6EC2 603-0A</text>
+  <text class="m" transform="translate(17 264) rotate(-90)">37136b</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37136b · 48-V-Signale</span><span data-l="en">Figure 37136b · 48 V signals</span></figcaption>
+</figure>
+<p data-l="de">Werden zur Erhöhung der Kontaktzuverlässigkeit Geberkontakte mit höherer Spannung als 24 V betrieben, kann die Baugruppe 6EC1 604-5B (Belastungswiderstände 48 V) eingesetzt werden. Die Belastungswiderstände werden an eine negative Versorgungsspannung von −24 V angeschlossen. Dadurch ergibt sich an den offenen Kontakten eine Gesamtspannung von 48 V.</p>
+<p data-l="en">If sensor contacts are operated at a voltage higher than 24 V to increase contact reliability, module 6EC1 604-5B (load resistors 48 V) can be used. The load resistors are connected to a negative supply voltage of −24 V. This results in a total voltage of 48 V across the open contacts.</p>
+<div class="clr"></div>
+<h4 class="sub"><span data-l="de">220 V~/220 V≃-Signale</span><span data-l="en">220 V~/220 V≃ signals</span></h4>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 10 360 270" role="img" aria-label="220-V-Signale" style="max-width:648px;margin:0 auto">
+  <text x="38.5" y="24" text-anchor="end">220V~</text>
+  <text x="38.5" y="39" text-anchor="end">N</text>
+  <polyline class="ln" points="42.5,21 142.5,21"/>
+  <polyline class="ln" points="42.5,36 142.5,36"/>
+  <circle class="dot" cx="111" cy="21" r="2.3"/>
+  <circle class="dot" cx="71.5" cy="36" r="2.3"/>
+  <polyline class="ln" points="71.5,36 71.5,163.5"/>
+  <polyline class="ln" points="111,21 111,59"/>
+  <polyline class="ln" points="111,82.5 116.5,61"/>
+  <polyline class="ln" points="111,82.5 111,163.5"/>
+  <rect class="blk" x="47.5" y="163.5" width="87.5" height="86.5"/>
+  <polyline class="ln" points="47.5,250 75,222.5"/>
+  <polyline class="ln" points="103.5,194 135,163.5"/>
+  <polyline class="ln" points="52.5,250 77.5,225"/>
+  <polyline class="ln" points="106,196.5 135,167.5"/>
+  <polyline class="ln" points="88.5,193.5 81,193.5 81,222.5 86,222.5"/>
+  <rect class="dot" x="81" y="209.5" width="9" height="4"/>
+  <polyline class="ln" points="92.5,193.5 98.5,193.5 98.5,222.5 93.5,222.5"/>
+  <rect class="dot" x="91.5" y="209.5" width="7" height="4"/>
+  <polyline class="ln" points="71.5,250 71.5,275"/>
+  <polyline class="ln" points="109,250 109,275"/>
+  <text x="113" y="263.5" text-anchor="start" class="m">6EC1 608-3A</text>
+  <text class="m" transform="translate(42 249) rotate(-90)">37137a</text>
+  <text x="228.5" y="24" text-anchor="end">220V≃</text>
+  <text x="228.5" y="39" text-anchor="end">N/M</text>
+  <polyline class="ln" points="232.5,21 332.5,21"/>
+  <polyline class="ln" points="232.5,36 332.5,36"/>
+  <circle class="dot" cx="302.5" cy="21" r="2.3"/>
+  <circle class="dot" cx="262.5" cy="36" r="2.3"/>
+  <polyline class="ln" points="262.5,36 262.5,163.5"/>
+  <polyline class="ln" points="302.5,21 302.5,59"/>
+  <polyline class="ln" points="302.5,82.5 308,61"/>
+  <polyline class="ln" points="302.5,82.5 302.5,163.5"/>
+  <rect class="blk" x="237.5" y="163.5" width="90" height="86.5"/>
+  <polyline class="ln" points="237.5,250 327.5,163.5"/>
+  <polyline class="ln" points="242.5,250 327.5,168.5"/>
+  <polyline class="ln" points="260,176 260,197.5"/>
+  <polygon class="gt" points="255,181 265,181 260,190"/>
+  <polyline class="ln" points="255,190.5 265,190.5"/>
+  <polyline class="bx" points="266.5,199 275,208"/>
+  <polygon class="dot" points="275,208 271,206.5 273.5,204"/>
+  <polyline class="bx" points="271.5,196 280,205"/>
+  <polygon class="dot" points="280,205 276,203.5 278.5,201"/>
+  <polyline class="bx" points="289,211.5 297.5,220.5"/>
+  <polygon class="dot" points="297.5,220.5 293.5,219 296,216.5"/>
+  <polyline class="bx" points="294,208.5 302.5,217.5"/>
+  <polygon class="dot" points="302.5,217.5 298.5,216 301,213.5"/>
+  <circle class="gt" cx="301" cy="231" r="9.5"/>
+  <polyline class="ln" points="277.5,222 292.5,222 296.5,234"/>
+  <polyline class="ln" points="325,222 309.5,222 305.5,234"/>
+  <polygon class="dot" points="296.5,234 293,231 296,229"/>
+  <polyline class="ln" points="294,235 308,235"/>
+  <polyline class="ln" points="301,235 301,247.5"/>
+  <polyline class="ln" points="262.5,250 262.5,275"/>
+  <polyline class="ln" points="290,250 290,275"/>
+  <text x="294" y="263.5" text-anchor="start" class="m">6EC1 607-3A</text>
+  <text class="m" transform="translate(233 249) rotate(-90)">37138a</text>
+</svg></div>
+<figcaption><span data-l="de">Bilder 37137a, 37138a · 220-V~- und 220-V≃-Signale</span><span data-l="en">Figures 37137a, 37138a · 220 V~ and 220 V≃ signals</span></figcaption>
+</figure>
+<p data-l="de">Mit den Baugruppen 6EC1 607-3A und 6EC1 608-3A können Signale mit Signalspannungen von 220 V− bzw. 220 V~ in systemgerechte 24-V-Signale umgesetzt werden. Diese in der Bauform Block ausgeführten Eingabeglieder sind außerhalb des SIMATIC-C2-Baugruppenträgers anzuordnen. Falls sichergestellt ist, dass auf die Leitungen zwischen Block und Baugruppenträger keine Fremdstörer einwirken, können die Leitungen direkt auf die Eingänge der signalverarbeitenden Baugruppen geführt werden.</p>
+<p data-l="en">With modules 6EC1 607-3A and 6EC1 608-3A, signals with signal voltages of 220 V− or 220 V~ can be converted into system-compatible 24 V signals. These input elements, designed as blocks, are to be arranged outside the SIMATIC&nbsp;C2 subrack. If it is ensured that no external interference acts on the lines between block and subrack, the lines can be taken directly to the inputs of the signal-processing modules.</p>
+<h4 class="sub"><span data-l="de">Analoge Signale</span><span data-l="en">Analog signals</span></h4>
+<p data-l="de">Analoge Signale können mit den Baugruppen 6EC1 620-0A (Grenzwertglied) und 6EC1 621-0A (Differenzverstärker) auf vorgegebene Soll- oder Grenzwerte hin überwacht werden.</p>
+<p data-l="en">Analog signals can be monitored for specified setpoints or limit values with modules 6EC1 620-0A (limit-value element) and 6EC1 621-0A (differential amplifier).</p>
 </section>
 </div>
 
