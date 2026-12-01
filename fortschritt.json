@@ -247,6 +247,15 @@
       ],
       "datei": "index.html",
       "runde": 1
+    },
+    {
+      "katalog": [
+        "2/1",
+        "2/2"
+      ],
+      "datei": "index.html",
+      "runde": 2,
+      "notiz": "14 Grafiken als SVG gezeichnet, PNGs gelöscht"
     }
   ],
   "naechste_pdf_seite": 9,

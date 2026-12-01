@@ -30,28 +30,30 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   ein Hauptpunkt („1 Systembeschreibung“) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts bzw. Datenblätter,
   rechts die Katalogseite als `<span class="pn">1/4</span>`. Das Inhaltsverzeichnis eines Kapitels (Tabelle „Inhalt“
   im Katalog) kommt **nicht** in den Text, sondern nur ins Seitenmenü. Keine Kacheln mit Links auf Kapitel.
-- `bilder/` – Fotos aus dem Katalog (JPEG, zugeschnitten).
+- `bilder/` – nur Produktfotos aus dem Katalog (JPEG, zugeschnitten).
 - `quelle/` – Original-PDFs und `QUELLEN.md`. Nur zum Lesen, nicht verlinken außer über die Siemens-Quelle.
 - `fortschritt.json` – Stand, nächster Abschnitt, offene Stellen.
 - `.github/workflows/pages.yml` – veröffentlicht bei jedem Push auf `main` nur `*.html` und `bilder/` nach
   https://h0lzh0lz.github.io/Schaltkreissysteme/ (großes S). Alles, was die Seite braucht, muss dort liegen.
 
-## Zwei Runden
-**Runde 1 – Inhalt (alle Seiten):** Text, Überschriften, Bestellnummern und Tabellen vollständig als HTML (DE und EN).
-Jede Grafik vorläufig als Bildausschnitt aus dem Scan: `<figure class="fig raster" data-todo="svg">` mit
-`<img src="bilder/sKK-SS_n.png">` (eng zugeschnitten, 200 dpi, mit Pillow als 1-Bit-PNG gespeichert: `im.convert("1").save(p, optimize=True)`),
-Bildnummer der Vorlage als Bildunterschrift. Zoom funktioniert auch für diese Bilder.
-**Runde 2 – Grafiken:** Alle `data-todo="svg"`-Abbildungen kapitelweise als SVG nachzeichnen (Bausteine wie in
-Kapitel 3, 6EC1 221/230), danach das PNG löschen und `data-todo` entfernen.
-Fotos bleiben in beiden Runden Rasterbilder (`bilder/`, JPEG), ohne `data-todo`.
+## Grafiken
+Alle Abbildungen, die **keine Produktfotos** sind (Schaltungen, Schaltzeichen, Matrizen, Funktionsdiagramme, Kennlinien,
+Maßbilder, Tabellenskizzen), werden **gleich beim Einbau der Seite selbst als SVG gezeichnet** – keine Bildausschnitte
+aus dem Scan, keine PNGs. Bausteine und Klassen wie in Kapitel 1–3 (`svg.sch`, `.gt` für Glieder, `.ln`, `.ds`, `.dot`,
+`.bub`, `.sig`/`.hi` für Signale, `.grid`, `.m` für Bildnummern), Texte zweisprachig per `<tspan data-l>`,
+Bildnummer der Vorlage als Bildunterschrift (mehrere nebeneinanderstehende Bilder: „Bilder 32979, 32978, 32977“).
+Wiederkehrendes (Glied mit Eingängen, Matrix, Diode, Funktionsdiagramm) als kleine Generatoren mit Daten.
+Vor dem Commit headless rendern und jede Grafik gegen den Scan prüfen (Verbindungen, Punkte, Negationen, Beschriftung).
+**Produktfotos** bleiben Rasterbilder (`bilder/sKK-SS_n.jpg`, zugeschnitten).
+Die Einträge „Grafiken Kapitel N“ in `plan` werden zusammen mit dem Kapitel auf `"fertig"` gesetzt.
 
 ## Ablauf je Lauf (geplante Aufgabe, werktags nachts)
-Arbeitseinheit ist **ein ganzes Kapitel** (Runde 1) bzw. die Grafiken eines ganzen Kapitels (Runde 2).
+Arbeitseinheit ist **ein ganzes Kapitel** (Text, Tabellen und Grafiken).
 1. `fortschritt.json` lesen, den ersten Eintrag in `plan` mit `"status"` ungleich `"fertig"` nehmen
    (bei `"begonnen"` ab `naechste_pdf_seite` weitermachen).
 2. Je PDF-Seite: `pdftoppm -r 300 -gray -f N -l N quelle/ST11_Katalog_1981.pdf` rendern, Bereiche als Ausschnitte genau lesen.
    In `index.html` nur den Abschnitt des gerade bearbeiteten Kapitels (`#kapN`) und seine Menü-Einträge lesen und ändern.
-3. Inhalt im Stil von Kapitel 3 einbauen (DE und EN, Menü-Einträge), „Folgt“-Hinweis des Kapitels entfernen.
+3. Inhalt im Stil von Kapitel 3 einbauen (DE und EN, Menü-Einträge, Grafiken als SVG), „Folgt“-Hinweis des Kapitels entfernen.
 4. Nach **jeder** PDF-Seite committen und pushen („Katalog: Seiten X–Y“), `fortschritt.json` mitführen
    (`fertig`, `naechste_pdf_seite`, Status `"begonnen"`). So geht nichts verloren, wenn ein Lauf abbricht;
    der nächste Lauf macht dort weiter.
