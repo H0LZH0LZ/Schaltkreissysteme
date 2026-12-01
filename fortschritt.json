@@ -43,12 +43,13 @@
         46
       ],
       "status": "offen",
-      "hinweis": "PDF 21 (3/1, Inhalt → Menü), PDF 22–24 (3/2–3/7) und PDF 30 (3/18–3/19) sind schon fertig, überspringen. Gruppen-Anker kap3-N nach Reihenfolge im Katalog-Inhalt (kap3-1 Verknüpfungsglieder … kap3-4 Speicherglieder …).",
+      "hinweis": "PDF 21 (3/1, Inhalt → Menü), PDF 22–25 (3/2–3/9) und PDF 30 (3/18–3/19) sind schon fertig, überspringen. Gruppen-Anker kap3-N nach Reihenfolge im Katalog-Inhalt (kap3-1 Verknüpfungsglieder … kap3-4 Speicherglieder …).",
       "erledigt_pdf": [
         21,
         22,
         23,
         24,
+        25,
         30
       ]
     },
@@ -317,6 +318,16 @@
       ],
       "datei": "index.html",
       "runde": 1
+    },
+    {
+      "pdf": 25,
+      "katalog": [
+        "3/8",
+        "3/9"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafiken als SVG"
     }
   ],
   "naechste_pdf_seite": 11,
@@ -374,6 +385,12 @@
       "katalog": "3/7",
       "stelle": "Ausschaltverzögerung, Text",
       "notiz": "Im Scan „…am Ausgang Q2 Signal „0“ und am Ausgang Q2 Signal „1““ – zweites Q2 als Q̄2 gesetzt (Überstrich im Scan nicht erkennbar)."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/9",
+      "stelle": "6EC1 112, Zu beachten",
+      "notiz": "Original „von den Eingängen A, B zum Ausgang Q1“ – das Zeitglied 6EC1 112 hat die Eingänge B, C; so übernommen."
     }
   ]
 }
