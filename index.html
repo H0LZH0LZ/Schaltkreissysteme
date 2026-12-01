@@ -310,7 +310,7 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 .sheet .dbl .drow .tw table,.sheet .dbl .tw table{font-size:10.5px}
 .sheet .dbl .drow .tw th,.sheet .dbl .drow .tw td{padding:2px 5px}
 .sh-cols .span{column-span:all}
-.sh-cols .colbr{break-before:column}
+.sh-cols .colbr{break-before:column;margin-top:0 !important}
 .figrow.fsmall{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:0 20px}
 .figrow.fsmall figcaption,.sh-cols figure.fsm figcaption{max-width:220px}
 .sheet .note,.sheet .warn{padding:5px 8px;margin:0 0 7px}.sheet .warn p{margin:0 0 3px}
@@ -5108,8 +5108,8 @@ html.pv .sheet *{pointer-events:none}
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/5</span></div>
 </article>
 <article class="sheet" id="p3-6" data-page="3/6">
-<div class="sh-head"><div class="sh-kap">Zeitglieder, Blöcke, Großblöcke</div><div class="sh-tit"></div></div>
-<div class="sh-body"><div class="sh-full">
+<div class="sh-head"><div class="sh-kap">Zeitglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 110<br>SIMATIC&nbsp;C2: 6EC2 110</div></div>
+<div class="sh-body"><div class="sh-cols">
 <h4 class="sub"><span data-l="de">Einstellen der Laufzeit</span></h4>
 <h5><span data-l="de">Feste Laufzeiten</span></h5>
 <p data-l="de">Der Block enthält Festwiderstände, mit denen 4 feste Laufzeiten gewählt werden können. Auswahl dieser Laufzeiten durch Verbinden eines Hilfsanschlusses XR mit M nach folgender Tabelle.</p>
@@ -5289,7 +5289,7 @@ html.pv .sheet *{pointer-events:none}
 </figure>
 <h5><span data-l="de">Kondensator</span></h5>
 <p>Zusätzliche Kondensatoren werden zwischen dem Hilfsanschluss XC, Anschlussfahne Nr. 9 und Potential M geschaltet, C<sub>max</sub> 50 µF.</p><p>Auswahl der Kondensatoren:<br>Nur MK-Kondensatoren für erhöhte Anforderungen verwenden.<br>Nennspannung ≧25 V−<br>Die Gesamtkapazität eines Zeitgliedes soll 50 µF nicht überschreiten.</p><p>Wird das Zeitglied in Verbindung mit dem RC-Zusatz 6EC1 111 verwendet, ist eine Laufzeit bis mindestens 100 s zu erreichen.</p>
-<h4 class="sub"><span data-l="de">Anwendungsbeispiel</span></h4>
+<h4 class="sub colbr"><span data-l="de">Anwendungsbeispiel</span></h4>
 <p data-l="de">Zwei Zeitglieder als Taktgeber mit veränderlichem Impuls-Pausen-Verhältnis.</p>
 <div class="tw"><table>
 <thead><tr><th></th><th><span data-l="de">Zeitglied</span> <span class="num">6EC1 110</span></th><th class="num">6EC2 110</th></tr></thead>
@@ -5405,7 +5405,7 @@ html.pv .sheet *{pointer-events:none}
 <div class="sh-foot"><span class="sh-pn">3/6</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
 </article>
 <article class="sheet" id="p3-7" data-page="3/7">
-<div class="sh-head"><div class="sh-kap">Zeitglieder, Blöcke, Großblöcke</div><div class="sh-tit"></div></div>
+<div class="sh-head"><div class="sh-kap">Zeitglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 110<br>SIMATIC&nbsp;C2: 6EC2 110</div></div>
 <div class="sh-body"><div class="sh-cols">
 <h4 class="sub" id="s307"><span data-l="de">Betriebsarten des Zeitgliedes 6EC1&nbsp;110, 6EC2&nbsp;110</span></h4>
 <h5>1 · <span data-l="de">Begrenzen auf die Zeit t</span></h5>
@@ -5663,7 +5663,7 @@ html.pv .sheet *{pointer-events:none}
 <figcaption><span data-l="de">Bild 32192 · Funktionsdiagramm</span></figcaption>
 </figure>
 </div>
-<h5>5 · <span data-l="de">Verzögern um die Zeit t mit anschließendem Speichern</span></h5>
+<h5 class="colbr">5 · <span data-l="de">Verzögern um die Zeit t mit anschließendem Speichern</span></h5>
 <p>Rücksetzen des Signals am Ausgang Q2 durch Signal „1“ am Sperreingang A. Die Signale am Sperreingang A müssen mindestens</p><p>5 ms beim Zeitglied 6EC1 110,<br>30 µs beim Zeitglied 6EC2 110 lang anstehen.</p>
 <div class="figrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)">
 <figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
