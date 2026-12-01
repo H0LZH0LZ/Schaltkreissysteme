@@ -401,9 +401,18 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafik als SVG (14710a); 2/11 rechte Spalte wie im Original"
+    },
+    {
+      "pdf": 19,
+      "katalog": [
+        "2/13"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafik als SVG (32879c)"
     }
   ],
-  "naechste_pdf_seite": 19,
+  "naechste_pdf_seite": 20,
   "offen": [
     {
       "datei": "index.html",
