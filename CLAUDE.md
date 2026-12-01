@@ -92,7 +92,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   **Im Menü keine Seitenzahlen und keine Bestellnummern** (Übersichtlichkeit); die stehen auf den Blättern selbst.
   Das Inhaltsverzeichnis eines Kapitels steht zusätzlich auf dessen erster Seite (`.sh-toc`), wie im Katalog; jede Zeile
   verlinkt (Titel und Seitenzahl) auf den Anker `#kapN-M`.
-- `bilder/` – nur Produktfotos aus dem Katalog (JPEG, zugeschnitten).
+- `bilder/` – nur Produktfotos aus dem Katalog (WebP, zugeschnitten und freigestellt; Titelfoto `titel.jpg`).
 - `quelle/` – Original-PDFs und `QUELLEN.md`. Nur zum Lesen, nicht verlinken außer über die Siemens-Quelle.
   Kapitel 4: zum Gegenprüfen von Anschlüssen und Bestellnummern zusätzlich `quelle/Schaltplaene_Register_4_Eingabeglieder_C1.pdf`
   und `..._Register_5_Ausgabeglieder_C1.pdf` (Stromlaufpläne, kein Katalog-Inhalt, nicht nachbauen, nicht verlinken).
@@ -126,7 +126,8 @@ Kurze Zahlenwerte als `td.num` (brechen nicht um), längere Werte oder Texte in 
 **Hinweiskästen** („Zu beachten“, `.warn`) im Datenblatt nicht in eine Spalte, sondern direkt nach der `drow`-Zeile
 über die ganze Breite: `<div class="warn dwide">`. Bild + Tabelle nebeneinander (`.figrow` mit `.tw`) stapelt das CSS
 automatisch, wenn die Tabelle zu wenig Platz hätte.
-**Produktfotos** bleiben Rasterbilder (`bilder/sKK-SS_n.jpg`, zugeschnitten).
+**Produktfotos** bleiben Rasterbilder, zugeschnitten und **freigestellt** (weißer Hintergrund durchsichtig):
+`python3 tools/freistellen.py quelle.png ziel.png`, danach als WebP mit Alpha speichern (`bilder/sKK-SS_n.webp`, Qualität 82).
 Die Einträge „Grafiken Kapitel N“ in `plan` werden zusammen mit dem Kapitel auf `"fertig"` gesetzt.
 
 ## Ablauf je Lauf (geplante Aufgabe, werktags nachts)
