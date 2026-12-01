@@ -249,9 +249,11 @@ figure.fig.fit{width:fit-content;max-width:100%;min-width:min(100%,320px);margin
 
 .grp>section::after{content:"";display:block;clear:both}
 .pair{display:flow-root}
+.figset{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:0 16px;clear:both}
+.figset>figure.fig.fit{margin-left:0;margin-right:0;min-width:0}
 /* Ab mittlerer Breite stehen solche Zeichnungen rechts neben dem Text, wie in der Spalte des Katalogs */
+figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 0 14px 22px}
 @container (min-width:560px){
-  figure.fig.fit.flt{float:right;clear:right;max-width:50%;min-width:0;margin:4px 0 14px 20px}
   .doc h3,.doc h4,.doc h5,.doc .tw,.doc .figrow,.doc .dbl,.doc figure.fig:not(.fit),.doc .clr2{clear:both}
 }
 </style>
@@ -6700,7 +6702,7 @@ $$('#nav a').forEach(function(a){a.addEventListener('click',function(){
 
 /* ---------- Abschnitte auf/zu ---------- */
 var grps=$$('.grp'),allBtn=$('#allBtn');
-function grpSet(g,o){g.classList.toggle('closed',!o);$('h2',g).setAttribute('aria-expanded',o)}
+function grpSet(g,o){g.classList.toggle('closed',!o);$('h2',g).setAttribute('aria-expanded',o);if(o&&fits)setTimeout(figLayout,0)}
 function allSync(){
   var anyOpen=grps.some(function(g){return !g.classList.contains('closed')});
   $('.lbl',allBtn).textContent=anyOpen?(L()==='de'?'Alle einklappen':'Collapse all'):(L()==='de'?'Alle aufklappen':'Expand all');
@@ -6752,7 +6754,7 @@ function langApply(l,save){
   $$('[data-de][aria-label]').forEach(function(b){b.setAttribute('aria-label',b.dataset[l])});
   $$('[data-de][title]').forEach(function(b){b.title=b.dataset[l]});
   D.title=l==='de'?'Schaltkreissysteme SIMATIC':'SIMATIC Circuit Systems';
-  navSync();allSync();spy();
+  navSync();allSync();spy();if(typeof figLayout==='function'&&fits)figLayout();
 }
 selL.addEventListener('change',function(){langApply(selL.value,true)});
 selT.value=themeNow();
@@ -6861,22 +6863,38 @@ function up(e){delete ptr[e.pointerId];pd=null;if(!Object.keys(ptr).length)stage
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
 addEventListener('resize',function(){if(zv.classList.contains('open'))zFit()});
 
-/* ---------- Zeichnungen im Fließtext auf natürliche Größe begrenzen ---------- */
+/* ---------- Zeichnungen im Fließtext: einheitlicher Maßstab, Text umfließt schmale Bilder ---------- */
+var FIG_SCALE=1.35,FLOAT_MAX=.58,FLOAT_MIN_W=480;
+function isText(e){return e&&!e.matches('.tw,.figrow,.dbl,.clr,.warn,.note')&&(/^(P|UL|OL)$/.test(e.tagName)||(e.tagName==='DIV'&&e.hasAttribute('data-l')&&!e.querySelector('figure,table,h3,h4,h5')))}
+var fits=[];
+// Direkt aufeinanderfolgende Zeichnungen nebeneinander setzen (wie im Katalog), sie brechen um, wenn der Platz fehlt
+function figOk(e){return e&&e.matches&&e.matches('figure.fig')&&!e.closest('.dbl,.figrow')&&!e.classList.contains('figfloat')&&$('.pic>svg',e)}
+$$('figure.fig').forEach(function(f){
+  if(!figOk(f)||f.parentNode.classList.contains('figset'))return;
+  if(!figOk(f.nextElementSibling))return;
+  var g=D.createElement('div');g.className='figset';f.parentNode.insertBefore(g,f);
+  while(figOk(g.nextElementSibling))g.appendChild(g.nextElementSibling);
+});
 $$('figure.fig').forEach(function(f){
   if(f.closest('.dbl')||f.classList.contains('figfloat'))return;
   var v=$('.pic>svg',f);if(!v||!v.viewBox||!v.viewBox.baseVal||!v.viewBox.baseVal.width)return;
-  v.style.maxWidth=Math.round(v.viewBox.baseVal.width*1.35)+'px';
+  var nat=Math.round(v.viewBox.baseVal.width*FIG_SCALE);v.style.maxWidth=nat+'px';v.style.minWidth='0';
   if(f.closest('.figrow')){v.style.marginLeft=v.style.marginRight='auto';return}
   f.classList.add('fit');
-  // Nur neben Text stellen, wenn danach genug Fließtext folgt (sonst mittig)
-  var n=f.nextElementSibling;while(n&&n.offsetParent===null&&n.hasAttribute('data-l'))n=n.nextElementSibling;
-  if(n&&/^(P|UL|OL|DIV)$/.test(n.tagName)&&!n.matches('.tw,.figrow,.dbl,.clr')&&n.textContent.trim().length>=150){
-    f.classList.add('flt');
-    // Bild und den zugehörigen Text bis zum nächsten Bild/Abschnitt zusammenfassen, damit jedes Bild neben seinem Text steht
-    var w=D.createElement('div');w.className='pair';f.parentNode.insertBefore(w,f);w.appendChild(f);
-    while(w.nextElementSibling&&/^(P|UL|OL)$/.test(w.nextElementSibling.tagName))w.appendChild(w.nextElementSibling);
-  }
+  if(f.parentNode.classList.contains('figset'))return;
+  // Bild mit dem Text dahinter (bis zum nächsten Bild/Abschnitt) zusammenfassen
+  var n=f.nextElementSibling,len=0,w=null;
+  while(isText(n)){if(!w){w=D.createElement('div');w.className='pair';f.parentNode.insertBefore(w,f);w.appendChild(f)}
+    var nx=n.nextElementSibling;if(n.offsetParent!==null||!n.hasAttribute('data-l'))len+=n.textContent.trim().length;w.appendChild(n);n=nx}
+  fits.push({f:f,nat:nat+26,pair:w,len:len});
 });
+// Schwimmen nur, wenn das Bild schmal genug ist und genug Text daneben steht – sonst mittig in natürlicher Größe
+function figLayout(){fits.forEach(function(o){
+  var cw=o.f.parentNode.clientWidth||0,ok=o.pair&&cw>=FLOAT_MIN_W&&o.nat<=cw*FLOAT_MAX;
+  if(ok){var t=0;$$(':scope>*:not(figure)',o.pair).forEach(function(e){if(e.offsetParent!==null)t+=e.textContent.trim().length});ok=t>=120}
+  o.f.classList.toggle('flt',!!ok);
+})}
+figLayout();addEventListener('resize',figLayout);
 
 /* ---------- Start ---------- */
 langApply(L(),false);

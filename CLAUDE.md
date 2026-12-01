@@ -79,7 +79,9 @@ Kontur und laufen nicht hindurch. Hohe, schmale Grafiken neben Text als `figure.
 weiter, danach `<div class="clr"></div>`), damit keine Lücken im Text entstehen.
 Größe und Anordnung im Fließtext regelt das Skript automatisch: Zeichnungen werden höchstens 1,35 × so breit wie ihre
 viewBox angezeigt (Schrift bleibt lesbar, nichts wird aufgeblasen); folgt auf ein Bild mindestens ein längerer Absatz,
-steht es ab mittlerer Breite rechts neben genau diesem Text (Bild + nachfolgende Absätze werden zu `.pair` zusammengefasst).
+steht es rechts neben genau diesem Text, sofern es schmal genug ist (höchstens 58 % der Breite; Bild + nachfolgende
+Absätze werden zu `.pair` zusammengefasst). Breitere Bilder stehen mittig in natürlicher Größe – so haben alle Zeichnungen
+denselben Maßstab. Direkt aufeinanderfolgende Bilder stehen nebeneinander (`.figset`), wie im Katalog.
 Deshalb: jedes Bild direkt **vor** den Text setzen, der es erklärt, und die viewBox eng um die Zeichnung legen.
 Tabellen brechen auf schmalen Bildschirmen um; sehr breite Tabellen scrollen seitlich mit Schattenhinweis.
 **Produktfotos** bleiben Rasterbilder (`bilder/sKK-SS_n.jpg`, zugeschnitten).
