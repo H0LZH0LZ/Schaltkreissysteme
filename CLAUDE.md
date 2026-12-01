@@ -11,7 +11,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Kapitel 3 in `index.html` (Seiten 3/18–3/19). Neue Inhalte sehen genauso aus und verwenden dieselben Bausteine.
   Wiederkehrende Zeichnungsteile als kleine JS-Generatoren mit Daten (wie die Schaltung 6EC1 230), nicht jedes Mal neu von Hand.
 - Originaltext wörtlich übernehmen, aber in **heutiger Rechtschreibung** (dass, Erdschluss, Kurzschluss, muss, lässt, Prozess). Englisch ist eine Übersetzung.
-- „SIMATIC&nbsp;C1“ usw. mit geschütztem Leerzeichen (`&nbsp;`), damit der Name nie umbricht (auch in Tabellen) – nur im HTML-Text, nicht in `<title>` oder JS-Zeichenketten. Seitentitel (Tab): „Schaltkreissysteme SIMATIC“ / „SIMATIC Circuit Systems“.
+- „SIMATIC&nbsp;C1“ usw. mit geschütztem Leerzeichen (`&nbsp;`), damit der Name nie umbricht (auch in Tabellen) – nur im HTML-Text, nicht in `<title>` oder JS-Zeichenketten. Seitentitel (Tab): „Schaltkreissysteme SIMATIC“ / „SIMATIC Circuit Systems“. Versions-Badge in der Kopfleiste: „v0.1“, bis der Katalog vollständig ist.
 - Negationen mit Überstrich (`<span class="ov">Q</span>`, im SVG Linie über dem Buchstaben). Nie weglassen.
 - Bildnummern der Vorlage (z. B. 32139a) als Bildunterschrift übernehmen.
 - Kein „Ausprobieren“ (keine Schalter-Tests oder Simulationen) – nirgends erstellen.
