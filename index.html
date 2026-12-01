@@ -2346,7 +2346,7 @@ html.pv .sheet *{pointer-events:none}
 <figcaption><span data-l="de">Bild 37109 · verbotene Schaltung</span></figcaption>
 </figure>
 
-<h3 class="mod" id="kap2-5"><span data-l="de">Zähler und Register</span></h3>
+<h3 class="mod colbr" id="kap2-5"><span data-l="de">Zähler und Register</span></h3>
 <h4 class="sub"><span data-l="de">Abfragen von Zählerständen und Register</span></h4>
 <p data-l="de">Die Verzögerungszeit aller speichernden Bauglieder wird mit Kondensatoren vergrößert. Eine Zähldekade/-tetrade ist beispielsweise aus 4 JK-Speichergliedern aufgebaut. Bedingt durch die Toleranz der Verzögerungszeit ändern sich nach Wechsel des Zählimpulses von „1“ → „0“ die Ausgangssignale ZQ (A … D) einer Dekade/Tetrade innerhalb eines Zeitbereiches von t<sub>Pmin</sub> (minimale Verzögerungszeit) bis t<sub>Pmax</sub> (maximale Verzögerungszeit). Innerhalb dieses Zeitbereiches können falsche Signalkombinationen auftreten. Bei den Zählern kann im ungünstigsten Fall die Dauer einer falschen Signalkombination bei SIMATIC&nbsp;C1 t<sub>Pmax</sub> − t<sub>Pmin</sub> = 3,1 ms, bei SIMATIC&nbsp;C2 t<sub>Pmax</sub> − t<sub>Pmin</sub> = 19 µs (Ausnahme Zähler 6EC2 340 t<sub>Pmax</sub> − t<sub>Pmin</sub> = 5,8 µs) betragen. Die Dauer des Fehlsignales reicht aus, um bei Abfrage des Zählerstandes den Signalzustand eines nachgeschalteten Speichergliedes zu verändern. Das folgende Bild zeigt eine Schaltung für die Unterdrückung dieses Fehlsignals (nicht erforderlich für Zähler 6EC2 340).</p>
 <figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
@@ -3149,7 +3149,7 @@ html.pv .sheet *{pointer-events:none}
 <figcaption><span data-l="de">Bild 36761a · Funktionsdiagramm</span></figcaption>
 </figure>
 <p data-l="de">Die Ausgänge sind kurzschlussfest, sind aber aus thermischen Gründen nicht überlastsicher.</p>
-<p data-l="de">Das Ansprechen des Grenzwertgliedes und damit des Kurzschlussschutzes setzt ein Absinken der Ausgangsspannung unter einen bestimmten Grenzwert voraus. Dieser Wert wird aus dem im Kurzschlussfall begrenzten Ausgangsstrom und dem Kurzschlusswiderstand zwischen Ausgang und Bezugspotential M gebildet, der deshalb einen bestimmten Maximalwert R<sub>Kmax</sub> nicht überschreiten darf.</p>
+<p class="colbr" data-l="de">Das Ansprechen des Grenzwertgliedes und damit des Kurzschlussschutzes setzt ein Absinken der Ausgangsspannung unter einen bestimmten Grenzwert voraus. Dieser Wert wird aus dem im Kurzschlussfall begrenzten Ausgangsstrom und dem Kurzschlusswiderstand zwischen Ausgang und Bezugspotential M gebildet, der deshalb einen bestimmten Maximalwert R<sub>Kmax</sub> nicht überschreiten darf.</p>
 <p data-l="de">Unter der Annahme, dass der Kurzschluss der Leitung beim Lastwiderstand erfolgt, ergibt sich daraus ein maximal zulässiger Leitungswiderstand R<sub>Lmax</sub> und somit eine maximale Steuerentfernung.<br>R<sub>Lmax</sub> ≦ R<sub>Kmax</sub></p>
 <p data-l="de">In den Datenblättern der einzelnen Leistungsglieder ist der zulässige Kurzschlusswiderstand R<sub>Kmax</sub> angegeben.</p>
 <p data-l="de">Bei den Leistungsgliedern der Bauform „Flachbaugruppe“ wird der für den Kurzschlussschutz erforderliche Taktgeber gemeinsam für mehrere Leistungsglieder verwendet. Auf Grund der dadurch synchronen Impulse dürfen zur Leistungserhöhung je zwei Leistungsglieder an den Ein- und Ausgängen parallel geschaltet werden.</p>
