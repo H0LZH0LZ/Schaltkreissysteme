@@ -1,6 +1,7 @@
 # Schaltkreissysteme SIMATIC C1, C2 – Katalog ST 11 · 1981
 
-Ziel: Den Siemens-Katalog ST 11 (1981) vollständig als zweisprachige Webseite (DE/EN) nachbauen.
+Ziel: Den Siemens-Katalog ST 11 (1981) vollständig als Webseite nachbauen – **nur Deutsch** (keine englische Fassung,
+keine `data-l="en"`-Elemente, keine Sprachauswahl) und **Seite für Seite im Layout des Originals** (A4-Blätter).
 Text und Tabellen als HTML, Schaltungen, Diagramme, Kennlinien und Maßbilder als neu gezeichnete SVGs.
 Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scans werden **nicht** veröffentlicht.
 
@@ -10,10 +11,10 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Funktionsdiagramme (Daten in `TD`, Zeiten 0…100 aus dem Scan abgegriffen), Zoom-Ansicht:
   Kapitel 3 in `index.html` (Seiten 3/18–3/19). Neue Inhalte sehen genauso aus und verwenden dieselben Bausteine.
   Wiederkehrende Zeichnungsteile als kleine JS-Generatoren mit Daten (wie die Schaltung 6EC1 230), nicht jedes Mal neu von Hand.
-- Originaltext wörtlich übernehmen, aber in **heutiger Rechtschreibung** (dass, Erdschluss, Kurzschluss, muss, lässt, Prozess). Englisch ist eine Übersetzung.
+- Originaltext wörtlich übernehmen, aber in **heutiger Rechtschreibung** (dass, Erdschluss, Kurzschluss, muss, lässt, Prozess).
 - Netzspannung heutig angeben: überall (Text, Tabellen, Überschriften, Grafiken) **230 V** statt 220 V (z. B. „230 V~“, „230-V-Signale“).
   Bestellnummern wie 6EC2 220-0B bleiben unverändert.
-- „SIMATIC&nbsp;C1“ usw. mit geschütztem Leerzeichen (`&nbsp;`), damit der Name nie umbricht (auch in Tabellen) – nur im HTML-Text, nicht in `<title>` oder JS-Zeichenketten. Seitentitel (Tab): „Schaltkreissysteme SIMATIC“ / „SIMATIC Circuit Systems“. Versions-Badge in der Kopfleiste: „v0.1“, bis der Katalog vollständig ist.
+- „SIMATIC&nbsp;C1“ usw. mit geschütztem Leerzeichen (`&nbsp;`), damit der Name nie umbricht (auch in Tabellen) – nur im HTML-Text, nicht in `<title>` oder JS-Zeichenketten. Seitentitel (Tab): „Schaltkreissysteme SIMATIC“. Versions-Badge in der Kopfleiste: „v0.1“, bis der Katalog vollständig ist.
 - Negationen mit Überstrich (`<span class="ov">Q</span>`, im SVG Linie über dem Buchstaben). Nie weglassen.
 - Bildnummern der Vorlage (z. B. 32139a) als Bildunterschrift übernehmen.
 - Kein „Ausprobieren“ (keine Schalter-Tests oder Simulationen) – nirgends erstellen.
@@ -28,8 +29,29 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   „Zur Digitalisierung“ (`#about`), „Katalogübersicht“ (`#vorspann`), dann die Kapitel „1 Systembeschreibung“ … „9 …“
   (`#kap1` … `#kap9`). Noch nicht digitalisierte Kapitel enthalten nur den Hinweis „Folgt“.
   Im Kapitel: Einträge des Katalog-Inhalts bzw. Produktgruppen als `h3.mod` (Anker `#kapN-M`), darunter `h4.sub`, dann `h5`.
-  Keine Zeilen „Katalogseite X/Y“ im Text (auch nicht in `.src`); Katalogseiten stehen nur im Seitenmenü (`.pn`).
-  Datenblätter (Kap. 3–5) als `h3.mod` wie 3/18 (Anker `#sKKSS` / `#sKKSS-en` erlaubt).
+  Datenblätter (Kap. 3–5) als `h3.mod` wie 3/18 (Anker `#sKKSS`).
+- **Seitenansicht (Pflicht):** Die `<section>` eines Kapitels hat die Klasse `card doc sheets`. Jede Katalogseite ist ein
+  eigenes Blatt in Katalog-Reihenfolge:
+  ```html
+  <article class="sheet" id="p2-7" data-page="2/7">
+  <div class="sh-head"><div class="sh-kap">Projektierungshinweise</div><div class="sh-tit">Thema 1<br>Thema 2</div></div>
+  <div class="sh-body">[<div class="sh-toc">… nur auf der ersten Seite eines Kapitels: Tabelle „Inhalt“ …</div>]
+    <div class="sh-cols"> … Fließtext-Seite, zwei Spalten wie im Katalog … </div>   <!-- oder -->
+    <div class="sh-full"> … Datenblatt-Seite (Raster unten) … </div>
+  </div>
+  <div class="sh-foot"><span class="sh-pn">2/8</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+  </article>
+  ```
+  Kopfzeile wie im Original: links Kapitel bzw. bei Datenblättern „Produktgruppe, Bauform“ (z. B. „Zeitglieder, Blöcke,
+  Großblöcke“), rechts die Themen bzw. „SIMATIC&nbsp;C1: 6EC1 110“ (eine Zeile je Bestellnummer). Fußzeile: Seitenzahl
+  bei geraden Seiten links, bei ungeraden rechts. Inhalt einer Seite = genau das, was im Katalog auf dieser Seite steht
+  (Absätze, die im Druck umbrechen, ganz auf die Seite, auf der sie beginnen). Fließtextseiten `sh-cols`, Datenblattseiten
+  `sh-full`; reine Bildseiten wie „Betriebsarten“ (3/7) dürfen `sh-cols` sein.
+  **A4 ist fest** (960 × 1358 px), die **Schrift ist auf allen Blättern gleich groß** (CSS `.sheet …`, nicht ändern).
+  Passt eine Seite nicht, verkleinert das Skript `fitSheets()` automatisch nur die Abbildungen (die größten zuerst).
+  Prüfen: nach dem Rendern muss jedes Blatt `data-over="0"` haben; Bilder unter ca. 30 % (`data-fig`) deuten auf zu viel
+  Inhalt für die Seite hin → Seitenzuordnung prüfen. Tabellen mit vier oder mehr Spalten laufen automatisch über beide Spalten.
+  Auf dem Handy (unter 700 px) stehen die Spalten untereinander, die Blätter wachsen mit.
 - **Datenblatt-Raster (Pflicht für jedes Datenblatt, wie im Original-Katalog):** nach Überschrift, „SIMATIC C1 …“ und
   Bestell-Nummern folgt
   ```html
@@ -54,9 +76,10 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   stehen nach dem Raster im normalen Textfluss. Die Spaltenzahl richtet das CSS nach der Breite des Inhalts
   (Container-Abfrage): ab 820 px drei Spalten, ab 600 px zwei (Wirkungsweise darunter), sonst untereinander.
 - **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Katalogübersicht, dann je Kapitel
-  ein Hauptpunkt („1 Systembeschreibung“) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts bzw. Datenblätter,
-  rechts die Katalogseite als `<span class="pn">1/4</span>`. Das Inhaltsverzeichnis eines Kapitels (Tabelle „Inhalt“
-  im Katalog) kommt **nicht** in den Text, sondern nur ins Seitenmenü. Keine Kacheln mit Links auf Kapitel.
+  ein Hauptpunkt („1 Systembeschreibung“) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts, rechts die
+  Katalogseite als `<span class="pn">1/4</span>`. Bei Datenblatt-Kapiteln darunter je Datenblatt ein Punkt
+  `<a class="subnav sub2" href="#s309"><span>6EC1 112 1 Zeitglied 10 ms … 250 s</span><span class="pn">3/9</span></a>`.
+  Das Inhaltsverzeichnis eines Kapitels steht zusätzlich auf dessen erster Seite (`.sh-toc`), wie im Katalog.
 - `bilder/` – nur Produktfotos aus dem Katalog (JPEG, zugeschnitten).
 - `quelle/` – Original-PDFs und `QUELLEN.md`. Nur zum Lesen, nicht verlinken außer über die Siemens-Quelle.
   Kapitel 4: zum Gegenprüfen von Anschlüssen und Bestellnummern zusätzlich `quelle/Schaltplaene_Register_4_Eingabeglieder_C1.pdf`
@@ -69,7 +92,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
 Alle Abbildungen, die **keine Produktfotos** sind (Schaltungen, Schaltzeichen, Matrizen, Funktionsdiagramme, Kennlinien,
 Maßbilder, Tabellenskizzen), werden **gleich beim Einbau der Seite selbst als SVG gezeichnet** – keine Bildausschnitte
 aus dem Scan, keine PNGs. Bausteine und Klassen wie in Kapitel 1–3 (`svg.sch`, `.gt` für Glieder, `.ln`, `.ds`, `.dot`,
-`.bub`, `.sig`/`.hi` für Signale, `.grid`, `.m` für Bildnummern), Texte zweisprachig per `<tspan data-l>`,
+`.bub`, `.sig`/`.hi` für Signale, `.grid`, `.m` für Bildnummern), Texte nur Deutsch,
 Bildnummer der Vorlage als Bildunterschrift (mehrere nebeneinanderstehende Bilder: „Bilder 32979, 32978, 32977“).
 Wiederkehrendes (Glied mit Eingängen, Matrix, Diode, Funktionsdiagramm) als kleine Generatoren mit Daten.
 Vor dem Commit headless rendern und jede Grafik gegen den Scan prüfen (Verbindungen, Punkte, Negationen, Beschriftung).
@@ -78,7 +101,7 @@ Kästen etwas schmaler zeichnen oder Leitungen in die Lücken verlegen; Beschrif
 Hintergrund in `--card`). Negationskreise (`.bub`) und Diodendreiecke sind **nicht gefüllt** (durchsichtig); Leitungen enden an ihrer
 Kontur und laufen nicht hindurch. Hohe, schmale Grafiken neben Text als `figure.fig.figfloat` (rechts freistehend, Text läuft
 weiter, danach `<div class="clr"></div>`), damit keine Lücken im Text entstehen.
-Größe und Anordnung im Fließtext regelt das Skript automatisch: Zeichnungen werden höchstens 1,35 × so breit wie ihre
+Außerhalb der Blätter (Einstieg) gilt: Größe und Anordnung regelt das Skript automatisch: Zeichnungen werden höchstens 1,35 × so breit wie ihre
 viewBox angezeigt (Schrift bleibt lesbar, nichts wird aufgeblasen); folgt auf ein Bild mindestens ein längerer Absatz,
 steht es rechts neben genau diesem Text, sofern es schmal genug ist (höchstens 58 % der Breite; Bild + nachfolgende
 Absätze werden zu `.pair` zusammengefasst). Breitere Bilder stehen mittig in natürlicher Größe – so haben alle Zeichnungen
@@ -102,11 +125,13 @@ Arbeitseinheit ist **ein ganzes Kapitel** (Text, Tabellen und Grafiken).
    **Kapitel 2:** zusätzlich den schärferen Scan `quelle/Katalog_K2_Projektierungshinweise.pdf` lesen (PDF-Seite n = Katalogseite 2/n,
    `pdfimages -png -f n -l n`), vor allem für kleine Beschriftungen und Bildnummern.
    In `index.html` nur den Abschnitt des gerade bearbeiteten Kapitels (`#kapN`) und seine Menü-Einträge lesen und ändern.
-3. Inhalt im Stil von Kapitel 3 einbauen (DE und EN, Menü-Einträge, Grafiken als SVG), „Folgt“-Hinweis des Kapitels entfernen.
+3. Je Katalogseite ein `article.sheet` anlegen (Kopf-/Fußzeile, `sh-cols` oder `sh-full`), Inhalt nur auf Deutsch im Stil
+   von Kapitel 3 einbauen, Menü-Einträge mit Seitenzahl ergänzen, Grafiken als SVG, „Folgt“-Hinweis des Kapitels entfernen.
 4. Nach **jeder** PDF-Seite committen und pushen („Katalog: Seiten X–Y“), `fortschritt.json` mitführen
    (`fertig`, `naechste_pdf_seite`, Status `"begonnen"`). So geht nichts verloren, wenn ein Lauf abbricht;
    der nächste Lauf macht dort weiter.
-5. Am Kapitelende: einmal headless rendern (Chrome/Playwright) hell und dunkel, keine Konsolenfehler; Stichproben
+5. Am Kapitelende: einmal headless rendern (Chrome/Playwright, 1400 px und 412 px) hell und dunkel, keine Konsolenfehler,
+   alle Blätter `data-over="0"`; Stichproben
    der Werte gegen den Scan (Bestellnummern, Stiftnummern, Negationen, Zahlen, Einheiten).
 6. Einstiegstext in `index.html` (welche Kapitel fertig sind) aktualisieren, Eintrag in `plan` auf `"fertig"`, pushen.
 7. Kurz melden: was fertig ist, was offen ist.

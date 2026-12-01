@@ -94,3 +94,6 @@ Akzentfarbe hell / dunkel: [z. B. Grün #0a7d44 / #30d158 oder Grau #5f6368 / #a
 
 # Ausgabe
 Erst 3–5 Zeilen zur Gliederung der Seite, dann die vollständige HTML-Datei ohne Platzhalter.
+# Projektspezifische Abweichungen (Schaltkreissysteme)
+- Nur Deutsch: keine englische Fassung, keine Sprachauswahl (Punkt „Sprache“ oben entfällt).
+- Katalogkapitel als A4-Blätter im Layout des Originals (Details in `CLAUDE.md`).
