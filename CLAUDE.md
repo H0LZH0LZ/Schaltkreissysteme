@@ -23,6 +23,9 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Im Menü dieselbe Reihenfolge. Fertige oder begonnene Kapitel als Link-Kachel, die übrigen als `.tile.off` („Folgt“).
 - `kapitel-N.html` – je Kapitel eine Seite. Menü: „← Übersicht“, dann die Produktgruppen (h2, z. B. „Speicherglieder“)
   mit den Katalogseiten als Unterpunkte (`.subnav`, Anker `#sKK-SS` / `#sKK-SS-en`). CSS/JS inline wie in `kapitel-3.html`.
+  Das Inhaltsverzeichnis eines Kapitels (Tabelle „Inhalt“ im Katalog) kommt **nicht** in den Text, sondern nur in die
+  Seitenleiste: Hauptpunkte = Einträge des Katalog-Inhalts, rechts die Seitenzahl als `<span class="pn">1/4</span>`
+  (Muster: `kapitel-1.html`).
 - `bilder/` – Fotos aus dem Katalog (JPEG, zugeschnitten).
 - `quelle/` – Original-PDFs und `QUELLEN.md`. Nur zum Lesen, nicht verlinken außer über die Siemens-Quelle.
 - `fortschritt.json` – Stand, nächster Abschnitt, offene Stellen.
