@@ -43,11 +43,12 @@
         46
       ],
       "status": "offen",
-      "hinweis": "PDF 21 (3/1, Inhalt → Menü), PDF 22–23 (3/2–3/5) und PDF 30 (3/18–3/19) sind schon fertig, überspringen. Gruppen-Anker kap3-N nach Reihenfolge im Katalog-Inhalt (kap3-1 Verknüpfungsglieder … kap3-4 Speicherglieder …).",
+      "hinweis": "PDF 21 (3/1, Inhalt → Menü), PDF 22–24 (3/2–3/7) und PDF 30 (3/18–3/19) sind schon fertig, überspringen. Gruppen-Anker kap3-N nach Reihenfolge im Katalog-Inhalt (kap3-1 Verknüpfungsglieder … kap3-4 Speicherglieder …).",
       "erledigt_pdf": [
         21,
         22,
         23,
+        24,
         30
       ]
     },
@@ -307,6 +308,15 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafiken als SVG"
+    },
+    {
+      "pdf": 24,
+      "katalog": [
+        "3/6",
+        "3/7"
+      ],
+      "datei": "index.html",
+      "runde": 1
     }
   ],
   "naechste_pdf_seite": 11,
@@ -352,6 +362,18 @@
       "katalog": "3/4",
       "stelle": "Schaltung 6EC1 050",
       "notiz": "Keine Bildnummer im Scan erkennbar."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/6",
+      "stelle": "Diagramm 32866a",
+      "notiz": "Geraden aus dem Scan abgegriffen (Steigung 0,9 im log-log-Netz); Werte nur angenähert."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/7",
+      "stelle": "Ausschaltverzögerung, Text",
+      "notiz": "Im Scan „…am Ausgang Q2 Signal „0“ und am Ausgang Q2 Signal „1““ – zweites Q2 als Q̄2 gesetzt (Überstrich im Scan nicht erkennbar)."
     }
   ]
 }
