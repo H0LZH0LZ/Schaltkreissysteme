@@ -310,6 +310,11 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 .sheet .dbl .drow .tw table,.sheet .dbl .tw table{font-size:10.5px}
 .sheet .dbl .drow .tw th,.sheet .dbl .drow .tw td{padding:2px 5px}
 .sh-cols .span{column-span:all}
+.sh-cols .barow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.3fr);gap:0 14px;border-top:1px solid var(--line);padding-top:6px;align-items:start}
+.sh-cols .barow figure.fig{margin-bottom:6px}
+.sh-cols .bahead{font-size:13px;color:var(--mute);padding-bottom:4px}
+html:not(.a4) .sh-cols .barow{grid-template-columns:minmax(0,1fr)}
+html:not(.a4) .sh-cols .bahead{display:none}
 .sh-cols .colbr{break-before:column;margin-top:0 !important}
 .figrow.fsmall{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:0 20px}
 .figrow.fsmall figcaption,.sh-cols figure.fsm figcaption{max-width:220px}
@@ -7273,6 +7278,351 @@ html.pv .sheet *{pointer-events:none}
 </div>
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/9</span></div>
+</article>
+<article class="sheet" id="p3-10" data-page="3/10">
+<div class="sh-head"><div class="sh-kap">Zeitglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 112</div></div>
+<div class="sh-body"><div class="sh-cols">
+<h4 class="sub">Einstellen der Laufzeit</h4>
+<h5>Feste Laufzeit</h5>
+<p>Der Block enthält Festwiderstände, mit denen 5 feste Laufzeiten gewählt werden können. Auswahl dieser Laufzeiten durch Verbinden eines Hilfsanschlusses XR mit M nach folgender Tabelle:</p>
+<div class="tw"><table>
+<thead><tr><th>Feste Laufzeit (typische Werte)</th><th>Verbinden Eingang XR, Stift Nr. … mit M</th><th>Wirksamer Widerstand R</th><th>Wartezeit t<sub>W</sub></th></tr></thead>
+<tbody>
+<tr class="cont"><td class="num"><b>10 ms</b></td><td class="num">3 – M</td><td class="num">27 kΩ</td><td class="num" rowspan="5">35 ms</td></tr>
+<tr class="cont"><td class="num"><b>30 ms</b></td><td class="num">7 – M</td><td class="num">109 kΩ</td></tr>
+<tr class="cont"><td class="num"><b>100 ms</b></td><td class="num">8 – M</td><td class="num">357 kΩ</td></tr>
+<tr class="cont"><td class="num"><b>300 ms</b></td><td class="num">10 – M</td><td class="num">1,13 MΩ</td></tr>
+<tr><td class="num"><b>900 ms</b></td><td class="num">2 – M</td><td class="num">3,33 MΩ</td></tr>
+</tbody></table></div>
+<h5>Veränderbare Laufzeiten</h5>
+<p>Werden von den festen Laufzeiten abweichende Laufzeiten benötigt, können diese durch Vorschalten von Widerständen und Kondensatoren eingestellt werden. Die Widerstände und Kapazitätswerte können nach vorstehender Formel berechnet oder dem folgenden Diagramm entnommen werden.</p>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 500 366" role="img" aria-label="Laufzeit 6EC1 112 abhängig von C und R" style="max-width:900px;margin:0 auto">
+  <rect class="ref" x="52" y="20" width="360" height="310"/>
+  <polyline class="grid" points="92.2,20 92.2,330"/>
+  <polyline class="grid" points="115.6,20 115.6,330"/>
+  <polyline class="grid" points="132.3,20 132.3,330"/>
+  <polyline class="grid" points="145.2,20 145.2,330"/>
+  <polyline class="grid" points="155.8,20 155.8,330"/>
+  <polyline class="grid" points="164.7,20 164.7,330"/>
+  <polyline class="grid" points="172.5,20 172.5,330"/>
+  <polyline class="grid" points="179.3,20 179.3,330"/>
+  <polyline class="ref" points="185.4,20 185.4,330"/>
+  <polyline class="grid" points="225.5,20 225.5,330"/>
+  <polyline class="grid" points="249,20 249,330"/>
+  <polyline class="grid" points="265.7,20 265.7,330"/>
+  <polyline class="grid" points="278.6,20 278.6,330"/>
+  <polyline class="grid" points="289.2,20 289.2,330"/>
+  <polyline class="grid" points="298.1,20 298.1,330"/>
+  <polyline class="grid" points="305.8,20 305.8,330"/>
+  <polyline class="grid" points="312.7,20 312.7,330"/>
+  <polyline class="ref" points="318.8,20 318.8,330"/>
+  <polyline class="grid" points="358.9,20 358.9,330"/>
+  <polyline class="grid" points="382.4,20 382.4,330"/>
+  <polyline class="grid" points="399.1,20 399.1,330"/>
+  <polyline class="grid" points="52,308.8 412,308.8"/>
+  <polyline class="grid" points="52,296.4 412,296.4"/>
+  <polyline class="grid" points="52,287.6 412,287.6"/>
+  <polyline class="grid" points="52,280.7 412,280.7"/>
+  <polyline class="grid" points="52,275.2 412,275.2"/>
+  <polyline class="grid" points="52,270.4 412,270.4"/>
+  <polyline class="grid" points="52,266.3 412,266.3"/>
+  <polyline class="grid" points="52,262.7 412,262.7"/>
+  <polyline class="ref" points="52,259.5 412,259.5"/>
+  <polyline class="grid" points="52,238.3 412,238.3"/>
+  <polyline class="grid" points="52,225.9 412,225.9"/>
+  <polyline class="grid" points="52,217.1 412,217.1"/>
+  <polyline class="grid" points="52,210.2 412,210.2"/>
+  <polyline class="grid" points="52,204.7 412,204.7"/>
+  <polyline class="grid" points="52,199.9 412,199.9"/>
+  <polyline class="grid" points="52,195.9 412,195.9"/>
+  <polyline class="grid" points="52,192.3 412,192.3"/>
+  <polyline class="ref" points="52,189 412,189"/>
+  <polyline class="grid" points="52,167.8 412,167.8"/>
+  <polyline class="grid" points="52,155.4 412,155.4"/>
+  <polyline class="grid" points="52,146.6 412,146.6"/>
+  <polyline class="grid" points="52,139.8 412,139.8"/>
+  <polyline class="grid" points="52,134.2 412,134.2"/>
+  <polyline class="grid" points="52,129.5 412,129.5"/>
+  <polyline class="grid" points="52,125.4 412,125.4"/>
+  <polyline class="grid" points="52,121.8 412,121.8"/>
+  <polyline class="ref" points="52,118.5 412,118.5"/>
+  <polyline class="grid" points="52,97.3 412,97.3"/>
+  <polyline class="grid" points="52,84.9 412,84.9"/>
+  <polyline class="grid" points="52,76.1 412,76.1"/>
+  <polyline class="grid" points="52,69.3 412,69.3"/>
+  <polyline class="grid" points="52,63.7 412,63.7"/>
+  <polyline class="grid" points="52,59 412,59"/>
+  <polyline class="grid" points="52,54.9 412,54.9"/>
+  <polyline class="grid" points="52,51.3 412,51.3"/>
+  <polyline class="ref" points="52,48 412,48"/>
+  <polyline class="grid" points="52,26.8 412,26.8"/>
+  <text x="52" y="344" class="m" text-anchor="middle">0,1</text>
+  <text x="92.2" y="344" class="m" text-anchor="middle">0,2</text>
+  <text x="145.2" y="344" class="m" text-anchor="middle">0,5</text>
+  <text x="185.4" y="344" class="m" text-anchor="middle">1</text>
+  <text x="225.5" y="344" class="m" text-anchor="middle">2</text>
+  <text x="278.6" y="344" class="m" text-anchor="middle">5</text>
+  <text x="318.8" y="344" class="m" text-anchor="middle">10</text>
+  <text x="358.9" y="344" class="m" text-anchor="middle">20</text>
+  <text x="412" y="344" class="m" text-anchor="middle">50</text>
+  <text x="48" y="333" class="m" text-anchor="end">0,01</text>
+  <text x="48" y="283.7" class="m" text-anchor="end">0,05</text>
+  <text x="48" y="262.5" class="m" text-anchor="end">0,1</text>
+  <text x="48" y="213.2" class="m" text-anchor="end">0,5</text>
+  <text x="48" y="192" class="m" text-anchor="end">1</text>
+  <text x="48" y="142.8" class="m" text-anchor="end">5</text>
+  <text x="48" y="121.5" class="m" text-anchor="end">10</text>
+  <text x="48" y="72.3" class="m" text-anchor="end">50</text>
+  <text x="48" y="51" class="m" text-anchor="end">100</text>
+  <text x="48" y="23" class="m" text-anchor="end">250</text>
+  <text x="48" y="61" class="m" text-anchor="end">s</text>
+  <polyline class="ln" points="14,150 14,122"/>
+  <polygon class="dot" points="14,118 11.8,123 16.2,123"/>
+  <text x="16" y="170" class="lb">t</text>
+  <text x="372.9" y="344" class="m">µF</text>
+  <text x="382" y="360" class="lb">C</text>
+  <polyline class="ln" points="392,356 412,356"/>
+  <polygon class="dot" points="416,356 411,353.8 411,358.2"/>
+  <polyline class="sig" points="71.8,328.8 74.6,327.3 77.4,325.8 80.3,324.3 83.1,322.8 85.9,321.3 88.7,319.8 91.6,318.3 94.4,316.8 97.2,315.3 100,313.8 102.9,312.3 105.7,310.8 108.5,309.4 111.4,307.9 114.2,306.4 117,304.9 119.8,303.4 122.7,301.9 125.5,300.4 128.3,298.9 131.1,297.4 134,295.9 136.8,294.4 139.6,292.9 142.4,291.4 145.3,289.9 148.1,288.4 150.9,287 153.7,285.5 156.6,284 159.4,282.5 162.2,281 165.1,279.5 167.9,278 170.7,276.5 173.5,275 176.4,273.5 179.2,272 182,270.5 184.8,269 187.7,267.5 190.5,266 193.3,264.5 196.1,263.1 199,261.6 201.8,260.1 204.6,258.6 207.4,257.1 210.3,255.6 213.1,254.1 215.9,252.6 218.8,251.1 221.6,249.6 224.4,248.1 227.2,246.6 230.1,245.1 232.9,243.6 235.7,242.1 238.5,240.6 241.4,239.2 244.2,237.7 247,236.2 249.8,234.7 252.7,233.2 255.5,231.7 258.3,230.2 261.1,228.7 264,227.2 266.8,225.7 269.6,224.2 272.5,222.7 275.3,221.2 278.1,219.7 280.9,218.2 283.8,216.8 286.6,215.3 289.4,213.8 292.2,212.3 295.1,210.8 297.9,209.3 300.7,207.8 303.5,206.3 306.4,204.8 309.2,203.3 312,201.8 314.8,200.3 317.7,198.8 320.5,197.3 323.3,195.8 326.2,194.3 329,192.9 331.8,191.4 334.6,189.9 337.5,188.4 340.3,186.9 343.1,185.4 345.9,183.9 348.8,182.4 351.6,180.9 354.4,179.4 357.2,177.9 360.1,176.4 362.9,174.9 365.7,173.4 368.5,171.9 371.4,170.5 374.2,169 377,167.5 379.9,166 382.7,164.5 385.5,163 388.3,161.5 391.2,160 394,158.5 396.8,157 399.6,155.5 402.5,154 405.3,152.5 408.1,151 410.9,149.5"/>
+  <text x="418" y="153" class="lb">0 kΩ</text>
+  <polyline class="sig" points="52,291.8 54.8,290.3 57.7,288.8 60.5,287.3 63.3,285.9 66.1,284.4 69,282.9 71.8,281.4 74.6,279.9 77.4,278.4 80.3,276.9 83.1,275.4 85.9,273.9 88.7,272.4 91.6,270.9 94.4,269.4 97.2,267.9 100,266.4 102.9,264.9 105.7,263.4 108.5,262 111.4,260.5 114.2,259 117,257.5 119.8,256 122.7,254.5 125.5,253 128.3,251.5 131.1,250 134,248.5 136.8,247 139.6,245.5 142.4,244 145.3,242.5 148.1,241 150.9,239.6 153.7,238.1 156.6,236.6 159.4,235.1 162.2,233.6 165.1,232.1 167.9,230.6 170.7,229.1 173.5,227.6 176.4,226.1 179.2,224.6 182,223.1 184.8,221.6 187.7,220.1 190.5,218.6 193.3,217.1 196.1,215.7 199,214.2 201.8,212.7 204.6,211.2 207.4,209.7 210.3,208.2 213.1,206.7 215.9,205.2 218.8,203.7 221.6,202.2 224.4,200.7 227.2,199.2 230.1,197.7 232.9,196.2 235.7,194.7 238.5,193.3 241.4,191.8 244.2,190.3 247,188.8 249.8,187.3 252.7,185.8 255.5,184.3 258.3,182.8 261.1,181.3 264,179.8 266.8,178.3 269.6,176.8 272.5,175.3 275.3,173.8 278.1,172.3 280.9,170.8 283.8,169.4 286.6,167.9 289.4,166.4 292.2,164.9 295.1,163.4 297.9,161.9 300.7,160.4 303.5,158.9 306.4,157.4 309.2,155.9 312,154.4 314.8,152.9 317.7,151.4 320.5,149.9 323.3,148.4 326.2,146.9 329,145.5 331.8,144 334.6,142.5 337.5,141 340.3,139.5 343.1,138 345.9,136.5 348.8,135 351.6,133.5 354.4,132 357.2,130.5 360.1,129 362.9,127.5 365.7,126 368.5,124.5 371.4,123.1 374.2,121.6 377,120.1 379.9,118.6 382.7,117.1 385.5,115.6 388.3,114.1 391.2,112.6 394,111.1 396.8,109.6 399.6,108.1 402.5,106.6 405.3,105.1 408.1,103.6 410.9,102.1"/>
+  <text x="418" y="105.6" class="lb">100 kΩ</text>
+  <polyline class="sig" points="52,250.1 54.8,248.6 57.7,247.1 60.5,245.6 63.3,244.1 66.1,242.6 69,241.1 71.8,239.6 74.6,238.1 77.4,236.6 80.3,235.1 83.1,233.6 85.9,232.1 88.7,230.6 91.6,229.1 94.4,227.7 97.2,226.2 100,224.7 102.9,223.2 105.7,221.7 108.5,220.2 111.4,218.7 114.2,217.2 117,215.7 119.8,214.2 122.7,212.7 125.5,211.2 128.3,209.7 131.1,208.2 134,206.7 136.8,205.3 139.6,203.8 142.4,202.3 145.3,200.8 148.1,199.3 150.9,197.8 153.7,196.3 156.6,194.8 159.4,193.3 162.2,191.8 165.1,190.3 167.9,188.8 170.7,187.3 173.5,185.8 176.4,184.3 179.2,182.8 182,181.4 184.8,179.9 187.7,178.4 190.5,176.9 193.3,175.4 196.1,173.9 199,172.4 201.8,170.9 204.6,169.4 207.4,167.9 210.3,166.4 213.1,164.9 215.9,163.4 218.8,161.9 221.6,160.4 224.4,159 227.2,157.5 230.1,156 232.9,154.5 235.7,153 238.5,151.5 241.4,150 244.2,148.5 247,147 249.8,145.5 252.7,144 255.5,142.5 258.3,141 261.1,139.5 264,138 266.8,136.5 269.6,135.1 272.5,133.6 275.3,132.1 278.1,130.6 280.9,129.1 283.8,127.6 286.6,126.1 289.4,124.6 292.2,123.1 295.1,121.6 297.9,120.1 300.7,118.6 303.5,117.1 306.4,115.6 309.2,114.1 312,112.7 314.8,111.2 317.7,109.7 320.5,108.2 323.3,106.7 326.2,105.2 329,103.7 331.8,102.2 334.6,100.7 337.5,99.2 340.3,97.7 343.1,96.2 345.9,94.7 348.8,93.2 351.6,91.7 354.4,90.2 357.2,88.8 360.1,87.3 362.9,85.8 365.7,84.3 368.5,82.8 371.4,81.3 374.2,79.8 377,78.3 379.9,76.8 382.7,75.3 385.5,73.8 388.3,72.3 391.2,70.8 394,69.3 396.8,67.8 399.6,66.3 402.5,64.9 405.3,63.4 408.1,61.9 410.9,60.4"/>
+  <text x="418" y="63.8" class="lb">470 kΩ</text>
+  <polyline class="sig" points="52,227.8 54.8,226.3 57.7,224.9 60.5,223.4 63.3,221.9 66.1,220.4 69,218.9 71.8,217.4 74.6,215.9 77.4,214.4 80.3,212.9 83.1,211.4 85.9,209.9 88.7,208.4 91.6,206.9 94.4,205.4 97.2,203.9 100,202.5 102.9,201 105.7,199.5 108.5,198 111.4,196.5 114.2,195 117,193.5 119.8,192 122.7,190.5 125.5,189 128.3,187.5 131.1,186 134,184.5 136.8,183 139.6,181.5 142.4,180 145.3,178.6 148.1,177.1 150.9,175.6 153.7,174.1 156.6,172.6 159.4,171.1 162.2,169.6 165.1,168.1 167.9,166.6 170.7,165.1 173.5,163.6 176.4,162.1 179.2,160.6 182,159.1 184.8,157.6 187.7,156.1 190.5,154.7 193.3,153.2 196.1,151.7 199,150.2 201.8,148.7 204.6,147.2 207.4,145.7 210.3,144.2 213.1,142.7 215.9,141.2 218.8,139.7 221.6,138.2 224.4,136.7 227.2,135.2 230.1,133.7 232.9,132.3 235.7,130.8 238.5,129.3 241.4,127.8 244.2,126.3 247,124.8 249.8,123.3 252.7,121.8 255.5,120.3 258.3,118.8 261.1,117.3 264,115.8 266.8,114.3 269.6,112.8 272.5,111.3 275.3,109.8 278.1,108.4 280.9,106.9 283.8,105.4 286.6,103.9 289.4,102.4 292.2,100.9 295.1,99.4 297.9,97.9 300.7,96.4 303.5,94.9 306.4,93.4 309.2,91.9 312,90.4 314.8,88.9 317.7,87.4 320.5,86 323.3,84.5 326.2,83 329,81.5 331.8,80 334.6,78.5 337.5,77 340.3,75.5 343.1,74 345.9,72.5 348.8,71 351.6,69.5 354.4,68 357.2,66.5 360.1,65 362.9,63.5 365.7,62.1 368.5,60.6 371.4,59.1 374.2,57.6 377,56.1 379.9,54.6 382.7,53.1 385.5,51.6 388.3,50.1 391.2,48.6 394,47.1 396.8,45.6 399.6,44.1 402.5,42.6 405.3,41.1 408.1,39.6 410.9,38.2"/>
+  <text x="418" y="41.6" class="lb">1 MΩ</text>
+  <polyline class="sig" points="52,207 54.8,205.5 57.7,204 60.5,202.5 63.3,201.1 66.1,199.6 69,198.1 71.8,196.6 74.6,195.1 77.4,193.6 80.3,192.1 83.1,190.6 85.9,189.1 88.7,187.6 91.6,186.1 94.4,184.6 97.2,183.1 100,181.6 102.9,180.1 105.7,178.6 108.5,177.2 111.4,175.7 114.2,174.2 117,172.7 119.8,171.2 122.7,169.7 125.5,168.2 128.3,166.7 131.1,165.2 134,163.7 136.8,162.2 139.6,160.7 142.4,159.2 145.3,157.7 148.1,156.2 150.9,154.8 153.7,153.3 156.6,151.8 159.4,150.3 162.2,148.8 165.1,147.3 167.9,145.8 170.7,144.3 173.5,142.8 176.4,141.3 179.2,139.8 182,138.3 184.8,136.8 187.7,135.3 190.5,133.8 193.3,132.3 196.1,130.9 199,129.4 201.8,127.9 204.6,126.4 207.4,124.9 210.3,123.4 213.1,121.9 215.9,120.4 218.8,118.9 221.6,117.4 224.4,115.9 227.2,114.4 230.1,112.9 232.9,111.4 235.7,109.9 238.5,108.5 241.4,107 244.2,105.5 247,104 249.8,102.5 252.7,101 255.5,99.5 258.3,98 261.1,96.5 264,95 266.8,93.5 269.6,92 272.5,90.5 275.3,89 278.1,87.5 280.9,86 283.8,84.6 286.6,83.1 289.4,81.6 292.2,80.1 295.1,78.6 297.9,77.1 300.7,75.6 303.5,74.1 306.4,72.6 309.2,71.1 312,69.6 314.8,68.1 317.7,66.6 320.5,65.1 323.3,63.6 326.2,62.1 329,60.7 331.8,59.2 334.6,57.7 337.5,56.2 340.3,54.7 343.1,53.2 345.9,51.7 348.8,50.2 351.6,48.7 354.4,47.2 357.2,45.7 360.1,44.2 362.9,42.7 365.7,41.2 368.5,39.7 371.4,38.3 374.2,36.8 377,35.3 379.9,33.8 382.7,32.3 385.5,30.8 388.3,29.3 391.2,27.8 394,26.3 396.8,24.8 399.6,23.3 402.5,21.8 405.3,20.3"/>
+  <polyline class="sig" points="52,191.9 54.8,190.4 57.7,188.9 60.5,187.4 63.3,185.9 66.1,184.4 69,182.9 71.8,181.4 74.6,179.9 77.4,178.4 80.3,176.9 83.1,175.4 85.9,173.9 88.7,172.4 91.6,170.9 94.4,169.5 97.2,168 100,166.5 102.9,165 105.7,163.5 108.5,162 111.4,160.5 114.2,159 117,157.5 119.8,156 122.7,154.5 125.5,153 128.3,151.5 131.1,150 134,148.5 136.8,147.1 139.6,145.6 142.4,144.1 145.3,142.6 148.1,141.1 150.9,139.6 153.7,138.1 156.6,136.6 159.4,135.1 162.2,133.6 165.1,132.1 167.9,130.6 170.7,129.1 173.5,127.6 176.4,126.1 179.2,124.6 182,123.2 184.8,121.7 187.7,120.2 190.5,118.7 193.3,117.2 196.1,115.7 199,114.2 201.8,112.7 204.6,111.2 207.4,109.7 210.3,108.2 213.1,106.7 215.9,105.2 218.8,103.7 221.6,102.2 224.4,100.7 227.2,99.3 230.1,97.8 232.9,96.3 235.7,94.8 238.5,93.3 241.4,91.8 244.2,90.3 247,88.8 249.8,87.3 252.7,85.8 255.5,84.3 258.3,82.8 261.1,81.3 264,79.8 266.8,78.3 269.6,76.9 272.5,75.4 275.3,73.9 278.1,72.4 280.9,70.9 283.8,69.4 286.6,67.9 289.4,66.4 292.2,64.9 295.1,63.4 297.9,61.9 300.7,60.4 303.5,58.9 306.4,57.4 309.2,55.9 312,54.4 314.8,53 317.7,51.5 320.5,50 323.3,48.5 326.2,47 329,45.5 331.8,44 334.6,42.5 337.5,41 340.3,39.5 343.1,38 345.9,36.5 348.8,35 351.6,33.5 354.4,32 357.2,30.6 360.1,29.1 362.9,27.6 365.7,26.1 368.5,24.6 371.4,23.1 374.2,21.6 377,20.1"/>
+  <polyline class="ds" points="52,287.5 54.8,286.1 57.7,284.6 60.5,283.1 63.3,281.6 66.1,280.1 69,278.6 71.8,277.1 74.6,275.6 77.4,274.1 80.3,272.6 83.1,271.1 85.9,269.6 88.7,268.1 91.6,266.6 94.4,265.1 97.2,263.7 100,262.2 102.9,260.7 105.7,259.2 108.5,257.7 111.4,256.2 114.2,254.7 117,253.2 119.8,251.7 122.7,250.2 125.5,248.7 128.3,247.2 131.1,245.7 134,244.2 136.8,242.7 139.6,241.2 142.4,239.8 145.3,238.3 148.1,236.8 150.9,235.3 153.7,233.8 156.6,232.3 159.4,230.8 162.2,229.3 165.1,227.8 167.9,226.3 170.7,224.8 173.5,223.3 176.4,221.8 179.2,220.3 182,218.8 184.8,217.4 187.7,215.9 190.5,214.4 193.3,212.9 196.1,211.4 199,209.9 201.8,208.4 204.6,206.9 207.4,205.4 210.3,203.9 213.1,202.4 215.9,200.9 218.8,199.4 221.6,197.9 224.4,196.4 227.2,194.9 230.1,193.5 232.9,192 235.7,190.5 238.5,189 241.4,187.5 244.2,186 247,184.5 249.8,183 252.7,181.5 255.5,180 258.3,178.5 261.1,177 264,175.5 266.8,174 269.6,172.5 272.5,171 275.3,169.6 278.1,168.1 280.9,166.6 283.8,165.1 286.6,163.6 289.4,162.1 292.2,160.6 295.1,159.1 297.9,157.6 300.7,156.1 303.5,154.6 306.4,153.1 309.2,151.6 312,150.1 314.8,148.6 317.7,147.2 320.5,145.7 323.3,144.2 326.2,142.7 329,141.2 331.8,139.7 334.6,138.2 337.5,136.7 340.3,135.2 343.1,133.7 345.9,132.2 348.8,130.7 351.6,129.2 354.4,127.7 357.2,126.2 360.1,124.7 362.9,123.3 365.7,121.8 368.5,120.3 371.4,118.8 374.2,117.3 377,115.8 379.9,114.3 382.7,112.8 385.5,111.3 388.3,109.8 391.2,108.3 394,106.8 396.8,105.3 399.6,103.8 402.5,102.3 405.3,100.9 408.1,99.4 410.9,97.9"/>
+  <text x="418" y="91.3" class="lb">t<tspan font-size="7" dy="2">W</tspan><tspan dy="-2"> (Wartezeit)</tspan></text>
+  <text x="412" y="14" class="lb" text-anchor="end">ext. Widerstand R  3,3 MΩ, 2 MΩ</text>
+  <text class="m" transform="translate(406 324) rotate(-90)">32855a</text>
+</svg></div>
+<figcaption>Bild 32855a · Laufzeit t über der Kapazität C, Parameter: externer Widerstand R; gestrichelt: Wartezeit t<sub>W</sub></figcaption>
+</figure>
+<h5 class="colbr">Widerstand</h5>
+<p>Zusätzliche Widerstände werden zwischen dem Hilfsanschluss XR, Anschlussfahne Nr. 3 und Potential M geschaltet, R<sub>max</sub> 3,3 MΩ.</p>
+<p>Bei Leitungslängen von 10 cm bis 5 m zwischen Hilfsanschluss XR und dem Widerstand/Potentiometer ist eine geschirmte Leitung mit verdrillten Adern zu verwenden.</p>
+<p>Zu beachten:</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 280 104" role="img" aria-label="Abgeschirmte Leitung zum Potentiometer 6EC1 112" style="max-width:504px;margin:0 auto">
+  <rect class="gt" x="8" y="22" width="14" height="40"/>
+  <polyline class="ln" points="4,62 28,22"/>
+  <polygon class="dot" points="28.0,22.0 28.0,22.1 28.0,22.1"/>
+  <polyline class="ln" points="15,22 15,14 40,14 40,32"/>
+  <polyline class="ln" points="15,62 15,70 40,70 40,52"/>
+  <polyline class="ln" points="40,32 220,32"/>
+  <polyline class="ln" points="40,52 220,52"/>
+  <polyline class="ln" points="50,16 210,16"/>
+  <polyline class="ln" points="50,68 210,68"/>
+  <polyline class="ln" points="210,16 210,68"/>
+  <polyline class="ln" points="50,16 50,68"/>
+  <path class="ln" d="M50 32 C 70 32, 70 52, 90 52 M50 52 C 70 52, 70 32, 90 32"/>
+  <path class="ln" d="M90 32 C 110 32, 110 52, 130 52 M90 52 C 110 52, 110 32, 130 32"/>
+  <path class="ln" d="M130 32 C 150 32, 150 52, 170 52 M130 52 C 150 52, 150 32, 170 32"/>
+  <path class="ln" d="M170 32 C 190 32, 190 52, 210 52 M170 52 C 190 52, 190 32, 210 32"/>
+  <polyline class="ln" points="220,32 250,32"/>
+  <text x="254" y="36">XR</text>
+  <polyline class="ln" points="220,52 230,52 230,74"/>
+  <polyline class="ln" points="210,68 210,74 250,74"/>
+  <circle class="dot" cx="230" cy="74" r="2.3"/>
+  <circle class="dot" cx="240" cy="74" r="2.3"/>
+  <text x="254" y="78">M</text>
+  <polyline class="ln" points="90,16 100,6"/>
+  <text x="104" y="8" class="lb"><tspan data-l="de">Schirm</tspan></text>
+  <polyline class="ref" points="50,84 210,84"/>
+  <polygon class="dot" points="50.0,84.0 54.0,82.2 54.0,85.8"/>
+  <polygon class="dot" points="210.0,84.0 206.0,82.2 206.0,85.8"/>
+  <rect x="112" y="78" width="36" height="12" style="fill:var(--card)"/>
+  <text x="130" y="88" class="m" text-anchor="middle">&lt;5 m</text>
+  <text x="8" y="100" class="m">36993</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36993 · Zu beachten: geschirmte Leitung mit verdrillten Adern</span></figcaption>
+</figure>
+<h5>Kondensator</h5>
+<p>Zusätzliche Kondensatoren werden zwischen dem Hilfsanschluss XC, Anschlussfahne Nr. 9 und Potential M geschaltet, C<sub>max</sub> 50 µF.</p>
+<p>Auswahl der Kondensatoren:<br>Nur MK-Kondensatoren für erhöhte Anforderungen verwenden.<br>Nennspannung ≧ 25 V−</p>
+<p>Die Gesamtkapazität eines Zeitgliedes soll 50 µF nicht überschreiten.</p>
+<p>Wird das Zeitglied in Verbindung mit dem RC-Zusatz 6EC1 111 verwendet, ist eine Laufzeit bis mindestens 100 s zu erreichen.</p>
+<h4 class="sub span" id="s310">Betriebsarten des Zeitgliedes 6EC1&nbsp;112</h4>
+<div class="span">
+<div class="barow bahead"><div>Betriebsart</div><div>Schaltung</div><div>Funktionsdiagramm</div></div>
+<div class="barow"><div>Begrenzen auf die Zeit t</div><div><figure class="fig" data-scale="0.65"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 170 160" role="img" aria-label="6EC1 112 Begrenzen Schaltung" style="max-width:306px;margin:0 auto;min-width:0">
+  <rect class="gt" x="18" y="34" width="120" height="84"/>
+  <polyline class="gt" points="18,52 138,52"/>
+  <text x="78" y="47" class="m" text-anchor="middle">≥1</text>
+  <text x="134" y="47" class="m" text-anchor="end">X</text>
+  <polyline class="ln" points="40,104 48,104 48,95 56,95 56,104 64,104"/>
+  <polyline class="ln" points="90,100 120,100"/>
+  <polyline class="ln" points="90,95 90,105"/>
+  <polyline class="ln" points="120,95 120,105"/>
+  <polyline class="ln" points="86,108 100,94"/>
+  <text x="104" y="90" class="m">t=</text>
+  <polyline class="ln" points="82,16 82,34"/><text x="82" y="12" class="lb" text-anchor="middle">B</text>
+  <polyline class="ln" points="100,16 100,34"/><text x="100" y="12" class="lb" text-anchor="middle">C</text>
+  <text class="m" transform="translate(10 118) rotate(-90)">36656</text>
+  <polyline class="ln" points="138,43 148,43"/>
+  <polyline class="ln" points="52,118 52,142"/>
+  <text x="52" y="154" class="lb" text-anchor="middle">Q1</text>
+  <polyline class="ln" points="102,118 102,126"/>
+</svg></div>
+<figcaption>Bild 36656 · Schaltung</figcaption>
+</figure></div>
+<div><figure class="fig" data-scale="0.65"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 230 98" role="img" aria-label="6EC1 112 Betriebsart Funktionsdiagramm 1" style="max-width:414px;margin:0 auto">
+  <rect class="hi" x="50.38" y="18" width="30.94" height="12"/>
+  <rect class="hi" x="132.28" y="18" width="67.34" height="12"/>
+  <polyline class="ref" points="34,18 216,18"/>
+  <polyline class="sig" points="34,30 50.38,30 50.38,18 81.32,18 81.32,30 132.28,30 132.28,18 199.62,18 199.62,30 216,30"/>
+  <text x="30" y="30" text-anchor="end">B,C</text>
+  <text x="219" y="22" class="m">1</text>
+  <text x="219" y="34" class="m">0</text>
+  <rect class="hi" x="50.38" y="52" width="30.94" height="12"/>
+  <rect class="hi" x="132.28" y="52" width="52.78" height="12"/>
+  <polyline class="ref" points="34,52 216,52"/>
+  <polyline class="sig" points="34,64 50.38,64 50.38,52 81.32,52 81.32,64 132.28,64 132.28,52 185.06,52 185.06,64 216,64"/>
+  <text x="30" y="64" text-anchor="end">Q1</text>
+  <text x="219" y="56" class="m">1</text>
+  <text x="219" y="68" class="m">0</text>
+  <polyline class="ref" points="50.38,12 81.32,12"/>
+  <polygon class="dot" points="50.4,12.0 54.4,10.2 54.4,13.8"/>
+  <polygon class="dot" points="81.3,12.0 77.3,10.2 77.3,13.8"/>
+  <text class="m" x="65.85" y="10" text-anchor="middle">t<tspan font-size="7" dy="2">1</tspan><tspan dy="-2">&lt;t</tspan></text>
+  <polyline class="ref" points="132.28,12 199.62,12"/>
+  <polygon class="dot" points="132.3,12.0 136.3,10.2 136.3,13.8"/>
+  <polygon class="dot" points="199.6,12.0 195.6,10.2 195.6,13.8"/>
+  <text class="m" x="165.95" y="10" text-anchor="middle">t<tspan font-size="7" dy="2">1</tspan><tspan dy="-2">&gt;t</tspan></text>
+  <polyline class="ref" points="50.38,46 81.32,46"/>
+  <polygon class="dot" points="50.4,46.0 54.4,44.2 54.4,47.8"/>
+  <polygon class="dot" points="81.3,46.0 77.3,44.2 77.3,47.8"/>
+  <text class="m" x="65.85" y="44" text-anchor="middle">t<tspan font-size="7" dy="2">Q</tspan><tspan dy="-2">=t</tspan><tspan font-size="7" dy="2">1</tspan></text>
+  <polyline class="ref" points="132.28,46 185.06,46"/>
+  <polygon class="dot" points="132.3,46.0 136.3,44.2 136.3,47.8"/>
+  <polygon class="dot" points="185.1,46.0 181.1,44.2 181.1,47.8"/>
+  <text class="m" x="158.67" y="44" text-anchor="middle">t<tspan font-size="7" dy="2">Q</tspan><tspan dy="-2">=t</tspan></text>
+  <text x="216" y="94" class="m" text-anchor="end">32190</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32190 · Funktionsdiagramm</span></figcaption>
+</figure></div>
+</div>
+<div class="barow"><div>Begrenzen und Verlängern auf die Zeit t;<br>die Signale an den Eingängen B oder C müssen mindestens 5 ms lang anstehen.</div><div><figure class="fig" data-scale="0.65"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 170 160" role="img" aria-label="6EC1 112 Verlängern Schaltung" style="max-width:306px;margin:0 auto;min-width:0">
+  <rect class="gt" x="18" y="34" width="120" height="84"/>
+  <polyline class="gt" points="18,52 138,52"/>
+  <text x="78" y="47" class="m" text-anchor="middle">≥1</text>
+  <text x="134" y="47" class="m" text-anchor="end">X</text>
+  <polyline class="ln" points="40,104 48,104 48,95 56,95 56,104 64,104"/>
+  <polyline class="ln" points="90,100 120,100"/>
+  <polyline class="ln" points="90,95 90,105"/>
+  <polyline class="ln" points="120,95 120,105"/>
+  <polyline class="ln" points="86,108 100,94"/>
+  <text x="104" y="90" class="m">t=</text>
+  <polyline class="ln" points="82,16 82,34"/><text x="82" y="12" class="lb" text-anchor="middle">B</text>
+  <polyline class="ln" points="100,16 100,34"/><text x="100" y="12" class="lb" text-anchor="middle">C</text>
+  <text class="m" transform="translate(10 118) rotate(-90)">36659</text>
+  <polyline class="ln" points="138,43 146,43 146,134 52,134"/><circle class="dot" cx="52" cy="134" r="2.3"/>
+  <polyline class="ln" points="52,118 52,142"/>
+  <text x="52" y="154" class="lb" text-anchor="middle">Q1</text>
+  <polyline class="ln" points="102,118 102,126"/>
+</svg></div>
+<figcaption>Bild 36659 · Schaltung</figcaption>
+</figure></div>
+<div><figure class="fig" data-scale="0.65"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 230 98" role="img" aria-label="6EC1 112 Betriebsart Funktionsdiagramm 2" style="max-width:414px;margin:0 auto">
+  <rect class="hi" x="52.2" y="18" width="30.94" height="12"/>
+  <rect class="hi" x="132.28" y="18" width="65.52" height="12"/>
+  <polyline class="ref" points="34,18 216,18"/>
+  <polyline class="sig" points="34,30 52.2,30 52.2,18 83.14,18 83.14,30 132.28,30 132.28,18 197.8,18 197.8,30 216,30"/>
+  <text x="30" y="30" text-anchor="end">B,C</text>
+  <text x="219" y="22" class="m">1</text>
+  <text x="219" y="34" class="m">0</text>
+  <rect class="hi" x="52.2" y="52" width="47.32" height="12"/>
+  <rect class="hi" x="132.28" y="52" width="47.32" height="12"/>
+  <polyline class="ref" points="34,52 216,52"/>
+  <polyline class="sig" points="34,64 52.2,64 52.2,52 99.52,52 99.52,64 132.28,64 132.28,52 179.6,52 179.6,64 216,64"/>
+  <text x="30" y="64" text-anchor="end">Q1</text>
+  <text x="219" y="56" class="m">1</text>
+  <text x="219" y="68" class="m">0</text>
+  <polyline class="ref" points="52.2,12 83.14,12"/>
+  <polygon class="dot" points="52.2,12.0 56.2,10.2 56.2,13.8"/>
+  <polygon class="dot" points="83.1,12.0 79.1,10.2 79.1,13.8"/>
+  <text class="m" x="67.67" y="10" text-anchor="middle">t<tspan font-size="7" dy="2">1</tspan><tspan dy="-2">&lt;t</tspan></text>
+  <polyline class="ref" points="132.28,12 197.8,12"/>
+  <polygon class="dot" points="132.3,12.0 136.3,10.2 136.3,13.8"/>
+  <polygon class="dot" points="197.8,12.0 193.8,10.2 193.8,13.8"/>
+  <text class="m" x="165.04" y="10" text-anchor="middle">t<tspan font-size="7" dy="2">1</tspan><tspan dy="-2">&gt;t</tspan></text>
+  <polyline class="ref" points="52.2,46 99.52,46"/>
+  <polygon class="dot" points="52.2,46.0 56.2,44.2 56.2,47.8"/>
+  <polygon class="dot" points="99.5,46.0 95.5,44.2 95.5,47.8"/>
+  <text class="m" x="75.86" y="44" text-anchor="middle">t<tspan font-size="7" dy="2">Q</tspan><tspan dy="-2">=t</tspan></text>
+  <polyline class="ref" points="132.28,46 179.6,46"/>
+  <polygon class="dot" points="132.3,46.0 136.3,44.2 136.3,47.8"/>
+  <polygon class="dot" points="179.6,46.0 175.6,44.2 175.6,47.8"/>
+  <text class="m" x="155.94" y="44" text-anchor="middle">t<tspan font-size="7" dy="2">Q</tspan><tspan dy="-2">=t</tspan></text>
+  <text x="216" y="94" class="m" text-anchor="end">32191</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32191 · Funktionsdiagramm</span></figcaption>
+</figure></div>
+</div>
+<div class="barow"><div>Verzögern um die Zeit t</div><div><figure class="fig" data-scale="0.65"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 170 160" role="img" aria-label="6EC1 112 Verzögern Schaltung" style="max-width:306px;margin:0 auto;min-width:0">
+  <rect class="gt" x="18" y="34" width="120" height="84"/>
+  <polyline class="gt" points="18,52 138,52"/>
+  <text x="78" y="47" class="m" text-anchor="middle">≥1</text>
+  <text x="134" y="47" class="m" text-anchor="end">X</text>
+  <polyline class="ln" points="40,104 48,104 48,95 56,95 56,104 64,104"/>
+  <polyline class="ln" points="90,100 120,100"/>
+  <polyline class="ln" points="90,95 90,105"/>
+  <polyline class="ln" points="120,95 120,105"/>
+  <polyline class="ln" points="86,108 100,94"/>
+  <text x="104" y="90" class="m">t=</text>
+  <polyline class="ln" points="82,16 82,34"/><text x="82" y="12" class="lb" text-anchor="middle">B</text>
+  <polyline class="ln" points="100,16 100,34"/><text x="100" y="12" class="lb" text-anchor="middle">C</text>
+  <text class="m" transform="translate(10 118) rotate(-90)">36657</text>
+  <polyline class="ln" points="138,43 148,43"/>
+  <polyline class="ln" points="52,118 52,126"/>
+  <polyline class="ln" points="102,118 102,142"/>
+  <text x="102" y="154" class="lb" text-anchor="middle">Q2</text>
+</svg></div>
+<figcaption>Bild 36657 · Schaltung</figcaption>
+</figure></div>
+<div><figure class="fig" data-scale="0.65"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 230 98" role="img" aria-label="6EC1 112 Betriebsart Funktionsdiagramm 4" style="max-width:414px;margin:0 auto">
+  <rect class="hi" x="50.38" y="18" width="32.76" height="12"/>
+  <rect class="hi" x="130.46" y="18" width="69.16" height="12"/>
+  <polyline class="ref" points="34,18 216,18"/>
+  <polyline class="sig" points="34,30 50.38,30 50.38,18 83.14,18 83.14,30 130.46,30 130.46,18 199.62,18 199.62,30 216,30"/>
+  <text x="30" y="30" text-anchor="end">B,C</text>
+  <text x="219" y="22" class="m">1</text>
+  <text x="219" y="34" class="m">0</text>
+  <rect class="hi" x="183.24" y="52" width="16.38" height="12"/>
+  <polyline class="ref" points="34,52 216,52"/>
+  <polyline class="sig" points="34,64 183.24,64 183.24,52 199.62,52 199.62,64 216,64"/>
+  <text x="30" y="64" text-anchor="end">Q2</text>
+  <text x="219" y="56" class="m">1</text>
+  <text x="219" y="68" class="m">0</text>
+  <polyline class="ref" points="50.38,12 83.14,12"/>
+  <polygon class="dot" points="50.4,12.0 54.4,10.2 54.4,13.8"/>
+  <polygon class="dot" points="83.1,12.0 79.1,10.2 79.1,13.8"/>
+  <text class="m" x="66.76" y="10" text-anchor="middle">t<tspan font-size="7" dy="2">1</tspan><tspan dy="-2">&lt;t</tspan></text>
+  <polyline class="ref" points="130.46,12 199.62,12"/>
+  <polygon class="dot" points="130.5,12.0 134.5,10.2 134.5,13.8"/>
+  <polygon class="dot" points="199.6,12.0 195.6,10.2 195.6,13.8"/>
+  <text class="m" x="165.04" y="10" text-anchor="middle">t<tspan font-size="7" dy="2">1</tspan><tspan dy="-2">&gt;t</tspan></text>
+  <polyline class="ref" points="130.46,46 183.24,46"/>
+  <polygon class="dot" points="130.5,46.0 134.5,44.2 134.5,47.8"/>
+  <polygon class="dot" points="183.2,46.0 179.2,44.2 179.2,47.8"/>
+  <text class="m" x="156.85" y="44" text-anchor="middle">t</text>
+  <text x="216" y="94" class="m" text-anchor="end">32192</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32192 · Funktionsdiagramm</span></figcaption>
+</figure></div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/10</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
 </article>
 <article class="sheet" id="p3-18" data-page="3/18">
 <div class="sh-head"><div class="sh-kap">Speicherglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 221</div></div>

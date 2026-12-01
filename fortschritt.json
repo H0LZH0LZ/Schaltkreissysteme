@@ -495,6 +495,12 @@
       "katalog": "Kapitel 2",
       "stelle": "Prüfung Safari",
       "notiz": "Kapitelende-Prüfung nur mit Chromium (1400/412 px, hell/dunkel, keine Fehler, alle Blätter data-over=0); Playwright-WebKit ist in der Cloud-Umgebung nicht installiert."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/10",
+      "stelle": "Diagramm 32855a",
+      "notiz": "Geraden nach der Formel t = 2,74 · (R + 27 kΩ) · C berechnet (Steigung 1 im log-log-Netz) und gegen den Scan verglichen; Wartezeit-Linie t_W als 1,15 × Kurve 100 kΩ angenähert."
     }
   ]
 }
