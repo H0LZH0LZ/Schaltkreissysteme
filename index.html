@@ -159,7 +159,7 @@ figure.fig figcaption{font-size:12px;color:var(--mute);padding:0 60px 10px 12px;
 @media (min-width:700px){.figfloat{float:right;width:34%;margin:4px 0 12px 16px}}
 .clr{clear:both}
 .figrow{display:grid;grid-template-columns:1fr;gap:0 14px}
-@media (min-width:700px){.figrow{grid-template-columns:2fr 1fr}}
+@media (min-width:700px){.figrow{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.figrow figure.fig>.pic>svg{min-width:0}}
 
 /* Zeichnungen: Farben aus den Variablen */
 svg.sch{font-family:Raleway,system-ui,sans-serif;font-size:11px;font-weight:400;font-variant-numeric:lining-nums}
@@ -212,12 +212,20 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 .dbl .drow>div{min-width:0}
 .dbl .drow td{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .dbl sub{white-space:nowrap}
-@media (min-width:900px){
-  .dbl .drow.r3{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.5fr)}
-  .dbl .drow.r2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
-  .dbl .drow.rb{grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr)}
+/* Spaltenzahl richtet sich nach der tatsächlichen Breite des Inhalts (nicht des Bildschirms) */
+.dbl{container-type:inline-size}
+@container (min-width:600px){
+  .dbl .drow.r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .dbl .drow.r3>div:nth-child(3){grid-column:1/-1}
+  .dbl .drow.r2{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
   .dbl .drow .tw table{font-size:13px}
   .dbl .drow .tw th,.dbl .drow .tw td{padding:6px 8px}
+}
+@container (min-width:820px){
+  .dbl .drow.r3{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.5fr)}
+  .dbl .drow.r3>div:nth-child(3){grid-column:auto}
+  .dbl .drow.r2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .dbl .drow.rb{grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr)}
 }
 </style>
 </head>

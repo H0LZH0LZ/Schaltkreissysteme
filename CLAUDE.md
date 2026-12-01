@@ -50,7 +50,8 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   `drow r2` (links Kurzbeschreibung [+ Ein-/Ausgänge], rechts Wirkungsweise). Signalzeiten-Tabelle mit mehreren
   Spalten oder vielen Zeilen → `drow` ohne Zusatz (Signalzeiten und Funktionsdiagramm untereinander).
   Fehlt ein Teil, entfällt seine Spalte. Weiterführende Abschnitte des Datenblatts (`h4.sub`, z. B. „Einstellen der Laufzeit“)
-  stehen nach dem Raster im normalen Textfluss. Unter 900 px stapelt das CSS alles automatisch.
+  stehen nach dem Raster im normalen Textfluss. Die Spaltenzahl richtet das CSS nach der Breite des Inhalts
+  (Container-Abfrage): ab 820 px drei Spalten, ab 600 px zwei (Wirkungsweise darunter), sonst untereinander.
 - **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Katalogübersicht, dann je Kapitel
   ein Hauptpunkt („1 Systembeschreibung“) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts bzw. Datenblätter,
   rechts die Katalogseite als `<span class="pn">1/4</span>`. Das Inhaltsverzeichnis eines Kapitels (Tabelle „Inhalt“
