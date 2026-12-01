@@ -10,7 +10,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Funktionsdiagramme (Daten in `TD`, Zeiten 0…100 aus dem Scan abgegriffen), Zoom-Ansicht:
   Kapitel 3 in `index.html` (Seiten 3/18–3/19). Neue Inhalte sehen genauso aus und verwenden dieselben Bausteine.
   Wiederkehrende Zeichnungsteile als kleine JS-Generatoren mit Daten (wie die Schaltung 6EC1 230), nicht jedes Mal neu von Hand.
-- Originaltext wörtlich übernehmen, Rechtschreibung von 1981 bleibt (daß, Erdschluß). Englisch ist eine Übersetzung.
+- Originaltext wörtlich übernehmen, aber in **heutiger Rechtschreibung** (dass, Erdschluss, Kurzschluss, muss, lässt, Prozess). Englisch ist eine Übersetzung.
 - Negationen mit Überstrich (`<span class="ov">Q</span>`, im SVG Linie über dem Buchstaben). Nie weglassen.
 - Bildnummern der Vorlage (z. B. 32139a) als Bildunterschrift übernehmen.
 - Kein „Ausprobieren“ (keine Schalter-Tests oder Simulationen) – nirgends erstellen.
