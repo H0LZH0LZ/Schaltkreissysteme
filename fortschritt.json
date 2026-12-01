@@ -239,9 +239,17 @@
       ],
       "datei": "index.html",
       "runde": 1
+    },
+    {
+      "pdf": 8,
+      "katalog": [
+        "2/2"
+      ],
+      "datei": "index.html",
+      "runde": 1
     }
   ],
-  "naechste_pdf_seite": 8,
+  "naechste_pdf_seite": 9,
   "offen": [
     {
       "datei": "index.html",
