@@ -410,9 +410,18 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafik als SVG (32879c)"
+    },
+    {
+      "pdf": 20,
+      "katalog": [
+        "2/14"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafiken als SVG (32878c, 33002)"
     }
   ],
-  "naechste_pdf_seite": 20,
+  "naechste_pdf_seite": 21,
   "offen": [
     {
       "datei": "index.html",

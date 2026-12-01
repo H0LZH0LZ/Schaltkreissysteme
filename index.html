@@ -4174,6 +4174,513 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">2/13</span></div>
 </article>
+<article class="sheet" id="p2-14" data-page="2/14">
+<div class="sh-head"><div class="sh-kap">Projektierungshinweise</div><div class="sh-tit">Stromversorgung</div></div>
+<div class="sh-body"><div class="sh-cols">
+<p>Die Ausgänge der Leistungsglieder sind kurzschlussfest. Eine Schmelzsicherung auf der Baugruppe schützt vor Kurzschlüssen auf der Leiterplatte. Aus diesem Grund sind zwischen P<sub>L</sub>-Schiene und den Leistungsgliedern keine zusätzlichen Schutzschalter erforderlich.</p>
+<p>Die Baugruppen mit Ausgaberelais werden wie die signalverarbeitenden Bauglieder an die P-Bahn des Streifenleiters angeschlossen. Die über die Relaiskontakte geschalteten Verbraucherstromkreise müssen dagegen über Schutzschalter an die P<sub>L</sub>-Schiene angeschlossen werden.</p>
+<h5>Signalgeber</h5>
+<p>Die Zuleitungen zu den Signalgebern sind mit Schutzschaltern oder elektronischen Sicherungen abzusichern. Beim Absichern mit Schutzschaltern ist darauf zu achten, dass bei längeren Geberleitungen die Schutzschalter noch sicher ansprechen (Schutzschalter-Nennstrom ≦ 0,5 A). Diese Schutzschalter werden an die P<sub>L</sub>-Bahn des Streifenleiters angeschlossen.</p>
+<p>Die Baugruppe 6EV5 101-0.C, siehe Katalog ET1, hat elektronische Sicherungen. Mit diesen Sicherungen werden Kurzschlüsse auf der Geberleitung erfasst und durch eine Signallampe, eingebaut in die Frontplatte, gemeldet. Eine Schmelzsicherung auf der Baugruppe schützt vor Kurzschlüssen auf der Leiterplatte; diese Baugruppe kann daher direkt an die P<sub>L</sub>-Bahn des Streifenleiters angeschlossen werden.</p>
+<p>Elektronische Sicherungen gewährleisten gegenüber einfachen Schutzschaltern bei der Absicherung von Geberstromkreisen auch bei größeren Leitungslängen (&gt; 100 m) eine sichere Fehlererfassung und sicheren Leitungsschutz im Kurzschlussfall.</p>
+<div class="tw"><table><tbody>
+<tr><td><b>A</b></td><td>Baugruppen der Signalverarbeitung</td></tr>
+<tr><td><b>B</b></td><td>Baugruppen mit Signalverstärkern</td></tr>
+<tr><td><b>C</b></td><td>Baugruppen mit elektronischer Sicherung (6EC1 601, 6EC1 602, 6EV5 101)</td></tr>
+<tr><td><b>D</b></td><td>Schutzschalterbaugruppen für Geberstromkreise (BEROs, Kontakte) und Ausgaberelaisbaugruppen mit Absicherung der Relaiskontakte</td></tr>
+<tr><td><b>E</b></td><td>Baugruppen mit Leistungsgliedern</td></tr>
+<tr><td><b>ZP</b></td><td>Zentraler Bezugspunkt</td></tr>
+<tr><td><b>a</b></td><td>Signale von BEROs</td></tr>
+<tr><td><b>b</b></td><td>Signale von Kontaktgebern</td></tr>
+<tr><td><b>c</b></td><td>Geberspannung von elektronischen Sicherungen</td></tr>
+<tr><td><b>d</b></td><td>Geberspannung von Schutzschaltern</td></tr>
+<tr><td><b>e</b></td><td>Ausgänge von Relaiskontakten</td></tr>
+<tr><td><b>f</b></td><td>Ausgänge von Leistungsgliedern</td></tr>
+<tr><td><b>g</b></td><td>senkrechte Stromschienen</td></tr>
+</tbody></table></div>
+<h5 class="colbr">Beispiel für Stromversorgung der Flachbaugruppen</h5>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 5.6 389 706" role="img" aria-label="Beispiel für Stromversorgung der Flachbaugruppen" style="max-width:700px;margin:0 auto">
+  <text x="23.8" y="14" text-anchor="middle">N</text>
+  <text x="41.4" y="14" text-anchor="middle">L1</text>
+  <text x="60.2" y="14" text-anchor="middle">PE</text>
+  <polyline class="ln" points="23.8,17.4 23.8,56"/>
+  <polyline class="ln" points="60.2,17.4 60.2,56"/>
+  <polyline class="ln" points="41.4,17.4 41.4,26.6"/>
+  <circle class="bx" cx="41.4" cy="28.6" r="1.7"/>
+  <polyline class="ln" style="stroke-width:2.6" points="41.4,42.6 37.5,31.4"/>
+  <polyline class="bx" points="37.8,39.2 33.9,41.4"/>
+  <polygon class="dot" points="32.2,42.3 35,40 35.6,42.6"/>
+  <circle class="bx" cx="41.4" cy="44.8" r="1.7"/>
+  <polyline class="ln" points="41.4,46.5 41.4,56"/>
+  <text x="45.4" y="40.6">a1</text>
+  <rect class="blk" x="14.6" y="56" width="54.9" height="54.6"/>
+  <polyline class="ln" points="14.6,110.6 69.4,56"/>
+  <path class="ln" d="M25.5,73.8 q2.4,-4.7 4.7,0 t4.7,0"/>
+  <polyline class="ln" points="53.2,91 64.4,91"/>
+  <circle class="bx" cx="48.2" cy="85.7" r="1.4"/>
+  <polyline class="ln" style="stroke-width:2.6" points="48.2,98.6 44.2,89"/>
+  <polyline class="bx" points="44.8,95.8 40.9,98"/>
+  <polygon class="dot" points="39.2,98.8 42,96.6 42.6,99.1"/>
+  <circle class="bx" cx="48.2" cy="100" r="1.4"/>
+  <text x="40" y="106.4" text-anchor="middle" class="m">M</text>
+  <text x="54.6" y="106.4" text-anchor="middle" class="m">P</text>
+  <circle class="bx" cx="35.6" cy="110.6" r="2"/>
+  <circle class="bx" cx="48.2" cy="110.6" r="2"/>
+  <polyline class="bx" points="63.8,77.8 80.6,77.8"/>
+  <text x="82.6" y="80.1">Netzgerät</text>
+  <polyline class="ln" points="34.2,112 23.8,117.6 23.8,537.6"/>
+  <polyline class="ln" points="35.6,112.6 35.6,537.6"/>
+  <polyline class="ln" points="48.2,112.6 48.2,537.6"/>
+  <polyline class="ln" points="49.6,112 60.2,117.6 60.2,537.6"/>
+  <text x="8.4" y="124.3">ZP</text>
+  <polyline class="bx" points="14.6,121 32.8,112"/>
+  <text x="11.2" y="138.6">M<tspan font-size="6" dy="2">L</tspan></text>
+  <text x="37.8" y="138.6">M</text>
+  <text x="50.4" y="138.6">P</text>
+  <text x="62.2" y="138.6">P<tspan font-size="6" dy="2">L</tspan></text>
+  <rect class="dd" x="13.4" y="144.2" width="314.2" height="515.2"/>
+  <circle class="bx" cx="23.8" cy="144.2" r="1.7"/>
+  <circle class="bx" cx="35.6" cy="144.2" r="1.7"/>
+  <circle class="bx" cx="48.2" cy="144.2" r="1.7"/>
+  <circle class="bx" cx="60.2" cy="144.2" r="1.7"/>
+  <path class="bx" d="M19.6,540.4 q0,2.8 2.8,2.8 H38.6 q2.8,0 2.8,2.8 q0,-2.8 2.8,-2.8 H60.2 q2.8,0 2.8,-2.8"/>
+  <text x="44.2" y="555.8" text-anchor="middle">g</text>
+  <circle class="dot" cx="35.6" cy="149.8" r="2.3"/>
+  <polyline class="ln" points="35.6,149.8 319.2,149.8 319.2,197.4"/>
+  <polyline class="ln" points="319.2,208.6 319.2,333.8"/>
+  <polyline class="ln" points="319.2,345 319.2,476"/>
+  <text x="81.2" y="120.4">Schutzschalter-</text>
+  <text x="81.2" y="132.2">baugruppe</text>
+  <polyline class="bx" points="98,135.8 85.4,164.6"/>
+  <rect class="bx" x="71.4" y="154.8" width="243.6" height="112"/>
+  <circle class="bx" cx="102.2" cy="169.4" r="1.4"/>
+  <polyline class="ln" points="103.6,169.4 297.6,169.4"/>
+  <circle class="bx" cx="299" cy="169.4" r="1.4"/>
+  <text x="302.4" y="171.1">P</text>
+  <circle class="bx" cx="102.2" cy="180.6" r="1.4"/>
+  <polyline class="ln" points="103.6,180.6 297.6,180.6"/>
+  <circle class="bx" cx="299" cy="180.6" r="1.4"/>
+  <circle class="bx" cx="102.2" cy="191.8" r="1.4"/>
+  <polyline class="ln" points="103.6,191.8 297.6,191.8"/>
+  <circle class="bx" cx="299" cy="191.8" r="1.4"/>
+  <circle class="bx" cx="102.2" cy="203" r="1.4"/>
+  <polyline class="ln" points="103.6,203 297.6,203"/>
+  <circle class="bx" cx="299" cy="203" r="1.4"/>
+  <polyline class="ln" points="300.4,203 319.2,197.4"/>
+  <polyline class="ln" points="300.4,203 319.2,208.6"/>
+  <text x="299" y="213.6" text-anchor="middle">M</text>
+  <circle class="dot" cx="48.2" cy="169.4" r="2.3"/>
+  <polyline class="ln" points="48.2,169.4 75,169.4"/>
+  <circle class="bx" cx="76.4" cy="169.4" r="1.4"/>
+  <polyline class="ln" style="stroke-width:2.6" points="77.8,168.6 91,165.2"/>
+  <polyline class="bx" points="84,167.2 80.1,169.4"/>
+  <polygon class="dot" points="78.4,170.2 81.2,168 81.8,170.5"/>
+  <circle class="bx" cx="94.6" cy="169.4" r="1.4"/>
+  <polyline class="ln" points="96,169.4 102.2,169.4"/>
+  <circle class="dot" cx="102.2" cy="169.4" r="2.3"/>
+  <circle class="dot" cx="125.2" cy="169.4" r="2.3"/>
+  <polyline class="ln" points="125.2,169.4 125.2,217.8"/>
+  <polygon class="dot" points="125.2,221.2 123.2,216.7 127.1,216.7"/>
+  <text x="128.5" y="221.2" text-anchor="start">z2</text>
+  <circle class="dot" cx="35.6" cy="203" r="2.3"/>
+  <polyline class="ln" points="35.6,203 100.8,203"/>
+  <circle class="dot" cx="102.2" cy="203" r="2.3"/>
+  <circle class="dot" cx="112.8" cy="203" r="2.3"/>
+  <polyline class="ln" points="112.8,203 112.8,217.8"/>
+  <polygon class="dot" points="112.8,221.2 110.9,216.7 114.8,216.7"/>
+  <text x="109.5" y="221.2" text-anchor="end">b2</text>
+  <text x="212.8" y="249.2" text-anchor="middle">A</text>
+  <path class="bx" d="M322,166.6 q2.8,0 2.8,2.8 V182 l2.8,2.2 l-2.8,2.2 V203 q0,2.8 -2.8,2.8"/>
+  <text x="329.8" y="183.4" class="m">Streifen-</text>
+  <text x="329.8" y="192.6" class="m">leiter</text>
+  <rect class="bx" x="71.4" y="293.4" width="243.6" height="114"/>
+  <polyline class="ds" points="232.4,293.4 232.4,407.4"/>
+  <circle class="bx" cx="102.2" cy="306.6" r="1.4"/>
+  <polyline class="ln" points="103.6,306.6 297.6,306.6"/>
+  <circle class="bx" cx="299" cy="306.6" r="1.4"/>
+  <text x="302.4" y="308.3">P</text>
+  <circle class="bx" cx="102.2" cy="317.8" r="1.4"/>
+  <polyline class="ln" points="103.6,317.8 297.6,317.8"/>
+  <circle class="bx" cx="299" cy="317.8" r="1.4"/>
+  <text x="302.4" y="319.5">P</text>
+  <circle class="bx" cx="102.2" cy="328.2" r="1.4"/>
+  <polyline class="ln" points="103.6,328.2 297.6,328.2"/>
+  <circle class="bx" cx="299" cy="328.2" r="1.4"/>
+  <circle class="bx" cx="102.2" cy="339.4" r="1.4"/>
+  <polyline class="ln" points="103.6,339.4 297.6,339.4"/>
+  <circle class="bx" cx="299" cy="339.4" r="1.4"/>
+  <polyline class="ln" points="300.4,339.4 319.2,333.8"/>
+  <polyline class="ln" points="300.4,339.4 319.2,345"/>
+  <text x="299" y="350" text-anchor="middle">M</text>
+  <circle class="dot" cx="48.2" cy="306.6" r="2.3"/>
+  <polyline class="ln" points="48.2,306.6 75,306.6"/>
+  <circle class="bx" cx="76.4" cy="306.6" r="1.4"/>
+  <polyline class="ln" style="stroke-width:2.6" points="77.8,305.8 91,302.4"/>
+  <polyline class="bx" points="84,304.4 80.1,306.6"/>
+  <polygon class="dot" points="78.4,307.4 81.2,305.2 81.8,307.7"/>
+  <circle class="bx" cx="94.6" cy="306.6" r="1.4"/>
+  <polyline class="ln" points="96,306.6 102.2,306.6"/>
+  <circle class="dot" cx="48.2" cy="317.8" r="2.3"/>
+  <polyline class="ln" points="48.2,317.8 75,317.8"/>
+  <circle class="bx" cx="76.4" cy="317.8" r="1.4"/>
+  <polyline class="ln" style="stroke-width:2.6" points="77.8,317 91,313.6"/>
+  <polyline class="bx" points="84,315.6 80.1,317.8"/>
+  <polygon class="dot" points="78.4,318.6 81.2,316.4 81.8,318.9"/>
+  <circle class="bx" cx="94.6" cy="317.8" r="1.4"/>
+  <polyline class="ln" points="96,317.8 102.2,317.8"/>
+  <circle class="dot" cx="102.2" cy="306.6" r="2.3"/>
+  <circle class="dot" cx="102.2" cy="317.8" r="2.3"/>
+  <text x="85.7" y="328.4" text-anchor="middle">4A</text>
+  <circle class="dot" cx="125.2" cy="306.6" r="2.3"/>
+  <polyline class="ln" points="125.2,306.6 125.2,355"/>
+  <polygon class="dot" points="125.2,358.4 123.2,353.9 127.1,353.9"/>
+  <text x="128.5" y="358.4" text-anchor="start">z2</text>
+  <circle class="dot" cx="282.8" cy="317.8" r="2.3"/>
+  <polyline class="ln" points="282.8,317.8 282.8,355"/>
+  <polygon class="dot" points="282.8,358.4 280.8,353.9 284.8,353.9"/>
+  <text x="286.2" y="358.4" text-anchor="start">z2</text>
+  <circle class="dot" cx="35.6" cy="339.4" r="2.3"/>
+  <polyline class="ln" points="35.6,339.4 100.8,339.4"/>
+  <circle class="dot" cx="102.2" cy="339.4" r="2.3"/>
+  <circle class="dot" cx="112.8" cy="339.4" r="2.3"/>
+  <polyline class="ln" points="112.8,339.4 112.8,355"/>
+  <polygon class="dot" points="112.8,358.4 110.9,353.9 114.8,353.9"/>
+  <text x="109.5" y="358.4" text-anchor="end">b2</text>
+  <circle class="dot" cx="271" cy="339.4" r="2.3"/>
+  <polyline class="ln" points="271,339.4 271,355"/>
+  <polygon class="dot" points="271,358.4 269.1,353.9 273,353.9"/>
+  <text x="267.7" y="358.4" text-anchor="end">b2</text>
+  <polyline class="ln" points="112.8,339.4 112.8,249.8"/>
+  <polygon class="dot" points="112.8,246.4 110.9,250.9 114.8,250.9"/>
+  <text x="109.5" y="250.3" text-anchor="end">b32</text>
+  <text x="162.4" y="387.8" text-anchor="middle">A</text>
+  <text x="294" y="387.8" text-anchor="middle">B</text>
+  <text x="85.7" y="181.4" text-anchor="middle">4A</text>
+  <rect class="bx" x="71.4" y="434" width="243.6" height="110.6"/>
+  <polyline class="ds" points="137.2,434 137.2,544.6"/>
+  <polyline class="dd" points="177,434 177,544.6"/>
+  <polyline class="ds" points="250.6,434 250.6,544.6"/>
+  <circle class="bx" cx="102.2" cy="447.2" r="1.4"/>
+  <polyline class="ln" points="103.6,447.2 297.6,447.2"/>
+  <circle class="bx" cx="299" cy="447.2" r="1.4"/>
+  <text x="302.4" y="448.8">P</text>
+  <circle class="bx" cx="102.2" cy="459.2" r="1.4"/>
+  <polyline class="ln" points="103.6,459.2 297.6,459.2"/>
+  <circle class="bx" cx="299" cy="459.2" r="1.4"/>
+  <circle class="bx" cx="102.2" cy="470.4" r="1.4"/>
+  <polyline class="ln" points="103.6,470.4 297.6,470.4"/>
+  <circle class="bx" cx="299" cy="470.4" r="1.4"/>
+  <text x="302.4" y="472.1">P<tspan font-size="6" dy="2">L</tspan></text>
+  <circle class="bx" cx="102.2" cy="481.6" r="1.4"/>
+  <polyline class="ln" points="103.6,481.6 297.6,481.6"/>
+  <circle class="bx" cx="299" cy="481.6" r="1.4"/>
+  <polyline class="ln" points="300.4,481.6 319.2,476"/>
+  <polyline class="ln" points="300.4,481.6 319.2,487.2"/>
+  <text x="299" y="492.2" text-anchor="middle">M</text>
+  <circle class="dot" cx="48.2" cy="447.2" r="2.3"/>
+  <polyline class="ln" points="48.2,447.2 75,447.2"/>
+  <circle class="bx" cx="76.4" cy="447.2" r="1.4"/>
+  <polyline class="ln" style="stroke-width:2.6" points="77.8,446.3 91,443"/>
+  <polyline class="bx" points="84,444.9 80.1,447.2"/>
+  <polygon class="dot" points="78.4,448 81.2,445.8 81.8,448.3"/>
+  <circle class="bx" cx="94.6" cy="447.2" r="1.4"/>
+  <polyline class="ln" points="96,447.2 102.2,447.2"/>
+  <circle class="dot" cx="102.2" cy="447.2" r="2.3"/>
+  <text x="85.7" y="458.6" text-anchor="middle">4A</text>
+  <circle class="dot" cx="125.2" cy="447.2" r="2.3"/>
+  <polyline class="ln" points="125.2,447.2 125.2,497.8"/>
+  <polygon class="dot" points="125.2,501.2 123.2,496.7 127.1,496.7"/>
+  <text x="125.2" y="510.7" text-anchor="middle">z2</text>
+  <circle class="dot" cx="60.2" cy="470.4" r="2.3"/>
+  <polyline class="ln" points="60.2,470.4 100.8,470.4"/>
+  <circle class="dot" cx="102.2" cy="470.4" r="2.3"/>
+  <circle class="dot" cx="161.6" cy="470.4" r="2.3"/>
+  <circle class="dot" cx="189" cy="470.4" r="2.3"/>
+  <circle class="dot" cx="234.6" cy="470.4" r="2.3"/>
+  <circle class="dot" cx="282.8" cy="470.4" r="2.3"/>
+  <circle class="dot" cx="35.6" cy="481.6" r="2.3"/>
+  <polyline class="ln" points="35.6,481.6 100.8,481.6"/>
+  <circle class="dot" cx="102.2" cy="481.6" r="2.3"/>
+  <circle class="dot" cx="112.8" cy="481.6" r="2.3"/>
+  <circle class="dot" cx="150.4" cy="481.6" r="2.3"/>
+  <circle class="dot" cx="271" cy="481.6" r="2.3"/>
+  <polyline class="ln" points="112.8,481.6 112.8,390.6"/>
+  <polygon class="dot" points="112.8,389.2 110.9,393.7 114.8,393.7"/>
+  <text x="109.5" y="393.1" text-anchor="end">b32</text>
+  <polyline class="ln" points="271,481.6 271,390.6"/>
+  <polygon class="dot" points="271,389.2 269.1,393.7 273,393.7"/>
+  <text x="267.7" y="393.1" text-anchor="end">b32</text>
+  <polyline class="ln" points="112.8,481.6 112.8,496.4"/>
+  <polygon class="dot" points="112.8,499.8 110.9,495.3 114.8,495.3"/>
+  <text x="109.5" y="499.8" text-anchor="end">b2</text>
+  <polyline class="ln" points="112.8,499.8 112.8,520.2"/>
+  <polygon class="dot" points="112.8,523.6 110.9,519.1 114.8,519.1"/>
+  <text x="109.5" y="523.6" text-anchor="end">b32</text>
+  <polyline class="ln" points="150.4,481.6 150.4,496.4"/>
+  <polygon class="dot" points="150.4,499.8 148.4,495.3 152.3,495.3"/>
+  <text x="147" y="499.8" text-anchor="end">b2</text>
+  <polyline class="ln" points="150.4,499.8 150.4,520.2"/>
+  <polygon class="dot" points="150.4,523.6 148.4,519.1 152.3,519.1"/>
+  <text x="153.7" y="523.6" text-anchor="start">b32</text>
+  <polyline class="ln" points="161.6,470.4 161.6,496.4"/>
+  <polygon class="dot" points="161.6,499.8 159.6,495.3 163.5,495.3"/>
+  <text x="161.6" y="509.3" text-anchor="middle">z2</text>
+  <polyline class="ln" points="271,481.6 271,496.4"/>
+  <polygon class="dot" points="271,499.8 269.1,495.3 273,495.3"/>
+  <text x="267.7" y="499.8" text-anchor="end">b2</text>
+  <polyline class="ln" points="271,499.8 271,520.2"/>
+  <polygon class="dot" points="271,523.6 269.1,519.1 273,519.1"/>
+  <text x="274.4" y="523.6" text-anchor="start">b32</text>
+  <polyline class="ln" points="282.8,470.4 282.8,496.4"/>
+  <polygon class="dot" points="282.8,499.8 280.8,495.3 284.8,495.3"/>
+  <text x="286.2" y="499.8" text-anchor="start">z2</text>
+  <polyline class="ln" points="189,470.4 189,485"/>
+  <circle class="bx" cx="189" cy="486.4" r="1.4"/>
+  <polyline class="ln" style="stroke-width:2.6" points="189,502.6 182.6,489.4"/>
+  <polyline class="bx" points="184.8,497 180.9,499.2"/>
+  <polygon class="dot" points="179.2,500.1 182,497.8 182.6,500.4"/>
+  <circle class="bx" cx="189" cy="503.4" r="1.4"/>
+  <polyline class="ln" points="234.6,470.4 234.6,485"/>
+  <circle class="bx" cx="234.6" cy="486.4" r="1.4"/>
+  <polyline class="ln" style="stroke-width:2.6" points="234.6,501.2 228.2,488.6"/>
+  <polyline class="bx" points="230.2,497 226.2,499.2"/>
+  <polygon class="dot" points="224.6,500.1 227.4,497.8 227.9,500.4"/>
+  <circle class="bx" cx="234.6" cy="502.6" r="1.4"/>
+  <circle class="bx" cx="234.6" cy="511.6" r="1.4"/>
+  <polyline class="ln" points="234.6,513 234.6,514.6"/>
+  <polyline class="ln" style="stroke-width:2.6" points="234.6,527.8 228.2,513.8"/>
+  <circle class="bx" cx="234.6" cy="528.6" r="1.4"/>
+  <polyline class="ln" points="234.6,530 234.6,536.2"/>
+  <polygon class="dot" points="234.6,540.4 232.7,535.9 236.6,535.9"/>
+  <text x="82.6" y="537.6" text-anchor="middle">A</text>
+  <text x="144.2" y="537.6" text-anchor="middle">C</text>
+  <text x="205.8" y="537.6" text-anchor="middle">D</text>
+  <text x="260.4" y="537.6" text-anchor="middle">E</text>
+  <rect class="bx" x="103" y="544.6" width="11.8" height="10.6"/>
+  <polyline class="bx" points="108.9,544.6 108.9,555.2"/>
+  <rect class="bx" x="120.4" y="544.6" width="11.8" height="10.6"/>
+  <polyline class="bx" points="126.3,544.6 126.3,555.2"/>
+  <rect class="bx" x="229.6" y="544.6" width="10.6" height="10.6"/>
+  <polyline class="bx" points="234.9,544.6 234.9,555.2"/>
+  <rect class="bx" x="270.2" y="544.6" width="10.4" height="10.6"/>
+  <polyline class="bx" points="275.4,544.6 275.4,555.2"/>
+  <text x="113.4" y="565.6" text-anchor="middle">a</text>
+  <text x="131" y="565.6" text-anchor="middle">b</text>
+  <text x="164.6" y="565.6" text-anchor="middle">c</text>
+  <text x="195.2" y="565.6" text-anchor="middle">d</text>
+  <text x="239.4" y="565.6" text-anchor="middle">e</text>
+  <text x="280" y="565.6" text-anchor="middle">f</text>
+  <polyline class="ln" points="108.9,555.2 108.9,604.8 120.4,604.8 120.4,614.6"/>
+  <polyline class="ln" points="126.3,555.2 126.3,568.4 183.4,568.4 183.4,614.6"/>
+  <polyline class="ln" points="159.6,544.6 159.6,603.4"/>
+  <polyline class="ln" points="189,504.8 189,581 92.4,581 92.4,624.4"/>
+  <circle class="dot" cx="150.4" cy="581.8" r="2.3"/>
+  <polyline class="ln" points="150.4,581.8 150.4,603.4"/>
+  <path class="bx" d="M150.4,604.8 q0,2.2 2.2,2.2 H152.9 q2.2,0 2.2,2.2 q0,-2.2 2.2,-2.2 H157.4 q2.2,0 2.2,-2.2"/>
+  <polyline class="ln" points="155.1,609.3 155.1,614.6 161,614.6 161,624.4"/>
+  <polyline class="ln" points="234.6,555.2 234.6,614.6"/>
+  <polyline class="ln" points="275.8,555.2 275.8,581 286.2,581 286.2,614.6"/>
+  <polyline class="ln" points="23.8,537.6 23.8,593.6 257,593.6 257,624.4"/>
+  <circle class="dot" cx="70" cy="593.6" r="2.3"/>
+  <polyline class="ln" points="70,593.6 70,624.4"/>
+  <circle class="dot" cx="143.4" cy="593.6" r="2.3"/>
+  <polyline class="ln" points="143.4,593.6 143.4,624.4"/>
+  <circle class="dot" cx="206.6" cy="593.6" r="2.3"/>
+  <polyline class="ln" points="206.6,593.6 206.6,624.4"/>
+  <polyline class="ds" points="28,624.4 324.8,624.4"/>
+  <polyline class="ds" points="28,636.4 324.8,636.4"/>
+  <rect class="bx" x="67.2" y="624.4" width="16.8" height="12"/>
+  <rect class="bx" x="68.3" y="636.4" width="14.6" height="11.2"/>
+  <polyline class="bx" points="72.8,624.4 72.8,636.4"/>
+  <polyline class="bx" points="73.2,636.4 73.2,647.6"/>
+  <polyline class="bx" points="78.4,624.4 78.4,636.4"/>
+  <polyline class="bx" points="78,636.4 78,647.6"/>
+  <polyline class="bx" points="68.9,630.3 82.3,630.3"/>
+  <circle class="bx" cx="70" cy="630.3" r="1"/>
+  <circle class="bx" cx="75.6" cy="630.3" r="1"/>
+  <circle class="bx" cx="81.2" cy="630.3" r="1"/>
+  <rect class="bx" x="90.2" y="624.4" width="16.2" height="12"/>
+  <rect class="bx" x="91.3" y="636.4" width="14" height="11.2"/>
+  <polyline class="bx" points="95.6,624.4 95.6,636.4"/>
+  <polyline class="bx" points="95.9,636.4 95.9,647.6"/>
+  <polyline class="bx" points="101,624.4 101,636.4"/>
+  <polyline class="bx" points="100.6,636.4 100.6,647.6"/>
+  <polyline class="bx" points="91.8,630.3 104.7,630.3"/>
+  <circle class="bx" cx="92.9" cy="630.3" r="1"/>
+  <circle class="bx" cx="98.3" cy="630.3" r="1"/>
+  <circle class="bx" cx="103.7" cy="630.3" r="1"/>
+  <rect class="bx" x="114.2" y="624.4" width="14.6" height="12"/>
+  <rect class="bx" x="115.4" y="636.4" width="12.3" height="11.2"/>
+  <polyline class="bx" points="119.1,624.4 119.1,636.4"/>
+  <polyline class="bx" points="119.5,636.4 119.5,647.6"/>
+  <polyline class="bx" points="123.9,624.4 123.9,636.4"/>
+  <polyline class="bx" points="123.6,636.4 123.6,647.6"/>
+  <rect class="bx" x="115.4" y="614.6" width="11.2" height="9.8"/>
+  <polyline class="bx" points="121,614.6 121,624.4"/>
+  <rect class="bx" x="140" y="624.4" width="7" height="12"/>
+  <rect class="bx" x="152.6" y="624.4" width="16.8" height="12"/>
+  <rect class="bx" x="153.7" y="636.4" width="14.6" height="11.2"/>
+  <polyline class="bx" points="158.2,624.4 158.2,636.4"/>
+  <polyline class="bx" points="158.6,636.4 158.6,647.6"/>
+  <polyline class="bx" points="163.8,624.4 163.8,636.4"/>
+  <polyline class="bx" points="163.4,636.4 163.4,647.6"/>
+  <polyline class="bx" points="154.3,630.3 167.7,630.3"/>
+  <circle class="bx" cx="155.4" cy="630.3" r="1"/>
+  <circle class="bx" cx="161" cy="630.3" r="1"/>
+  <circle class="bx" cx="166.6" cy="630.3" r="1"/>
+  <rect class="bx" x="175.8" y="624.4" width="16.2" height="12"/>
+  <rect class="bx" x="177" y="636.4" width="14" height="11.2"/>
+  <polyline class="bx" points="181.3,624.4 181.3,636.4"/>
+  <polyline class="bx" points="181.6,636.4 181.6,647.6"/>
+  <polyline class="bx" points="186.7,624.4 186.7,636.4"/>
+  <polyline class="bx" points="186.3,636.4 186.3,647.6"/>
+  <rect class="bx" x="178.6" y="614.6" width="11.8" height="9.8"/>
+  <polyline class="bx" points="184.5,614.6 184.5,624.4"/>
+  <rect class="bx" x="204.4" y="624.4" width="16.8" height="12"/>
+  <rect class="bx" x="205.5" y="636.4" width="14.6" height="11.2"/>
+  <polyline class="bx" points="210,624.4 210,636.4"/>
+  <polyline class="bx" points="210.4,636.4 210.4,647.6"/>
+  <polyline class="bx" points="215.6,624.4 215.6,636.4"/>
+  <polyline class="bx" points="215.2,636.4 215.2,647.6"/>
+  <polyline class="bx" points="206.1,630.3 219.5,630.3"/>
+  <circle class="bx" cx="207.2" cy="630.3" r="1"/>
+  <circle class="bx" cx="212.8" cy="630.3" r="1"/>
+  <circle class="bx" cx="218.4" cy="630.3" r="1"/>
+  <rect class="bx" x="226.8" y="624.4" width="14" height="12"/>
+  <rect class="bx" x="227.9" y="636.4" width="11.8" height="11.2"/>
+  <polyline class="bx" points="231.5,624.4 231.5,636.4"/>
+  <polyline class="bx" points="231.8,636.4 231.8,647.6"/>
+  <polyline class="bx" points="236.1,624.4 236.1,636.4"/>
+  <polyline class="bx" points="235.8,636.4 235.8,647.6"/>
+  <rect class="bx" x="229.6" y="614.6" width="9.8" height="9.8"/>
+  <polyline class="bx" points="234.5,614.6 234.5,624.4"/>
+  <rect class="bx" x="256.2" y="624.4" width="16" height="12"/>
+  <rect class="bx" x="257.3" y="636.4" width="13.7" height="11.2"/>
+  <polyline class="bx" points="261.5,624.4 261.5,636.4"/>
+  <polyline class="bx" points="261.9,636.4 261.9,647.6"/>
+  <polyline class="bx" points="266.8,624.4 266.8,636.4"/>
+  <polyline class="bx" points="266.5,636.4 266.5,647.6"/>
+  <polyline class="bx" points="257.9,630.3 270.5,630.3"/>
+  <circle class="bx" cx="258.9" cy="630.3" r="1"/>
+  <circle class="bx" cx="264.2" cy="630.3" r="1"/>
+  <circle class="bx" cx="269.5" cy="630.3" r="1"/>
+  <rect class="bx" x="279.2" y="624.4" width="15.4" height="12"/>
+  <rect class="bx" x="280.3" y="636.4" width="13.2" height="11.2"/>
+  <polyline class="bx" points="284.3,624.4 284.3,636.4"/>
+  <polyline class="bx" points="284.7,636.4 284.7,647.6"/>
+  <polyline class="bx" points="289.4,624.4 289.4,636.4"/>
+  <polyline class="bx" points="289.1,636.4 289.1,647.6"/>
+  <rect class="bx" x="281.4" y="614.6" width="12.6" height="9.8"/>
+  <polyline class="bx" points="287.7,614.6 287.7,624.4"/>
+  <polyline class="bx" points="70,647.6 70,650.4 126,650.4 126,647.6"/>
+  <polyline class="bx" points="143.4,647.6 143.4,650.4 189.3,650.4 189.3,647.6"/>
+  <polyline class="bx" points="207.2,647.6 207.2,650.4 238,650.4 238,647.6"/>
+  <polyline class="bx" points="259,647.6 259,650.4 291.8,650.4 291.8,647.6"/>
+  <polyline class="ln" points="98,650.4 98,670.6"/>
+  <polyline class="ln" points="168,650.4 168,670.6"/>
+  <polyline class="ln" points="224,650.4 224,670.6"/>
+  <polyline class="ln" points="276.6,650.4 276.6,655.2 224,655.2"/>
+  <polygon class="dot" points="98,674.8 96,670.3 100,670.3"/>
+  <polygon class="dot" points="168,674.8 166,670.3 170,670.3"/>
+  <polygon class="dot" points="224,674.8 222,670.3 226,670.3"/>
+  <text x="96.6" y="686" text-anchor="middle" class="m">BEROs</text>
+  <text x="162.4" y="686" text-anchor="middle" class="m">Kontaktgeber</text>
+  <text x="232.4" y="686" text-anchor="middle" class="m">Stellglieder</text>
+  <path class="bx" d="M84,691 q0,2.8 2.8,2.8 H161 q2.8,0 2.8,2.8 q0,-2.8 2.8,-2.8 H246.4 q2.8,0 2.8,-2.8"/>
+  <text x="166.6" y="707" text-anchor="middle">Kabel zur Anlage</text>
+  <text x="327" y="670.6" text-anchor="end" class="m">32878c</text>
+  <text x="333.2" y="604.8" class="m">Klemmen-</text>
+  <text x="333.2" y="613.8" class="m">leiste bzw.</text>
+  <text x="333.2" y="622.7" class="m">Löt-</text>
+  <text x="333.2" y="631.7" class="m">verteiler</text>
+  <polyline class="bx" points="313.6,630 331.8,625.8"/>
+  <text x="336" y="373.8" class="m">M-Ring-</text>
+  <text x="336" y="382.8" class="m">Leitung</text>
+  <polyline class="bx" points="320.6,392 334.6,376.6"/>
+</svg></div>
+<figcaption><span data-l="de">Bild 32878c · Beispiel für Stromversorgung der Flachbaugruppen</span></figcaption>
+</figure>
+<div class="span" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start">
+<div>
+<h4 class="sub">Überwachung der Stromversorgung</h4>
+<p>Für umfangreichere SIMATIC-Steuerungen mit Flachbaugruppen wird die Baugruppe Unterspannungsüberwachung 6EV5 200-0AC verwendet. Mit dieser Baugruppe werden alle in den verschiedenen Stromkreisen auftretenden Fehler, die ein Absinken der Versorgungsspannung verursachen, erfasst und gemeldet (Technische Daten und Anwendungsbeispiel siehe Katalog ET).</p>
+<p>Wird eine Überwachung der Stromversorgung von Blöcken nach den Sicherungen gewünscht, kann dies über Meldekontakte der Schutzschalter oder, wie nebenstehendes Bild zeigt, mit UND-Gliedern und Ausgaberelais erfolgen.</p>
+</div>
+<figure class="fig" data-scale="0.6"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 8 212 264" role="img" aria-label="Überwachung der Stromversorgung mit UND-Gliedern und Ausgaberelais" style="max-width:382px;margin:0 auto">
+  <polyline class="ln" points="14,12.8 14,90"/>
+  <text x="16.8" y="20.8">P</text>
+  <circle class="dot" cx="14" cy="32" r="2.3"/>
+  <polyline class="ln" points="14,32 40.8,32"/>
+  <circle class="bx" cx="43.2" cy="32" r="2"/>
+  <polyline class="ln" style="stroke-width:2.6" points="45.2,31.2 63.2,26"/>
+  <polyline class="bx" points="56,28.4 54.4,22.4"/>
+  <polygon class="dot" points="53.6,19.2 52.4,24 56,23.2"/>
+  <circle class="bx" cx="67.2" cy="32" r="2"/>
+  <polyline class="ln" points="69.2,32 206,32"/>
+  <circle class="dot" cx="115.2" cy="32" r="2.3"/>
+  <polyline class="ln" points="115.2,32 115.2,99.2"/>
+  <circle class="dot" cx="14" cy="51.2" r="2.3"/>
+  <polyline class="ln" points="14,51.2 40.8,51.2"/>
+  <circle class="bx" cx="43.2" cy="51.2" r="2"/>
+  <polyline class="ln" style="stroke-width:2.6" points="45.2,50.4 63.2,45.2"/>
+  <polyline class="bx" points="56,47.6 54.4,41.6"/>
+  <polygon class="dot" points="53.6,38.4 52.4,43.2 56,42.4"/>
+  <circle class="bx" cx="67.2" cy="51.2" r="2"/>
+  <polyline class="ln" points="69.2,51.2 206,51.2"/>
+  <circle class="dot" cx="136" cy="51.2" r="2.3"/>
+  <polyline class="ln" points="136,51.2 136,99.2"/>
+  <circle class="dot" cx="14" cy="70.8" r="2.3"/>
+  <polyline class="ln" points="14,70.8 40.8,70.8"/>
+  <circle class="bx" cx="43.2" cy="70.8" r="2"/>
+  <polyline class="ln" style="stroke-width:2.6" points="45.2,70 63.2,64.8"/>
+  <polyline class="bx" points="56,67.2 54.4,61.2"/>
+  <polygon class="dot" points="53.6,58 52.4,62.8 56,62"/>
+  <circle class="bx" cx="67.2" cy="70.8" r="2"/>
+  <polyline class="ln" points="69.2,70.8 206,70.8"/>
+  <circle class="dot" cx="156.8" cy="70.8" r="2.3"/>
+  <polyline class="ln" points="156.8,70.8 156.8,99.2"/>
+  <rect class="gt" x="103.2" y="99.2" width="66.8" height="20.8"/>
+  <text x="136.4" y="112" text-anchor="middle">&amp;</text>
+  <polyline class="ln" points="136.4,120 136.4,162"/>
+  <polyline class="ln" points="114,150 114,162"/>
+  <rect class="gt" x="100" y="162" width="48" height="20"/>
+  <text x="124" y="174.8" text-anchor="middle">≥1</text>
+  <polyline class="ln" points="124.8,182 124.8,214"/>
+  <circle class="dot" cx="124.8" cy="202" r="2.3"/>
+  <polyline class="ln" points="124.8,202 88.8,202 88.8,216"/>
+  <polygon class="gt" points="83.2,216 94.4,216 88.8,224.8"/>
+  <polyline class="ln" points="83.2,224.8 94.4,224.8"/>
+  <polyline class="ln" points="88.8,224.8 88.8,236 124.8,236"/>
+  <rect class="gt" x="113.2" y="214" width="23.2" height="12"/>
+  <polyline class="bx" points="113.2,226 136.4,214"/>
+  <polyline class="ln" points="124.8,226 124.8,248"/>
+  <circle class="dot" cx="124.8" cy="236" r="2.3"/>
+  <text x="124.8" y="259.2" text-anchor="middle">P</text>
+  <polyline class="ds" points="136.4,220 160.8,220"/>
+  <polyline class="ln" points="170,172 170,191.2 184,191.2 184,172"/>
+  <circle class="dot" cx="170" cy="191.2" r="2.3"/>
+  <polyline class="ln" points="170,191.2 170,206.4"/>
+  <circle class="bx" cx="170" cy="208.8" r="2"/>
+  <polyline class="ln" style="stroke-width:2.6" points="163.2,228.8 169.6,210.8"/>
+  <circle class="bx" cx="162.8" cy="231.2" r="2"/>
+  <circle class="bx" cx="176" cy="231.2" r="2"/>
+  <polyline class="ln" points="162.8,233.2 162.8,248"/>
+  <circle class="dot" cx="162.8" cy="248" r="2.3"/>
+  <polyline class="ln" points="148.8,267.2 148.8,248 162.8,248 162.8,267.2"/>
+  <polyline class="ln" points="176,233.2 176,248"/>
+  <circle class="dot" cx="176" cy="248" r="2.3"/>
+  <polyline class="ln" points="176,248 191.2,248 191.2,267.2"/>
+  <polyline class="ln" points="176,248 176,267.2"/>
+  <text class="m" transform="translate(202 268) rotate(-90)">33002</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 33002 · Überwachung der Stromversorgung von Blöcken</span></figcaption>
+</figure>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">2/14</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
 </section>
 </div>
 
