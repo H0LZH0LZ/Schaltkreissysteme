@@ -25,8 +25,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
 
 ## Dateien
 - `index.html` – **die ganze Webseite auf einer Seite** (wie die Stilvorbilder in `docs/STIL.md`), keine eigenen Kapitelseiten.
-  Abschnitte (`.grp`, aufklappbar, h2) in dieser Reihenfolge: Einstieg (`#projekt`, Titelbild), „Links & Dokumente“ (`#links`),
-  „Zur Digitalisierung“ (`#about`), „Titel und Vorspann“ (`#vorspann`: Blätter Umschlag, U2 mit Katalogübersicht,
+  Abschnitte (`.grp`, aufklappbar, h2) in dieser Reihenfolge: „Projekt“ (`#start` mit dem Projektblatt), „Titel und Vorspann“ (`#vorspann`: Blätter Umschlag, U2 mit Katalogübersicht,
   Titelblatt mit anklickbarem Register 1–9, Seite 2), dann die Kapitel „1 Systembeschreibung“ … „9 …“
   (`#kap1` … `#kap9`). Noch nicht digitalisierte Kapitel enthalten nur den Hinweis „Folgt“.
   Im Kapitel: Einträge des Katalog-Inhalts bzw. Produktgruppen als `h3.mod` (Anker `#kapN-M`), darunter `h4.sub`, dann `h5`.
@@ -53,12 +52,14 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Prüfen: nach dem Rendern muss jedes Blatt `data-over="0"` haben; Bilder unter ca. 30 % (`data-fig`) deuten auf zu viel
   Inhalt für die Seite hin → Seitenzuordnung prüfen. Tabellen mit vier oder mehr Spalten laufen automatisch über beide Spalten.
   Auf dem Handy (unter 700 px) stehen die Spalten untereinander, die Blätter wachsen mit.
-- **Ansichten** (Auswahl „Ansicht“ oben im Menü, gespeichert in `localStorage.view`):
-  *Leseansicht* = die A4-Blätter untereinander; *Seitenansicht* (`html.pv`) = alle Blätter verkleinert als Raster wie
-  Miniaturen im PDF-Programm: erst 1 Seite ganz sichtbar, beim Herauszoomen 2, 3, 4 … Spalten (Leiste −/+, Strg+Mausrad,
-  zwei Finger; gespeichert in `localStorage.pvcols`). Klick auf ein Blatt öffnet es in der Leseansicht. Die Klasse
-  `html.a4` (A4-Format fest) setzt das Skript in der Seitenansicht immer, in der Leseansicht ab 700 px Breite.
-  Blätter ohne Kopf-/Fußzeile (Umschlag, Titelblatt): `article.sheet.plain`. Neue Blätter brauchen dafür nichts Zusätzliches – sie erscheinen automatisch in beiden Ansichten.
+- **Zoom statt Ansichten** (kein Auswahlfeld): eine Skala, gespeichert in `localStorage.zlevel`. Stufe 0 = Lesegröße
+  (Blätter in Inhaltsbreite), −1 … −4 = 125–200 %, 1 = eine ganze Seite im Bild, n = n Seiten nebeneinander als Raster
+  (`html.pv`, wie Miniaturen im PDF-Programm). Steuerung: Leiste unten rechts (−/+), Strg/⌘+Mausrad, zwei Finger
+  (Browser-Zoom ist im Viewport abgeschaltet). Klick auf ein verkleinertes Blatt → Stufe 0 an dieser Seite.
+  `html.a4` (A4 fest) gilt im Raster immer, sonst ab 700 px Breite. Neue Blätter brauchen nichts Zusätzliches.
+- **Projektblatt** (`#start` → `article.sheet.plain.proj#projekt`) ist das erste Blatt: Titel, Kurzbeschreibung,
+  „Links & Dokumente“ (`#links`), „Bedienung“, „Zur Digitalisierung“ (`#about`). Keine separaten Abschnitte dafür.
+  Blätter ohne Kopf-/Fußzeile (Projektblatt, Umschlag, Titelblatt): `article.sheet.plain`.
 - **Datenblatt-Raster (Pflicht für jedes Datenblatt, wie im Original-Katalog):** nach Überschrift, „SIMATIC C1 …“ und
   Bestell-Nummern folgt
   ```html
@@ -109,7 +110,7 @@ Kästen etwas schmaler zeichnen oder Leitungen in die Lücken verlegen; Beschrif
 Hintergrund in `--card`). Negationskreise (`.bub`) und Diodendreiecke sind **nicht gefüllt** (durchsichtig); Leitungen enden an ihrer
 Kontur und laufen nicht hindurch. Hohe, schmale Grafiken neben Text als `figure.fig.figfloat` (rechts freistehend, Text läuft
 weiter, danach `<div class="clr"></div>`), damit keine Lücken im Text entstehen.
-Außerhalb der Blätter (Einstieg) gilt: Größe und Anordnung regelt das Skript automatisch: Zeichnungen werden höchstens 1,35 × so breit wie ihre
+Außerhalb der Blätter gilt: Größe und Anordnung regelt das Skript automatisch: Zeichnungen werden höchstens 1,35 × so breit wie ihre
 viewBox angezeigt (Schrift bleibt lesbar, nichts wird aufgeblasen); folgt auf ein Bild mindestens ein längerer Absatz,
 steht es rechts neben genau diesem Text, sofern es schmal genug ist (höchstens 58 % der Breite; Bild + nachfolgende
 Absätze werden zu `.pair` zusammengefasst). Breitere Bilder stehen mittig in natürlicher Größe – so haben alle Zeichnungen
@@ -141,5 +142,5 @@ Arbeitseinheit ist **ein ganzes Kapitel** (Text, Tabellen und Grafiken).
 5. Am Kapitelende: einmal headless rendern (Chrome/Playwright, 1400 px und 412 px) hell und dunkel, keine Konsolenfehler,
    alle Blätter `data-over="0"`; Stichproben
    der Werte gegen den Scan (Bestellnummern, Stiftnummern, Negationen, Zahlen, Einheiten).
-6. Einstiegstext in `index.html` (welche Kapitel fertig sind) aktualisieren, Eintrag in `plan` auf `"fertig"`, pushen.
+6. Kurzbeschreibung im Projektblatt (welche Kapitel fertig sind) bei Bedarf aktualisieren, Eintrag in `plan` auf `"fertig"`, pushen.
 7. Kurz melden: was fertig ist, was offen ist.

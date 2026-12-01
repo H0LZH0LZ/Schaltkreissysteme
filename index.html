@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Schaltkreissysteme SIMATIC</title>
 <script>
 // Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen
@@ -14,7 +14,7 @@
   }catch(e){}
   d.lang='de'; // nur Deutsch
   try{if(localStorage.getItem('navoff')==='1')d.classList.add('navoff');}catch(e){}
-  try{if(localStorage.getItem('view')==='seiten')d.classList.add('pv');}catch(e){}
+  try{if(+localStorage.getItem('zlevel')>0)d.classList.add('pv');}catch(e){}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -348,7 +348,9 @@ html:not(.a4) .sheet .tw{overflow-x:auto}
 .zoombar button{min-width:36px;min-height:36px;padding:0 10px;border:0;border-radius:18px;background:transparent;font-size:13px;font-weight:600;cursor:pointer}
 .zoombar button:hover{background:var(--hov)}
 #pzVal{min-width:48px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
-@media (pointer:fine) and (min-width:900px){.zoombar{display:flex}}
+.zoombar{display:flex}
+@media (pointer:coarse){.zoombar{opacity:.75}}
+#pzFit{display:none}
 
 
 /* ===== Umschlag, Vorspann, Titelblatt ===== */
@@ -381,8 +383,26 @@ html:not(.a4) .tb-tit{margin-top:24px}html:not(.a4) .u2-list{margin-top:10px}
 html:not(.a4) .tb-regs{margin-top:24px}html:not(.a4) .tb-reg{min-height:44px}
 html:not(.a4) .cv-logo{margin-bottom:24px}html:not(.a4) .cv-tit{font-size:28px}
 html:not(.a4) .sheet.plain{min-height:0}html:not(.a4) #p-2{display:none}
+
+/* ===== Projektblatt ===== */
+.proj{border-top:6px solid var(--acc)}
+.proj .sh-full{display:flex;flex-direction:column}
+.pj-kicker{font-size:12px;font-weight:600;color:var(--acc);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.pj-tit{font-weight:700;font-size:34px;line-height:1.15;margin:10px 0 4px}
+.pj-sub{font-weight:600;font-size:18px;color:var(--mute);margin-bottom:16px}
+.pj-lead{font-size:14px !important;line-height:1.5;padding-bottom:14px;border-bottom:3px solid var(--fg);margin-bottom:12px !important}
+.pj-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.proj .tiles{grid-template-columns:1fr;gap:7px}
+.proj .tile{min-height:0;padding:8px 10px;font-size:12px}
+.proj .tile .n{font-size:11px}
+.pj-ul{margin:0;padding-left:16px}.pj-ul li{margin-bottom:5px}
+.proj .steps{counter-reset:st}.proj .step{gap:8px;margin-bottom:6px}.proj .step::before{width:20px;height:20px;font-size:11px}
+.proj kbd{font-size:10px}
+.proj a{pointer-events:auto}
+html:not(.a4) .pj-grid{grid-template-columns:minmax(0,1fr)}
+html:not(.a4) .pj-tit{font-size:26px}
 /* ===== Seitenansicht: alle Seiten verkleinert als Raster (wie die Miniaturen in einem PDF-Programm) ===== */
-html.pv #projekt,html.pv .tools,html.pv .grp:not(:has(>section.sheets)){display:none}
+html.pv .tools,html.pv .grp:not(:has(>section.sheets)){display:none}
 html.pv .grp.closed>section{display:flex}
 html.pv .grp>h2{cursor:default;pointer-events:none;min-height:40px;font-size:16px}
 html.pv .grp>h2::before{display:none}
@@ -391,9 +411,9 @@ html.pv .grp>section.sheets{flex-direction:row;flex-wrap:wrap;align-items:flex-s
 html.pv .sheet{cursor:zoom-in;box-shadow:0 1px 6px rgba(0,0,0,.18);transition:outline-color .15s;outline:6px solid transparent;outline-offset:0}
 html.pv .sheet:hover,html.pv .sheet:focus-visible{outline-color:var(--acc)}
 html.pv .sheet *{pointer-events:none}
-html.pv .zoombar{display:flex;opacity:.85}
-html.pv #pzVal{min-width:76px}
-html.pv #pzFit{display:none}
+
+#pzVal{min-width:76px}
+
 </style>
 </head>
 <body>
@@ -404,8 +424,6 @@ html.pv #pzFit{display:none}
 
 <nav id="nav" aria-hidden="true">
   <select id="selLang" hidden><option value="de">Deutsch</option></select>
-  <label for="selView">Ansicht</label>
-  <select id="selView"><option value="lesen">Leseansicht</option><option value="seiten">Seitenansicht</option></select>
   <label for="selTheme"><span data-l="de">Darstellung</span></label>
   <select id="selTheme">
     <option value="auto">Automatisch</option>
@@ -465,48 +483,54 @@ html.pv #pzFit{display:none}
 
 <main><div class="wrap">
 
-<div class="intro" id="projekt">
-  <figure class="fig" style="margin-bottom:0"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-  <div class="pic"><img src="bilder/titel.jpg" width="1455" height="1448" alt="Titelbild: Block, Großblock, Flachbaugruppe und Kleinblöcke"></div>
-  <figcaption><span data-l="de">Titelbild des Katalogs: Block, Großblock, Flachbaugruppe und Kleinblöcke · Nachdruck mit Änd. 2.84</span></figcaption>
-  </figure>
-  <div class="lead"><span data-l="de">Katalog ST 11 · 1981</span></div>
-  <p data-l="de">Siemens-Katalog der integrierten Schaltkreissysteme SIMATIC&nbsp;C1 und C2, Seite für Seite im Layout des Originals nachgebaut: Text und Tabellen als echtes HTML, Schaltungen und Diagramme als neu gezeichnete Vektorgrafiken. Am Rechner lassen sich die Seiten über die Leiste unten rechts vergrößern, auf dem Handy mit zwei Fingern; jede Abbildung zusätzlich über ⤢. Die Kapitel entstehen nach und nach.</p>
-  
-</div>
-
 <div class="tools"><button class="tbtn" id="allBtn" type="button">
   <svg viewBox="0 0 24 24"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>
   <span class="lbl"></span></button></div>
 
-<!-- ============ Links ============ -->
-<div class="grp" id="links">
-<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Links &amp; Dokumente</span></h2>
-<section class="card doc">
-<div class="tiles" style="margin-top:12px">
+<!-- ============ Projekt (Projektblatt) ============ -->
+<div class="grp" id="start">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Projekt</span></h2>
+<section class="card doc sheets">
+<article class="sheet plain proj" id="projekt" data-page="Projekt">
+<div class="sh-body"><div class="sh-full">
+<div class="pj-kicker">Digitaler Nachbau · <span class="badge">v0.1</span></div>
+<div class="pj-tit">Schaltkreissysteme SIMATIC&nbsp;C1, C2</div>
+<div class="pj-sub">Siemens-Katalog ST 11 · 1981</div>
+<p class="pj-lead">Der Katalog Seite für Seite im Layout des Originals: Text und Tabellen als echtes HTML, Schaltungen und Diagramme als neu gezeichnete Vektorgrafiken – durchsuchbar und bei jeder Vergrößerung scharf. Die Kapitel entstehen nach und nach.</p>
+<div class="pj-grid">
+<div>
+<h3 class="mod" id="links">Links &amp; Dokumente</h3>
+<div class="tiles">
   <a class="tile" href="https://support.industry.siemens.com/cs/document/43713687/schaltkreissysteme-simatic-c1-c2-katalog-st11?dti=0&amp;lc=de-WW" target="_blank" rel="noopener"><b><span data-l="de">Katalog ST 11 · 1981</span></b><span class="n" data-l="de">Original-PDF bei Siemens (ID 43713687)</span></a>
   <a class="tile" href="https://support.industry.siemens.com/cs/document/43713943/betriebsanleitung-schaltkreissysteme-simatic-c1-c2?dti=0&amp;lc=de-DE" target="_blank" rel="noopener"><b><span data-l="de">Betriebsanleitung C1, C2</span></b><span class="n" data-l="de">Original-PDF bei Siemens (ID 43713943)</span></a>
   <a class="tile" href="https://github.com/H0LZH0LZ/Schaltkreissysteme" target="_blank" rel="noopener"><b>GitHub</b><span class="n" data-l="de">Quelltext dieser Seite</span></a>
 </div>
-</section>
+<h3 class="mod" id="bedienung">Bedienung</h3>
+<ul class="pj-ul">
+<li><b>Herauszoomen</b> zeigt erst eine ganze Seite, dann 2, 3, 4 … Seiten nebeneinander – wie in einem PDF-Programm. <b>Hineinzoomen</b> führt zurück zur Lesegröße.</li>
+<li>Am Rechner: Leiste unten rechts (− / +) oder <kbd>Strg</kbd> + Mausrad. Auf dem Handy: zwei Finger.</li>
+<li>Ein Klick auf eine verkleinerte Seite öffnet sie in Lesegröße.</li>
+<li>Jede Abbildung lässt sich über ⤢ einzeln vergrößern. Das Menü ☰ führt zu jedem Kapitel und Datenblatt.</li>
+</ul>
 </div>
-
-<!-- ============ Zur Digitalisierung ============ -->
-<div class="grp" id="about">
-<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Zur Digitalisierung</span></h2>
-<section class="card doc">
-
-<h3>Vorgehen</h3>
+<div>
+<h3 class="mod" id="about">Zur Digitalisierung</h3>
+<h4>Vorgehen</h4>
 <div class="steps">
 <div class="step"><div>Text aus dem Scan übernommen und Zeile für Zeile gegen das Original geprüft. Die Rechtschreibung ist an die heutigen Regeln angepasst (z. B. „dass“ statt „daß“, „Erdschluss“ statt „Erdschluß“), Netzspannung 230 V statt 220 V, der Wortlaut bleibt unverändert.</div></div>
 <div class="step"><div>Tabellen als echte HTML-Tabellen, Werte mit Einheit unverändert.</div></div>
 <div class="step"><div>Schaltungen und Funktionsdiagramme als SVG neu gezeichnet. Stiftnummern, Belastungswerte und Bildnummern stammen aus der Vorlage.</div></div>
 </div>
-<h3>Schreibweisen</h3>
+<h4>Schreibweisen</h4>
 <p>Negierte Signale stehen wie im Original mit Überstrich, z. B. <span class="ov">Q</span>. „S-Bel.“ ist die Signalbelastung: Eingänge belasten mit 1, Ausgänge sind mit 9 bzw. 10 belastbar.</p>
 
-<h3>Seitenansicht</h3>
-<p>Jede Katalogseite ist ein eigenes Blatt im A4-Format mit Kopf- und Fußzeile wie im Original. Die Schrift ist auf allen Seiten gleich groß; ist eine Seite sehr voll, werden nur die Abbildungen etwas kleiner dargestellt – über ⤢ lassen sie sich jederzeit vergrößern. Der Umbruch innerhalb einer Seite kann leicht vom Druck abweichen.</p>
+
+<p>Jede Katalogseite ist ein Blatt im A4-Format mit Kopf- und Fußzeile wie im Original; die Schrift ist auf allen Seiten gleich groß. Ist eine Seite sehr voll, werden nur die Abbildungen kleiner dargestellt.</p>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">© Christian Holz</span><span class="sh-src">Rechte am Original: Siemens AG</span></div>
+</article>
 </section>
 </div>
 
@@ -6861,38 +6885,44 @@ function fitSheets(){var a4=isA4();sheetSpans();
     function ap(){svgs.forEach(function(v){v.style.maxWidth=Math.round(Math.min(shNat.get(v),cap))+'px'})}ap();
     if(a4){for(var i=0;i<30&&sheetOver(c)>2&&cap>90;i++){cap=Math.max(90,cap*.93);ap()}}
     sh.dataset.fig=mx?Math.round(cap/mx*100):100;sh.dataset.over=a4?sheetOver(c):0})}
-/* Zoom: Blätter (960 px) werden an die Breite angepasst; Zoom-Leiste multipliziert */
-var uz=1,pvc=1;try{pvc=Math.max(1,Math.min(12,+localStorage.getItem('pvcols')||1))}catch(e){}
+/* ---------- Zoom: eine Skala von Lesegröße bis Raster ----------
+   zl < 0: Lesegröße vergrößert (125 %, 150 %, 175 %, 200 %)
+   zl = 0: Lesegröße (Blatt in Inhaltsbreite)
+   zl = 1: eine ganze Seite im Bild, zl = n: n Seiten nebeneinander (Raster) */
+var zl=0;try{zl=Math.max(-4,Math.min(12,+localStorage.getItem('zlevel')||0))}catch(e){}
 function isA4(){return H.classList.contains('pv')||innerWidth>=700}
 function a4Sync(){H.classList.toggle('a4',isA4())}
-a4Sync();
-function sheetZoom(){a4Sync();var a4=isA4(),pv=H.classList.contains('pv');
-  $$('.grp>section.sheets').forEach(function(sec){var w=sec.clientWidth||$('main .wrap').clientWidth,z;
-    if(pv){ // Raster: 1 Seite ganz sichtbar, dann 2, 3, 4 … nebeneinander
-      var gap=w<500?10:16,cols=pvc,tw=(w-gap*(cols-1))/cols-1;
+H.classList.toggle('pv',zl>0);a4Sync();
+function sheetZoom(){H.classList.toggle('pv',zl>0);a4Sync();var a4=isA4(),pv=zl>0,uz=zl<0?1+(-zl)*.25:1;
+  $$('.grp>section.sheets').forEach(function(sec){var w=sec.clientWidth||$('main .wrap').clientWidth;
+    if(pv){var gap=w<500?10:16,cols=zl,tw=(w-gap*(cols-1))/cols-1;
       if(cols===1){var vh=innerHeight-$('header').getBoundingClientRect().bottom-70;tw=Math.min(tw,vh*960/1358)}
-      sec.style.setProperty('--pvgap',gap+'px');sec.style.justifyContent=cols===1?'center':'flex-start';z=tw/960}
-    else z=a4?Math.min(1,(w-4)/962)*uz:'';
-    $$('.sheet',sec).forEach(function(sh){sh.style.zoom=z})});
-  var v=$('#pzVal');if(v)v.textContent=pv?(pvc===1?'1 Seite':pvc+' Spalten'):Math.round(uz*100)+' %'}
-function pz(n){uz=Math.max(.5,Math.min(3,Math.round(n*10)/10));sheetZoom()}
-function pcols(n){pvc=Math.max(1,Math.min(12,n));try{localStorage.setItem('pvcols',pvc)}catch(e){}sheetZoom()}
-if($('#pzIn')){$('#pzIn').onclick=function(){if(H.classList.contains('pv'))pcols(pvc-1);else pz(uz+.1)};$('#pzOut').onclick=function(){if(H.classList.contains('pv'))pcols(pvc+1);else pz(uz-.1)};$('#pzFit').onclick=function(){pz(1)}}
-/* Ansicht umschalten: Leseansicht (A4-Blätter) / Seitenansicht (Raster) */
-var selV=$('#selView');
-function setView(v,keep){H.classList.toggle('pv',v==='seiten');if(selV)selV.value=v;try{localStorage.setItem('view',v)}catch(e){}
-  sheetZoom();fitSheets();if(keep)requestAnimationFrame(function(){keep.scrollIntoView({block:'start'});spy()});else spy()}
-if(selV){selV.value=H.classList.contains('pv')?'seiten':'lesen';selV.addEventListener('change',function(){
-  var cur=$$('.sheet').find(function(sh){var r=sh.getBoundingClientRect();return r.bottom>90});setView(selV.value,cur)})}
-$$('.sheet').forEach(function(sh){sh.tabIndex=-1;sh.addEventListener('click',function(){if(H.classList.contains('pv')){setView('lesen',sh)}})});
-/* Seitenansicht: Strg/⌘ + Mausrad ändert die Miniaturgröße */
-var wacc=0;addEventListener('wheel',function(e){if(H.classList.contains('pv')&&(e.ctrlKey||e.metaKey)){e.preventDefault();wacc+=e.deltaY;if(Math.abs(wacc)>60){pcols(pvc+(wacc>0?1:-1));wacc=0}}},{passive:false});
-/* Seitenansicht auf Touch: Zwei-Finger-Geste schaltet die Spaltenzahl (auseinander = größer, zusammen = mehr Seiten) */
-(function(){var d0=0;function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
-  addEventListener('touchstart',function(e){if(H.classList.contains('pv')&&e.touches.length===2)d0=dist(e.touches)},{passive:true});
-  addEventListener('touchmove',function(e){if(!d0||e.touches.length!==2||!H.classList.contains('pv'))return;e.preventDefault();var r=dist(e.touches)/d0;
-    if(r>1.35){pcols(pvc-1);d0=dist(e.touches)}else if(r<.74){pcols(pvc+1);d0=dist(e.touches)}},{passive:false});
-  addEventListener('touchend',function(e){if(e.touches.length<2)d0=0},{passive:true})})();
+      sec.style.setProperty('--pvgap',gap+'px');sec.style.justifyContent=cols===1?'center':'flex-start';
+      $$('.sheet',sec).forEach(function(sh){sh.style.zoom=tw/960;sh.style.width=''})}
+    else if(a4){var z=Math.min(1,(w-4)/962)*uz;sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){sh.style.zoom=z;sh.style.width=''})}
+    else{sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){sh.style.zoom=uz===1?'':uz;sh.style.width=uz===1?'':'calc(100% / '+uz+')'})}});
+  var v=$('#pzVal');if(v)v.textContent=zl>0?(zl===1?'1 Seite':zl+' Seiten'):Math.round(uz*100)+' %'}
+/* Stufe wechseln und dabei die Seite im Blick behalten */
+function anchorSheet(y){var best=null,bd=1e9;$$('.sheet').forEach(function(sh){if(sh.offsetParent===null)return;var r=sh.getBoundingClientRect();
+  var d=(y>=r.top&&y<=r.bottom)?0:Math.min(Math.abs(r.top-y),Math.abs(r.bottom-y));if(d<bd){bd=d;best=sh}});return best}
+function setZoom(n,sh,y){n=Math.max(-4,Math.min(12,n));if(n===zl)return;
+  sh=sh||anchorSheet(y!=null?y:innerHeight/2);var off=sh?(sh.getBoundingClientRect().top-(y!=null?y:0)):0;
+  zl=n;try{localStorage.setItem('zlevel',zl)}catch(e){}sheetZoom();fitSheets();
+  if(sh)requestAnimationFrame(function(){if(zl<=0&&y==null){sh.scrollIntoView({block:'start'})}else{var r=sh.getBoundingClientRect();scrollBy(0,r.top-(y!=null?Math.max(0,y-60):80))}spy()})}
+function zoomOut(sh,y){setZoom(zl+1,sh,y)}function zoomIn(sh,y){setZoom(zl-1,sh,y)}
+if($('#pzIn')){$('#pzIn').onclick=function(){zoomIn()};$('#pzOut').onclick=function(){zoomOut()};$('#pzFit').onclick=function(){setZoom(0)}}
+/* Klick auf ein verkleinertes Blatt: zurück zur Lesegröße an dieser Seite (Links im Projektblatt bleiben anklickbar) */
+$$('.sheet').forEach(function(sh){sh.addEventListener('click',function(e){if(zl>0&&!e.target.closest('a[href^="http"]')){e.preventDefault();setZoom(0,sh)}})});
+/* Strg/⌘ + Mausrad bzw. Trackpad-Pinch */
+var wacc=0;addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();wacc+=e.deltaY;
+  if(Math.abs(wacc)>50){var sh=anchorSheet(e.clientY);if(wacc>0)zoomOut(sh,e.clientY);else zoomIn(sh,e.clientY);wacc=0}},{passive:false});
+/* Zwei Finger: zusammenziehen = herauszoomen, auseinander = hineinzoomen */
+(function(){var d0=0,cy=0;function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
+  addEventListener('touchstart',function(e){if(e.touches.length===2){d0=dist(e.touches);cy=(e.touches[0].clientY+e.touches[1].clientY)/2}},{passive:true});
+  addEventListener('touchmove',function(e){if(!d0||e.touches.length!==2)return;e.preventDefault();var r=dist(e.touches)/d0,sh=anchorSheet(cy);
+    if(r>1.3){zoomIn(sh,cy);d0=dist(e.touches)}else if(r<.77){zoomOut(sh,cy);d0=dist(e.touches)}},{passive:false});
+  addEventListener('touchend',function(e){if(e.touches.length<2)d0=0},{passive:true});
+  ['gesturestart','gesturechange'].forEach(function(t){addEventListener(t,function(e){e.preventDefault()},{passive:false})})})();
 addEventListener('resize',function(){sheetZoom();fitSheets()});
 addEventListener('load',function(){sheetZoom();fitSheets()});
 
