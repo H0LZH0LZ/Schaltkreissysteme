@@ -233,6 +233,8 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <a class="subnav" href="#kap2-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span><span class="pn">2/1</span></a>
   <a class="subnav" href="#kap2-2"><span data-l="de">Zeitglieder</span><span data-l="en">Timing elements</span><span class="pn">2/2</span></a>
   <a class="subnav" href="#kap2-3"><span data-l="de">Ablaufsteuerungen</span><span data-l="en">Sequence controls</span><span class="pn">2/3</span></a>
+  <a class="subnav" href="#kap2-4"><span data-l="de">RS-Speicherglieder</span><span data-l="en">RS memory elements</span><span class="pn">2/4</span></a>
+  <a class="subnav" href="#kap2-5"><span data-l="de">Zähler und Register</span><span data-l="en">Counters and registers</span><span class="pn">2/4</span></a>
   <a href="#kap3"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></a>
   <a class="subnav" href="#s318" data-l="de">Speicherglieder 6EC1 221<span class="pn">3/18</span></a>
   <a class="subnav" href="#s318-en" data-l="en">Memory element 6EC1 221<span class="pn">3/18</span></a>
@@ -2162,6 +2164,392 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 </svg></div>
 <figcaption><span data-l="de">Bild 32587 · Ablaufkette aus Ablaufgliedern, Schritt 3 bis 7 · RI Richtimpuls, F Freigabe der Befehlsausgänge Q2</span><span data-l="en">Figure 32587 · Sequence cascade of sequence elements, steps 3 to 7 · RI alignment pulse, F enable for command outputs Q2</span></figcaption>
 </figure>
+
+<h3 class="mod" id="kap2-4"><span data-l="de">RS-Speicherglieder</span><span data-l="en">RS memory elements</span></h3>
+<p data-l="de">Die Schaltung des RS-Speichergliedes setzt sich aus zwei NOR-Gliedern, einem UND-Glied und einem Verzögerungsglied zusammen. Das Ausgangssignal Q des Verzögerungsgliedes ist auf einen der beiden Eingänge des UND-Gliedes geführt. Ist der zweite Eingang X des UND-Gliedes fest mit P beschaltet, arbeitet das Bauglied als Speicherglied. Bleibt dagegen dieser Eingang unbeschaltet, arbeitet das Bauglied als verzögertes ODER-Glied. In dieser Betriebsart wird die Schaltung beim Schaltkreissystem SIMATIC&nbsp;C2 für die Entstörung von Eingangssignalen verwendet.</p>
+<p data-l="en">The circuit of the RS memory element consists of two NOR elements, an AND element and a delay element. The output signal Q of the delay element is taken to one of the two inputs of the AND element. If the second input X of the AND element is permanently connected to P, the element operates as a memory element. If this input remains unconnected, on the other hand, the element operates as a delayed OR element. In this mode the circuit is used in the SIMATIC&nbsp;C2 circuit system for interference suppression of input signals.</p>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 160 206" role="img" aria-label="Schaltung des RS-Speicherglieds" style="max-width:288px;margin:0 auto;min-width:0">
+  <text x="16" y="10" text-anchor="middle">R</text>
+  <text x="32" y="10" text-anchor="middle">R</text>
+  <text x="50" y="10" text-anchor="middle">R</text>
+  <text x="68" y="10" text-anchor="middle">S</text>
+  <text x="84" y="10" text-anchor="middle">S</text>
+  <text x="103" y="10" text-anchor="middle">X</text>
+  <polyline class="ln" points="16,16 16,96"/>
+  <polyline class="ln" points="32,16 32,96"/>
+  <polyline class="ln" points="50,16 50,96"/>
+  <polyline class="ln" points="68,16 68,58"/>
+  <polyline class="ln" points="84,16 84,58"/>
+  <polyline class="ln" points="103,16 103,26"/>
+  <rect class="gt" x="95" y="26" width="34" height="16"/><text x="112" y="38" text-anchor="middle">&amp;</text>
+  <polyline class="ln" points="112,42 112,50 102,50 102,58"/>
+  <rect class="gt" x="60" y="58" width="50" height="16"/><text x="85" y="70" text-anchor="middle">≥1</text>
+  <circle class="bub" cx="85" cy="77" r="3"/>
+  <polyline class="ln" points="85,80 85,86 67,86 67,96"/>
+  <rect class="gt" x="8" y="96" width="66" height="16"/><text x="41" y="108" text-anchor="middle">≥1</text>
+  <circle class="bub" cx="41" cy="115" r="3"/>
+  <polyline class="ln" points="41,118 41,134"/>
+  <rect class="gt" x="8" y="134" width="66" height="34"/>
+  <text x="41" y="148" text-anchor="middle">t</text>
+  <polyline class="ln" points="24,158 58,158"/>
+  <polyline class="ln" points="24,154 24,162"/>
+  <polyline class="ln" points="58,154 58,162"/>
+  <circle class="bub" cx="25" cy="171" r="3"/>
+  <polyline class="ln" points="25,174 25,186"/>
+  <polyline class="ln" points="59,168 59,186"/>
+  <circle class="dot" cx="59" cy="178" r="2.3"/>
+  <polyline class="ln" points="59,178 138,178 138,10 122,10 122,26"/>
+  <text x="25" y="200" text-anchor="middle">Q</text><line class="ln" style="stroke-width:1" x1="21.7" y1="190" x2="28.3" y2="190"/>
+  <text x="59" y="200" text-anchor="middle">Q</text>
+  <text class="m" transform="translate(150 186) rotate(-90)">36503a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36503a · Schaltung</span><span data-l="en">Figure 36503a · Circuit</span></figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 144 104" role="img" aria-label="Schaltzeichen des RS-Speicherglieds" style="max-width:259px;margin:0 auto;min-width:0">
+  <rect class="gt" x="10" y="22" width="112" height="42"/>
+  <polyline class="ln" points="20,4 20,22"/>
+  <text x="20" y="34" text-anchor="middle">R</text>
+  <polyline class="ln" points="37,4 37,22"/>
+  <text x="37" y="34" text-anchor="middle">R</text>
+  <polyline class="ln" points="54,4 54,22"/>
+  <text x="54" y="34" text-anchor="middle">R</text>
+  <polyline class="ln" points="76,4 76,22"/>
+  <text x="76" y="34" text-anchor="middle">S</text>
+  <polyline class="ln" points="93,4 93,22"/>
+  <text x="93" y="34" text-anchor="middle">S</text>
+  <polyline class="ln" points="112,12 112,22"/>
+  <text x="112" y="34" text-anchor="middle">X</text>
+  <text x="112" y="9" text-anchor="middle">P</text>
+  <polyline class="ds" points="65,22 65,64"/>
+  <polyline class="ln" points="38,64 38,84"/>
+  <polyline class="ln" points="92,64 92,84"/>
+  <text x="38" y="98" text-anchor="middle">Q</text><line class="ln" style="stroke-width:1" x1="34.7" y1="88" x2="41.3" y2="88"/>
+  <text x="92" y="98" text-anchor="middle">Q</text>
+  <text class="m" transform="translate(134 70) rotate(-90)">36502</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36502 · Schaltzeichen · Verwendung als RS-Speicherglied</span><span data-l="en">Figure 36502 · Graphical symbol · use as RS memory element</span></figcaption>
+</figure>
+</div>
+<div data-l="de">
+<p>Bei der Bauform Flachbaugruppe (6EC . 220-0.) ist dem Eingang X noch ein NICHT-Glied vorgeschaltet. Dadurch arbeiten die Bauglieder bei unbeschaltetem Hilfsanschluss X als Speicherglieder und als ODER-Glied, wenn am Hilfsanschluss X Potential P angelegt wird. Bei 6EC1 230-0A ist der Hilfsanschluss X fest mit P beschaltet. Dadurch sind die Bauglieder nur als Speicherglieder verwendbar.</p>
+<p>Bei der Bauform Block (6EC . 220-.. und 6EC1 230-.A) ist der Hilfsanschluss X fest mit P beschaltet. Dadurch können die Bauglieder nur als Speicherglieder verwendet werden.</p>
+<p>Bei der Bauform Kleinblock (6EC1 220-4A und 6EC1 226-4A) ist der zweite Eingang des UND-Gliedes als Hilfsanschluss X direkt auf einen Anschlussstift geführt.</p>
+<p>Wird das Bauglied als Speicherglied eingesetzt, wirken die Eingänge S als Setzeingänge und die Eingänge R als Rücksetzeingänge. Bei Verwendung des Baugliedes als ODER-Glied wirken die Eingänge S als ODER-Eingänge und die Eingänge R als Sperreingänge. Die Ausgangssignale Q und <span class="ov">Q</span> sind stets antivalent.</p>
+<p>Die Verzögerungszeit der Zeit- und Speicherglieder wurde mit Kondensatoren bei SIMATIC&nbsp;C1 auf 3 ms (typ.), SIMATIC&nbsp;C2 auf 20 µs (typ.) vergrößert. Da die Störsicherheit des Systems wesentlich durch die Ansprechverzögerung der Zeit- und Speicherglieder bestimmt ist, ist es nicht zulässig, aus unverzögerten Verknüpfungsgliedern Speicherschaltungen aufzubauen.</p>
+</div>
+<div data-l="en">
+<p>In the printed-circuit module version (6EC . 220-0.), a NOT element is connected upstream of input X. As a result, the elements operate as memory elements when auxiliary terminal X is unconnected, and as an OR element when potential P is applied to auxiliary terminal X. In 6EC1 230-0A, auxiliary terminal X is permanently connected to P, so the elements can only be used as memory elements.</p>
+<p>In the block version (6EC . 220-.. and 6EC1 230-.A), auxiliary terminal X is permanently connected to P, so the elements can only be used as memory elements.</p>
+<p>In the small-block version (6EC1 220-4A and 6EC1 226-4A), the second input of the AND element is taken directly to a terminal pin as auxiliary terminal X.</p>
+<p>When the element is used as a memory element, inputs S act as set inputs and inputs R as reset inputs. When the element is used as an OR element, inputs S act as OR inputs and inputs R as disabling inputs. The output signals Q and <span class="ov">Q</span> are always complementary.</p>
+<p>The delay time of the timing and memory elements has been increased by capacitors to 3 ms (typ.) for SIMATIC&nbsp;C1 and 20 µs (typ.) for SIMATIC&nbsp;C2. Since the noise immunity of the system is essentially determined by the response delay of the timing and memory elements, it is not permissible to build memory circuits from undelayed logic elements.</p>
+</div>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 236 92" role="img" aria-label="Verbotene Schaltung" style="max-width:425px;margin:0 auto">
+  <text x="16" y="10" text-anchor="middle">R</text>
+  <text x="94" y="10" text-anchor="middle">S</text>
+  <polyline class="ln" points="16,14 16,26"/>
+  <polyline class="ln" points="94,14 94,26"/>
+  <rect class="gt" x="6" y="26" width="38" height="16"/><text x="25" y="38" text-anchor="middle">≥1</text>
+  <rect class="gt" x="66" y="26" width="38" height="16"/><text x="85" y="38" text-anchor="middle">≥1</text>
+  <circle class="bub" cx="25" cy="45" r="3"/>
+  <circle class="bub" cx="85" cy="45" r="3"/>
+  <polyline class="ln" points="25,48 25,74"/>
+  <polyline class="ln" points="85,48 85,74"/>
+  <circle class="dot" cx="25" cy="56" r="2.3"/>
+  <polyline class="ln" points="25,56 60,56 60,18 74,18 74,26"/>
+  <circle class="dot" cx="85" cy="62" r="2.3"/>
+  <polyline class="ln" points="85,62 50,62 50,18 35,18 35,26"/>
+  <polyline class="ref" points="8,16 104,78"/>
+  <polyline class="ref" points="104,16 8,78"/>
+  <text x="25" y="88" text-anchor="middle">Q</text>
+  <text x="85" y="88" text-anchor="middle">Q</text><line class="ln" style="stroke-width:1" x1="81.7" y1="78" x2="88.3" y2="78"/>
+  <text x="118" y="40" class="lb"><tspan data-l="de">verbotene Schaltung</tspan><tspan data-l="en">prohibited circuit</tspan></text>
+  <text class="m" transform="translate(116 82) rotate(-90)">37109</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37109 · verbotene Schaltung</span><span data-l="en">Figure 37109 · prohibited circuit</span></figcaption>
+</figure>
+
+<h3 class="mod" id="kap2-5"><span data-l="de">Zähler und Register</span><span data-l="en">Counters and registers</span></h3>
+<h4 class="sub"><span data-l="de">Abfragen von Zählerständen und Register</span><span data-l="en">Interrogating counter states and registers</span></h4>
+<p data-l="de">Die Verzögerungszeit aller speichernden Bauglieder wird mit Kondensatoren vergrößert. Eine Zähldekade/-tetrade ist beispielsweise aus 4 JK-Speichergliedern aufgebaut. Bedingt durch die Toleranz der Verzögerungszeit ändern sich nach Wechsel des Zählimpulses von „1“ → „0“ die Ausgangssignale ZQ (A … D) einer Dekade/Tetrade innerhalb eines Zeitbereiches von t<sub>Pmin</sub> (minimale Verzögerungszeit) bis t<sub>Pmax</sub> (maximale Verzögerungszeit). Innerhalb dieses Zeitbereiches können falsche Signalkombinationen auftreten. Bei den Zählern kann im ungünstigsten Fall die Dauer einer falschen Signalkombination bei SIMATIC&nbsp;C1 t<sub>Pmax</sub> − t<sub>Pmin</sub> = 3,1 ms, bei SIMATIC&nbsp;C2 t<sub>Pmax</sub> − t<sub>Pmin</sub> = 19 µs (Ausnahme Zähler 6EC2 340 t<sub>Pmax</sub> − t<sub>Pmin</sub> = 5,8 µs) betragen. Die Dauer des Fehlsignales reicht aus, um bei Abfrage des Zählerstandes den Signalzustand eines nachgeschalteten Speichergliedes zu verändern. Das folgende Bild zeigt eine Schaltung für die Unterdrückung dieses Fehlsignals (nicht erforderlich für Zähler 6EC2 340).</p>
+<p data-l="en">The delay time of all latching elements is increased by capacitors. A counting decade/tetrad, for example, is made up of 4 JK memory elements. Owing to the tolerance of the delay time, after the count pulse changes from “1” → “0” the output signals ZQ (A … D) of a decade/tetrad change within a time range from t<sub>Pmin</sub> (minimum delay time) to t<sub>Pmax</sub> (maximum delay time). Wrong signal combinations can occur within this time range. In the worst case, the duration of a wrong signal combination in the counters can be t<sub>Pmax</sub> − t<sub>Pmin</sub> = 3.1 ms for SIMATIC&nbsp;C1 and t<sub>Pmax</sub> − t<sub>Pmin</sub> = 19 µs for SIMATIC&nbsp;C2 (exception: counter 6EC2 340, t<sub>Pmax</sub> − t<sub>Pmin</sub> = 5.8 µs). The duration of the false signal is sufficient to change the signal state of a downstream memory element when the counter state is interrogated. The following figure shows a circuit for suppressing this false signal (not required for counter 6EC2 340).</p>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 480 456" role="img" aria-label="Schaltung zur Unterdrückung des Fehlsignals" style="max-width:864px;margin:0 auto">
+  <text x="86" y="16" text-anchor="middle">F</text>
+  <text x="108" y="16" text-anchor="middle">IV</text>
+  <polyline class="ln" points="86,22 86,267.2"/>
+  <polyline class="ln" points="108,22 108,110"/>
+  <circle class="dot" cx="108" cy="34" r="2.3"/>
+  <polyline class="ln" points="108,34 448,34"/>
+  <circle class="dot" cx="86" cy="88.8" r="2.3"/>
+  <polyline class="ln" points="86,88.8 210,88.8"/>
+  <circle class="dot" cx="108" cy="110" r="2.3"/>
+  <polyline class="ln" points="52,110 210,110"/>
+  <polyline class="ln" points="52,110 52,267.2"/>
+  <circle class="dot" cx="52" cy="220" r="2.3"/>
+  <polyline class="ln" points="52,220 154,220 154,382 118.8,382 118.8,400"/>
+  <rect class="gt" x="210" y="55.2" width="202" height="106.8"/>
+  <rect class="bx" x="210" y="76" width="16" height="44"/>
+  <text x="218" y="86" class="m" text-anchor="middle">ZV</text>
+  <text x="218" y="100" class="m" text-anchor="middle">&amp;</text>
+  <text x="218" y="114" class="m" text-anchor="middle">IV</text>
+  <polyline class="ln" points="188,130.8 210,130.8"/>
+  <text x="214.8" y="134.8" class="m">X</text>
+  <polyline class="ref" points="210,162 412,56"/>
+  <polyline class="ln" points="256,96 264.8,96 264.8,84.8 276,84.8 276,96 284.8,96"/>
+  <text x="354" y="114" class="m" text-anchor="middle">IIII</text>
+  <polyline class="ln" points="348,119.2 360,119.2"/>
+  <polygon class="dot" points="362.4,119.2 358.4,117.2 358.4,121.2"/>
+  <text x="407.2" y="111.2" class="m" text-anchor="end">ÜV</text>
+  <polyline class="ln" points="412,107.2 434,107.2"/>
+  <text x="436" y="108.8" class="m"><tspan data-l="de">Zähler</tspan><tspan data-l="en">Counter</tspan></text>
+  <polyline class="ln" points="236,44.8 236,55.2"/>
+  <text x="236" y="68" class="m" text-anchor="middle">RI</text>
+  <polyline class="ln" points="258,44.8 258,55.2"/>
+  <text x="258" y="68" class="m" text-anchor="middle">R</text>
+  <polyline class="ln" points="278.8,44.8 278.8,55.2"/>
+  <text x="278.8" y="68" class="m" text-anchor="middle">S</text>
+  <polyline class="ln" points="332,44.8 332,55.2"/>
+  <text x="332" y="68" class="m" text-anchor="middle">A</text>
+  <polyline class="ln" points="354,44.8 354,55.2"/>
+  <text x="354" y="68" class="m" text-anchor="middle">B</text>
+  <polyline class="ln" points="376,44.8 376,55.2"/>
+  <text x="376" y="68" class="m" text-anchor="middle">C</text>
+  <polyline class="ln" points="398,44.8 398,55.2"/>
+  <text x="398" y="68" class="m" text-anchor="middle">D</text>
+  <polyline class="ln" points="244.8,162 244.8,184"/>
+  <polyline class="ref" points="240,139.2 244.8,139.2 244.8,146"/>
+  <text x="244.8" y="158" class="m" text-anchor="middle">A</text>
+  <polyline class="ln" points="267.2,162 267.2,184"/>
+  <polyline class="ref" points="262.4,139.2 267.2,139.2 267.2,146"/>
+  <text x="267.2" y="158" class="m" text-anchor="middle">A</text>
+  <polyline class="ref" points="264.4,148.4 270,148.4"/>
+  <polyline class="ln" points="288.8,162 288.8,184"/>
+  <polyline class="ref" points="284,139.2 288.8,139.2 288.8,146"/>
+  <text x="288.8" y="158" class="m" text-anchor="middle">B</text>
+  <polyline class="ln" points="311.2,162 311.2,184"/>
+  <polyline class="ref" points="306.4,139.2 311.2,139.2 311.2,146"/>
+  <text x="311.2" y="158" class="m" text-anchor="middle">B</text>
+  <polyline class="ref" points="308.4,148.4 314,148.4"/>
+  <polyline class="ln" points="332,162 332,184"/>
+  <polyline class="ref" points="327.2,139.2 332,139.2 332,146"/>
+  <text x="332" y="158" class="m" text-anchor="middle">C</text>
+  <polyline class="ln" points="353.6,162 353.6,184"/>
+  <polyline class="ref" points="348.8,139.2 353.6,139.2 353.6,146"/>
+  <text x="353.6" y="158" class="m" text-anchor="middle">C</text>
+  <polyline class="ref" points="350.8,148.4 356.4,148.4"/>
+  <polyline class="ln" points="376,162 376,184"/>
+  <polyline class="ref" points="371.2,139.2 376,139.2 376,146"/>
+  <text x="376" y="158" class="m" text-anchor="middle">D</text>
+  <polyline class="ln" points="398,162 398,184"/>
+  <polyline class="ref" points="393.2,139.2 398,139.2 398,146"/>
+  <text x="398" y="158" class="m" text-anchor="middle">D</text>
+  <polyline class="ref" points="395.2,148.4 400.8,148.4"/>
+  <polyline class="ln" points="244.8,184 398,184"/>
+  <polyline class="ln" points="323.2,184 323.2,230"/>
+  <polyline class="ln" points="244.8,230 398,230"/>
+  <text class="m" x="326" y="198">ZQ, <tspan text-decoration="overline">ZQ</tspan> (10°)</text>
+  <text class="m" x="326" y="224">ZI, <tspan text-decoration="overline">ZI</tspan> (10°)</text>
+  <rect class="gt" x="210" y="251.2" width="204" height="110.8"/>
+  <text x="418" y="280" class="m"><tspan data-l="de">Zahlen-</tspan><tspan data-l="en">Number</tspan></text>
+  <text x="418" y="292" class="m"><tspan data-l="de">einsteller-</tspan><tspan data-l="en">setter</tspan></text>
+  <text x="418" y="304" class="m"><tspan data-l="de">Abfrage</tspan><tspan data-l="en">interrogation</tspan></text>
+  <polyline class="ln" points="244.8,230 244.8,274"/>
+  <text x="246.4" y="262" class="m">A</text>
+  <polygon class="gt" points="240.8,272 248.8,272 244.8,279" style="fill:var(--card)"/>
+  <polyline class="gt" points="240,279.2 249.6,279.2"/>
+  <polyline class="ln" points="244.8,279.2 244.8,298"/>
+  <polyline class="ref" points="246.4,254.8 253.6,254.8"/>
+  <polyline class="ln" points="267.2,230 267.2,274"/>
+  <text x="268.8" y="262" class="m">A</text>
+  <polygon class="gt" points="263.2,272 271.2,272 267.2,279" style="fill:var(--card)"/>
+  <polyline class="gt" points="262.4,279.2 272,279.2"/>
+  <polyline class="ln" points="267.2,279.2 267.2,298"/>
+  <polyline class="ln" points="288.8,230 288.8,274"/>
+  <text x="290.4" y="262" class="m">B</text>
+  <polygon class="gt" points="284.8,272 292.8,272 288.8,279" style="fill:var(--card)"/>
+  <polyline class="gt" points="284,279.2 293.6,279.2"/>
+  <polyline class="ln" points="288.8,279.2 288.8,298"/>
+  <polyline class="ref" points="290.4,254.8 297.6,254.8"/>
+  <polyline class="ln" points="311.2,230 311.2,274"/>
+  <text x="312.8" y="262" class="m">B</text>
+  <polygon class="gt" points="307.2,272 315.2,272 311.2,279" style="fill:var(--card)"/>
+  <polyline class="gt" points="306.4,279.2 316,279.2"/>
+  <polyline class="ln" points="311.2,279.2 311.2,298"/>
+  <polyline class="ln" points="332,230 332,274"/>
+  <text x="333.6" y="262" class="m">C</text>
+  <polygon class="gt" points="328,272 336,272 332,279" style="fill:var(--card)"/>
+  <polyline class="gt" points="327.2,279.2 336.8,279.2"/>
+  <polyline class="ln" points="332,279.2 332,298"/>
+  <polyline class="ref" points="333.6,254.8 340.8,254.8"/>
+  <polyline class="ln" points="353.6,230 353.6,274"/>
+  <text x="355.2" y="262" class="m">C</text>
+  <polygon class="gt" points="349.6,272 357.6,272 353.6,279" style="fill:var(--card)"/>
+  <polyline class="gt" points="348.8,279.2 358.4,279.2"/>
+  <polyline class="ln" points="353.6,279.2 353.6,298"/>
+  <polyline class="ln" points="376,230 376,274"/>
+  <text x="377.6" y="262" class="m">D</text>
+  <polygon class="gt" points="372,272 380,272 376,279" style="fill:var(--card)"/>
+  <polyline class="gt" points="371.2,279.2 380.8,279.2"/>
+  <polyline class="ln" points="376,279.2 376,298"/>
+  <polyline class="ref" points="377.6,254.8 384.8,254.8"/>
+  <polyline class="ln" points="398,230 398,274"/>
+  <text x="399.6" y="262" class="m">D</text>
+  <polygon class="gt" points="394,272 402,272 398,279" style="fill:var(--card)"/>
+  <polyline class="gt" points="393.2,279.2 402.8,279.2"/>
+  <polyline class="ln" points="398,279.2 398,298"/>
+  <polyline class="ln" points="244.8,298 256.8,298"/>
+  <polyline class="ln" points="267.2,298 263.2,298"/>
+  <polyline class="ln" points="260,320 254.4,300.8"/>
+  <polyline class="ln" points="260,320 260,332.8"/>
+  <text x="254.4" y="344" class="m" text-anchor="middle">1,3,5,7,9</text>
+  <polyline class="ln" points="288.8,298 300.8,298"/>
+  <polyline class="ln" points="311.2,298 307.2,298"/>
+  <polyline class="ln" points="304,320 298.4,300.8"/>
+  <polyline class="ln" points="304,320 304,332.8"/>
+  <text x="298.4" y="344" class="m" text-anchor="middle">2,3,6,7</text>
+  <circle class="dot" cx="304" cy="332.8" r="2.3"/>
+  <polyline class="ln" points="332,298 343.6,298"/>
+  <polyline class="ln" points="353.6,298 350,298"/>
+  <polyline class="ln" points="346.8,320 341.2,300.8"/>
+  <polyline class="ln" points="346.8,320 346.8,332.8"/>
+  <text x="341.2" y="344" class="m" text-anchor="middle">4,5,6,7</text>
+  <circle class="dot" cx="346.8" cy="332.8" r="2.3"/>
+  <polyline class="ln" points="376,298 387.8,298"/>
+  <polyline class="ln" points="398,298 394.2,298"/>
+  <polyline class="ln" points="391,320 385.4,300.8"/>
+  <polyline class="ln" points="391,320 391,332.8"/>
+  <text x="385.4" y="344" class="m" text-anchor="middle">8,9</text>
+  <circle class="dot" cx="391" cy="332.8" r="2.3"/>
+  <polyline class="ln" points="260,332.8 394,332.8"/>
+  <polyline class="ln" points="394,332.8 394,400"/>
+  <polyline class="ds" points="224,308.8 394,308.8"/>
+  <text x="234" y="300" class="m" text-anchor="middle">BCD</text>
+  <text x="234" y="322" class="m" text-anchor="middle">0…9</text>
+  <text x="316" y="356" class="m" text-anchor="middle"><tspan data-l="de">Kontaktwechsel bei Stellung</tspan><tspan data-l="en">Contact changeover at position</tspan></text>
+  <text x="390" y="359.2" class="m" text-anchor="end">E</text>
+  <text x="390" y="378" class="m" text-anchor="end">X</text>
+  <rect class="gt" x="3.2" y="267.2" width="132.8" height="96.8"/>
+  <polyline class="gt" points="3.2,287.2 136,287.2"/>
+  <text x="28" y="280" text-anchor="middle">RI</text>
+  <text x="68" y="280" text-anchor="middle">≥1</text>
+  <text x="130" y="280" text-anchor="end">X</text>
+  <polyline class="ln" points="136,276 152,276"/>
+  <polyline class="ln" points="30,244 30,267.2"/>
+  <polyline class="ln" points="24,254 36,254"/>
+  <polyline class="ln" points="46,254 58,254"/>
+  <polyline class="ln" points="108,242 108,267.2"/>
+  <polyline class="ln" points="26,352 36,352 36,340.8 46,340.8 46,352 56,352"/>
+  <polyline class="ln" points="82,344 110,344"/>
+  <polyline class="ln" points="82,339.2 82,348.8"/>
+  <polyline class="ln" points="110,339.2 110,348.8"/>
+  <polyline class="ln" points="76,352 96,336"/>
+  <text x="102" y="334" class="m" text-anchor="middle">t=</text>
+  <polyline class="ln" points="42,364 42,386"/>
+  <polyline class="ln" points="96,364 96,400"/>
+  <text x="99.2" y="378" class="m">Q2</text>
+  <rect class="gt" x="84" y="400" width="46" height="22"/>
+  <text x="107.2" y="414" text-anchor="middle">≥1</text>
+  <text x="136" y="414" class="m">1</text>
+  <circle class="bub" cx="107.2" cy="424.8" r="3"/>
+  <polyline class="ln" points="107.2,428 107.2,442 212,442 212,382 364.8,382 364.8,400"/>
+  <text x="100" y="444.8" text-anchor="end">Q</text>
+  <rect class="gt" x="354" y="400" width="46" height="20.8"/>
+  <text x="376.8" y="413.2" text-anchor="middle">≥1</text>
+  <text x="404.8" y="412" class="m">2</text>
+  <circle class="bub" cx="376.8" cy="424" r="3"/>
+  <polyline class="ln" points="376.8,427.2 376.8,444"/>
+  <text x="372" y="444.8" text-anchor="end">Q</text>
+  <text class="m" transform="translate(228 440) rotate(-90)">36904b</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36904b · Unterdrückung des Fehlsignals bei der Abfrage des Zählerstandes</span><span data-l="en">Figure 36904b · Suppression of the false signal when interrogating the counter state</span></figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 424 226" role="img" aria-label="Funktionsdiagramm der Abfrage" style="max-width:763px;margin:0 auto">
+  <rect class="hi" x="182.5" y="10" width="90.75" height="14"/>
+  <polyline class="ref" points="160,10 410,10"/>
+  <polyline class="sig" points="160,24 182.5,24 182.5,10 273.25,10 273.25,24 410,24"/>
+  <text x="4" y="24" class="lb"><tspan data-l="de">Zählimpuls</tspan><tspan data-l="en">Count pulse</tspan></text>
+  <text x="156" y="24" text-anchor="end">IV</text>
+  <text x="414" y="14" class="m">1</text>
+  <text x="414" y="28" class="m">0</text>
+  <rect class="hi" x="361.25" y="46" width="48.75" height="14"/>
+  <rect class="ds" x="301" y="46" width="60.25" height="14"/>
+  <polyline class="ref" points="160,46 410,46"/>
+  <polyline class="sig" points="160,60 361.25,60 361.25,46 410,46"/>
+  <text x="4" y="60" class="lb"><tspan data-l="de">Zählerstand</tspan><tspan data-l="en">Counter state</tspan></text>
+  <text x="156" y="60" text-anchor="end">ZQ</text>
+  <text x="414" y="50" class="m">1</text>
+  <text x="414" y="64" class="m">0</text>
+  <rect class="hi" x="160" y="82" width="141" height="14"/>
+  <rect class="ds" x="301" y="82" width="60.25" height="14"/>
+  <polyline class="ref" points="160,82 410,82"/>
+  <polyline class="sig" points="160,82 301,82 301,96 410,96"/>
+  <text x="4" y="96" class="lb"><tspan data-l="de">Abfrageergebnis</tspan><tspan data-l="en">Interrogation result</tspan></text>
+  <text x="156" y="96" text-anchor="end">X</text>
+  <text x="414" y="86" class="m">1</text>
+  <text x="414" y="100" class="m">0</text>
+  <rect class="hi" x="160" y="118" width="43.25" height="14"/>
+  <rect class="hi" x="376" y="118" width="34" height="14"/>
+  <polyline class="ref" points="160,118 410,118"/>
+  <polyline class="sig" points="160,118 203.25,118 203.25,132 376,132 376,118 410,118"/>
+  <text x="4" y="132" class="lb"><tspan data-l="de">Zeitglied</tspan><tspan data-l="en">Timing element</tspan></text>
+  <text x="156" y="132" text-anchor="end">Q2</text>
+  <text x="414" y="122" class="m">1</text>
+  <text x="414" y="136" class="m">0</text>
+  <rect class="hi" x="273.25" y="154" width="102.75" height="14"/>
+  <polyline class="ref" points="160,154 410,154"/>
+  <polyline class="sig" points="160,168 273.25,168 273.25,154 376,154 376,168 410,168"/>
+  <text x="4" y="168" class="lb"><tspan data-l="de">NOR-Glied 1</tspan><tspan data-l="en">NOR element 1</tspan></text>
+  <text x="156" y="168" text-anchor="end">Q</text>
+  <text x="414" y="158" class="m">1</text>
+  <text x="414" y="172" class="m">0</text>
+  <rect class="hi" x="376" y="190" width="34" height="14"/>
+  <polyline class="ref" points="160,190 410,190"/>
+  <polyline class="sig" points="160,204 376,204 376,190 410,190"/>
+  <text x="4" y="204" class="lb"><tspan data-l="de">NOR-Glied 2</tspan><tspan data-l="en">NOR element 2</tspan></text>
+  <text x="156" y="204" text-anchor="end">Q</text>
+  <text x="414" y="194" class="m">1</text>
+  <text x="414" y="208" class="m">0</text>
+  <polyline class="ref" points="273.25,24 273.25,154"/>
+  <polyline class="ref" points="273.25,32 361.25,32"/>
+  <polygon class="dot" points="273.2,32.0 277.2,30.2 277.2,33.8"/>
+  <polygon class="dot" points="361.2,32.0 357.2,30.2 357.2,33.8"/>
+  <rect x="300.25" y="26" width="34" height="11" style="fill:var(--card)"/>
+  <text class="m" x="317.25" y="35" text-anchor="middle">t<tspan font-size="7" dy="2">Pmax</tspan></text>
+  <polyline class="ref" points="261.25,40 273.25,40"/>
+  <polygon class="dot" points="273.2,40.0 269.2,38.2 269.2,41.8"/>
+  <polyline class="ref" points="313,40 301,40"/>
+  <polygon class="dot" points="301.0,40.0 305.0,38.2 305.0,41.8"/>
+  <polyline class="ref" points="301,36 301,46"/>
+  <text class="m" x="259.25" y="43" text-anchor="end">t<tspan font-size="7" dy="2">Pmin</tspan></text>
+  <polyline class="ref" points="273.25,104 376,104"/>
+  <polygon class="dot" points="273.2,104.0 277.2,102.2 277.2,105.8"/>
+  <polygon class="dot" points="376.0,104.0 372.0,102.2 372.0,105.8"/>
+  <rect x="307.625" y="98" width="34" height="11" style="fill:var(--card)"/>
+  <text class="m" x="324.625" y="107" text-anchor="middle">t + t<tspan font-size="7" dy="2">P</tspan></text>
+  <text x="160" y="220" class="m">36991a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36991a · Funktionsdiagramm · gestrichelt = Signalzustand unbestimmt</span><span data-l="en">Figure 36991a · Function diagram · dashed = signal state undefined</span></figcaption>
+</figure>
+<div data-l="de">
+<p>Das Zeitglied wird in der Betriebsart „Ausschaltverzögerung“ betrieben. Die Laufzeit ist so einzustellen, dass die Summe aus der Laufzeit t und der Signalverzögerungszeit t<sub>P</sub> des Zeitgliedes größer ist als die maximale Verzögerungszeit des Zählers. Für diese Zeit liefert das NOR-Glied 1 ein Sperrsignal. Ist der im Zahleneinsteller-Abfrage eingestellte Wert erreicht, steht am Ausgang X spätestens nach der maximalen Verzögerungszeit Signal „0“ an. Nach Verschwinden des Sperrsignales vom NOR-Glied 1 erscheint am Ausgang Q vom NOR-Glied 2 Signal „1“.</p>
+</div>
+<div data-l="en">
+<p>The timing element is operated in the “off-delay” mode. The time is to be set so that the sum of the time t and the signal delay time t<sub>P</sub> of the timing element is greater than the maximum delay time of the counter. For this time NOR element 1 supplies a disabling signal. When the value set in the number setter interrogation is reached, signal “0” is present at output X at the latest after the maximum delay time. When the disabling signal from NOR element 1 disappears, signal “1” appears at output Q of NOR element 2.</p>
+</div>
+<h5><span data-l="de">Beispiel für die Laufzeit t</span><span data-l="en">Example for the time t</span></h5>
+<div class="tw"><table>
+<thead><tr><th><span data-l="de">Zähler</span><span data-l="en">Counter</span> <span class="num">6EC1 300</span></th><th><span data-l="de">Zähler</span><span data-l="en">Counter</span> <span class="num">6EC2 300</span></th></tr></thead>
+<tbody>
+<tr><td>t ≧ t<sub>Pmax</sub> <span data-l="de">Zähler</span><span data-l="en">counter</span> − t<sub>Pmin</sub> <span data-l="de">Zeitglied</span><span data-l="en">timing element</span> =<br><span data-l="de">4,9 ms − 1,8 ms = 3,1 ms</span><span data-l="en">4.9 ms − 1.8 ms = 3.1 ms</span></td>
+<td>t ≧ t<sub>Pmax</sub> <span data-l="de">Zähler</span><span data-l="en">counter</span> − t<sub>Pmin</sub> <span data-l="de">Zeitglied</span><span data-l="en">timing element</span> =<br>35 µs − 10 µs = 25 µs</td></tr>
+<tr><td><span data-l="de">t ≧ 3,1 ms</span><span data-l="en">t ≧ 3.1 ms</span></td><td>t ≧ 25 µs</td></tr>
+</tbody></table></div>
 </section>
 </div>
 

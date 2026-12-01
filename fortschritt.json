@@ -264,9 +264,17 @@
       ],
       "datei": "index.html",
       "runde": 1
+    },
+    {
+      "pdf": 10,
+      "katalog": [
+        "2/4"
+      ],
+      "datei": "index.html",
+      "runde": 1
     }
   ],
-  "naechste_pdf_seite": 10,
+  "naechste_pdf_seite": 11,
   "offen": [
     {
       "datei": "index.html",
