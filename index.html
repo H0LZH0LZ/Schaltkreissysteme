@@ -155,6 +155,9 @@ figure.fig>.pic{padding:12px 12px 6px;overflow-x:auto}
 figure.fig>.pic>svg{display:block;width:100%;height:auto;min-width:300px}
 figure.fig>.pic>img{display:block;width:100%;height:auto}
 figure.fig figcaption{font-size:12px;color:var(--mute);padding:0 60px 10px 12px;min-height:50px;display:flex;align-items:center}
+.figfloat{max-width:300px;margin-left:auto;margin-right:auto}
+@media (min-width:700px){.figfloat{float:right;width:34%;margin:4px 0 12px 16px}}
+.clr{clear:both}
 .figrow{display:grid;grid-template-columns:1fr;gap:0 14px}
 @media (min-width:700px){.figrow{grid-template-columns:2fr 1fr}}
 
@@ -1845,14 +1848,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <p>For configuring sequence controls, symbols have been developed with which the functional sequence of the control can be shown simply and clearly in a function chart. The following example explains how such sequence controls are built.</p>
 </div>
 <h4 class="sub"><span data-l="de">Ablaufkette</span><span data-l="en">Sequence cascade</span></h4>
-<div class="figrow">
-<div>
-<p data-l="de">Die Ablaufkette wird dort eingesetzt, wo Maschinen oder Anlagen sich immer wiederholende mechanische Bewegungen in gleicher Reihenfolge ausführen.</p>
-<p data-l="en">The sequence cascade is used where machines or plants carry out repetitive mechanical movements in the same order.</p>
-<p data-l="de">Nebenstehendes Bild zeigt den Ausschnitt eines Funktionsplanes einer Ablaufkette. Innerhalb der Steuerung entspricht jeder Funktionsschritt einem Ablaufglied der Ablaufkette. Der Ausgang des Ablaufgliedes bereitet das Setzen des jeweils folgenden Ablaufgliedes vor und setzt das vorhergehende zurück.</p>
-<p data-l="en">The figure alongside shows an excerpt from the function chart of a sequence cascade. Within the control, each function step corresponds to one sequence element of the cascade. The output of the sequence element prepares the setting of the following sequence element and resets the preceding one.</p>
-</div>
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<figure class="fig figfloat"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
 <div class="pic"><svg class="sch" viewBox="0 0 146 350" role="img" aria-label="Funktionsplan einer Ablaufkette" style="max-width:263px;margin:0 auto;min-width:0">
   <polyline class="ds" points="14,2 14,40"/>
   <polyline class="ds" points="14,316 14,346"/>
@@ -1964,7 +1960,10 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 </svg></div>
 <figcaption><span data-l="de">Bild 43186 · Funktionsplan (Ausschnitt)</span><span data-l="en">Figure 43186 · Function chart (excerpt)</span></figcaption>
 </figure>
-</div>
+<p data-l="de">Die Ablaufkette wird dort eingesetzt, wo Maschinen oder Anlagen sich immer wiederholende mechanische Bewegungen in gleicher Reihenfolge ausführen.</p>
+<p data-l="en">The sequence cascade is used where machines or plants carry out repetitive mechanical movements in the same order.</p>
+<p data-l="de">Nebenstehendes Bild zeigt den Ausschnitt eines Funktionsplanes einer Ablaufkette. Innerhalb der Steuerung entspricht jeder Funktionsschritt einem Ablaufglied der Ablaufkette. Der Ausgang des Ablaufgliedes bereitet das Setzen des jeweils folgenden Ablaufgliedes vor und setzt das vorhergehende zurück.</p>
+<p data-l="en">The figure alongside shows an excerpt from the function chart of a sequence cascade. Within the control, each function step corresponds to one sequence element of the cascade. The output of the sequence element prepares the setting of the following sequence element and resets the preceding one.</p>
 <div data-l="de">
 <p>Im unteren Teil des Symbols für den Ablaufschritt wird für y der Klartext der Funktion eingetragen. Die Weiterschaltbedingungen sind, sofern nicht anders angegeben, nach UND verknüpft. Bei dem Befehl wird vermerkt, ob diese speichernd (S) oder nichtspeichernd (NS) sind bzw. ob es sich um eine Wartezeit (t<sub>W</sub>) handelt.</p>
 <p>Nach dem Einschalten der Versorgungsspannung wird die Ablaufkette durch einen Richtimpuls in die Grundstellung, z. B. 1. Ablaufschritt gesetzt, gebracht. Nachdem auch die Maschine oder Anlage die Ausgangslage des fertigungstechnischen Ablaufs eingenommen hat, kann der nächste Schritt gesetzt werden.</p>
@@ -1975,6 +1974,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <p>After the supply voltage is switched on, the sequence cascade is brought into its initial position, e.g. with the 1st sequence step set, by an alignment pulse. When the machine or plant has also reached the initial position of the production sequence, the next step can be set.</p>
 <p>The sequence cascade advances via the inputs SB. This depends on step-enabling conditions from the equipment being controlled, which signal the execution of the command output at outputs Q2. Because of the different set and clear delays of the sequence elements, the following step is set and the preceding step is then cleared again.</p>
 </div>
+<div class="clr"></div>
 <h5><span data-l="de">Schaltplan</span><span data-l="en">Circuit diagram</span></h5>
 <figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
 <div class="pic"><svg class="sch" viewBox="0 -8 756 212" role="img" aria-label="Schaltplan einer Ablaufkette" style="max-width:1361px;margin:0 auto">
