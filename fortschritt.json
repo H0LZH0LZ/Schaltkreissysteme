@@ -32,7 +32,7 @@
         7,
         20
       ],
-      "status": "begonnen",
+      "status": "fertig",
       "hinweis": "Schärferer Scan des ganzen Kapitels in quelle/Katalog_K2_Projektierungshinweise.pdf (PDF-Seite n = 2/n)."
     },
     {
@@ -43,7 +43,7 @@
         21,
         46
       ],
-      "status": "offen",
+      "status": "begonnen",
       "hinweis": "PDF 21–25 (3/1–3/9) und 30 (3/18–3/19) sind schon fertig, überspringen; weiter mit PDF 26.",
       "erledigt_pdf": [
         21,
@@ -124,7 +124,7 @@
       "runde": 2,
       "teil": "Grafiken Kapitel 2",
       "datei": "index.html",
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 2,
@@ -421,7 +421,7 @@
       "notiz": "Grafiken als SVG (32878c, 33002)"
     }
   ],
-  "naechste_pdf_seite": 21,
+  "naechste_pdf_seite": 26,
   "offen": [
     {
       "datei": "index.html",
@@ -489,6 +489,12 @@
       "stelle": "Kopfvermerk der Seite",
       "notiz": "Seite 2/7 trägt in beiden Scans den Vermerk „Änderung Februar 1984 zum Katalog ST 11 · 1981 – Wir bitten, folgende Seiten auszutauschen: 2/7, 2/8, 3/33 bis 3/36, 4/3, 4/4, 4/9, 4/10, 4/21, 4/22, 4/51, 4/52, 5/3, 5/4, 5/17, 5/18, 7/1, 7/2, 7/11 bis 7/14.“ Nicht in den Text übernommen (Seitenkopf); ggf. unter „Zur Digitalisierung“ erwähnen."
     },
-    "3/5 läuft 2 px über, Bilder nur 25 % – Seitenzuordnung gegen das Original prüfen (tools/layoutpruefung.py)."
+    "3/5 läuft 2 px über, Bilder nur 25 % – Seitenzuordnung gegen das Original prüfen (tools/layoutpruefung.py).",
+    {
+      "datei": "index.html",
+      "katalog": "Kapitel 2",
+      "stelle": "Prüfung Safari",
+      "notiz": "Kapitelende-Prüfung nur mit Chromium (1400/412 px, hell/dunkel, keine Fehler, alle Blätter data-over=0); Playwright-WebKit ist in der Cloud-Umgebung nicht installiert."
+    }
   ]
 }
