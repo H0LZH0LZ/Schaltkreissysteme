@@ -281,7 +281,9 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 .sh-cols,.sh-full{flex:1;min-height:0}
 .sh-cols{column-count:2;column-gap:28px;column-fill:auto}
 .sh-cols>*{break-inside:avoid-column}
-.sh-cols>p,.sh-cols>ul,.sh-cols>ol,.sh-cols>div:not(.tw):not(.figrow):not(.figset):not(.pair){break-inside:auto}
+.sh-cols>ul,.sh-cols>ol,.sh-cols>div:not(.tw):not(.figrow):not(.figset):not(.pair){break-inside:auto}
+/* Absätze nicht über den Spaltenumbruch teilen (wie gewünscht), Überschriften nie allein am Spaltenende */
+.sh-cols>p{break-inside:avoid-column}
 .sh-cols h3,.sh-cols h4,.sh-cols h5{break-after:avoid-column}
 .sh-foot{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);border-top:1px solid var(--line);padding-top:7px;margin-top:14px}
 .sh-pn{font-weight:700;font-size:13px;color:var(--fg)}

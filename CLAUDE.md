@@ -47,6 +47,8 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   bei geraden Seiten links, bei ungeraden rechts. Inhalt einer Seite = genau das, was im Katalog auf dieser Seite steht
   (Absätze, die im Druck umbrechen, ganz auf die Seite, auf der sie beginnen). Fließtextseiten `sh-cols`, Datenblattseiten
   `sh-full`; reine Bildseiten wie „Betriebsarten“ (3/7) dürfen `sh-cols` sein.
+  **Spaltenumbruch:** Absätze werden nie über den Spaltenumbruch geteilt (CSS hält sie zusammen; passt ein Absatz nicht mehr,
+  beginnt er ganz in der nächsten Spalte), eine Überschrift steht nie allein am Spaltenende.
   Spaltenaufteilung wie im Original: beginnt im Katalog ein Abschnitt oben in der rechten Spalte, bekommt seine Überschrift
   die Klasse `colbr` (Spaltenumbruch); Überschriften, die im Original über beide Spalten laufen, die Klasse `span`.
   Kleine Zeichnungen im Maßstab der übrigen anzeigen: `figure.fig` mit `data-scale="0.9"` (Faktor auf die viewBox-Breite),
@@ -144,11 +146,16 @@ Arbeitseinheit ist **ein ganzes Kapitel** (Text, Tabellen und Grafiken).
    In `index.html` nur den Abschnitt des gerade bearbeiteten Kapitels (`#kapN`) und seine Menü-Einträge lesen und ändern.
 3. Je Katalogseite ein `article.sheet` anlegen (Kopf-/Fußzeile, `sh-cols` oder `sh-full`), Inhalt nur auf Deutsch im Stil
    von Kapitel 3 einbauen, Menü-Einträge ergänzen (ohne Seitenzahl/Bestellnummer), Inhaltsverzeichnis auf der ersten Kapitelseite mit Seitenzahlen, Grafiken als SVG, „Folgt“-Hinweis des Kapitels entfernen.
+   **Layout gegen das Original prüfen (Pflicht, je Katalogseite):** `python3 tools/layoutpruefung.py pN-M quelle/<PDF> <PDF-Seite>`
+   meldet Überlauf, zu kleine Bilder, geteilte Absätze und Überschriften am Spaltenende und legt in `/tmp/vergleich_pN-M.png`
+   Webseite und Originalseite nebeneinander. Das Bild ansehen und angleichen: Abschnitt beginnt im Original oben rechts →
+   `colbr`; Überschrift über beide Spalten → `span`; kleine Zeichnungen im Original nebeneinander → `figrow.fsmall` mit
+   `data-scale`; Bildgrößen im Verhältnis wie im Original. Ohne Argumente prüft das Skript alle Blätter (Ausgabe „Layout ok“).
 4. Nach **jeder** PDF-Seite committen und pushen („Katalog: Seiten X–Y“), `fortschritt.json` mitführen
    (`fertig`, `naechste_pdf_seite`, Status `"begonnen"`). So geht nichts verloren, wenn ein Lauf abbricht;
    der nächste Lauf macht dort weiter.
 5. Am Kapitelende: einmal headless rendern (Chrome/Playwright, 1400 px und 412 px) hell und dunkel, keine Konsolenfehler,
-   alle Blätter `data-over="0"`; Stichproben
+   alle Blätter `data-over="0"`, `tools/layoutpruefung.py` ohne Meldungen; Stichproben
    der Werte gegen den Scan (Bestellnummern, Stiftnummern, Negationen, Zahlen, Einheiten).
 6. Kurzbeschreibung im Projektblatt (welche Kapitel fertig sind) bei Bedarf aktualisieren, Eintrag in `plan` auf `"fertig"`, pushen.
 7. Kurz melden: was fertig ist, was offen ist.
