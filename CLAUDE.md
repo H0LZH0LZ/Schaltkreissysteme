@@ -79,7 +79,8 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   ein Hauptpunkt („1 Systembeschreibung“) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts, rechts die
   Katalogseite als `<span class="pn">1/4</span>`. Bei Datenblatt-Kapiteln darunter je Datenblatt ein Punkt
   `<a class="subnav sub2" href="#s309"><span>6EC1 112 1 Zeitglied 10 ms … 250 s</span><span class="pn">3/9</span></a>`.
-  Das Inhaltsverzeichnis eines Kapitels steht zusätzlich auf dessen erster Seite (`.sh-toc`), wie im Katalog.
+  Das Inhaltsverzeichnis eines Kapitels steht zusätzlich auf dessen erster Seite (`.sh-toc`), wie im Katalog; jede Zeile
+  verlinkt (Titel und Seitenzahl) auf den Anker `#kapN-M`.
 - `bilder/` – nur Produktfotos aus dem Katalog (JPEG, zugeschnitten).
 - `quelle/` – Original-PDFs und `QUELLEN.md`. Nur zum Lesen, nicht verlinken außer über die Siemens-Quelle.
   Kapitel 4: zum Gegenprüfen von Anschlüssen und Bestellnummern zusätzlich `quelle/Schaltplaene_Register_4_Eingabeglieder_C1.pdf`
