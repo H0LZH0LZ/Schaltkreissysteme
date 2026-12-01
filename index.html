@@ -308,6 +308,9 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 .sheet .dbl .drow .tw table,.sheet .dbl .tw table{font-size:10.5px}
 .sheet .dbl .drow .tw th,.sheet .dbl .drow .tw td{padding:2px 5px}
 .sh-cols .span{column-span:all}
+.sh-cols .colbr{break-before:column}
+.figrow.fsmall{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:0 20px}
+.figrow.fsmall figcaption,.sh-cols figure.fsm figcaption{max-width:220px}
 .sheet .note,.sheet .warn{padding:5px 8px;margin:0 0 7px}.sheet .warn p{margin:0 0 3px}
 .sheet .src{display:none}
 html.a4 .sheet{width:960px;max-width:none;height:1358px;min-height:0;flex:none;overflow:hidden}
@@ -1209,7 +1212,7 @@ html.pv .sheet *{pointer-events:none}
 <article class="sheet" id="p2-1" data-page="2/1">
 <div class="sh-head"><div class="sh-kap">Projektierungshinweise</div><div class="sh-tit">Verknüpfungsglieder</div></div>
 <div class="sh-body"><div class="sh-toc"><div class="sh-toc-h">Inhalt</div><table><thead><tr><th>Benennung</th><th>Seite</th></tr></thead><tbody><tr><td><a href="#kap2-1">Verknüpfungsglieder</a></td><td class="num"><a href="#kap2-1">2/1</a></td></tr><tr><td><a href="#kap2-2">Zeitglieder</a></td><td class="num"><a href="#kap2-2">2/2</a></td></tr><tr><td><a href="#kap2-3">Ablaufsteuerungen</a></td><td class="num"><a href="#kap2-3">2/3</a></td></tr><tr><td><a href="#kap2-4">RS-Speicherglieder</a></td><td class="num"><a href="#kap2-4">2/4</a></td></tr><tr><td><a href="#kap2-5">Zähler und Register</a></td><td class="num"><a href="#kap2-5">2/4</a></td></tr><tr><td><a href="#kap2-6">Signaleingabe (SIMATIC-C2-Steuerung)</a></td><td class="num"><a href="#kap2-6">2/5</a></td></tr><tr><td><a href="#kap2-7">Leistungsglieder für Gleichspannung</a></td><td class="num"><a href="#kap2-7">2/6</a></td></tr><tr><td><a href="#kap2-8">Leistungsglieder für Wechselspannung</a></td><td class="num"><a href="#kap2-8">2/7</a></td></tr><tr><td><a href="#kap2-9">Erzwingen der Signalzustände „1“ oder „0“</a></td><td class="num"><a href="#kap2-9">2/7</a></td></tr><tr><td><a href="#kap2-10">Störsicherer Steuerungsaufbau</a></td><td class="num"><a href="#kap2-10">2/8</a></td></tr><tr><td><a href="#kap2-11">Allgemeine Aufbauregeln</a></td><td class="num"><a href="#kap2-11">2/9</a></td></tr><tr><td><a href="#kap2-12">Abschirmung und Erdung</a></td><td class="num"><a href="#kap2-12">2/11</a></td></tr><tr><td><a href="#kap2-13">Stromversorgung</a></td><td class="num"><a href="#kap2-13">2/11</a></td></tr></tbody></table></div><div class="sh-cols">
-<h3 class="mod" id="kap2-1"><span data-l="de">Verknüpfungsglieder</span></h3>
+<h3 class="mod span" id="kap2-1"><span data-l="de">Verknüpfungsglieder</span></h3>
 <h4 class="sub"><span data-l="de">Erweiterung von Eingängen</span></h4>
 <h5><span data-l="de">UND-Glieder</span></h5>
 <p data-l="de">Sollen mehrere Signale eine UND-Bedingung erfüllen, können die einzelnen UND-Glieder wie folgt geschaltet werden.</p>
@@ -1329,12 +1332,12 @@ html.pv .sheet *{pointer-events:none}
 </figure>
 <p data-l="de">Wie das Bild zeigt, werden die Ausgänge der ODER-Vorsätze miteinander verbunden. Dieses ist nur mit den ODER-Vorsätzen möglich, nicht mit den ODER-Gliedern. Mehrere ODER-Vorsätze dürfen nicht hintereinandergeschaltet werden.</p>
 
-<h4 class="sub"><span data-l="de">Beschalten nicht benutzter Eingänge</span></h4>
+<h4 class="sub colbr"><span data-l="de">Beschalten nicht benutzter Eingänge</span></h4>
 <h5><span data-l="de">UND-Glied</span></h5>
 <p data-l="de">Nicht benötigte Eingänge eines UND-Gliedes müssen beschaltet werden. Das folgende Bild zeigt 2 Möglichkeiten.</p>
-<div class="figrow">
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><svg class="sch" viewBox="0 0 90 78" role="img" aria-label="UND-Glied, freier Eingang parallel" style="max-width:162px;margin:0 auto;min-width:0">
+<div class="figrow fsmall">
+<figure class="fig" data-scale="0.9"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 90 78" role="img" aria-label="UND-Glied, freier Eingang parallel" style="max-width:80px;margin:0;min-width:0">
   <rect class="gt" x="6" y="30" width="52" height="22"/><text x="32" y="45" text-anchor="middle">&amp;</text>
   <polyline class="ln" points="15,2 15,30"/>
   <polyline class="ln" points="32,2 32,30"/>
@@ -1345,8 +1348,8 @@ html.pv .sheet *{pointer-events:none}
 </svg></div>
 <figcaption><span data-l="de">Bild 32973 · Parallelschalten mit einem angesteuerten Eingang (Erhöhung der Eingangsbelastung beachten)</span></figcaption>
 </figure>
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><svg class="sch" viewBox="0 0 110 78" role="img" aria-label="UND-Glied, freier Eingang an P" style="max-width:198px;margin:0 auto;min-width:0">
+<figure class="fig" data-scale="0.9"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 110 78" role="img" aria-label="UND-Glied, freier Eingang an P" style="max-width:98px;margin:0;min-width:0">
   <rect class="gt" x="6" y="30" width="52" height="22"/><text x="32" y="45" text-anchor="middle">&amp;</text>
   <polyline class="ln" points="15,2 15,30"/>
   <polyline class="ln" points="32,2 32,30"/>
@@ -1360,8 +1363,8 @@ html.pv .sheet *{pointer-events:none}
 </div>
 <h5><span data-l="de">ODER-Glied</span></h5>
 <p data-l="de">Nicht benutzte Eingänge können frei bleiben.</p>
-<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><svg class="sch" viewBox="0 0 90 78" role="img" aria-label="ODER-Glied, freie Eingänge" style="max-width:162px;margin:0 auto;min-width:0">
+<figure class="fig" data-scale="0.9"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 90 78" role="img" aria-label="ODER-Glied, freie Eingänge" style="max-width:80px;margin:0;min-width:0">
   <rect class="gt" x="6" y="30" width="52" height="22"/><text x="32" y="45" text-anchor="middle">≥1</text>
   <polyline class="ln" points="15,2 15,30"/>
   <polyline class="ln" points="32,20 32,30"/>
@@ -6873,8 +6876,9 @@ $$('figure.fig').forEach(function(f){
 $$('figure.fig').forEach(function(f){
   if(f.closest('.dbl')||f.classList.contains('figfloat'))return;
   var v=$('.pic>svg',f);if(!v||!v.viewBox||!v.viewBox.baseVal||!v.viewBox.baseVal.width)return;
-  var nat=Math.round(v.viewBox.baseVal.width*FIG_SCALE);v.style.maxWidth=nat+'px';v.style.minWidth='0';
-  if(f.closest('.figrow')){v.style.marginLeft=v.style.marginRight='auto';return}
+  var nat=Math.round(v.viewBox.baseVal.width*(+f.dataset.scale||FIG_SCALE));v.style.maxWidth=nat+'px';v.style.minWidth='0';
+  if(f.dataset.scale)v.style.marginLeft='0';
+  if(f.closest('.figrow')){if(!f.dataset.scale)v.style.marginLeft=v.style.marginRight='auto';return}
   f.classList.add('fit');
   if(f.parentNode.classList.contains('figset')||f.closest('.sheet'))return;
   // Bild mit dem Text dahinter (bis zum nächsten Bild/Abschnitt) zusammenfassen

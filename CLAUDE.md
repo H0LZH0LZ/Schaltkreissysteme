@@ -47,6 +47,10 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   bei geraden Seiten links, bei ungeraden rechts. Inhalt einer Seite = genau das, was im Katalog auf dieser Seite steht
   (Absätze, die im Druck umbrechen, ganz auf die Seite, auf der sie beginnen). Fließtextseiten `sh-cols`, Datenblattseiten
   `sh-full`; reine Bildseiten wie „Betriebsarten“ (3/7) dürfen `sh-cols` sein.
+  Spaltenaufteilung wie im Original: beginnt im Katalog ein Abschnitt oben in der rechten Spalte, bekommt seine Überschrift
+  die Klasse `colbr` (Spaltenumbruch); Überschriften, die im Original über beide Spalten laufen, die Klasse `span`.
+  Kleine Zeichnungen im Maßstab der übrigen anzeigen: `figure.fig` mit `data-scale="0.9"` (Faktor auf die viewBox-Breite),
+  mehrere kleine nebeneinander in `div.figrow.fsmall`.
   **A4 ist fest** (960 × 1358 px), die **Schrift ist auf allen Blättern gleich groß** (CSS `.sheet …`, nicht ändern).
   Passt eine Seite nicht, verkleinert das Skript `fitSheets()` automatisch nur die Abbildungen (die größten zuerst).
   Prüfen: nach dem Rendern muss jedes Blatt `data-over="0"` haben; Bilder unter ca. 30 % (`data-fig`) deuten auf zu viel
