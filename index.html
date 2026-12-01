@@ -2252,7 +2252,8 @@ function zOpen(fig){
   var src=$('.pic>svg,.pic>img',fig),c;inner.innerHTML='';last=$('.zb',fig);
   if(src.tagName.toLowerCase()==='img'){z.w=src.naturalWidth||+src.getAttribute('width');z.h=src.naturalHeight||+src.getAttribute('height');c=src.cloneNode();c.removeAttribute('loading')}
   else{var vb=src.viewBox.baseVal;c=src.cloneNode(true);c.removeAttribute('id');z.w=1000;z.h=1000*vb.height/vb.width}
-  c.style.width=z.w+'px';c.style.height=z.h+'px';c.style.minWidth='0';inner.appendChild(c);
+  c.style.width=z.w+'px';c.style.height=z.h+'px';c.style.minWidth='0';c.style.maxWidth='none';c.style.margin='0'; // Begrenzung aus der Seitenansicht aufheben, sonst sitzt das Bild links oben
+  inner.appendChild(c);
   zv.classList.add('open');zv.setAttribute('aria-hidden','false');D.body.style.overflow='hidden';zFit();$('#zvX').focus();
 }
 function zClose(){zv.classList.remove('open');zv.setAttribute('aria-hidden','true');D.body.style.overflow='';inner.innerHTML='';if(last)last.focus()}
