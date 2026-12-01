@@ -508,7 +508,10 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s309"><span>1 Zeitglied 10 ms … 250 s</span></a>
   <a class="subnav sub2" href="#s311"><span>1 Zeitglied, digital einstellbar</span></a>
   <a class="subnav sub2" href="#s313"><span>4 Impulsglieder</span></a>
+  <a class="subnav" href="#kap3-3"><span data-l="de">Taktgeber</span></a>
+  <a class="subnav sub2" href="#s314"><span>1 Taktgeber</span></a>
   <a class="subnav" href="#kap3-4"><span data-l="de">Speicherglieder</span></a>
+  <a class="subnav sub2" href="#s315"><span>1 JK-Speicherglied</span></a>
   <a class="subnav sub2" href="#s318"><span>1 RS-Speicherglied mit Remanenz</span></a>
   <a class="subnav sub2" href="#s319"><span>2 RS-Speicherglieder</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
@@ -4697,7 +4700,7 @@ html.pv .sheet *{pointer-events:none}
 <section class="card doc sheets">
 <article class="sheet" id="p3-1" data-page="3/1">
 <div class="sh-head"><div class="sh-kap">Datenblätter</div><div class="sh-tit">Blöcke, Großblöcke</div></div>
-<div class="sh-body"><div class="sh-toc"><div class="sh-toc-h">Inhalt</div><table><thead><tr><th>Benennung</th><th>Seite</th></tr></thead><tbody><tr><td><a href="#kap2-1">Verknüpfungsglieder</a></td><td class="num"><a href="#kap2-1">3/2</a></td></tr><tr><td><a href="#kap2-2">Zeitglieder</a></td><td class="num"><a href="#kap2-2">3/5</a></td></tr><tr><td><a href="#kap3-4">Speicherglieder</a></td><td class="num"><a href="#kap3-4">3/15</a></td></tr></tbody></table></div><div class="sh-full">
+<div class="sh-body"><div class="sh-toc"><div class="sh-toc-h">Inhalt</div><table><thead><tr><th>Benennung</th><th>Seite</th></tr></thead><tbody><tr><td><a href="#kap3-1">Verknüpfungsglieder</a></td><td class="num"><a href="#kap3-1">3/2</a></td></tr><tr><td><a href="#kap3-2">Zeitglieder</a></td><td class="num"><a href="#kap3-2">3/5</a></td></tr><tr><td><a href="#kap3-3">Taktgeber</a></td><td class="num"><a href="#kap3-3">3/14</a></td></tr><tr><td><a href="#kap3-4">Speicherglieder</a></td><td class="num"><a href="#kap3-4">3/15</a></td></tr><tr><td>Zähler</td><td class="num">3/24</td></tr><tr><td>Schieberegister</td><td class="num">3/27</td></tr><tr><td>Code-Umsetzer</td><td class="num">3/29</td></tr><tr><td>Eingabeglieder</td><td class="num">3/30</td></tr><tr><td>Ausgabeglieder</td><td class="num">3/42</td></tr><tr><td>Richtimpulsgeber</td><td class="num">3/48</td></tr><tr><td>Abmessungen</td><td class="num">3/49</td></tr></tbody></table></div><div class="sh-full">
 
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/1</span></div>
@@ -8333,10 +8336,454 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/13</span></div>
 </article>
+<article class="sheet" id="p3-14" data-page="3/14">
+<div class="sh-head"><div class="sh-kap">Taktgeber, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 150<br>SIMATIC&nbsp;C2: 6EC2 150</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap3-3">Taktgeber</h3>
+<h3 class="mod" id="s314">1 Taktgeber 0,1 Hz … 100 Hz · 6EC1&nbsp;150<br>1 Taktgeber 10 Hz … 10 kHz · 6EC2&nbsp;150</h3>
+<div class="src">SIMATIC&nbsp;C1, SIMATIC&nbsp;C2</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 150-3B</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 150-2A</span> (Großblock)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC2 150-3A</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 13.5 225 262" role="img" aria-label="Schaltung der Baugruppe 6EC1 150" style="max-width:405px;margin:0 auto">
+  <text x="18" y="26.1" class="lb">Eingänge</text>
+  <text x="18" y="36.9" class="lb">S-Bel.</text>
+  <text x="18" y="46.8" class="lb">Stift Nr.</text>
+  <text x="18" y="248.4" class="lb">Stift Nr.</text>
+  <text x="18" y="259.2" class="lb">S-Bel.</text>
+  <text x="18" y="270" class="lb">Ausgänge</text>
+  <rect class="bx" x="102.6" y="18" width="15.3" height="24.8"/>
+  <text x="110.2" y="27.9" text-anchor="middle">Sp</text>
+  <text x="110.2" y="39.6" text-anchor="middle">1</text>
+  <text x="112" y="51.3" class="m">2</text>
+  <rect class="bx" x="122.9" y="18" width="15.3" height="24.8"/>
+  <text x="130.5" y="27.9" text-anchor="middle">F</text>
+  <text x="130.5" y="39.6" text-anchor="middle">2</text>
+  <text x="132.3" y="51.3" class="m">1</text>
+  <rect class="bx" x="172.3" y="18" width="15.3" height="24.8"/>
+  <text x="180" y="27.9" text-anchor="middle">XR</text>
+  <text x="180" y="39.6" text-anchor="middle">–</text>
+  <text x="181.8" y="51.3" class="m">11</text>
+  <rect class="bx" x="189" y="18" width="15.3" height="24.8"/>
+  <text x="196.7" y="27.9" text-anchor="middle">XC</text>
+  <text x="196.7" y="39.6" text-anchor="middle">–</text>
+  <text x="198.5" y="51.3" class="m">9</text>
+  <polyline class="ln" points="110.2,42.8 110.2,101.2"/>
+  <polyline class="ln" points="102.6,91.8 117.9,91.8"/>
+  <polyline class="ln" points="130.5,42.8 130.5,91.4"/>
+  <circle class="bub" cx="130.5" cy="94.5" r="3.1"/>
+  <polyline class="ln" points="130.5,97.7 130.5,101.2"/>
+  <polyline class="ln" points="122.9,98.5 138.2,98.5"/>
+  <rect class="blk" x="78.8" y="101.2" width="87.8" height="85.5"/>
+  <text x="122.4" y="146.2" text-anchor="middle">|G|</text>
+  <polyline class="ln" points="104.4,162.9 109.8,162.9 109.8,155.2 117,155.2 117,162.9 124.2,162.9 124.2,155.2 131.4,155.2 131.4,162.9 138.6,162.9"/>
+  <text x="122.4" y="180.9" text-anchor="middle" class="m">Q</text>
+  <polyline class="ln" points="180,42.8 180,130.5"/>
+  <circle class="dot" cx="180" cy="114.8" r="2.3"/>
+  <polyline class="ln" points="166.5,114.8 180,114.8"/>
+  <rect class="bx" x="175.5" y="130.5" width="9" height="24.8"/>
+  <polyline class="bx" points="171,158.4 189,128.2"/>
+  <polygon class="dot" points="189.9,126.5 185.8,128.2 188.6,131"/>
+  <polyline class="ln" points="180,155.2 180,172.3"/>
+  <circle class="dot" cx="180" cy="172.3" r="2.3"/>
+  <polyline class="ln" points="166.5,172.3 196.7,172.3 196.7,42.8"/>
+  <polyline class="ln" points="122.4,186.8 122.4,242.1"/>
+  <circle class="dot" cx="122.4" cy="231.8" r="2.3"/>
+  <polyline class="ln" points="122.4,231.8 143.1,231.8 143.1,242.1"/>
+  <rect class="bx" x="114.8" y="242.1" width="38.2" height="30.2"/>
+  <text x="134.1" y="254.7" text-anchor="middle">10</text>
+  <text x="134.1" y="268.2" text-anchor="middle">Q</text>
+  <text x="124.2" y="240.3" class="m">5</text>
+  <text x="144.9" y="240.3" class="m">6</text>
+  <text class="m" transform="translate(211.5 220.5) rotate(-90)">32124d</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32124d · Schaltung der Baugruppe</span></figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 150" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37089a · Stromversorgung</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Der Taktgeber liefert Rechteckimpulse, z. B. zum Weiterschalten von Schieberegistern usw. Das Impuls-Pausen-Verhältnis beträgt 1:1.</p>
+<p>Durch externe Beschaltung kann das Impuls-Pausen-Verhältnis verändert werden.</p>
+<p>Mit dem Freigabeeingang kann der Taktgeber im Start-Stopp-Betrieb betrieben werden. Der Takt beginnt und endet immer mit einem Rechteckimpuls voller Länge.</p>
+<p>Die Taktfrequenz kann grob durch Beschalten des Hilfsanschlusses XC mit Kondensatoren und fein durch ein eingebautes Potentiometer stufenlos<br>von 0,1 bis 100 Hz beim 6EC1 150 und<br>von 10 Hz bis 10 kHz beim 6EC2 150<br>eingestellt werden.</p>
+<p><b>Zulässige Leitungslänge für XC</b> ≦ 10 cm</p>
+<p><b>Stromaufnahme:</b> <span class="num">30 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">Sp</td><td>Sperreingang</td></tr>
+<tr><td class="k">F</td><td>Freigabeeingang</td></tr>
+<tr><td class="k">XC</td><td>Hilfsanschluss für Frequenzbereiche</td></tr>
+<tr><td class="k">XR</td><td>Hilfsanschluss für Impuls-Pausen-Verhältnis</td></tr>
+<tr><td class="k">Q</td><td>Ausgang</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">Sp, Q</td><td>Mit Signal „1“ am Sperreingang Sp kann der Taktgeber gesperrt oder nicht synchronisiert angehalten werden. Am Ausgang erscheint sofort Signal „0“.</td></tr>
+<tr><td class="k">F, Q</td><td>Am Ausgang Q erscheinen so lange Taktimpulse, wie Signal „1“ am Freigabeeingang anliegt. Wechselt das Signal an F von „1“ → „0“, wird der Taktgeber gesperrt. Der letzte Taktimpuls wird dabei noch ungekürzt ausgegeben.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)<br>An XC angeschlossene Zusatzkondensatoren müssen in einem Leerblock direkt neben dem Taktgeber untergebracht werden.</p>
+</div>
+<div class="drow rb">
+<div>
+<h4>Signalzeiten</h4>
+<div class="tw"><table><thead><tr><th></th><th class="num">6EC1 150</th><th class="num">6EC2 150</th></tr></thead><tbody>
+<tr><td><b>Mindestdauer der Eingangssignale</b></td><td class="num">5 ms</td><td class="num">30 µs</td></tr>
+<tr><td colspan="3"><b>Signallaufzeit t<sub>P</sub></b> zwischen Eingängen und Ausgang</td></tr>
+<tr class="cont"><td>t<sub>P min</sub></td><td class="num">1,8 ms</td><td class="num">10 µs</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">3,0 ms</td><td class="num">20 µs</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td><td class="num">30 µs</td></tr>
+<tr><td><b>Frequenzbereich</b></td><td class="num">0,1 Hz … 100 Hz</td><td class="num">10 Hz … 10 kHz</td></tr>
+<tr><td><b>Anlaufzeit bei Start</b> zusätzlich zu t<sub>P</sub></td><td colspan="2" class="num numw">&lt;1 % · T (T = Taktperiode)</td></tr>
+<tr><td><b>Temperatureinfluss</b> auf die Laufzeit</td><td colspan="2" class="num">&lt;1 %/10 K</td></tr>
+<tr><td><b>Spannungseinfluss</b> auf die Laufzeit</td><td colspan="2" class="num numw">2 % im zulässigen Spannungsbereich</td></tr>
+</tbody></table></div>
+<h4>Funktionsdiagramm</h4>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 270 104" role="img" aria-label="Funktionsdiagramm 6EC1 150" style="max-width:475px;margin:0 auto">
+  <rect class="hi" x="187.67" y="12" width="32.29" height="12"/>
+  <polyline class="ref" points="100,12 256,12"/>
+  <polyline class="sig" points="100,24 187.67,24 187.67,12 219.96,12 219.96,24 256,24"/>
+  <text x="4" y="24" class="lb">Sperr-Eingang</text>
+  <text x="96" y="24" text-anchor="end">Sp</text>
+  <text x="259" y="16" class="m">1</text>
+  <text x="259" y="28" class="m">0</text>
+  <rect class="hi" x="108.42" y="44" width="40.25" height="12"/>
+  <rect class="hi" x="166.77" y="44" width="74.88" height="12"/>
+  <polyline class="ref" points="100,44 256,44"/>
+  <polyline class="sig" points="100,56 108.42,56 108.42,44 148.67,44 148.67,56 166.77,56 166.77,44 241.65,44 241.65,56 256,56"/>
+  <text x="4" y="56" class="lb">Eingang</text>
+  <text x="96" y="56" text-anchor="end">F</text>
+  <text x="259" y="48" class="m">1</text>
+  <text x="259" y="60" class="m">0</text>
+  <rect class="hi" x="108.42" y="76" width="9.52" height="12"/>
+  <rect class="hi" x="126.36" y="76" width="9.20" height="12"/>
+  <rect class="hi" x="143.99" y="76" width="9.52" height="12"/>
+  <rect class="hi" x="167.86" y="76" width="8.89" height="12"/>
+  <rect class="hi" x="185.18" y="76" width="2.50" height="12"/>
+  <rect class="hi" x="221.21" y="76" width="9.05" height="12"/>
+  <rect class="hi" x="238.68" y="76" width="8.89" height="12"/>
+  <polyline class="ref" points="100,76 256,76"/>
+  <polyline class="sig" points="100,88 108.42,88 108.42,76 117.94,76 117.94,88 126.36,88 126.36,76 135.57,76 135.57,88 143.99,88 143.99,76 153.51,76 153.51,88 167.86,88 167.86,76 176.75,76 176.75,88 185.18,88 185.18,76 187.67,76 187.67,88 221.21,88 221.21,76 230.26,76 230.26,88 238.68,88 238.68,76 247.58,76 247.58,88 256,88"/>
+  <polyline class="ds" points="193.60,88 193.60,76 202.65,76 202.65,88"/>
+  <polyline class="ds" points="211.54,88 211.54,76 219.96,76 219.96,88"/>
+  <text x="4" y="88" class="lb">Ausgang</text>
+  <text x="96" y="88" text-anchor="end">Q</text>
+  <text x="259" y="80" class="m">1</text>
+  <text x="259" y="92" class="m">0</text>
+  <polyline class="grid" points="108.42,12 108.42,88"/>
+  <polyline class="grid" points="148.67,12 148.67,88"/>
+  <polyline class="grid" points="166.77,12 166.77,88"/>
+  <polyline class="grid" points="187.67,12 187.67,88"/>
+  <polyline class="grid" points="219.96,12 219.96,88"/>
+  <polyline class="grid" points="241.65,12 241.65,88"/>
+  <text x="256" y="100" class="m" text-anchor="end">32004b</text>
+</svg></div>
+<figcaption>Bild 32004b · Funktionsdiagramm</figcaption>
+</figure>
+</div>
+<div>
+<h4>Einstellen der Taktfrequenz</h4>
+<h5>Grobeinstellung</h5>
+<div class="tw"><table><thead><tr><th>Frequenzbereich</th><th>Zusatzkondensator zwischen Hilfsanschluss XC, Stift Nr. 9 und M schalten</th></tr></thead><tbody>
+<tr><td colspan="2"><b>Taktgeber 6EC1 150</b></td></tr>
+<tr class="cont"><td class="num">0,1 Hz … 1 Hz</td><td class="num">10 µF</td></tr>
+<tr class="cont"><td class="num">1 Hz … 10 Hz</td><td class="num">1 µF</td></tr>
+<tr><td class="num">10 Hz … 100 Hz</td><td class="num">—</td></tr>
+<tr><td colspan="2"><b>Taktgeber 6EC2 150</b></td></tr>
+<tr class="cont"><td class="num">10 Hz … 100 Hz</td><td class="num">0,1 µF</td></tr>
+<tr class="cont"><td class="num">100 Hz … 1 kHz</td><td class="num">10 nF</td></tr>
+<tr><td class="num">1 kHz … 10 kHz</td><td class="num">—</td></tr>
+</tbody></table></div>
+<p>Die Zusatzkondensatoren können in einem Leerblock, Bestell-Nr. 6EC1 802, untergebracht werden.</p>
+<p>Es dürfen nur MK-Kondensatoren verwendet werden.</p>
+<h5>Feineinstellung</h5>
+<p>Mit eingebautem Potentiometer (Messung der Taktfrequenz am Ausgang Q). Potentiometer hochohmig beim linken Anschlag.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/14</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-15" data-page="3/15">
+<div class="sh-head"><div class="sh-kap">Speicherglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 200<br>SIMATIC&nbsp;C2: 6EC2 200</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap3-4">Speicherglieder</h3>
+<h3 class="mod" id="s315">1 JK-Speicherglied · 6EC1&nbsp;200, 6EC2&nbsp;200</h3>
+<div class="src">SIMATIC&nbsp;C1, SIMATIC&nbsp;C2</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 200-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 200-2A</span> (Großblock)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC2 200-3A</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 27 405 266" role="img" aria-label="Schaltung der Baugruppe 6EC1 200" style="max-width:729px;margin:0 auto">
+  <text x="24.8" y="45" class="lb">Eingänge</text>
+  <text x="24.8" y="59.4" class="lb">S-Bel.</text>
+  <text x="24.8" y="83.7" class="lb">Stift Nr.</text>
+  <text x="24.8" y="243" class="lb">Stift Nr.</text>
+  <text x="24.8" y="261" class="lb">S-Bel.</text>
+  <text x="24.8" y="281.7" class="lb">Ausgänge</text>
+  <rect class="bx" x="120.2" y="33.8" width="23.4" height="36"/>
+  <text x="131.8" y="45.9" text-anchor="middle">R</text>
+  <text x="131.8" y="63.9" text-anchor="middle">1</text>
+  <text x="134.6" y="85.5" class="m">2</text>
+  <polyline class="ln" points="131.8,69.8 131.8,129.2"/>
+  <rect class="bx" x="167.4" y="33.8" width="23.4" height="36"/>
+  <text x="179.1" y="45.9" text-anchor="middle">K</text>
+  <text x="179.1" y="63.9" text-anchor="middle">1</text>
+  <text x="181.8" y="85.5" class="m">3</text>
+  <polyline class="ln" points="179.1,69.8 179.1,129.2"/>
+  <rect class="bx" x="196.2" y="33.8" width="23.4" height="36"/>
+  <text x="207.9" y="45.9" text-anchor="middle">K</text>
+  <text x="207.9" y="63.9" text-anchor="middle">1</text>
+  <text x="210.6" y="85.5" class="m">4</text>
+  <polyline class="ln" points="207.9,69.8 207.9,129.2"/>
+  <rect class="bx" x="233.1" y="33.8" width="23.4" height="36"/>
+  <text x="244.8" y="45.9" text-anchor="middle">C</text>
+  <text x="244.8" y="63.9" text-anchor="middle">1</text>
+  <text x="247.5" y="85.5" class="m">1</text>
+  <polyline class="ln" points="244.8,69.8 244.8,129.2"/>
+  <rect class="bx" x="262.4" y="33.8" width="23.4" height="36"/>
+  <text x="274.1" y="45.9" text-anchor="middle">J</text>
+  <text x="274.1" y="63.9" text-anchor="middle">1</text>
+  <text x="276.8" y="85.5" class="m">9</text>
+  <polyline class="ln" points="274.1,69.8 274.1,129.2"/>
+  <rect class="bx" x="291.6" y="33.8" width="23.4" height="36"/>
+  <text x="303.3" y="45.9" text-anchor="middle">J</text>
+  <text x="303.3" y="63.9" text-anchor="middle">1</text>
+  <text x="306" y="85.5" class="m">10</text>
+  <polyline class="ln" points="303.3,69.8 303.3,129.2"/>
+  <rect class="bx" x="325.8" y="33.8" width="23.4" height="36"/>
+  <text x="337.5" y="45.9" text-anchor="middle">S</text>
+  <text x="337.5" y="63.9" text-anchor="middle">1</text>
+  <text x="340.2" y="85.5" class="m">11</text>
+  <polyline class="ln" points="337.5,69.8 337.5,129.2"/>
+  <rect class="bx" x="355.1" y="33.8" width="23.4" height="36"/>
+  <text x="366.8" y="45.9" text-anchor="middle">S</text>
+  <text x="366.8" y="63.9" text-anchor="middle">1</text>
+  <text x="369.4" y="85.5" class="m">12</text>
+  <polyline class="ln" points="366.8,69.8 366.8,129.2"/>
+  <rect class="blk" x="112.5" y="129.2" width="265.5" height="62.1"/>
+  <rect class="gt" x="167.4" y="129.2" width="53.1" height="22.9"/>
+  <text x="194" y="144.9" text-anchor="middle">&amp;</text>
+  <rect class="gt" x="262.8" y="129.2" width="53.1" height="22.9"/>
+  <text x="289.4" y="144.9" text-anchor="middle">&amp;</text>
+  <rect class="gt" x="325.4" y="129.2" width="52.6" height="22.9"/>
+  <text x="351.7" y="144.9" text-anchor="middle">&amp;</text>
+  <text x="131.8" y="143.1" text-anchor="middle" class="m">R</text>
+  <text x="244.8" y="143.1" text-anchor="middle" class="m">C</text>
+  <polyline class="ds" points="244.8,148.5 244.8,188.1"/>
+  <text x="193.5" y="170.1" text-anchor="middle" class="m">K<tspan font-size="7" dy="3">C</tspan></text>
+  <text x="292.5" y="170.1" text-anchor="middle" class="m">J<tspan font-size="7" dy="3">C</tspan></text>
+  <text x="351.9" y="165.6" text-anchor="middle" class="m">S</text>
+  <polyline class="bx" points="174.2,179.1 182.2,179.1 182.2,185.4"/>
+  <polyline class="bx" points="306.9,179.1 315,179.1 315,185.4"/>
+  <text class="m" transform="translate(393.8 189) rotate(-90)">31361b</text>
+  <polyline class="ln" points="179.1,191.2 179.1,252"/>
+  <circle class="dot" cx="179.1" cy="207" r="2.3"/>
+  <polyline class="ln" points="179.1,207 207.9,207 207.9,252"/>
+  <text x="181.8" y="245.2" class="m">7</text>
+  <text x="210.6" y="245.2" class="m">8</text>
+  <rect class="bx" x="166.5" y="252" width="54" height="36"/>
+  <text x="193.5" y="269.1" text-anchor="middle">10</text>
+  <text x="193.5" y="283.5" text-anchor="middle"><tspan text-decoration="overline">Q</tspan></text>
+  <polyline class="ln" points="312.3,191.2 312.3,252"/>
+  <circle class="dot" cx="312.3" cy="207" r="2.3"/>
+  <polyline class="ln" points="312.3,207 341.1,207 341.1,252"/>
+  <text x="315" y="245.2" class="m">5</text>
+  <text x="343.8" y="245.2" class="m">6</text>
+  <rect class="bx" x="299.7" y="252" width="54" height="36"/>
+  <text x="326.7" y="269.1" text-anchor="middle">10</text>
+  <text x="326.7" y="283.5" text-anchor="middle">Q</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 31361b · Schaltung der Baugruppe</span></figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 200" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37089a · Stromversorgung</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Mit diesem Speicherglied ist die Speicherung von binären Signalen, Untersetzern von Frequenzen und Aufbau von Schrittschaltwerken möglich.</p>
+<p>Taktzustandgesteuertes Speicherglied mit einem Kommandoeingang.<br>Ein an den vorbereitenden Eingängen anstehendes Signal wird durch einen Impuls am Kommandoeingang im Speicherglied gespeichert. Durch Signal „1“ an den statischen Setz- und Rücksetzeingängen wird das Speicherglied direkt gesetzt bzw. rückgesetzt. Die Ausgangssignale sind immer antivalent.</p>
+<p><b>Stromaufnahme:</b> <span class="num">10 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">C</td><td>Kommandoeingang</td></tr>
+<tr><td class="k">J</td><td>Vorbereitender Setzeingang</td></tr>
+<tr><td class="k">K</td><td>Vorbereitender Rücksetzeingang</td></tr>
+<tr><td class="k">R</td><td>Statischer Rücksetzeingang</td></tr>
+<tr><td class="k">S</td><td>Statischer Setzeingang</td></tr>
+<tr><td class="k">Q, <span class="ov">Q</span></td><td>Ausgänge</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">J, K, C, Q, <span class="ov">Q</span></td><td>Mit dem Signalwechsel von „0“ → „1“ am Kommandoeingang C werden die vorbereitenden Eingänge J und K freigegeben. Für die Dauer des Signals „1“ am Kommandoeingang C kann der Signalzustand des Speichers verändert werden, siehe Funktionsdiagramm und Funktionsbeschreibung. Der geänderte Signalzustand erscheint an den Ausgängen Q und <span class="ov">Q</span> erst mit dem Signalwechsel von „1“ → „0“ am Kommandoeingang C.<br>Haben die Eingänge C und R oder S gleichzeitig Signal „1“, so wird das Speicherglied gesetzt oder zurückgesetzt. Treten alle Signale gleichzeitig auf, wird das Speicherglied zurückgesetzt.</td></tr>
+<tr><td class="k">R, Q, <span class="ov">Q</span></td><td>Beim Einschalten der Stromversorgung muss das Speicherglied durch einen Richtimpuls am Eingang R in die Ausgangslage gesetzt werden (Q hat Signal „0“, <span class="ov">Q</span> hat Signal „1“). Führen die Eingänge R und S gleichzeitig Signal „1“, wird das Speicherglied zurückgesetzt (Q hat Signal „0“).</td></tr>
+<tr><td class="k">S, Q, <span class="ov">Q</span></td><td>Signal „1“ an beiden Setzeingängen erzwingt am Ausgang Q Signal „1“ bzw. am Ausgang <span class="ov">Q</span> Signal „0“.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="drow rb">
+<div>
+<h4>Signalzeiten</h4>
+<div class="tw"><table><thead><tr><th rowspan="2">Signallaufzeit</th><th colspan="2">6EC1 200, 6EC1 201<br>für die Eingänge</th><th colspan="2">6EC2 200<br>für die Eingänge</th></tr>
+<tr><th class="num">C, J, K, R</th><th class="num">S</th><th class="num">C, J, K, R</th><th class="num">S</th></tr></thead><tbody>
+<tr class="cont"><td>t<sub>P min</sub></td><td class="num">1,8 ms</td><td class="num">3,6 ms</td><td class="num">10 µs</td><td class="num">20 µs</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">3,0 ms</td><td class="num">6,0 ms</td><td class="num">20 µs</td><td class="num">40 µs</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td><td class="num">9,8 ms</td><td class="num">29 µs</td><td class="num">58 µs</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th><b>Mindestdauer der Signale</b> am</th><th class="num">6EC1 200, 6EC1 201</th><th class="num">6EC2 200</th></tr></thead><tbody>
+<tr><td>Setzeingang S</td><td class="num">10 ms</td><td class="num">60 µs</td></tr>
+<tr><td>Rücksetzeingang R</td><td class="num">5 ms</td><td class="num">30 µs</td></tr>
+<tr><td>Kommandoeingang C</td><td class="num">5 ms</td><td class="num">30 µs</td></tr>
+</tbody></table></div>
+<h4>Funktionsdiagramm</h4>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 456 126" role="img" aria-label="Funktionsdiagramm 6EC1 200" style="max-width:820px;margin:0 auto">
+  <rect class="hi" x="47.1" y="30" width="7.1" height="12"/>
+  <rect class="hi" x="110.8" y="30" width="5.7" height="12"/>
+  <rect class="hi" x="140.5" y="30" width="5.7" height="12"/>
+  <rect class="hi" x="205.0" y="30" width="5.0" height="12"/>
+  <rect class="hi" x="236.1" y="30" width="5.7" height="12"/>
+  <rect class="hi" x="300.5" y="30" width="5.0" height="12"/>
+  <rect class="hi" x="332.4" y="30" width="5.0" height="12"/>
+  <rect class="hi" x="364.2" y="30" width="5.0" height="12"/>
+  <rect class="hi" x="396.1" y="30" width="5.0" height="12"/>
+  <rect class="hi" x="425.8" y="30" width="5.0" height="12"/>
+  <polyline class="ref" points="40,30 440,30"/>
+  <polyline class="sig" points="40.0,42 47.1,42 47.1,30 54.2,30 54.2,42 110.8,42 110.8,30 116.5,30 116.5,42 140.5,42 140.5,30 146.2,30 146.2,42 205.0,42 205.0,30 209.9,30 209.9,42 236.1,42 236.1,30 241.8,30 241.8,42 300.5,42 300.5,30 305.5,30 305.5,42 332.4,42 332.4,30 337.3,30 337.3,42 364.2,42 364.2,30 369.2,30 369.2,42 396.1,42 396.1,30 401.1,30 401.1,42 425.8,42 425.8,30 430.8,30 430.8,42 440.0,42"/>
+  <rect x="56.3" y="40" width="52.4" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="56.3,42 108.7,42" style="stroke-width:2"/>
+  <rect x="148.3" y="40" width="54.5" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="148.3,42 202.8,42" style="stroke-width:2"/>
+  <rect x="243.9" y="40" width="54.5" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="243.9,42 298.4,42" style="stroke-width:2"/>
+  <text x="34" y="42" text-anchor="end">C</text>
+  <text x="443" y="34" class="m">1</text>
+  <text x="443" y="46" class="m">0</text>
+  <rect class="hi" x="54.2" y="62" width="187.6" height="12"/>
+  <rect class="hi" x="337.3" y="62" width="31.9" height="12"/>
+  <rect class="hi" x="401.1" y="62" width="29.7" height="12"/>
+  <polyline class="ref" points="40,62 440,62"/>
+  <polyline class="sig" points="40.0,74 54.2,74 54.2,62 241.8,62 241.8,74 337.3,74 337.3,62 369.2,62 369.2,74 401.1,74 401.1,62 430.8,62 430.8,74 440.0,74"/>
+  <rect x="56.3" y="60" width="52.4" height="2" style="fill:var(--card)"/>
+  <polyline class="ds" points="56.3,62 108.7,62" style="stroke-width:2"/>
+  <rect x="148.3" y="60" width="54.5" height="2" style="fill:var(--card)"/>
+  <polyline class="ds" points="148.3,62 202.8,62" style="stroke-width:2"/>
+  <rect x="243.9" y="72" width="54.5" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="243.9,74 298.4,74" style="stroke-width:2"/>
+  <text x="34" y="74" text-anchor="end">Q</text>
+  <text x="443" y="66" class="m">1</text>
+  <text x="443" y="78" class="m">0</text>
+  <rect class="hi" x="40.0" y="94" width="14.2" height="12"/>
+  <rect class="hi" x="241.8" y="94" width="95.6" height="12"/>
+  <rect class="hi" x="369.2" y="94" width="31.9" height="12"/>
+  <rect class="hi" x="430.8" y="94" width="9.2" height="12"/>
+  <polyline class="ref" points="40,94 440,94"/>
+  <polyline class="sig" points="40.0,94 54.2,94 54.2,106 241.8,106 241.8,94 337.3,94 337.3,106 369.2,106 369.2,94 401.1,94 401.1,106 430.8,106 430.8,94 440.0,94"/>
+  <rect x="56.3" y="104" width="52.4" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="56.3,106 108.7,106" style="stroke-width:2"/>
+  <rect x="148.3" y="104" width="54.5" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="148.3,106 202.8,106" style="stroke-width:2"/>
+  <rect x="243.9" y="92" width="54.5" height="2" style="fill:var(--card)"/>
+  <polyline class="ds" points="243.9,94 298.4,94" style="stroke-width:2"/>
+  <text x="34" y="106" text-anchor="end" text-decoration="overline">Q</text>
+  <text x="443" y="98" class="m">1</text>
+  <text x="443" y="110" class="m">0</text>
+  <polyline class="grid" points="54.2,30 54.2,106"/>
+  <polyline class="grid" points="241.8,30 241.8,106"/>
+  <polyline class="grid" points="337.3,30 337.3,106"/>
+  <polyline class="grid" points="369.2,30 369.2,106"/>
+  <polyline class="grid" points="401.1,30 401.1,106"/>
+  <polyline class="grid" points="430.8,30 430.8,106"/>
+  <polyline class="ref" points="114.3,6 114.3,30"/>
+  <polyline class="ref" points="208.5,6 208.5,30"/>
+  <polyline class="ref" points="303.4,6 303.4,30"/>
+  <polyline class="ref" points="51.6,12 113.3,12"/>
+  <rect x="52.5" y="5" width="60" height="12" style="fill:var(--card)"/><text class="m" x="82.5" y="15" text-anchor="middle">J = 1; K = 0</text>
+  <polyline class="ref" points="115.3,12 207.5,12"/>
+  <rect x="131.4" y="5" width="60" height="12" style="fill:var(--card)"/><text class="m" x="161.4" y="15" text-anchor="middle">J = 0; K = 0</text>
+  <polyline class="ref" points="209.5,12 302.4,12"/>
+  <rect x="225.9" y="5" width="60" height="12" style="fill:var(--card)"/><text class="m" x="255.9" y="15" text-anchor="middle">J = 0; K = 1</text>
+  <polyline class="ref" points="304.4,12 435.5,12"/>
+  <rect x="339.9" y="5" width="60" height="12" style="fill:var(--card)"/><text class="m" x="369.9" y="15" text-anchor="middle">J = 1; K = 1</text>
+  <text x="34" y="15" text-anchor="end" class="m">J, K</text><text x="440" y="122" class="m" text-anchor="end">31319a</text>
+</svg></div>
+<figcaption>Bild 31319a · Funktionsdiagramm</figcaption>
+</figure>
+</div>
+<div>
+<h4>Funktionsbeschreibung</h4>
+<div class="tw"><table><thead><tr><th>Eingangssignal</th><th>Funktion</th></tr></thead><tbody>
+<tr><td class="num">J = 1; K = 0</td><td>Speicherglied wird mit dem nächsten Impuls am Kommandoeingang gesetzt (Ausgang Q → Signal „1“), der Zustand des Speicherglieds ändert sich nicht, wenn es bereits gesetzt war (Q Signal „1“).</td></tr>
+<tr><td class="num">J = 0; K = 0</td><td>Zustand des Speicherglieds ändert sich nicht.</td></tr>
+<tr><td class="num">J = 0; K = 1</td><td>Speicherglied wird mit dem nächsten Impuls am Kommandoeingang zurückgesetzt (Ausgang <span class="ov">Q</span> hat Signal „1“), der Zustand des Speicherglieds ändert sich nicht, wenn es bereits zurückgesetzt war (<span class="ov">Q</span> Signal „1“).</td></tr>
+<tr><td class="num">J = 1; K = 1</td><td>Ist das Speicherglied zurückgesetzt, wird es mit dem nächsten Impuls am Kommandoeingang gesetzt; ist das Speicherglied gesetzt, wird es mit dem nächsten Impuls zurückgesetzt, d. h. es arbeitet als Frequenzuntersetzer.</td></tr>
+</tbody></table></div>
+<p><b>Anwendungsbeispiele</b> siehe Seite 3/16</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/15</span></div>
+</article>
 <article class="sheet" id="p3-18" data-page="3/18">
 <div class="sh-head"><div class="sh-kap">Speicherglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 221</div></div>
 <div class="sh-body"><div class="sh-full">
-<h3 class="mod" id="kap3-4"><span data-l="de">Speicherglieder</span></h3>
 
 
 <!-- ---------- 3/18 ---------- -->
