@@ -36,6 +36,8 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   im Katalog) kommt **nicht** in den Text, sondern nur ins Seitenmenü. Keine Kacheln mit Links auf Kapitel.
 - `bilder/` – nur Produktfotos aus dem Katalog (JPEG, zugeschnitten).
 - `quelle/` – Original-PDFs und `QUELLEN.md`. Nur zum Lesen, nicht verlinken außer über die Siemens-Quelle.
+  Kapitel 4: zum Gegenprüfen von Anschlüssen und Bestellnummern zusätzlich `quelle/Schaltplaene_Register_4_Eingabeglieder_C1.pdf`
+  und `..._Register_5_Ausgabeglieder_C1.pdf` (Stromlaufpläne, kein Katalog-Inhalt, nicht nachbauen, nicht verlinken).
 - `fortschritt.json` – Stand, nächster Abschnitt, offene Stellen.
 - `.github/workflows/pages.yml` – veröffentlicht bei jedem Push auf `main` nur `*.html` und `bilder/` nach
   https://h0lzh0lz.github.io/Schaltkreissysteme/ (großes S). Alles, was die Seite braucht, muss dort liegen.

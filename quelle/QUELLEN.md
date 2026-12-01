@@ -34,14 +34,25 @@ schärferer Scan (400 dpi, 1 Bit). Inhaltlich gleich wie ST 11 Kapitel 2, aber b
 - Direkter PDF-Download (Siemens):
   https://cache.industry.siemens.com/dl/files/485/43713485/att_89591/v1/Simatic_C_Katalog_K2_Projektierungshinweise__20100705131712405.pdf
 
-## Verwandte Dokumente bei Siemens (noch nicht im Repo)
+## Schaltpläne Register 4 – `Schaltplaene_Register_4_Eingabeglieder_C1.pdf`
 
-- „Eingabeglieder des Schaltkreissystems SIMATIC C1“, Beitrags-ID **43713629**:
+„Inhalt Register 4 – Eingabeglieder des Schaltkreissystems SIMATIC C1“, Siemens AG (21 PDF-Seiten).
+Stromlaufpläne und Bestückungspläne der Eingabe-Flachbaugruppen 6EC1 600-5A/-5B, 6EC1 601, 6EC1 602-0A/-0B,
+6EC1 604, 6EC1 611, 6EC1 620, 6EC1 621. Kein Katalog-Inhalt; dient als Prüfmaterial für Kapitel 4 (Anschlüsse, Bestellnummern).
+
+- Siemens Industry Online Support, Beitrags-ID **43713629**:
   https://support.industry.siemens.com/cs/document/43713629/eingabeglieder-des-schaltkreissystems-simatic-c1?dti=0&lc=de-DE
-- „Ausgabeglieder des Schaltkreissystems SIMATIC C1“, Beitrags-ID **43714546**:
+
+## Schaltpläne Register 5 – `Schaltplaene_Register_5_Ausgabeglieder_C1.pdf`
+
+„Inhalt Register 5 – Ausgabeglieder des Schaltkreissystems SIMATIC C1“, Siemens AG (9 PDF-Seiten).
+Stromlaufpläne und Bestückungspläne von 6EC1 652 (8 Leistungsglieder 0,4 A), 6EC1 654 (2 Leistungsglieder 1,5 A),
+6EC1 660 (8 Ausgaberelais), 6EC1 670 (2 Leistungsglieder 24/48 V / 1,5 A). Prüfmaterial für Kapitel 4.
+
+- Siemens Industry Online Support, Beitrags-ID **43714546**:
   https://support.industry.siemens.com/cs/document/43714546/ausgabeglieder-des-schaltkreissystems-simatic-c1?dti=0&lc=de-DE
 
-Diese Siemens-Seiten ließen sich aus der Arbeitsumgebung nicht abrufen; Titel und IDs stammen aus den Links.
-Die PDFs können bei Bedarf manuell nach `quelle/` gelegt werden.
+Auf der Webseite verlinkt sind nur der Katalog ST 11 und die Betriebsanleitung. Projektierungshinweise K2 und die
+Schaltpläne (Register 4 und 5) stehen nur hier im Repo.
 
 Rechte an den Originalen: Siemens AG.
