@@ -239,10 +239,8 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <a class="subnav" href="#kap2-4"><span data-l="de">RS-Speicherglieder</span><span data-l="en">RS memory elements</span><span class="pn">2/4</span></a>
   <a class="subnav" href="#kap2-5"><span data-l="de">Zähler und Register</span><span data-l="en">Counters and registers</span><span class="pn">2/4</span></a>
   <a href="#kap3"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></a>
-  <a class="subnav" href="#s318" data-l="de">Speicherglieder 6EC1 221<span class="pn">3/18</span></a>
-  <a class="subnav" href="#s318-en" data-l="en">Memory element 6EC1 221<span class="pn">3/18</span></a>
-  <a class="subnav" href="#s319" data-l="de">Speicherglieder 6EC1 230<span class="pn">3/19</span></a>
-  <a class="subnav" href="#s319-en" data-l="en">Memory elements 6EC1 230<span class="pn">3/19</span></a>
+  <a class="subnav" href="#kap3-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span><span class="pn">3/2</span></a>
+  <a class="subnav" href="#kap3-4"><span data-l="de">Speicherglieder</span><span data-l="en">Memory elements</span><span class="pn">3/15</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span><span data-l="en">4 Data sheets: printed-circuit modules</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span><span data-l="en">5 Data sheets: small blocks</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span><span data-l="en">6 Fail-safe SIMATIC controls</span></a>
@@ -2562,7 +2560,724 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <div class="grp" id="kap3">
 <h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></h2>
 <section class="card doc">
-<h3 class="mod" id="kap3-1"><span data-l="de">Speicherglieder</span><span data-l="en">Memory elements</span></h3>
+<h3 class="mod" id="kap3-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span></h3>
+<h3 class="mod" id="s302a"><span data-l="de">4 UND-Glieder mit je 2 Eingängen · 6EC1&nbsp;000</span><span data-l="en">4 AND elements with 2 inputs each · 6EC1&nbsp;000</span></h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 000-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 000-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+</div>
+<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 360 208" role="img" aria-label="Schaltung der Baugruppe 6EC1 000" style="max-width:648px;margin:0 auto">
+  <text x="6" y="28" class="lb"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text x="6" y="42" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="58" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="166" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="181" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="196" class="lb"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
+  <rect class="bx" x="78" y="16" width="22" height="31"/>
+  <text x="89" y="28" text-anchor="middle">A</text>
+  <text x="89" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="89,47 89,112"/>
+  <text x="92" y="59" class="m">1</text>
+  <rect class="bx" x="104" y="16" width="22" height="31"/>
+  <text x="115" y="28" text-anchor="middle">B</text>
+  <text x="115" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="115,47 115,112"/>
+  <text x="118" y="59" class="m">2</text>
+  <rect class="gt" x="74" y="112" width="56" height="22"/><text x="102" y="127" text-anchor="middle">&amp;</text>
+  <text x="71" y="122" class="m" text-anchor="end">1</text>
+  <polyline class="ln" points="102,134 102,172"/>
+  <text x="105" y="168" class="m">3</text>
+  <rect class="bx" x="91" y="172" width="22" height="32"/>
+  <text x="102" y="185" text-anchor="middle">10</text>
+  <text x="102" y="200" text-anchor="middle">Q</text>
+  <text class="m" transform="translate(68 168) rotate(-90)">31623</text>
+  <rect class="bx" x="148" y="16" width="22" height="31"/>
+  <text x="159" y="28" text-anchor="middle">A</text>
+  <text x="159" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="159,47 159,112"/>
+  <text x="162" y="59" class="m">4</text>
+  <rect class="bx" x="174" y="16" width="22" height="31"/>
+  <text x="185" y="28" text-anchor="middle">B</text>
+  <text x="185" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="185,47 185,112"/>
+  <text x="188" y="59" class="m">5</text>
+  <rect class="gt" x="144" y="112" width="56" height="22"/><text x="172" y="127" text-anchor="middle">&amp;</text>
+  <text x="141" y="122" class="m" text-anchor="end">2</text>
+  <polyline class="ln" points="172,134 172,172"/>
+  <text x="175" y="168" class="m">6</text>
+  <rect class="bx" x="161" y="172" width="22" height="32"/>
+  <text x="172" y="185" text-anchor="middle">10</text>
+  <text x="172" y="200" text-anchor="middle">Q</text>
+  <rect class="bx" x="218" y="16" width="22" height="31"/>
+  <text x="229" y="28" text-anchor="middle">A</text>
+  <text x="229" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="229,47 229,112"/>
+  <text x="232" y="59" class="m">7</text>
+  <rect class="bx" x="244" y="16" width="22" height="31"/>
+  <text x="255" y="28" text-anchor="middle">B</text>
+  <text x="255" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="255,47 255,112"/>
+  <text x="258" y="59" class="m">8</text>
+  <rect class="gt" x="214" y="112" width="56" height="22"/><text x="242" y="127" text-anchor="middle">&amp;</text>
+  <text x="211" y="122" class="m" text-anchor="end">3</text>
+  <polyline class="ln" points="242,134 242,172"/>
+  <text x="245" y="168" class="m">9</text>
+  <rect class="bx" x="231" y="172" width="22" height="32"/>
+  <text x="242" y="185" text-anchor="middle">10</text>
+  <text x="242" y="200" text-anchor="middle">Q</text>
+  <rect class="bx" x="288" y="16" width="22" height="31"/>
+  <text x="299" y="28" text-anchor="middle">A</text>
+  <text x="299" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="299,47 299,112"/>
+  <text x="302" y="59" class="m">10</text>
+  <rect class="bx" x="314" y="16" width="22" height="31"/>
+  <text x="325" y="28" text-anchor="middle">B</text>
+  <text x="325" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="325,47 325,112"/>
+  <text x="328" y="59" class="m">11</text>
+  <rect class="gt" x="284" y="112" width="56" height="22"/><text x="312" y="127" text-anchor="middle">&amp;</text>
+  <text x="281" y="122" class="m" text-anchor="end">4</text>
+  <polyline class="ln" points="312,134 312,172"/>
+  <text x="315" y="168" class="m">12</text>
+  <rect class="bx" x="301" y="172" width="22" height="32"/>
+  <text x="312" y="185" text-anchor="middle">10</text>
+  <text x="312" y="200" text-anchor="middle">Q</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 31623 · Schaltung der Baugruppe</span><span data-l="en">Figure 31623 · Module circuit</span></figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 000" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37089a · Stromversorgung</span><span data-l="en">Figure 37089a · Power supply</span></figcaption>
+</figure>
+</div>
+<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
+<div data-l="de"><p>UND-Glieder verknüpfen die Eingangssignale nach der UND-Bedingung.</p><p>Die UND-Bedingung entspricht der Reihenschaltung von Schließern.</p></div>
+<div data-l="en"><p>AND elements combine the input signals according to the AND condition.</p><p>The AND condition corresponds to the series connection of make contacts.</p></div>
+<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">10 mA</span></p>
+<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead><tbody>
+<tr><td class="k">A</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">B</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">Q</td><td><span data-l="de">Ausgang</span><span data-l="en">Output</span></td></tr>
+</tbody></table></div>
+<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
+<div data-l="de"><p>Am Ausgang erscheint Signal „1“, wenn alle Eingänge gleichzeitig den Signalzustand „1“ haben: Q = A ∧ B</p><p>Am Ausgang erscheint Signal „0“, wenn mindestens einer der Eingänge den Signalzustand „0“ hat: <span class="ov">Q</span> = <span class="ov">A</span> ∨ <span class="ov">B</span></p></div>
+<div data-l="en"><p>Signal “1” appears at the output when all inputs have signal state “1” at the same time: Q = A ∧ B</p><p>Signal “0” appears at the output when at least one of the inputs has signal state “0”: <span class="ov">Q</span> = <span class="ov">A</span> ∨ <span class="ov">B</span></p></div>
+
+<h3 class="mod" id="s302b"><span data-l="de">3 UND-Glieder mit je 3 Eingängen · 6EC1&nbsp;001</span><span data-l="en">3 AND elements with 3 inputs each · 6EC1&nbsp;001</span></h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 001-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 001-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+</div>
+<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 368 208" role="img" aria-label="Schaltung der Baugruppe 6EC1 001" style="max-width:662px;margin:0 auto">
+  <text x="6" y="28" class="lb"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text x="6" y="42" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="58" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="166" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="181" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="196" class="lb"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
+  <rect class="bx" x="78" y="16" width="22" height="31"/>
+  <text x="89" y="28" text-anchor="middle">A</text>
+  <text x="89" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="89,47 89,112"/>
+  <text x="92" y="59" class="m">1</text>
+  <rect class="bx" x="104" y="16" width="22" height="31"/>
+  <text x="115" y="28" text-anchor="middle">B</text>
+  <text x="115" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="115,47 115,112"/>
+  <text x="118" y="59" class="m">2</text>
+  <rect class="bx" x="130" y="16" width="22" height="31"/>
+  <text x="141" y="28" text-anchor="middle">C</text>
+  <text x="141" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="141,47 141,112"/>
+  <text x="144" y="59" class="m">3</text>
+  <rect class="gt" x="74" y="112" width="82" height="22"/><text x="115" y="127" text-anchor="middle">&amp;</text>
+  <text x="71" y="122" class="m" text-anchor="end">1</text>
+  <polyline class="ln" points="115,134 115,172"/>
+  <text x="118" y="168" class="m">4</text>
+  <rect class="bx" x="104" y="172" width="22" height="32"/>
+  <text x="115" y="185" text-anchor="middle">10</text>
+  <text x="115" y="200" text-anchor="middle">Q</text>
+  <text class="m" transform="translate(68 168) rotate(-90)">31631</text>
+  <rect class="bx" x="174" y="16" width="22" height="31"/>
+  <text x="185" y="28" text-anchor="middle">A</text>
+  <text x="185" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="185,47 185,112"/>
+  <text x="188" y="59" class="m">5</text>
+  <rect class="bx" x="200" y="16" width="22" height="31"/>
+  <text x="211" y="28" text-anchor="middle">B</text>
+  <text x="211" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="211,47 211,112"/>
+  <text x="214" y="59" class="m">6</text>
+  <rect class="bx" x="226" y="16" width="22" height="31"/>
+  <text x="237" y="28" text-anchor="middle">C</text>
+  <text x="237" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="237,47 237,112"/>
+  <text x="240" y="59" class="m">7</text>
+  <rect class="gt" x="170" y="112" width="82" height="22"/><text x="211" y="127" text-anchor="middle">&amp;</text>
+  <text x="167" y="122" class="m" text-anchor="end">2</text>
+  <polyline class="ln" points="211,134 211,172"/>
+  <text x="214" y="168" class="m">8</text>
+  <rect class="bx" x="200" y="172" width="22" height="32"/>
+  <text x="211" y="185" text-anchor="middle">10</text>
+  <text x="211" y="200" text-anchor="middle">Q</text>
+  <rect class="bx" x="270" y="16" width="22" height="31"/>
+  <text x="281" y="28" text-anchor="middle">A</text>
+  <text x="281" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="281,47 281,112"/>
+  <text x="284" y="59" class="m">9</text>
+  <rect class="bx" x="296" y="16" width="22" height="31"/>
+  <text x="307" y="28" text-anchor="middle">B</text>
+  <text x="307" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="307,47 307,112"/>
+  <text x="310" y="59" class="m">10</text>
+  <rect class="bx" x="322" y="16" width="22" height="31"/>
+  <text x="333" y="28" text-anchor="middle">C</text>
+  <text x="333" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="333,47 333,112"/>
+  <text x="336" y="59" class="m">11</text>
+  <rect class="gt" x="266" y="112" width="82" height="22"/><text x="307" y="127" text-anchor="middle">&amp;</text>
+  <text x="263" y="122" class="m" text-anchor="end">3</text>
+  <polyline class="ln" points="307,134 307,172"/>
+  <text x="310" y="168" class="m">12</text>
+  <rect class="bx" x="296" y="172" width="22" height="32"/>
+  <text x="307" y="185" text-anchor="middle">10</text>
+  <text x="307" y="200" text-anchor="middle">Q</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 31631 · Schaltung der Baugruppe</span><span data-l="en">Figure 31631 · Module circuit</span></figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 001" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37089a · Stromversorgung</span><span data-l="en">Figure 37089a · Power supply</span></figcaption>
+</figure>
+</div>
+<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
+<div data-l="de"><p>UND-Glieder verknüpfen die Eingangssignale nach der UND-Bedingung.</p><p>Die UND-Bedingung entspricht der Reihenschaltung von Schließern.</p></div>
+<div data-l="en"><p>AND elements combine the input signals according to the AND condition.</p><p>The AND condition corresponds to the series connection of make contacts.</p></div>
+<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">10 mA</span></p>
+<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead><tbody>
+<tr><td class="k">A</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">B</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">C</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">Q</td><td><span data-l="de">Ausgang</span><span data-l="en">Output</span></td></tr>
+</tbody></table></div>
+<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
+<div data-l="de"><p>Am Ausgang erscheint Signal „1“, wenn alle Eingänge gleichzeitig den Signalzustand „1“ haben: Q = A ∧ B ∧ C</p><p>Am Ausgang erscheint Signal „0“, wenn mindestens einer der Eingänge den Signalzustand „0“ hat: <span class="ov">Q</span> = <span class="ov">A</span> ∨ <span class="ov">B</span> ∨ <span class="ov">C</span></p></div>
+<div data-l="en"><p>Signal “1” appears at the output when all inputs have signal state “1” at the same time: Q = A ∧ B ∧ C</p><p>Signal “0” appears at the output when at least one of the inputs has signal state “0”: <span class="ov">Q</span> = <span class="ov">A</span> ∨ <span class="ov">B</span> ∨ <span class="ov">C</span></p></div>
+
+<h3 class="mod" id="s302c"><span data-l="de">3 Sperr-UND-Glieder · 6EC1&nbsp;002</span><span data-l="en">3 inhibiting AND elements · 6EC1&nbsp;002</span></h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 002-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 002-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+</div>
+<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 368 208" role="img" aria-label="Schaltung der Baugruppe 6EC1 002" style="max-width:662px;margin:0 auto">
+  <text x="6" y="28" class="lb"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text x="6" y="42" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="58" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="166" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="181" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="196" class="lb"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
+  <rect class="bx" x="78" y="16" width="22" height="31"/>
+  <text x="89" y="28" text-anchor="middle">A</text>
+  <text x="89" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="89,47 89,112"/>
+  <text x="92" y="59" class="m">1</text>
+  <rect class="bx" x="104" y="16" width="22" height="31"/>
+  <text x="115" y="28" text-anchor="middle">B</text>
+  <text x="115" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="115,47 115,112"/>
+  <text x="118" y="59" class="m">2</text>
+  <rect class="bx" x="130" y="16" width="22" height="31"/>
+  <text x="141" y="28" text-anchor="middle">C</text>
+  <text x="141" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="141,47 141,106"/>
+  <text x="144" y="59" class="m">3</text>
+  <circle class="bub" cx="141" cy="109" r="3"/>
+  <rect class="gt" x="74" y="112" width="82" height="22"/><text x="115" y="127" text-anchor="middle">&amp;</text>
+  <text x="71" y="122" class="m" text-anchor="end">1</text>
+  <polyline class="ln" points="115,134 115,172"/>
+  <text x="118" y="168" class="m">4</text>
+  <rect class="bx" x="104" y="172" width="22" height="32"/>
+  <text x="115" y="185" text-anchor="middle">10</text>
+  <text x="115" y="200" text-anchor="middle">Q</text>
+  <text class="m" transform="translate(68 168) rotate(-90)">36020</text>
+  <rect class="bx" x="174" y="16" width="22" height="31"/>
+  <text x="185" y="28" text-anchor="middle">A</text>
+  <text x="185" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="185,47 185,112"/>
+  <text x="188" y="59" class="m">5</text>
+  <rect class="bx" x="200" y="16" width="22" height="31"/>
+  <text x="211" y="28" text-anchor="middle">B</text>
+  <text x="211" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="211,47 211,112"/>
+  <text x="214" y="59" class="m">6</text>
+  <rect class="bx" x="226" y="16" width="22" height="31"/>
+  <text x="237" y="28" text-anchor="middle">C</text>
+  <text x="237" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="237,47 237,106"/>
+  <text x="240" y="59" class="m">7</text>
+  <circle class="bub" cx="237" cy="109" r="3"/>
+  <rect class="gt" x="170" y="112" width="82" height="22"/><text x="211" y="127" text-anchor="middle">&amp;</text>
+  <text x="167" y="122" class="m" text-anchor="end">2</text>
+  <polyline class="ln" points="211,134 211,172"/>
+  <text x="214" y="168" class="m">8</text>
+  <rect class="bx" x="200" y="172" width="22" height="32"/>
+  <text x="211" y="185" text-anchor="middle">10</text>
+  <text x="211" y="200" text-anchor="middle">Q</text>
+  <rect class="bx" x="270" y="16" width="22" height="31"/>
+  <text x="281" y="28" text-anchor="middle">A</text>
+  <text x="281" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="281,47 281,112"/>
+  <text x="284" y="59" class="m">9</text>
+  <rect class="bx" x="296" y="16" width="22" height="31"/>
+  <text x="307" y="28" text-anchor="middle">B</text>
+  <text x="307" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="307,47 307,112"/>
+  <text x="310" y="59" class="m">10</text>
+  <rect class="bx" x="322" y="16" width="22" height="31"/>
+  <text x="333" y="28" text-anchor="middle">C</text>
+  <text x="333" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="333,47 333,106"/>
+  <text x="336" y="59" class="m">11</text>
+  <circle class="bub" cx="333" cy="109" r="3"/>
+  <rect class="gt" x="266" y="112" width="82" height="22"/><text x="307" y="127" text-anchor="middle">&amp;</text>
+  <text x="263" y="122" class="m" text-anchor="end">3</text>
+  <polyline class="ln" points="307,134 307,172"/>
+  <text x="310" y="168" class="m">12</text>
+  <rect class="bx" x="296" y="172" width="22" height="32"/>
+  <text x="307" y="185" text-anchor="middle">10</text>
+  <text x="307" y="200" text-anchor="middle">Q</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36020 · Schaltung der Baugruppe</span><span data-l="en">Figure 36020 · Module circuit</span></figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 002" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37089a · Stromversorgung</span><span data-l="en">Figure 37089a · Power supply</span></figcaption>
+</figure>
+</div>
+<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
+<div data-l="de"><p>Sperr-UND-Glieder verknüpfen die Eingangssignale nach der UND-Bedingung. Signal „1“ am Sperreingang erzwingt Signal „0“ am Ausgang.</p></div>
+<div data-l="en"><p>Inhibiting AND elements combine the input signals according to the AND condition. Signal “1” at the disabling input forces signal “0” at the output.</p></div>
+<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">30 mA</span></p>
+<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead><tbody>
+<tr><td class="k">A</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">B</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">C</td><td><span data-l="de">Sperreingang</span><span data-l="en">Disabling input</span></td></tr>
+<tr><td class="k">Q</td><td><span data-l="de">Ausgang</span><span data-l="en">Output</span></td></tr>
+</tbody></table></div>
+<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
+<div data-l="de"><p>Am Ausgang erscheint Signal „1“, wenn der Sperreingang C Signal „0“ und die Eingänge A und B Signal „1“ haben: Q = A ∧ B ∧ <span class="ov">C</span></p><p>Am Ausgang erscheint Signal „0“, wenn der Sperreingang C Signal „0“ hat, aber die UND-Bedingung an den Eingängen A und B nicht erfüllt ist, oder der Sperreingang C hat Signal „1“. <span class="ov">Q</span> = <span class="ov">A</span> ∨ <span class="ov">B</span> ∨ C</p></div>
+<div data-l="en"><p>Signal “1” appears at the output when disabling input C has signal “0” and inputs A and B have signal “1”: Q = A ∧ B ∧ <span class="ov">C</span></p><p>Signal “0” appears at the output when disabling input C has signal “0” but the AND condition at inputs A and B is not fulfilled, or when disabling input C has signal “1”. <span class="ov">Q</span> = <span class="ov">A</span> ∨ <span class="ov">B</span> ∨ C</p></div>
+
+<h3 class="mod" id="s303a"><span data-l="de">4 ODER-Glieder mit je 2 Eingängen · 6EC1&nbsp;010</span><span data-l="en">4 OR elements with 2 inputs each · 6EC1&nbsp;010</span></h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 010-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 010-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+</div>
+<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 360 208" role="img" aria-label="Schaltung der Baugruppe 6EC1 010" style="max-width:648px;margin:0 auto">
+  <text x="6" y="28" class="lb"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text x="6" y="42" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="58" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="166" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="181" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="196" class="lb"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
+  <rect class="bx" x="78" y="16" width="22" height="31"/>
+  <text x="89" y="28" text-anchor="middle">A</text>
+  <text x="89" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="89,47 89,112"/>
+  <text x="92" y="59" class="m">1</text>
+  <rect class="bx" x="104" y="16" width="22" height="31"/>
+  <text x="115" y="28" text-anchor="middle">B</text>
+  <text x="115" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="115,47 115,112"/>
+  <text x="118" y="59" class="m">2</text>
+  <rect class="gt" x="74" y="112" width="56" height="22"/><text x="102" y="127" text-anchor="middle">≥1</text>
+  <text x="71" y="122" class="m" text-anchor="end">1</text>
+  <polyline class="ln" points="102,134 102,172"/>
+  <text x="105" y="168" class="m">3</text>
+  <rect class="bx" x="91" y="172" width="22" height="32"/>
+  <text x="102" y="185" text-anchor="middle">10</text>
+  <text x="102" y="200" text-anchor="middle">Q</text>
+  <text class="m" transform="translate(68 168) rotate(-90)">31634</text>
+  <rect class="bx" x="148" y="16" width="22" height="31"/>
+  <text x="159" y="28" text-anchor="middle">A</text>
+  <text x="159" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="159,47 159,112"/>
+  <text x="162" y="59" class="m">4</text>
+  <rect class="bx" x="174" y="16" width="22" height="31"/>
+  <text x="185" y="28" text-anchor="middle">B</text>
+  <text x="185" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="185,47 185,112"/>
+  <text x="188" y="59" class="m">5</text>
+  <rect class="gt" x="144" y="112" width="56" height="22"/><text x="172" y="127" text-anchor="middle">≥1</text>
+  <text x="141" y="122" class="m" text-anchor="end">2</text>
+  <polyline class="ln" points="172,134 172,172"/>
+  <text x="175" y="168" class="m">6</text>
+  <rect class="bx" x="161" y="172" width="22" height="32"/>
+  <text x="172" y="185" text-anchor="middle">10</text>
+  <text x="172" y="200" text-anchor="middle">Q</text>
+  <rect class="bx" x="218" y="16" width="22" height="31"/>
+  <text x="229" y="28" text-anchor="middle">A</text>
+  <text x="229" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="229,47 229,112"/>
+  <text x="232" y="59" class="m">7</text>
+  <rect class="bx" x="244" y="16" width="22" height="31"/>
+  <text x="255" y="28" text-anchor="middle">B</text>
+  <text x="255" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="255,47 255,112"/>
+  <text x="258" y="59" class="m">8</text>
+  <rect class="gt" x="214" y="112" width="56" height="22"/><text x="242" y="127" text-anchor="middle">≥1</text>
+  <text x="211" y="122" class="m" text-anchor="end">3</text>
+  <polyline class="ln" points="242,134 242,172"/>
+  <text x="245" y="168" class="m">9</text>
+  <rect class="bx" x="231" y="172" width="22" height="32"/>
+  <text x="242" y="185" text-anchor="middle">10</text>
+  <text x="242" y="200" text-anchor="middle">Q</text>
+  <rect class="bx" x="288" y="16" width="22" height="31"/>
+  <text x="299" y="28" text-anchor="middle">A</text>
+  <text x="299" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="299,47 299,112"/>
+  <text x="302" y="59" class="m">10</text>
+  <rect class="bx" x="314" y="16" width="22" height="31"/>
+  <text x="325" y="28" text-anchor="middle">B</text>
+  <text x="325" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="325,47 325,112"/>
+  <text x="328" y="59" class="m">11</text>
+  <rect class="gt" x="284" y="112" width="56" height="22"/><text x="312" y="127" text-anchor="middle">≥1</text>
+  <text x="281" y="122" class="m" text-anchor="end">4</text>
+  <polyline class="ln" points="312,134 312,172"/>
+  <text x="315" y="168" class="m">12</text>
+  <rect class="bx" x="301" y="172" width="22" height="32"/>
+  <text x="312" y="185" text-anchor="middle">10</text>
+  <text x="312" y="200" text-anchor="middle">Q</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 31634 · Schaltung der Baugruppe</span><span data-l="en">Figure 31634 · Module circuit</span></figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 010" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37089a · Stromversorgung</span><span data-l="en">Figure 37089a · Power supply</span></figcaption>
+</figure>
+</div>
+<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
+<div data-l="de"><p>ODER-Glieder verknüpfen die Eingangssignale nach der ODER-Bedingung.</p><p>Die ODER-Bedingung entspricht der Parallelschaltung von Schließern.</p></div>
+<div data-l="en"><p>OR elements combine the input signals according to the OR condition.</p><p>The OR condition corresponds to the parallel connection of make contacts.</p></div>
+<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">10 mA</span></p>
+<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead><tbody>
+<tr><td class="k">A</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">B</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">Q</td><td><span data-l="de">Ausgang</span><span data-l="en">Output</span></td></tr>
+</tbody></table></div>
+<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
+<div data-l="de"><p>Am Ausgang erscheint Signal „1“, wenn mindestens einer der Eingänge Signal „1“ hat: Q = A ∨ B</p><p>Am Ausgang erscheint Signal „0“, wenn alle Eingänge gleichzeitig den Signalzustand „0“ haben: <span class="ov">Q</span> = <span class="ov">A</span> ∧ <span class="ov">B</span></p></div>
+<div data-l="en"><p>Signal “1” appears at the output when at least one of the inputs has signal “1”: Q = A ∨ B</p><p>Signal “0” appears at the output when all inputs have signal state “0” at the same time: <span class="ov">Q</span> = <span class="ov">A</span> ∧ <span class="ov">B</span></p></div>
+
+<h3 class="mod" id="s303b"><span data-l="de">3 ODER-Glieder mit je 3 Eingängen · 6EC1&nbsp;011</span><span data-l="en">3 OR elements with 3 inputs each · 6EC1&nbsp;011</span></h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 011-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 011-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+</div>
+<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 368 208" role="img" aria-label="Schaltung der Baugruppe 6EC1 011" style="max-width:662px;margin:0 auto">
+  <text x="6" y="28" class="lb"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text x="6" y="42" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="58" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="166" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="181" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="196" class="lb"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
+  <rect class="bx" x="78" y="16" width="22" height="31"/>
+  <text x="89" y="28" text-anchor="middle">A</text>
+  <text x="89" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="89,47 89,112"/>
+  <text x="92" y="59" class="m">1</text>
+  <rect class="bx" x="104" y="16" width="22" height="31"/>
+  <text x="115" y="28" text-anchor="middle">B</text>
+  <text x="115" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="115,47 115,112"/>
+  <text x="118" y="59" class="m">2</text>
+  <rect class="bx" x="130" y="16" width="22" height="31"/>
+  <text x="141" y="28" text-anchor="middle">C</text>
+  <text x="141" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="141,47 141,112"/>
+  <text x="144" y="59" class="m">3</text>
+  <rect class="gt" x="74" y="112" width="82" height="22"/><text x="115" y="127" text-anchor="middle">≥1</text>
+  <text x="71" y="122" class="m" text-anchor="end">1</text>
+  <polyline class="ln" points="115,134 115,172"/>
+  <text x="118" y="168" class="m">4</text>
+  <rect class="bx" x="104" y="172" width="22" height="32"/>
+  <text x="115" y="185" text-anchor="middle">10</text>
+  <text x="115" y="200" text-anchor="middle">Q</text>
+  <text class="m" transform="translate(68 168) rotate(-90)">31635</text>
+  <rect class="bx" x="174" y="16" width="22" height="31"/>
+  <text x="185" y="28" text-anchor="middle">A</text>
+  <text x="185" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="185,47 185,112"/>
+  <text x="188" y="59" class="m">5</text>
+  <rect class="bx" x="200" y="16" width="22" height="31"/>
+  <text x="211" y="28" text-anchor="middle">B</text>
+  <text x="211" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="211,47 211,112"/>
+  <text x="214" y="59" class="m">6</text>
+  <rect class="bx" x="226" y="16" width="22" height="31"/>
+  <text x="237" y="28" text-anchor="middle">C</text>
+  <text x="237" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="237,47 237,112"/>
+  <text x="240" y="59" class="m">7</text>
+  <rect class="gt" x="170" y="112" width="82" height="22"/><text x="211" y="127" text-anchor="middle">≥1</text>
+  <text x="167" y="122" class="m" text-anchor="end">2</text>
+  <polyline class="ln" points="211,134 211,172"/>
+  <text x="214" y="168" class="m">8</text>
+  <rect class="bx" x="200" y="172" width="22" height="32"/>
+  <text x="211" y="185" text-anchor="middle">10</text>
+  <text x="211" y="200" text-anchor="middle">Q</text>
+  <rect class="bx" x="270" y="16" width="22" height="31"/>
+  <text x="281" y="28" text-anchor="middle">A</text>
+  <text x="281" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="281,47 281,112"/>
+  <text x="284" y="59" class="m">9</text>
+  <rect class="bx" x="296" y="16" width="22" height="31"/>
+  <text x="307" y="28" text-anchor="middle">B</text>
+  <text x="307" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="307,47 307,112"/>
+  <text x="310" y="59" class="m">10</text>
+  <rect class="bx" x="322" y="16" width="22" height="31"/>
+  <text x="333" y="28" text-anchor="middle">C</text>
+  <text x="333" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="333,47 333,112"/>
+  <text x="336" y="59" class="m">11</text>
+  <rect class="gt" x="266" y="112" width="82" height="22"/><text x="307" y="127" text-anchor="middle">≥1</text>
+  <text x="263" y="122" class="m" text-anchor="end">3</text>
+  <polyline class="ln" points="307,134 307,172"/>
+  <text x="310" y="168" class="m">12</text>
+  <rect class="bx" x="296" y="172" width="22" height="32"/>
+  <text x="307" y="185" text-anchor="middle">10</text>
+  <text x="307" y="200" text-anchor="middle">Q</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 31635 · Schaltung der Baugruppe</span><span data-l="en">Figure 31635 · Module circuit</span></figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 011" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37089a · Stromversorgung</span><span data-l="en">Figure 37089a · Power supply</span></figcaption>
+</figure>
+</div>
+<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
+<div data-l="de"><p>ODER-Glieder verknüpfen die Eingangssignale nach der ODER-Bedingung.</p><p>Die ODER-Bedingung entspricht der Parallelschaltung von Schließern.</p></div>
+<div data-l="en"><p>OR elements combine the input signals according to the OR condition.</p><p>The OR condition corresponds to the parallel connection of make contacts.</p></div>
+<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">10 mA</span></p>
+<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead><tbody>
+<tr><td class="k">A</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">B</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">C</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">Q</td><td><span data-l="de">Ausgang</span><span data-l="en">Output</span></td></tr>
+</tbody></table></div>
+<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
+<div data-l="de"><p>Am Ausgang erscheint Signal „1“, wenn mindestens einer der Eingänge Signal „1“ hat: Q = A ∨ B ∨ C</p><p>Am Ausgang erscheint Signal „0“, wenn alle Eingänge gleichzeitig den Signalzustand „0“ haben: Q = <span class="ov">A</span> ∧ <span class="ov">B</span> ∧ <span class="ov">C</span></p></div>
+<div data-l="en"><p>Signal “1” appears at the output when at least one of the inputs has signal “1”: Q = A ∨ B ∨ C</p><p>Signal “0” appears at the output when all inputs have signal state “0” at the same time: Q = <span class="ov">A</span> ∧ <span class="ov">B</span> ∧ <span class="ov">C</span></p></div>
+
+<h3 class="mod" id="s303c"><span data-l="de">4 ODER-Vorsätze mit je 2 Eingängen · 6EC1&nbsp;012</span><span data-l="en">4 OR expanders with 2 inputs each · 6EC1&nbsp;012</span></h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 012-3A</span> <span data-l="de">(Block)</span><span data-l="en">(block)</span></span>
+  <span data-l="de">Bestell-Nr.</span><span data-l="en">Order no.</span><span><span class="num">6EC1 012-2A</span> <span data-l="de">(Großblock)</span><span data-l="en">(large block)</span></span>
+</div>
+<h4><span data-l="de">Schaltung der Baugruppe</span><span data-l="en">Module circuit</span></h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 360 208" role="img" aria-label="Schaltung der Baugruppe 6EC1 012" style="max-width:648px;margin:0 auto">
+  <text x="6" y="28" class="lb"><tspan data-l="de">Eingänge</tspan><tspan data-l="en">Inputs</tspan></text>
+  <text x="6" y="42" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="58" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="166" class="lb"><tspan data-l="de">Stift Nr.</tspan><tspan data-l="en">Pin</tspan></text>
+  <text x="6" y="181" class="lb"><tspan data-l="de">S-Bel.</tspan><tspan data-l="en">Load</tspan></text>
+  <text x="6" y="196" class="lb"><tspan data-l="de">Ausgänge</tspan><tspan data-l="en">Outputs</tspan></text>
+  <rect class="bx" x="78" y="16" width="22" height="31"/>
+  <text x="89" y="28" text-anchor="middle">A</text>
+  <text x="89" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="89,47 89,112"/>
+  <text x="92" y="59" class="m">1</text>
+  <rect class="bx" x="104" y="16" width="22" height="31"/>
+  <text x="115" y="28" text-anchor="middle">B</text>
+  <text x="115" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="115,47 115,112"/>
+  <text x="118" y="59" class="m">2</text>
+  <rect class="gt" x="74" y="112" width="56" height="30"/><text x="102" y="127" text-anchor="middle">≥1</text><text class="m" x="102" y="141" text-anchor="middle">E</text>
+  <text x="71" y="122" class="m" text-anchor="end">1</text>
+  <polyline class="ln" points="102,142 102,172"/>
+  <text x="105" y="168" class="m">3</text>
+  <rect class="bx" x="91" y="172" width="22" height="32"/>
+  <text x="102" y="185" text-anchor="middle">1</text>
+  <text x="102" y="200" text-anchor="middle">Q</text>
+  <text class="m" transform="translate(68 168) rotate(-90)">32133a</text>
+  <rect class="bx" x="148" y="16" width="22" height="31"/>
+  <text x="159" y="28" text-anchor="middle">A</text>
+  <text x="159" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="159,47 159,112"/>
+  <text x="162" y="59" class="m">4</text>
+  <rect class="bx" x="174" y="16" width="22" height="31"/>
+  <text x="185" y="28" text-anchor="middle">B</text>
+  <text x="185" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="185,47 185,112"/>
+  <text x="188" y="59" class="m">5</text>
+  <rect class="gt" x="144" y="112" width="56" height="30"/><text x="172" y="127" text-anchor="middle">≥1</text><text class="m" x="172" y="141" text-anchor="middle">E</text>
+  <text x="141" y="122" class="m" text-anchor="end">2</text>
+  <polyline class="ln" points="172,142 172,172"/>
+  <text x="175" y="168" class="m">6</text>
+  <rect class="bx" x="161" y="172" width="22" height="32"/>
+  <text x="172" y="185" text-anchor="middle">1</text>
+  <text x="172" y="200" text-anchor="middle">Q</text>
+  <rect class="bx" x="218" y="16" width="22" height="31"/>
+  <text x="229" y="28" text-anchor="middle">A</text>
+  <text x="229" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="229,47 229,112"/>
+  <text x="232" y="59" class="m">7</text>
+  <rect class="bx" x="244" y="16" width="22" height="31"/>
+  <text x="255" y="28" text-anchor="middle">B</text>
+  <text x="255" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="255,47 255,112"/>
+  <text x="258" y="59" class="m">8</text>
+  <rect class="gt" x="214" y="112" width="56" height="30"/><text x="242" y="127" text-anchor="middle">≥1</text><text class="m" x="242" y="141" text-anchor="middle">E</text>
+  <text x="211" y="122" class="m" text-anchor="end">3</text>
+  <polyline class="ln" points="242,142 242,172"/>
+  <text x="245" y="168" class="m">9</text>
+  <rect class="bx" x="231" y="172" width="22" height="32"/>
+  <text x="242" y="185" text-anchor="middle">1</text>
+  <text x="242" y="200" text-anchor="middle">Q</text>
+  <rect class="bx" x="288" y="16" width="22" height="31"/>
+  <text x="299" y="28" text-anchor="middle">A</text>
+  <text x="299" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="299,47 299,112"/>
+  <text x="302" y="59" class="m">10</text>
+  <rect class="bx" x="314" y="16" width="22" height="31"/>
+  <text x="325" y="28" text-anchor="middle">B</text>
+  <text x="325" y="42" text-anchor="middle">1</text>
+  <polyline class="ln" points="325,47 325,112"/>
+  <text x="328" y="59" class="m">11</text>
+  <rect class="gt" x="284" y="112" width="56" height="30"/><text x="312" y="127" text-anchor="middle">≥1</text><text class="m" x="312" y="141" text-anchor="middle">E</text>
+  <text x="281" y="122" class="m" text-anchor="end">4</text>
+  <polyline class="ln" points="312,142 312,172"/>
+  <text x="315" y="168" class="m">12</text>
+  <rect class="bx" x="301" y="172" width="22" height="32"/>
+  <text x="312" y="185" text-anchor="middle">1</text>
+  <text x="312" y="200" text-anchor="middle">Q</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 32133a · Schaltung der Baugruppe</span><span data-l="en">Figure 32133a · Module circuit</span></figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 012" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 37089a · Stromversorgung</span><span data-l="en">Figure 37089a · Power supply</span></figcaption>
+</figure>
+</div>
+<h4><span data-l="de">Kurzbeschreibung</span><span data-l="en">Brief description</span></h4>
+<div data-l="de"><p>ODER-Vorsätze verknüpfen die Eingangssignale nach der ODER-Bedingung.<br>Die Anzahl der ODER-Eingänge kann nur durch Parallelschalten der Ausgänge mehrerer ODER-Vorsätze 6EC1 012 erweitert werden (max. 30 Ausgänge).</p><p>Die ODER-Bedingung entspricht der Parallelschaltung von Schließern.</p></div>
+<div data-l="en"><p>OR expanders combine the input signals according to the OR condition.<br>The number of OR inputs can only be extended by connecting the outputs of several OR expanders 6EC1 012 in parallel (max. 30 outputs).</p><p>The OR condition corresponds to the parallel connection of make contacts.</p></div>
+<div class="warn"><span class="wt"><span data-l="de">Zu beachten</span><span data-l="en">Please note</span></span>
+<div data-l="de"><p>Der ODER-Vorsatz darf nur in SIMATIC-Steuerungen im Versorgungsspannungsbereich von 20 V bis 30 V eingesetzt werden. Die Ausgänge von ODER-Vorsätzen dürfen nicht mit Eingängen anderer ODER-Vorsätze verbunden werden.</p></div><div data-l="en"><p>The OR expander may only be used in SIMATIC controls in the supply voltage range from 20 V to 30 V. The outputs of OR expanders must not be connected to inputs of other OR expanders.</p></div></div>
+<p><b><span data-l="de">Stromaufnahme:</span><span data-l="en">Current consumption:</span></b> <span class="num">—</span></p>
+<h4><span data-l="de">Ein- und Ausgänge</span><span data-l="en">Inputs and outputs</span></h4>
+<div class="tw"><table>
+<thead><tr><th data-l="de">Anschluss</th><th data-l="en">Terminal</th><th data-l="de">Bedeutung</th><th data-l="en">Meaning</th></tr></thead><tbody>
+<tr><td class="k">A</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">B</td><td><span data-l="de">Eingang</span><span data-l="en">Input</span></td></tr>
+<tr><td class="k">Q</td><td><span data-l="de">Ausgang</span><span data-l="en">Output</span></td></tr>
+</tbody></table></div>
+<h4><span data-l="de">Wirkungsweise</span><span data-l="en">Mode of operation</span></h4>
+<div data-l="de"><p>Am Ausgang erscheint Signal „1“, wenn mindestens einer der Eingänge Signal „1“ hat: Q = A ∨ B</p><p>Am Ausgang erscheint Signal „0“, wenn alle Eingänge gleichzeitig den Signalzustand „0“ haben: <span class="ov">Q</span> = <span class="ov">A</span> ∧ <span class="ov">B</span></p><p>Im Schaltzeichen wird der Ausgang durch den Buchstaben E als Erweiterungsausgang gekennzeichnet. An einem E-Ausgang darf nur ein Eingang eines aktiven Schaltgliedes angeschlossen werden. Die E-Ausgänge dürfen parallel geschaltet werden.</p></div>
+<div data-l="en"><p>Signal “1” appears at the output when at least one of the inputs has signal “1”: Q = A ∨ B</p><p>Signal “0” appears at the output when all inputs have signal state “0” at the same time: <span class="ov">Q</span> = <span class="ov">A</span> ∧ <span class="ov">B</span></p><p>In the graphical symbol the output is identified by the letter E as an expansion output. Only one input of an active switching element may be connected to an E output. The E outputs may be connected in parallel.</p></div>
+
+<h3 class="mod" id="kap3-4"><span data-l="de">Speicherglieder</span><span data-l="en">Memory elements</span></h3>
 
 
 <!-- ---------- 3/18 ---------- -->

@@ -43,7 +43,12 @@
         46
       ],
       "status": "offen",
-      "hinweis": "Seiten 3/18–3/19 (PDF 30) sind schon komplett mit SVG fertig, überspringen."
+      "hinweis": "PDF 21 (3/1, Inhalt → Menü), PDF 22 (3/2–3/3) und PDF 30 (3/18–3/19) sind schon fertig, überspringen. Gruppen-Anker kap3-N nach Reihenfolge im Katalog-Inhalt (kap3-1 Verknüpfungsglieder … kap3-4 Speicherglieder …).",
+      "erledigt_pdf": [
+        21,
+        22,
+        30
+      ]
     },
     {
       "runde": 1,
@@ -272,6 +277,25 @@
       ],
       "datei": "index.html",
       "runde": 1
+    },
+    {
+      "pdf": 21,
+      "katalog": [
+        "3/1"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Inhalt nur im Seitenmenü"
+    },
+    {
+      "pdf": 22,
+      "katalog": [
+        "3/2",
+        "3/3"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafiken als SVG"
     }
   ],
   "naechste_pdf_seite": 11,
@@ -287,6 +311,24 @@
       "katalog": "2/3",
       "stelle": "Bildnummer Schaltplan Ablaufkette",
       "notiz": "Im Scan als 32587 gelesen, zweite Ziffer undeutlich (32187 möglich)."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/2",
+      "stelle": "Bildnummer 6EC1 000",
+      "notiz": "Als 31623 gelesen, letzte Ziffer undeutlich (31629 möglich)."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/3",
+      "stelle": "Wirkungsweise 6EC1 011",
+      "notiz": "Im Original „Q = Ā ∧ B̄ ∧ C̄“ ohne Überstrich über Q (wohl Druckfehler, gemeint Q̄); so übernommen."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/2",
+      "stelle": "Wirkungsweise 6EC1 002",
+      "notiz": "Druckfehler „UND-Bedienung“ im Original zu „UND-Bedingung“ berichtigt."
     }
   ]
 }
