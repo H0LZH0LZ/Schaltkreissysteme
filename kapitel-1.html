@@ -241,6 +241,16 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <a class="subnav" href="#s01-02b-en" data-l="en">1/2 · Supply voltage</a>
   <a class="subnav" href="#s01-03" data-l="de">1/3 · Signale, Kurzschlußschutz</a>
   <a class="subnav" href="#s01-03-en" data-l="en">1/3 · Signals, short-circuit protection</a>
+  <a class="subnav" href="#s01-04" data-l="de">1/4 · Überspannung, Signalzeiten, Isolation</a>
+  <a class="subnav" href="#s01-04-en" data-l="en">1/4 · Overvoltage, signal times, insulation</a>
+  <a href="#k1-4"><span data-l="de">Baugruppen</span><span data-l="en">Modules</span></a>
+  <a class="subnav" href="#s01-04b" data-l="de">1/4 · Verknüpfungs- bis Speicherglieder</a>
+  <a class="subnav" href="#s01-04b-en" data-l="en">1/4 · Logic to memory elements</a>
+  <a class="subnav" href="#s01-05" data-l="de">1/5 · Zähler bis Netzgeräte</a>
+  <a class="subnav" href="#s01-05-en" data-l="en">1/5 · Counters to power supplies</a>
+  <a href="#k1-5"><span data-l="de">Kompatible Baugruppen</span><span data-l="en">Compatible modules</span></a>
+  <a class="subnav" href="#s01-05b" data-l="de">1/5 · SIMATIC S1, S2, MS3</a>
+  <a class="subnav" href="#s01-05b-en" data-l="en">1/5 · SIMATIC S1, S2, MS3</a>
 <!--NAV-->
 </nav>
 
@@ -546,6 +556,207 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <div class="pic"><img src="bilder/s01-03_5.png" width="175" height="101" alt="Zwei parallel geschaltete UND-Ausgänge, durchgestrichen" style="max-width:262px"></div>
 <figcaption><span data-l="de">Bild 36983 · nicht gestattet</span><span data-l="en">Figure 36983 · not permitted</span></figcaption>
 </figure>
+
+<!-- ---------- 1/4 ---------- -->
+<div class="pg" id="s01-04" data-l="de">Katalogseite 1/4</div>
+<div class="pg" id="s01-04-en" data-l="en">Catalog page 1/4</div>
+<h3><span data-l="de">Überspannungsschutz an Ein- und Ausgängen</span><span data-l="en">Overvoltage protection at inputs and outputs</span></h3>
+<div data-l="de">
+<p>Begrenzungsschaltungen an den Ein- und Ausgängen der Baugruppen schützen diese gegen Zerstörungen durch kurzzeitige Spannungsspitzen. Vorgeschaltete Widerstände begrenzen die Störströme. Die Störströme werden über Begrenzungsdioden gefahrlos abgeleitet.</p>
+<p>Diese Schutzschaltungen kann selbstverständlich langdauernde Überspannungen, wie z. B. versehentliches Anlegen der 220-Volt-Netzspannung, nicht unschädlich machen.</p>
+</div>
+<div data-l="en">
+<p>Limiting circuits at the inputs and outputs of the modules protect them against destruction by short voltage spikes. Series resistors limit the interference currents, which are safely diverted via limiting diodes.</p>
+<p>Of course, these protective circuits cannot render harmless long-lasting overvoltages such as accidental application of the 220 V mains voltage.</p>
+</div>
+<div class="tw"><table><tbody>
+<tr><td><span data-l="de">Eingänge</span><span data-l="en">Inputs</span></td><td class="num">±150 V/30 µs<sup>1)</sup></td></tr>
+<tr><td><span data-l="de">Ausgänge</span><span data-l="en">Outputs</span></td><td class="num">±150 V/10 µs<sup>1)</sup></td></tr>
+</tbody></table></div>
+
+<h3><span data-l="de">Störsicherheit, Signalzeiten</span><span data-l="en">Noise immunity, signal times</span></h3>
+<p data-l="de">Die Ausgänge ändern gegenüber den Eingängen um die Signallaufzeit t<sub>P</sub> verzögert ihren Signalzustand. Die Messung der Verzögerungszeit erfolgt bei dem Umschaltpunkt U<sub>S</sub>.</p>
+<p data-l="en">The outputs change their signal state with a delay of the propagation time t<sub>P</sub> relative to the inputs. The delay time is measured at the switching point U<sub>S</sub>.</p>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s01-04_1.png" width="406" height="163" alt="Zeitdiagramm Eingang/Ausgang mit Signallaufzeit tP" style="max-width:609px"></div>
+<figcaption><span data-l="de">Bild 36985 · Eingang und Ausgang, Signallaufzeit t<sub>P</sub>, Umschaltpunkt U<sub>S</sub></span><span data-l="en">Figure 36985 · Input and output, propagation delay t<sub>P</sub>, switching point U<sub>S</sub></span></figcaption>
+</figure>
+<div data-l="de">
+<p>Die Störsicherheit wird auch durch die Größe der Verzögerungszeiten der Bauglieder mit Speicherverhalten, z. B. Speicher- und Zeitglieder, bestimmt. Entsprechend dem vorgesehenen Anwendungsbereich unterscheiden sich die Verzögerungszeiten bei der SIMATIC C1 und SIMATIC C2.</p>
+<p>Alle übrigen Bauglieder arbeiten mit der von Technologie und Aufbau der integrierten Schaltungen gegebenen Schaltgeschwindigkeit.</p>
+</div>
+<div data-l="en">
+<p>Noise immunity is also determined by the magnitude of the delay times of elements with memory behaviour, e.g. memory and timing elements. In accordance with the intended field of application, the delay times of SIMATIC C1 and SIMATIC C2 differ.</p>
+<p>All other elements operate at the switching speed given by the technology and design of the integrated circuits.</p>
+</div>
+<div class="tw"><table><tbody>
+<tr><td><span data-l="de">Schaltzeiten (Anstieg- und Abfallzeit des Signals)</span><span data-l="en">Switching times (rise and fall time of the signal)</span></td><td></td><td class="num"><span data-l="de">1 µs (bei einer kapazitiven Ausgangsbelastung von 150 pF)</span><span data-l="en">1 µs (with a capacitive output load of 150 pF)</span></td></tr>
+<tr><td><span data-l="de">Verzögerungszeit bei Verknüpfungsgliedern</span><span data-l="en">Delay time of logic elements</span></td><td></td><td class="num"><span data-l="de">1,8 µs max.</span><span data-l="en">1.8 µs max.</span></td></tr>
+<tr><td rowspan="2"><span data-l="de">Verzögerungszeit bei Speichergliedern,</span><span data-l="en">Delay time of memory elements,</span></td><td>SIMATIC C1</td><td class="num"><span data-l="de">3 ms (typ. Wert)</span><span data-l="en">3 ms (typ. value)</span></td></tr>
+<tr><td>SIMATIC C2</td><td class="num"><span data-l="de">20 µs (typ. Wert)</span><span data-l="en">20 µs (typ. value)</span></td></tr>
+<tr><td rowspan="2"><span data-l="de">Höchste Schaltfrequenz für Zähler, Schieberegister usw.,</span><span data-l="en">Maximum switching frequency for counters, shift registers etc.,</span></td><td>SIMATIC C1</td><td class="num">80 Hz</td></tr>
+<tr><td>SIMATIC C2</td><td class="num">10 kHz</td></tr>
+</tbody></table></div>
+<p data-l="de">Durch die obengenannten unterschiedlichen Schaltfrequenzen bei der SIMATIC C1 und SIMATIC C2 ergeben sich für den störsicheren Aufbau einer Steuerung unterschiedliche Maßnahmen. Weiteres siehe Abschnitt „Störsicherer Steuerungsaufbau“, Seite 2/8.</p>
+<p data-l="en">Because of the different switching frequencies of SIMATIC C1 and SIMATIC C2 mentioned above, different measures are required for a noise-immune control design. For more information see section “Noise-immune control design”, page 2/8.</p>
+
+<h3><span data-l="de">Isolation</span><span data-l="en">Insulation</span></h3>
+<p data-l="de">Die Bauglieder entsprechen den Bestimmungen VDE 0160. Die Isolation der Baugruppen, Luft- und Kriechstrecken von Stift zu Stift oder von Leiter zu Leiter ist nach VDE 0110 bemessen.</p>
+<p data-l="en">The elements comply with the VDE 0160 regulations. The insulation of the modules and the clearances and creepage distances from pin to pin or from conductor to conductor are rated according to VDE 0110.</p>
+<div class="tw"><table>
+<thead><tr><th><span data-l="de">Flachbaugruppe</span><span data-l="en">Printed-circuit module</span></th><th><span data-l="de">Block, Großblock</span><span data-l="en">Block, large block</span></th><th><span data-l="de">Kleinblock (nicht eingelötet)</span><span data-l="en">Small block (not soldered in)</span></th></tr></thead>
+<tbody><tr><td class="num"><span data-l="de">IGr Ao/60 oder A/30</span><span data-l="en">IGr Ao/60 or A/30</span></td><td class="num">IGr C/250</td><td class="num">IGr A/250</td></tr></tbody></table></div>
+
+<h3><span data-l="de">Klimatische Bedingungen</span><span data-l="en">Climatic conditions</span></h3>
+<p data-l="de">Die Kennzeichnung der klimatischen Bedingungen erfolgt nach DIN 40040.</p>
+<p data-l="en">The climatic conditions are designated according to DIN 40040.</p>
+<div class="tw"><table><tbody>
+<tr><td rowspan="2"><span data-l="de">Umgebungstemperaturbereich am Einbauort im Betrieb</span><span data-l="en">Ambient temperature range at the place of installation in operation</span></td><td><span data-l="de">Normalausführung</span><span data-l="en">Standard version</span></td><td class="num">0 °C … +70 °C</td></tr>
+<tr><td><span data-l="de">Sonderausführung<sup>4)</sup></span><span data-l="en">Special version<sup>4)</sup></span></td><td class="num">−25 °C … +70 °C</td></tr>
+<tr><td colspan="2"><span data-l="de">bei Lagerung und Transport</span><span data-l="en">during storage and transport</span></td><td class="num">−55 °C … +85 °C</td></tr>
+<tr><td colspan="2"><span data-l="de">zulässige Feuchtebeanspruchung</span><span data-l="en">Permissible humidity stress</span></td><td><span data-l="de">Kennbuchstabe F nach DIN 40040</span><span data-l="en">Code letter F to DIN 40040</span></td></tr>
+<tr><td colspan="3"><span data-l="de">Höchstwerte der relativen Luftfeuchte am Einbauort</span><span data-l="en">Maximum values of relative humidity at the place of installation</span></td></tr>
+<tr><td colspan="2"><span data-l="de">im Jahresmittel</span><span data-l="en">annual mean</span></td><td class="num">≦75%</td></tr>
+<tr><td colspan="2"><span data-l="de">an 30 Tagen im Jahr<sup>2)</sup></span><span data-l="en">on 30 days per year<sup>2)</sup></span></td><td class="num">95%</td></tr>
+<tr><td colspan="2"><span data-l="de">an den übrigen Tagen<sup>3)</sup></span><span data-l="en">on the remaining days<sup>3)</sup></span></td><td class="num">85%</td></tr>
+<tr><td colspan="2"><span data-l="de">Betauung</span><span data-l="en">Condensation</span></td><td><span data-l="de">nicht zulässig</span><span data-l="en">not permitted</span></td></tr>
+<tr><td colspan="2"><span data-l="de">Zulässige Höhenbeanspruchung</span><span data-l="en">Permissible altitude stress</span></td><td><span data-l="de">Kennbuchstabe S nach DIN 40040; Betriebshöhe bis 3500 m NN.</span><span data-l="en">Code letter S to DIN 40040; operating altitude up to 3500 m above sea level.</span></td></tr>
+</tbody></table></div>
+<div class="fn" data-l="de">1) Für nichtperiodische Vorgänge.<br>2) In natürlicher Weise über das Jahr verteilt.<br>3) Unter Einhaltung des Jahresmittels.<br>4) Gegen Mehrpreis.</div>
+<div class="fn" data-l="en">1) For non-periodic events.<br>2) Distributed naturally over the year.<br>3) While observing the annual mean.<br>4) At extra charge.</div>
+
+<!--K13-->
+</section>
+</div>
+
+<!-- ============ Baugruppen ============ -->
+<div class="grp" id="k1-4">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Baugruppen</span><span data-l="en">Modules</span></h2>
+<section class="card doc">
+
+<div class="pg" id="s01-04b" data-l="de">Katalogseite 1/4 (Fortsetzung)</div>
+<div class="pg" id="s01-04b-en" data-l="en">Catalog page 1/4 (continued)</div>
+<div data-l="de">
+<h3>Verknüpfungsglieder</h3>
+<p>Die Verknüpfungsglieder sind als „aktive Glieder“ ausgelegt. In jedem Verknüpfungsglied findet eine Signalverstärkung statt. Die UND- und ODER-Glieder vereinfachen den Schaltungsentwurf. Mit NOR-Gliedern ist eine Signalumkehr möglich. Mit dem passiven ODER-Vorsatz kann jeder Eingang um eine ODER-Verknüpfung erweitert werden.</p>
+<h3>Zeitglieder</h3>
+<p>Mit den Zeitgliedern werden Signale verkürzt, verlängert oder verzögert.</p>
+<p>Laufzeiten bei<br>SIMATIC C1 bis 10 000 s;<br>SIMATIC C2 bis 120 s.</p>
+<h3>Taktgeber</h3>
+<p>Der Taktgeber liefert Rechteckimpulse mit einer einstellbaren Taktfrequenz bei<br>SIMATIC C1 bis 100 Hz,<br>SIMATIC C2 bis 10 kHz.<br>Start-Stop-Betrieb des Taktgebers ist möglich.</p>
+<h3>Speicher- und Ablaufglieder</h3>
+<p>Alle Speicherglieder sind ansprechverzögert (siehe auch Signalzeiten). Werden Setz- und Rücksetzeingänge gleichzeitig angesteuert, dominiert das Rücksetzsignal.</p>
+<p>Das Ablaufglied kann zum Aufbau von Ablaufsteuerungen eingesetzt werden. Die unterschiedliche Setz- und Rücksetzverzögerung der Ablaufglieder ist funktionsbedingt.</p>
+<h3>Zähler, Register</h3>
+<h4>SIMATIC C1</h4>
+<p>Die Zähler- und Registerbaugruppen haben wie alle Speicherglieder eine Ansprechverzögerung (siehe auch Signalzeiten). Daraus folgt eine maximale Zählfrequenz bzw. Taktfrequenz bei den Schieberegistern von 80 Hz.</p>
+</div>
+<div data-l="en">
+<h3>Logic elements</h3>
+<p>The logic elements are designed as “active elements”. Signal amplification takes place in every logic element. The AND and OR elements simplify circuit design. Signal inversion is possible with NOR elements. With the passive OR expander, every input can be extended by an OR operation.</p>
+<h3>Timing elements</h3>
+<p>Timing elements are used to shorten, lengthen or delay signals.</p>
+<p>Times for<br>SIMATIC C1 up to 10 000 s;<br>SIMATIC C2 up to 120 s.</p>
+<h3>Clock generator</h3>
+<p>The clock generator supplies square-wave pulses with an adjustable clock frequency for<br>SIMATIC C1 up to 100 Hz,<br>SIMATIC C2 up to 10 kHz.<br>Start-stop operation of the clock generator is possible.</p>
+<h3>Memory and sequence elements</h3>
+<p>All memory elements have a response delay (see also signal times). If set and reset inputs are driven simultaneously, the reset signal is dominant.</p>
+<p>The sequence element can be used to build sequence controls. The different set and reset delays of the sequence elements are due to their function.</p>
+<h3>Counters, registers</h3>
+<h4>SIMATIC C1</h4>
+<p>Like all memory elements, the counter and register modules have a response delay (see also signal times). This results in a maximum counting frequency, or clock frequency for the shift registers, of 80 Hz.</p>
+</div>
+
+<!-- ---------- 1/5 ---------- -->
+<div class="pg" id="s01-05" data-l="de">Katalogseite 1/5</div>
+<div class="pg" id="s01-05-en" data-l="en">Catalog page 1/5</div>
+<div data-l="de">
+<h3>Zähler, Register – Fortsetzung –</h3>
+<h4>SIMATIC C2</h4>
+<p>Vorwärts- und Vorwärts-Rückwärtszähler, die als Dualzähler oder Dezimalzähler im BCD-Code bzw. 1 aus 10-Code arbeiten. Durch das synchrone Zählprinzip bleibt die maximale Zählfrequenz von 10 kHz unabhängig vom Ausbaugrad.</p>
+<p>Baugruppe mit Richtungsauswertung, Impulsvervielfachung und Synchronisierung für die Wegmessung mit Hilfe von inkremental arbeitenden Gebern (Winkelschrittgeber).</p>
+<p>Impulsabfrage für die Subtraktion oder Addition von Größen, die durch Impulsreihen dargestellt sind.</p>
+<p>RS-Register und JK-Register für Parallel- und Serieneingabe; die maximale Taktfrequenz der Schieberegister beträgt 10 kHz.</p>
+<p>8-bit-Schieberegister, verwendbar als Universalregister.</p>
+<p>Zahlenspeicher mit Zahleneinsteller für die Abfrage von Zählern und die Vorgabe von Digitalwerten.</p>
+<p>2-Kanal-Anwahlschaltung für die Durchschaltung eines von mehreren Digitalwerten auf einen gemeinsamen Datenausgang.</p>
+<h3>Numerische Rechenwerke (nur SIMATIC C2)</h3>
+<p>Das System bietet Vergleicher, Größer-Kleiner-Vergleicher sowie Addierer im BCD-Code. Diese statisch arbeitenden Baugruppen können ohne Einschränkung auch in SIMATIC-C1-Steuerungen eingesetzt werden.</p>
+<h3>Code-Umsetzer (nur SIMATIC C2)</h3>
+<p>Bei den beiden Code-Umsetzern „BCD in 1 aus 10“ und „1 aus 10 in BCD“ wird die Umsetzung mit Verknüpfungsgliedern durchgeführt. Deshalb sind sie auch direkt in SIMATIC-C1-Steuerungen einsetzbar.</p>
+<h3>Eingabeglieder</h3>
+<h4>SIMATIC C1</h4>
+<p>Die Eingänge aller Baugruppen sind so ausgelegt, daß im Normalfall keine Eingabeglieder erforderlich sind. Sollen systemfremde Signale verarbeitet werden oder ist eine zusätzliche Belastung der Geber notwendig, so stehen hierfür Eingabeglieder zur Verfügung.</p>
+<h4>SIMATIC C2</h4>
+<p>Die Baugruppen dienen der Entstörung und Eingabe von Signalen. Diese können mit 24 oder 48 V von Geberkontakten oder von elektronischen Signalgebern (z. B. BERO) abgegriffen werden.</p>
+<h3>Ausgabeglieder</h3>
+<p>Ausgabeglieder werden zur direkten Ansteuerung von Stellgliedern (Schütze, Magnetventile usw.) und Meldelampen verwendet.</p>
+<p>Die Ausgänge sämtlicher Ausgabeglieder sind kurzschlußfest. Ein Kurzschluß am Ausgang führt zu einem Abschalten des Laststromes mit nachfolgenden Wiedereinschaltversuchen in bestimmten Zeitabständen. Nach Beseitigung des Kurzschlusses wird der Laststrom automatisch wieder eingeschaltet. Zur Begrenzung der Abschaltüberspannung sind alle Leistungsglieder mit einer Schutzbeschaltung versehen.</p>
+<p>Für die Entkopplung und Verstärkung von Ausgangssignalen von SIMATIC-C2-Steuerungen können alle Ausgabebaugruppen der SIMATIC C1 verwendet werden.</p>
+<p>Mit dem Digital-Analog-Umsetzer können im BCD-Code vorliegende Digitalwerte in analoge Signale umgeformt werden.</p>
+<h3>Netzgeräte</h3>
+<p>Für den Aufbau von Steuerungen mit Flachbaugruppen stehen entsprechende Netzgeräte im Stromversorgungssystem SVS 2 bereit, siehe Katalog ET.</p>
+<p>Für den Aufbau mit Blöcken stehen drei Netzgeräte zur Verfügung, die in ihrer mechanischen Ausführung dem Aufbausystem der Blöcke angepaßt sind, siehe Katalog ET.</p>
+</div>
+<div data-l="en">
+<h3>Counters, registers – continued –</h3>
+<h4>SIMATIC C2</h4>
+<p>Up counters and up/down counters operating as binary counters or as decimal counters in BCD code or 1-out-of-10 code. Thanks to the synchronous counting principle, the maximum counting frequency of 10 kHz remains independent of the configuration size.</p>
+<p>Module with direction evaluation, pulse multiplication and synchronization for distance measurement with incremental encoders (angular step encoders).</p>
+<p>Pulse scanning for subtracting or adding quantities represented by pulse trains.</p>
+<p>RS registers and JK registers for parallel and serial input; the maximum clock frequency of the shift registers is 10 kHz.</p>
+<p>8-bit shift register, usable as a universal register.</p>
+<p>Number memory with number setter for interrogating counters and presetting digital values.</p>
+<p>2-channel selector circuit for switching one of several digital values through to a common data output.</p>
+<h3>Numerical arithmetic units (SIMATIC C2 only)</h3>
+<p>The system offers comparators, greater-than/less-than comparators and adders in BCD code. These statically operating modules can also be used without restriction in SIMATIC C1 controls.</p>
+<h3>Code converters (SIMATIC C2 only)</h3>
+<p>In the two code converters “BCD to 1-out-of-10” and “1-out-of-10 to BCD”, conversion is performed with logic elements. They can therefore also be used directly in SIMATIC C1 controls.</p>
+<h3>Input elements</h3>
+<h4>SIMATIC C1</h4>
+<p>The inputs of all modules are designed so that normally no input elements are required. If signals from other systems are to be processed or an additional load on the transmitters is necessary, input elements are available for this purpose.</p>
+<h4>SIMATIC C2</h4>
+<p>The modules are used for interference suppression and input of signals. These can be taken at 24 or 48 V from transmitter contacts or electronic signal transmitters (e.g. BERO).</p>
+<h3>Output elements</h3>
+<p>Output elements are used for directly driving final control elements (contactors, solenoid valves etc.) and indicator lamps.</p>
+<p>The outputs of all output elements are short-circuit-proof. A short circuit at the output causes the load current to be switched off, followed by attempts to switch on again at certain intervals. When the short circuit has been eliminated, the load current is switched on again automatically. All power elements are fitted with a protective circuit to limit the switch-off overvoltage.</p>
+<p>All SIMATIC C1 output modules can be used for decoupling and amplifying output signals of SIMATIC C2 controls.</p>
+<p>The digital-to-analog converter can convert digital values in BCD code into analog signals.</p>
+<h3>Power supply units</h3>
+<p>For controls built with printed-circuit modules, suitable power supply units are available in the SVS 2 power supply system, see catalog ET.</p>
+<p>For construction with blocks, three power supply units are available whose mechanical design is adapted to the mounting system of the blocks, see catalog ET.</p>
+</div>
+
+</section>
+</div>
+
+<!-- ============ Kompatible Baugruppen ============ -->
+<div class="grp" id="k1-5">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Kompatible Baugruppen aus anderen SIMATIC-Systemen</span><span data-l="en">Compatible modules from other SIMATIC systems</span></h2>
+<section class="card doc">
+
+<div class="pg" id="s01-05b" data-l="de">Katalogseite 1/5 (Fortsetzung)</div>
+<div class="pg" id="s01-05b-en" data-l="en">Catalog page 1/5 (continued)</div>
+<div data-l="de">
+<p>Die Systemfamilie SIMATIC besteht aus universell einsetzbaren Schaltkreissystemen und darauf aufbauenden anwendungsorientierten Systemen. Alle Systeme sind miteinander kompatibel. Nachfolgend werden einige Hinweise auf Baugruppen von Systemen gegeben, die in vielen Anwendungsfällen mit SIMATIC-C1/C2-Baugruppen kombiniert werden können.</p>
+<h3>Steuerungssystem SIMATIC S1</h3>
+<p>Das Steuerungssystem SIMATIC S1 enthält Einzelsteuerungsglieder, die für die Ansteuerung der Stellgeräte bei Hand- oder Automatikbetrieb vorgesehen sind. Das Stellgerät wird mit Hilfe einer Vergleicherschaltung überwacht und der Betriebszustand signalisiert. Die SIMATIC-S1-Baugruppen sind in Bauform und technischen Daten direkt kompatibel mit den Flachbaugruppen des Schaltkreissystems SIMATIC C1/C2.</p>
+<h3>Steuerungssystem SIMATIC S2</h3>
+<p>Das Steuerungssystem SIMATIC S2 enthält Baugruppen für komplexe, verdrahtungsprogrammierte Ablaufsteuerungen. Ihr Kern, eine elektronische Ablaufkette, wird je nach Anforderung um weitere Funktionsglieder ergänzt, z. B. zur Überwachung auf innere Fehler, Warte- und Überwachungszeit, Betriebsartenwahl.</p>
+<p>Auch diese Baugruppen können mit SIMATIC-C1/C2-Baugruppen direkt kombiniert werden.</p>
+<h3>Meldesystem SIMATIC MS3</h3>
+<p>Das Meldesystem SIMATIC MS3 signalisiert Meldungen optisch durch einen Sichtmelder und/oder gleichzeitig akustisch durch einen Hörmelder. Die Bauformen und technischen Daten des Meldesystems SIMATIC MS3 sind kompatibel mit den Flachbaugruppen des Schaltkreissystems SIMATIC C1/C2.</p>
+</div>
+<div data-l="en">
+<p>The SIMATIC system family consists of universally applicable circuit systems and application-oriented systems based on them. All systems are compatible with one another. Below are some notes on modules from systems that can be combined with SIMATIC C1/C2 modules in many applications.</p>
+<h3>SIMATIC S1 control system</h3>
+<p>The SIMATIC S1 control system contains individual control elements intended for driving the final control elements in manual or automatic mode. The final control element is monitored by means of a comparator circuit and the operating state is signalled. In design and technical data, the SIMATIC S1 modules are directly compatible with the printed-circuit modules of the SIMATIC C1/C2 circuit system.</p>
+<h3>SIMATIC S2 control system</h3>
+<p>The SIMATIC S2 control system contains modules for complex, hard-wired sequence controls. Their core, an electronic sequence cascade, is supplemented by further function elements as required, e.g. for monitoring for internal faults, waiting and monitoring times, operating mode selection.</p>
+<p>These modules can also be combined directly with SIMATIC C1/C2 modules.</p>
+<h3>SIMATIC MS3 annunciation system</h3>
+<p>The SIMATIC MS3 annunciation system signals messages optically by a visual indicator and/or simultaneously acoustically by an audible indicator. The designs and technical data of the SIMATIC MS3 annunciation system are compatible with the printed-circuit modules of the SIMATIC C1/C2 circuit system.</p>
+</div>
 
 </section>
 </div>
