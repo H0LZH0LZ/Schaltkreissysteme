@@ -21,7 +21,7 @@
         1,
         6
       ],
-      "status": "offen",
+      "status": "begonnen",
       "hinweis": "Titelseite (Foto) und Übersicht fließen in index.html (Einstieg) ein."
     },
     {
@@ -169,8 +169,25 @@
       ],
       "datei": "kapitel-3.html",
       "runde": 2
+    },
+    {
+      "pdf": 1,
+      "katalog": [
+        "Titel"
+      ],
+      "datei": "index.html",
+      "runde": 1
+    },
+    {
+      "pdf": 2,
+      "katalog": [
+        "Katalogübersicht",
+        "Register"
+      ],
+      "datei": "index.html",
+      "runde": 1
     }
   ],
-  "naechste_pdf_seite": 1,
+  "naechste_pdf_seite": 3,
   "offen": []
 }
