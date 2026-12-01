@@ -109,7 +109,7 @@
       "runde": 2,
       "teil": "Grafiken Kapitel 1",
       "datei": "index.html",
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 2,
@@ -221,6 +221,16 @@
       ],
       "datei": "index.html",
       "runde": 1
+    },
+    {
+      "katalog": [
+        "1/1",
+        "1/3",
+        "1/4"
+      ],
+      "datei": "index.html",
+      "runde": 2,
+      "notiz": "7 Grafiken als SVG (Übersicht, 36987, 51880, 36990, 36986, 36983, 36985), PNGs gelöscht"
     }
   ],
   "naechste_pdf_seite": 7,

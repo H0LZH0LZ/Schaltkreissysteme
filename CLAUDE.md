@@ -24,7 +24,8 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   „Zur Digitalisierung“ (`#about`), „Katalogübersicht“ (`#vorspann`), dann die Kapitel „1 Systembeschreibung“ … „9 …“
   (`#kap1` … `#kap9`). Noch nicht digitalisierte Kapitel enthalten nur den Hinweis „Folgt“.
   Im Kapitel: Einträge des Katalog-Inhalts bzw. Produktgruppen als `h3.mod` (Anker `#kapN-M`), darunter `h4.sub`, dann `h5`.
-  Katalogseiten-Grenzen als `.pg`-Zeile mit Anker `#sKK-SS` / `#sKK-SS-en`; Datenblätter (Kap. 3–5) als `h3.mod` wie 3/18.
+  Keine Zeilen „Katalogseite X/Y“ im Text (auch nicht in `.src`); Katalogseiten stehen nur im Seitenmenü (`.pn`).
+  Datenblätter (Kap. 3–5) als `h3.mod` wie 3/18 (Anker `#sKKSS` / `#sKKSS-en` erlaubt).
 - **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Katalogübersicht, dann je Kapitel
   ein Hauptpunkt („1 Systembeschreibung“) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts bzw. Datenblätter,
   rechts die Katalogseite als `<span class="pn">1/4</span>`. Das Inhaltsverzeichnis eines Kapitels (Tabelle „Inhalt“
