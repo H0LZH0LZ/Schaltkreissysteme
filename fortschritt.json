@@ -194,8 +194,24 @@
       ],
       "datei": "kapitel-1.html",
       "runde": 1
+    },
+    {
+      "pdf": 4,
+      "katalog": [
+        "1/2",
+        "1/3"
+      ],
+      "datei": "kapitel-1.html",
+      "runde": 1
     }
   ],
-  "naechste_pdf_seite": 4,
-  "offen": []
+  "naechste_pdf_seite": 5,
+  "offen": [
+    {
+      "datei": "kapitel-1.html",
+      "katalog": "1/3",
+      "stelle": "Bildnummer der Belastbarkeits-Skizze",
+      "notiz": "Erste Ziffer im Scan undeutlich, als 36990 übernommen (35990 möglich). Beschriftung im Bild „IQ2“ evtl. „IQ0“ – in Runde 2 prüfen."
+    }
+  ]
 }
