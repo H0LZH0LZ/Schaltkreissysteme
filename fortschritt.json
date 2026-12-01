@@ -32,7 +32,7 @@
         7,
         20
       ],
-      "status": "offen"
+      "status": "begonnen"
     },
     {
       "runde": 1,
@@ -231,9 +231,17 @@
       "datei": "index.html",
       "runde": 2,
       "notiz": "7 Grafiken als SVG (Übersicht, 36987, 51880, 36990, 36986, 36983, 36985), PNGs gelöscht"
+    },
+    {
+      "pdf": 7,
+      "katalog": [
+        "2/1"
+      ],
+      "datei": "index.html",
+      "runde": 1
     }
   ],
-  "naechste_pdf_seite": 7,
+  "naechste_pdf_seite": 8,
   "offen": [
     {
       "datei": "index.html",

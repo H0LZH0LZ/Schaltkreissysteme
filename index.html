@@ -230,6 +230,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
   <a class="subnav" href="#kap1-5"><span data-l="de">Kompatible Baugruppen aus anderen SIMATIC-Systemen</span><span data-l="en">Compatible modules from other SIMATIC systems</span><span class="pn">1/5</span></a>
   <a class="subnav" href="#kap1-6"><span data-l="de">Bauformen</span><span data-l="en">Designs</span><span class="pn">1/6</span></a>
   <a href="#kap2"><span data-l="de">2 Projektierungshinweise</span><span data-l="en">2 Configuration notes</span></a>
+  <a class="subnav" href="#kap2-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span><span class="pn">2/1</span></a>
   <a href="#kap3"><span data-l="de">3 Datenblätter Blöcke, Großblöcke</span><span data-l="en">3 Data sheets: blocks, large blocks</span></a>
   <a class="subnav" href="#s318" data-l="de">Speicherglieder 6EC1 221<span class="pn">3/18</span></a>
   <a class="subnav" href="#s318-en" data-l="en">Memory element 6EC1 221<span class="pn">3/18</span></a>
@@ -1112,7 +1113,65 @@ footer{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:24p
 <div class="grp" id="kap2">
 <h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">2 Projektierungshinweise</span><span data-l="en">2 Configuration notes</span></h2>
 <section class="card doc">
-<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span><span data-l="en">Coming soon – this chapter has not been digitized yet.</span></p>
+<h3 class="mod" id="kap2-1"><span data-l="de">Verknüpfungsglieder</span><span data-l="en">Logic elements</span></h3>
+<h4 class="sub"><span data-l="de">Erweiterung von Eingängen</span><span data-l="en">Extending inputs</span></h4>
+<h5><span data-l="de">UND-Glieder</span><span data-l="en">AND elements</span></h5>
+<p data-l="de">Sollen mehrere Signale eine UND-Bedingung erfüllen, können die einzelnen UND-Glieder wie folgt geschaltet werden.</p>
+<p data-l="en">If several signals are to fulfil an AND condition, the individual AND elements can be connected as follows.</p>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s02-01_1.png" width="561" height="167" alt="Zusammenschalten von UND-Gliedern" style="max-width:842px"></div>
+<figcaption><span data-l="de">Bilder 32979, 32978, 32977 · UND-Glieder 6EC1 000 (links, Mitte) und 6EC1 001 (rechts)</span><span data-l="en">Figures 32979, 32978, 32977 · AND elements 6EC1 000 (left, centre) and 6EC1 001 (right)</span></figcaption>
+</figure>
+<h5><span data-l="de">ODER-Glieder</span><span data-l="en">OR elements</span></h5>
+<p data-l="de">Sollen mehrere Signale eine ODER-Bedingung erfüllen, können die einzelnen ODER-Glieder wie folgt geschaltet werden.</p>
+<p data-l="en">If several signals are to fulfil an OR condition, the individual OR elements can be connected as follows.</p>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s02-01_2.png" width="561" height="163" alt="Zusammenschalten von ODER-Gliedern" style="max-width:842px"></div>
+<figcaption><span data-l="de">Bilder 32981, 32980, 32976 · ODER-Glieder 6EC1 010 (links, Mitte) und 6EC1 011 (rechts)</span><span data-l="en">Figures 32981, 32980, 32976 · OR elements 6EC1 010 (left, centre) and 6EC1 011 (right)</span></figcaption>
+</figure>
+<p data-l="de">Eine weitere Möglichkeit, mehrere Signale zu einer ODER-Bedingung zusammenzufassen, läßt sich mit dem ODER-Vorsatz verwirklichen, wie das folgende Bild zeigt.</p>
+<p data-l="en">A further way of combining several signals into an OR condition is the OR expander, as the following figure shows.</p>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s02-01_3.png" width="545" height="157" alt="ODER-Vorsätze an einem ODER-Glied" style="max-width:818px"></div>
+<figcaption><span data-l="de">Bild 32975 · ODER-Vorsatz 6EC1 012 an ODER-Glied 6EC1 010</span><span data-l="en">Figure 32975 · OR expander 6EC1 012 on OR element 6EC1 010</span></figcaption>
+</figure>
+<p data-l="de">Wie das Bild zeigt, werden die Ausgänge der ODER-Vorsätze miteinander verbunden. Dieses ist nur mit den ODER-Vorsätzen möglich, nicht mit den ODER-Gliedern. Mehrere ODER-Vorsätze dürfen nicht hintereinandergeschaltet werden.</p>
+<p data-l="en">As the figure shows, the outputs of the OR expanders are connected to one another. This is only possible with the OR expanders, not with the OR elements. Several OR expanders must not be connected in series.</p>
+
+<h4 class="sub"><span data-l="de">Beschalten nicht benutzter Eingänge</span><span data-l="en">Connecting unused inputs</span></h4>
+<h5><span data-l="de">UND-Glied</span><span data-l="en">AND element</span></h5>
+<p data-l="de">Nicht benötigte Eingänge eines UND-Gliedes müssen beschaltet werden. Das folgende Bild zeigt 2 Möglichkeiten.</p>
+<p data-l="en">Unused inputs of an AND element must be connected. The following figure shows 2 possibilities.</p>
+<div class="figrow">
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s02-01_4.png" width="100" height="104" alt="UND-Glied, freier Eingang parallel zu einem angesteuerten Eingang" style="max-width:150px"></div>
+<figcaption><span data-l="de">Bild 32973 · Parallelschalten mit einem angesteuerten Eingang (Erhöhung der Eingangsbelastung beachten)</span><span data-l="en">Figure 32973 · Connecting in parallel with a driven input (note the increased input load)</span></figcaption>
+</figure>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s02-01_5.png" width="115" height="104" alt="UND-Glied, freier Eingang an Potential P" style="max-width:172px"></div>
+<figcaption><span data-l="de">Bild 32974 · Beschalten mit Potential P</span><span data-l="en">Figure 32974 · Connecting to potential P</span></figcaption>
+</figure>
+</div>
+<h5><span data-l="de">ODER-Glied</span><span data-l="en">OR element</span></h5>
+<p data-l="de">Nicht benutzte Eingänge können frei bleiben.</p>
+<p data-l="en">Unused inputs can be left open.</p>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s02-01_6.png" width="100" height="105" alt="ODER-Glied mit unbeschalteten Eingängen" style="max-width:150px"></div>
+<figcaption><span data-l="de">Bild 32972 · ODER-Glied mit freien Eingängen</span><span data-l="en">Figure 32972 · OR element with open inputs</span></figcaption>
+</figure>
+
+<h4 class="sub"><span data-l="de">Matrix-Baugruppen</span><span data-l="en">Matrix modules</span></h4>
+<p data-l="de">Soll in Verknüpfungs- und Ablaufsteuerungen die Programmierung von Verknüpfungsfunktionen leicht und schnell änderbar sein, so können hierfür die Baugruppen ODER-Matrix und UND-Matrix aus dem Steuerungssystem SIMATIC S2 verwendet werden, siehe Katalog ST 21.</p>
+<p data-l="en">If the programming of logic functions in logic and sequence controls is to be easy and quick to change, the OR matrix and AND matrix modules from the SIMATIC S2 control system can be used, see catalog ST 21.</p>
+<p><b><span data-l="de">Programmierdioden,</span><span data-l="en">Programming diodes,</span></b> <span data-l="de">Bestell-Nr.</span><span data-l="en">order no.</span> <b class="num">C74061-A8-A3,</b> <span data-l="de">Kennfarbe blau</span><span data-l="en">colour code blue</span></p>
+<h5><span data-l="de">ODER-Matrix, Bestell-Nr.</span><span data-l="en">OR matrix, order no.</span> <span class="num">6ES2 601-0C</span></h5>
+<p data-l="de">Die ODER-Matrix hat 20 Spalten und 16 Zeilen. Ob nun die Spalten oder Zeilen als Eingänge verwendet werden ist beliebig, da dieses alleine von der Durchlaßrichtung der eingelöteten Programmierdioden bestimmt wird.</p>
+<p data-l="en">The OR matrix has 20 columns and 16 rows. Whether the columns or the rows are used as inputs is optional, since this is determined solely by the forward direction of the programming diodes soldered in.</p>
+<figure class="fig raster" data-todo="svg"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><img src="bilder/s02-01_7.png" width="700" height="301" alt="Schaltung der ODER-Matrix" style="max-width:1050px"></div>
+<figcaption><span data-l="de">Bild 37069a · Schaltung: Spalten A … X, Zeilen 0 … 15; rechts Programmierdiode zwischen Eingang und Ausgang</span><span data-l="en">Figure 37069a · Circuit: columns A … X, rows 0 … 15; right: programming diode between input and output</span></figcaption>
+</figure>
+<!--K2-->
 </section>
 </div>
 
