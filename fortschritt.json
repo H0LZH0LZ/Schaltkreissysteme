@@ -44,7 +44,7 @@
         46
       ],
       "status": "begonnen",
-      "hinweis": "PDF 21–34 (3/1–3/27) sind fertig; weiter mit PDF 35 (3/28–3/29).",
+      "hinweis": "PDF 21–34 (3/1–3/27) und 3/28 (PDF 35 links) sind fertig; weiter mit 3/29 (PDF 35 rechts).",
       "erledigt_pdf": [
         21,
         22,
@@ -507,6 +507,15 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafiken als SVG per JS-Generator (36607, 36727, 36726a; Vorwärts-Rückwärts-Zähler als Baustein), Funktionsdiagramme 36674a, 36672a, 36673a über TZ (mit Any-Zustand, Zeitmaßen), 37084a"
+    },
+    {
+      "pdf": 35,
+      "katalog": [
+        "3/28"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Anwendungsbeispiele Schieberegister als SVG per JS-Generator (36711b, 36696a, 36694); 3/29 folgt"
     }
   ],
   "naechste_pdf_seite": 35,

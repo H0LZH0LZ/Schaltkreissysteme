@@ -10103,6 +10103,28 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/27</span></div>
 </article>
+<article class="sheet" id="p3-28" data-page="3/28">
+<div class="sh-head"><div class="sh-kap">Schieberegister, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 470<br>SIMATIC&nbsp;C2: 6EC2 470</div></div>
+<div class="sh-body"><div class="sh-full">
+<h4 class="sub" id="s328">Anwendungsbeispiele</h4>
+<p>Schieberegister mit n Schritten und 1 Bit parallel; Serieneingabe mit Serien- oder Parallelausgabe</p>
+<div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig" data-scale="0.9"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36711" viewBox="0 0 720 206" role="img" aria-label="Schieberegister mit n Schritten und 1 Bit parallel" style="max-width:860px;margin:0 auto"></svg></div>
+<figcaption>Bild 36711b · Schieberegister mit n Schritten und 1 Bit parallel</figcaption>
+</figure></div>
+<p>Rechts-Links-Schieberegister <b>ohne</b> Paralleleingabe</p>
+<div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig" data-scale="0.9"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36696" viewBox="0 0 645 202" role="img" aria-label="Rechts-Links-Schieberegister ohne Paralleleingabe" style="max-width:860px;margin:0 auto"></svg></div>
+<figcaption>Bild 36696a · Rechts-Links-Schieberegister ohne Paralleleingabe</figcaption>
+</figure></div>
+<p>Schieberegister mit n Schritten und 4 Bits parallel</p>
+<div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig" data-scale="1"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36694" viewBox="0 0 480 616" role="img" aria-label="Schieberegister mit n Schritten und 4 Bits parallel" style="max-width:380px;margin:0 auto"></svg></div>
+<figcaption>Bild 36694 · Schieberegister mit n Schritten und 4 Bits parallel</figcaption>
+</figure></div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/28</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
 </section>
 </div>
 
@@ -10720,6 +10742,95 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     outs.forEach(function(o){c.T(o[1],400,o[0]);c.P([[o[1]-12,360],[o[1]+2,360],[o[1]+2,372]],'bx');c.P([[o[1],408],[o[1],545]]);
       el('text',{x:f(c.X(o[1])+2.5),y:272,'class':'m'},s,o[2]);obox(s,c.X(o[1]),275,'10')});
     c.T(500,605,'ZQ');c.T(105,432,'36726a','start','m');
+  }
+})();
+
+(function(){ // Anwendungsbeispiele Schieberegister 6EC1 470 (Bilder 36711b, 36696a, 36694)
+  function f(v){return +(+v).toFixed(1)}
+  function mk(s,k,ox,oy){var X=function(x){return f(ox+x*k)},Y=function(y){return f(oy+y*k)},c={s:s,X:X,Y:Y,k:k};
+    c.P=function(pts,cl){return el('polyline',{'class':cl||'ln',points:pts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')},s)};
+    c.R=function(x0,y0,x1,y1,cl){return el('rect',{'class':cl,x:X(x0),y:Y(y0),width:f((x1-x0)*k),height:f((y1-y0)*k)},s)};
+    c.T=function(x,y,t,a,cl){return el('text',{x:X(x),y:Y(y),'text-anchor':a||'middle','class':cl||''},s,t)};
+    c.Ts=function(x,y,b,sub,a,cl){var t=c.T(x,y,b,a,cl);el('tspan',{'font-size':6.5,dy:2.5},t,sub);return t};
+    c.D=function(x,y){el('circle',{'class':'dot',cx:X(x),cy:Y(y),r:2.2},s)};
+    c.A=function(x,y,dir){var d=dir||1,x1=X(x),y1=Y(y);el('polygon',{'class':'dot',points:[[x1,y1],[f(x1-6*d),f(y1-2.5)],[f(x1-6*d),f(y1+2.5)]].map(function(p){return p.join(',')}).join(' ')},s)};
+    c.O=function(x,y,n){el('circle',{'class':'bx',cx:X(x),cy:Y(y),r:5.2},s);el('text',{x:X(x),y:f(Y(y)+2.6),'text-anchor':'middle',style:'font-size:7px'},s,String(n))};
+    return c}
+  // Schieberegister-Block; top: Liste [Text, x, Index] der Kopfbeschriftungen, Ausgänge A…H an xs
+  function sreg(c,x0,y0,x1,y1,top,xs,opt){opt=opt||{};var w=x1-x0,h=y1-y0,Y=function(a){return y0+h*a};
+    if(opt.open){c.P([[x1,y0],[x0,y0],[x0,y1],[x1,y1]],'blk');c.P([[x1,y0],[x1+25/c.k*0,y0]])}else c.R(x0,y0,x1,y1,'blk');
+    el('rect',{x:c.X(x0),y:c.Y(y0),width:f(h*.17*c.k),height:f(h*.17*c.k),style:'fill:var(--fg)'},c.s);
+    top.forEach(function(t){if(t[0]==='CS')c.Ts(t[1],Y(.12),'C','S');else if(t[0]==='CSR')c.Ts(t[1],Y(.12),'C','SR');else c.T(t[1],Y(.12),t[0])});
+    c.T(x0+h*.03,Y(.55),'SI','start');
+    function cell(x,y){c.P([[x,y-h*.05],[x,y+h*.05]]);c.P([[x+h*.03,y-h*.05],[x+h*.03,y+h*.05]]);c.P([[x+h*.06,y],[x+h*.09,y]],'bx');c.P([[x+h*.11,y],[x+h*.14,y]],'bx')}
+    cell(x0+h*.4,Y(.48));
+    if(opt.open){c.P([[x0,y1-h*.02],[x1,y1-h*.32]],'bx');return}
+    cell(x0+w*.68,Y(.62));c.P([[x0+w*.2,Y(.5)],[x0+w*.48,Y(.5)]],'bx');c.A(x0+w*.5,Y(.5));
+    c.P([[x0,y1-h*.03],[xs[7]-h*.03,Y(.12)]],'bx');
+    xs.forEach(function(x,i){c.T(x,Y(.96),'ABCDEFGH'[i]);c.P([[x-h*.12,Y(.76)],[x-h*.02,Y(.76)],[x-h*.02,Y(.82)]],'bx')});
+  }
+  var L8=['A','B','C','D','E','F','G','H'];
+  // ---- 36711b ----
+  var s=$('#sch36711');
+  if(s){var c=mk(s,.45,4,6),o=700;
+    c.T(10,14,'SI');c.T(62,14,'RI');c.T(158,14,'SR');
+    c.P([[10,22],[10,245],[40,245]]);c.P([[62,22],[62,160]]);c.P([[158,22],[158,160]]);
+    c.D(62,75);c.P([[62,75],[1110,75]]);c.P([[1110,75],[1160,75]],'ds');c.D(158,62);c.P([[158,62],[1110,62]]);c.P([[1110,62],[1160,62]],'ds');
+    [0,o].forEach(function(d,i){var xs=[262,303,345,388,430,470,512,553].map(function(x){return x+d});
+      sreg(c,40+d,160,590+d,370,[['RI',62+d],['R',92+d],['CS',122+d],['CSR',158+d]].concat(L8.map(function(l,j){return [l,xs[j]]})),xs);
+      [92,122].forEach(function(x){c.P([[x+d,128],[x+d,160]])});xs.forEach(function(x){c.P([[x,128],[x,160]]);c.P([[x,370],[x,395]])});
+      if(i){c.D(62+d,75);c.P([[62+d,75],[62+d,160]]);c.D(158+d,62);c.P([[158+d,62],[158+d,160]])}
+      c.D(553+d,385);
+    });
+    c.P([[553,385],[625,385],[625,245],[740,245]]);c.P([[1253,385],[1275,385],[1275,245],[1330,245]]);c.A(1330,245);
+    c.T(1340,250,'Serienausgabe ZQ/H','start');
+    c.P([[255,400],[255,408],[1260,408],[1260,400]],'bx');c.P([[757,408],[757,416]],'bx');c.T(757,440,'Parallelausgabe ZQ');
+    c.T(45,392,'36711b','start','m');
+  }
+  // ---- 36696a ----
+  s=$('#sch36696');
+  if(s){var c=mk(s,.34,12,8),o=635;
+    var ys={rs:20,sl:58,r2:210,sr:236};
+    c.T(250,24,'Rücksetzen','end');c.T(250,62,'Schieben „links“','end');c.T(250,240,'Schieben „rechts“','end');
+    c.P([[255,ys.rs],[445,ys.rs],[445,265]]);c.D(445,ys.r2);c.P([[445,ys.r2],[1530,ys.r2]]);
+    c.P([[255,ys.sl],[1530,ys.sl]]);c.D(410,ys.sl);c.P([[410,ys.sl],[410,265]]);
+    c.P([[255,ys.sr],[1530,ys.sr]]);c.D(360,ys.sr);c.P([[360,ys.sr],[360,265]]);
+    c.D(410+o,ys.sl);c.P([[410+o,ys.sl],[410+o,265]]);c.D(445+o,ys.r2);c.P([[445+o,ys.r2],[445+o,265]]);c.D(360+o,ys.sr);c.P([[360+o,ys.sr],[360+o,265]]);
+    var xs=[550,595,635,678,720,762,805,845];
+    [0,o].forEach(function(d,i){var x=xs.map(function(v){return v+d});
+      sreg(c,300+d,265,860+d,460,[['CSR',360+d],['CS',410+d],['R',445+d]].concat(L8.map(function(l,j){return [l,x[j]]})),x);
+      x.forEach(function(v,j){var n=i*8+j+1;if(n<=15){c.O(v,30,n);c.P([[v,45],[v,265]])}});
+      x.forEach(function(v,j){var n=i*8+j;if(j===0&&!i)return;c.P([[v,460],[v,497]]);c.O(v,512,n)});
+    });
+    c.P([[550,460],[550,540],[270,540]]);c.A(262,540,-1);c.T(250,527,'Serienausgabe','end');c.T(250,563,'Schieben „links“','end');
+    c.T(250,345,'Serieneingabe','end');c.T(250,381,'Schieben „rechts“','end');c.P([[255,362],[300,362]]);c.A(300,362);
+    c.P([[845,460],[845,490]]);c.D(845,490);c.P([[845,490],[905,490],[905,362],[935,362]]);
+    c.P([[1480,460],[1480,490]]);c.D(1480,490);c.P([[1480,490],[1560,490]]);c.A(1568,490);c.P([[1520,490],[1520,380],[1505,380]],'bx');
+    c.T(1575,475,'Serienausgabe','start');c.T(1575,511,'Schieben „rechts“','start');
+    c.P([[1570,38],[1480,38],[1480,265]]);c.A(1520,38,-1);c.T(1575,22,'Serieneingabe','start');c.T(1575,58,'Schieben „links“','start');
+    c.P([[1535,58],[1545,58],[1545,147],[1555,147],[1545,147],[1545,236],[1535,236]],'bx');
+    c.T(1575,116,'Erweitern','start');c.T(1575,152,'der','start');c.T(1575,188,'bit-Zahl','start');
+    c.T(940,480,'36696a','start','m');
+  }
+  // ---- 36694 ----
+  s=$('#sch36694');
+  if(s){var c=mk(s,.42,60,4),P=350,rows=['A','B','C','D'];
+    c.T(70,14,'Schieben');c.P([[70,20],[70,65+3*P]]);
+    var xs=[340,383,425,468,510,553,595,638];
+    rows.forEach(function(r,i){var y=i*P;
+      c.D(70,65+y);if(i===3)c.P([[70,65+y],[960,65+y]]);else c.P([[70,65+y],[960,65+y]]);c.A(968,65+y);
+      c.D(145,65+y);c.P([[145,65+y],[145,115+y]]);c.D(770,65+y);c.P([[770,65+y],[770,115+y]]);
+      sreg(c,95,115+y,665,305+y,[['CSR',145],['CS',200],['R',240],['RI',285]].concat(L8.map(function(l,j){return [l,xs[j]]})),xs);
+      [200,240,285].concat(xs).forEach(function(x){c.P([[x,95+y],[x,115+y]])});
+      xs.forEach(function(x,j){c.P([[x,305+y],[x,330+y]]);c.T(x,350+y,String(j+1))});c.T(320,350+y,'Schritt','end');c.T(225,372+y,'Ausgang '+r,'start');
+      c.D(638,325+y);c.P([[638,325+y],[690,325+y],[690,215+y],[715,215+y]]);
+      c.P([[30,215+y],[95,215+y]]);c.T(24,219+y,r,'end');
+      sreg(c,715,115+y,965,305+y,[['CSR',770],['CS',820],['R',865],['RI',905]],[],{open:1});
+      [820,865,905].forEach(function(x){c.P([[x,95+y],[x,115+y]])});
+    });
+    c.P([[12,215],[6,215],[6,215+3*P],[12,215+3*P]],'bx');c.P([[6,215+1.5*P],[0,215+1.5*P]],'bx');c.T(-6,219+1.5*P,'Eingänge','end');
+    c.P([[720,375+3*P],[880,375+3*P]],'bx');c.A(888,375+3*P);c.T(800,400+3*P,'Erweitern der Schrittzahl');
+    c.T(95,325+3*P,'36694','start','m');
   }
 })();
 
