@@ -518,6 +518,8 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s319"><span>2 RS-Speicherglieder</span></a>
   <a class="subnav sub2" href="#s320"><span>1 Ablaufglied</span></a>
   <a class="subnav sub2" href="#s321"><span>2 Ablaufglieder</span></a>
+  <a class="subnav sub2" href="#s322"><span>4 Ablaufglieder</span></a>
+  <a class="subnav sub2" href="#s323"><span>2 Remanenzzusätze</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -9483,6 +9485,179 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/21</span></div>
 </article>
+<article class="sheet" id="p3-22" data-page="3/22">
+<div class="sh-head"><div class="sh-kap">Speicherglieder, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 242</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s322">4 Ablaufglieder · 6EC1&nbsp;242</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 242-3A</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow" style="grid-template-columns:minmax(0,1fr)">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch40755" viewBox="0 8 870 280" role="img" aria-label="Schaltung der Baugruppe 6EC1 242" style="max-width:870px;margin:0 auto"></svg></div>
+<figcaption>Bild 40755 · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="76.5 40.5 148 83" role="img" aria-label="Stromversorgung 6EC1 242" style="max-width:266px;margin:0 auto">
+  <text x="90" y="59.4" text-anchor="end" class="m">P</text>
+  <polyline class="ln" points="92.2,57.1 114.8,57.1"/>
+  <text x="90" y="74.2" text-anchor="end" class="m">P</text>
+  <polyline class="ln" points="92.2,72 114.8,72"/>
+  <text x="90" y="90.5" text-anchor="end" class="m">M</text>
+  <polyline class="ln" points="92.2,88.2 114.8,88.2"/>
+  <text x="90" y="105.8" text-anchor="end" class="m">M</text>
+  <polyline class="ln" points="92.2,103.5 114.8,103.5"/>
+  <text x="117.9" y="54.9" class="m">A13</text>
+  <text x="117.9" y="69.8" class="m">B13</text>
+  <text x="117.9" y="86" class="m">A14</text>
+  <text x="117.9" y="101.2" class="m">B14</text>
+  <polyline class="ln" points="114.8,57.1 139.5,57.1 139.5,72"/>
+  <polyline class="ln" points="114.8,72 155.2,72"/>
+  <circle class="dot" cx="139.5" cy="72" r="2.3"/>
+  <text x="158.4" y="74.2" class="m">+24V</text>
+  <polyline class="ln" points="114.8,88.2 139.5,88.2 139.5,103.5"/>
+  <polyline class="ln" points="114.8,103.5 155.2,103.5"/>
+  <circle class="dot" cx="139.5" cy="103.5" r="2.3"/>
+  <text x="158.4" y="105.8" class="m">0V</text>
+  <polyline class="dd" points="114.8,45 211.5,45"/>
+  <polyline class="dd" points="114.8,45 114.8,117.9 204.8,117.9"/>
+  <polyline class="dd" points="204.8,45 204.8,117.9"/>
+  <text class="m" transform="translate(215.1 108) rotate(-90)">37084a</text>
+</svg></div>
+<figcaption>Bild 37084a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Befehlsspeicher für die Ansteuerung von Ausgabegliedern in Ablaufsteuerungen.<br>Die 4 Ablaufglieder sind im Block so miteinander verbunden, dass sich die in Ablaufketten übliche Schaltung ergibt. In dieser Schaltung werden die Ablaufglieder nacheinander gesetzt.<br>Wird ein Ablaufglied gesetzt, so setzt es gleichzeitig das vorhergehende Ablaufglied zurück. Dadurch ist innerhalb einer unverzweigten Ablaufkette immer nur ein Ablaufglied gesetzt. Mit Hilfe der Eingänge SB, SD und R können Ablaufketten mit Schleifen und Verzweigungen aufgebaut werden.<br>Die Ablaufglieder haben unterschiedliche Verzögerungszeiten für Setzen und Rücksetzen.</p>
+<p><b>Stromaufnahme:</b> <span class="num">40 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Richtimpulseingang</td></tr>
+<tr><td class="k">R</td><td>Rücksetzeingang</td></tr>
+<tr><td class="k">SB</td><td>Setzeingang für Verriegelungsbedingung</td></tr>
+<tr><td class="k">SD</td><td>direkter Setzeingang</td></tr>
+<tr><td class="k">Q</td><td>Speicherausgang</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Beim Einschalten der Stromversorgung muss das Ablaufglied mit dem Richtimpuls RI in die Ausgangslage gesetzt werden.</td></tr>
+<tr><td class="k">SB, Q</td><td>Haben alle UND-Eingänge SB Signal „1“, so hat der Ausgang Q auch Signal „1“. Bei dem Aufbau von Ablaufketten wird ein UND-Eingang SB mit dem Ausgang Q des vorhergehenden Ablaufgliedes verbunden.</td></tr>
+<tr><td class="k">SD, Q</td><td>Signal „1“ erzwingt am Ausgang Q Signal „1“.</td></tr>
+<tr><td class="k">R, Q</td><td>Signal „1“ am Rücksetzeingang erzwingt am Ausgang Q Signal „0“. Bei gleichzeitigem Setz- und Rücksetzsignal wird das Ablaufglied zurückgesetzt (Q Signal „0“). Bei dem Aufbau von Ablaufketten wird ein Rücksetzeingang R mit dem Ausgang Q des nächstfolgenden Ablaufgliedes verbunden.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)</p>
+</div>
+<div class="drow">
+<div>
+<h4>Signalzeiten</h4>
+<div class="tw" style="max-width:440px"><table><tbody>
+<tr><td colspan="3"><b>Signallaufzeiten</b> an den</td></tr>
+<tr class="cont"><td rowspan="3">Setzeingängen SB, SD</td><td>t<sub>P min</sub></td><td class="num">6,3 ms</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">11 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">25 ms</td></tr>
+<tr class="cont"><td rowspan="3">Rücksetzeingängen R</td><td>t<sub>P min</sub></td><td class="num">2,9 ms</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">4 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">5,2 ms</td></tr>
+<tr><td colspan="3"><b>Mindestdauer der Signale</b> am</td></tr>
+<tr class="cont"><td colspan="2">Setzeingang SB, SD</td><td class="num">25 ms</td></tr>
+<tr><td colspan="2">Rücksetzeingänge R</td><td class="num">5,5 ms</td></tr>
+<tr><td colspan="2"><b>Schrittfolgefrequenz</b></td><td class="num">≦ 30 Hz</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/22</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-23" data-page="3/23">
+<div class="sh-head"><div class="sh-kap">Speicherglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 250</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s323">2 Remanenzzusätze · 6EC1&nbsp;250</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 250-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 250-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36031" viewBox="0 8 485 282" role="img" aria-label="Schaltung der Baugruppe 6EC1 250" style="max-width:460px;margin:0 auto"></svg></div>
+<figcaption>Bild 36031a · Schaltung der Baugruppe; Kasten mit Schrägstrich: Remanenzrelais (Haftrelais)</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 250" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption>Bild 37089a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Der Remanenzzusatz bildet in Verbindung mit Ablaufglieder, Zähler oder Schieberegister mit statischen Setzeingängen eine Signalspeicherschaltung, die nach einem Versorgungsspannungsausfall bei wiederkehrender Spannung den Signalzustand annimmt, den sie vor dem Spannungsausfall hatte.<br>Mechanische Lebensdauer des eingebauten Remanenzrelais 10<sup>9</sup> Schaltspiele.</p>
+<p><b>Stromaufnahme:</b> <span class="num">45 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Richtimpulseingang</td></tr>
+<tr><td class="k">R</td><td>statischer Rücksetzeingang</td></tr>
+<tr><td class="k">S</td><td>statischer Setzeingang</td></tr>
+<tr><td class="k">X</td><td>Hilfsanschluss</td></tr>
+<tr><td class="k">SD</td><td>direkter Setzeingang</td></tr>
+<tr><td class="k">QS, QR</td><td>Ausgänge</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Beim Einschalten der Stromversorgung wird mit dem Richtimpuls RI der in einem Haftrelais gespeicherte Signalzustand in das Speicherglied gesetzt.</td></tr>
+<tr><td class="k">R, QS, QR</td><td>Signal „1“ am Eingang R erzwingt am Ausgang QS Signal „0“ und am Ausgang QR Signal „1“.</td></tr>
+<tr><td class="k">S, QS, QR</td><td>Signal „1“ am Eingang S erzwingt am Ausgang QS Signal „1“ und am Ausgang QR Signal „0“.</td></tr>
+<tr><td class="k">X</td><td>Das Haftrelais im Remanenzzusatz wird, wenn der Hilfsanschluss X nicht beschaltet ist, vom zugehörigen Ablaufglied, Zähler oder Schieberegister geführt und nimmt immer den Signalzustand an, den die Ausgänge der genannten Baugruppen haben.</td></tr>
+<tr><td class="k">SD</td><td>In Verbindung mit dem Ablaufglied 6EC1 240 wird der Ausgang QS des Remanenzzusatzes mit dem Eingang SD des Ablaufgliedes verbunden. Der Eingang SD des Remanenzzusatzes ersetzt den beschalteten Eingang des Ablaufgliedes.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)<br>Die Eingänge RI der Speicherglieder mit Remanenz dürfen nur direkt mit dem Ausgang RI des Richtimpulsgebers verbunden werden (keine Signalverstärker zwischen Richtimpulsgeber und Eingang RI schalten!). Mindestabstand von induktiven Geräten (z. B. Transformator, Luftschütz usw.) ≧ 140 mm.</p>
+</div>
+</div>
+<h4>Anwendungsbeispiel</h4>
+<p>Aufbau einer Ablaufkette mit Remanenzverhalten</p>
+<div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36032" viewBox="0 0 608 362" role="img" aria-label="Anwendungsbeispiel: Ablaufkette mit Remanenzverhalten" style="max-width:820px;margin:0 auto"></svg></div>
+<figcaption>Bild 36032 · Aufbau einer Ablaufkette mit Remanenzverhalten (Ablaufglieder 6EC1 240 mit Remanenzzusätzen 6EC1 250)</figcaption>
+</figure></div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/23</span></div>
+</article>
 </section>
 </div>
 
@@ -9793,6 +9968,106 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
   }
   s=$('#sch32186');if(s)kette(s,{p:205,x0:30,w:151,aw:60,sw:75,rx:92,rw:50,sb:[7,21,35,49],sd:68,ri:100,r2:117,rr:134,q:39,qn:117,f:1,nr:'32186a'});
   s=$('#sch36029');if(s)kette(s,{p:190,x0:16,w:140,aw:48,sw:72,rx:88,rw:46,sb:[10,30],sd:58,ri:98,rr:126,q:36,lab:1,nr:'36029'});
+})();
+
+(function(){ // 6EC1 242 (Bild 40755), Remanenzzusatz 6EC1 250 (Bild 36031a) und Ablaufkette mit Remanenzverhalten (Bild 36032)
+  function P(s,pts,c){return el('polyline',{'class':c||'ln',points:pts.map(function(p){return (+p[0].toFixed(1))+','+(+p[1].toFixed(1))}).join(' ')},s)}
+  function T(s,x,y,t,a,c){return el('text',{x:+x.toFixed(1),y:+y.toFixed(1),'text-anchor':a||'middle','class':c||''},s,t)}
+  function R(s,x,y,w,h,c,st){var e=el('rect',{'class':c,x:+x.toFixed(1),y:+y.toFixed(1),width:+w.toFixed(1),height:+h.toFixed(1)},s);if(st)e.setAttribute('style',st);return e}
+  function dot(s,x,y){el('circle',{'class':'dot',cx:+x.toFixed(1),cy:+y.toFixed(1),r:2.2},s)}
+  function inp(s,x,n,pin,y1,bel){R(s,x-10,16,20,31,'bx');T(s,x,28,n);T(s,x,42,bel||'1');T(s,x+2.5,56,String(pin),'start','m');if(y1)P(s,[[x,47],[x,y1]])}
+  function labs(s,yo){[['Eingänge',28],['S-Bel.',42],['Stift Nr.',56],['Stift Nr.',yo+4],['S-Bel.',yo+18],['Ausgänge',yo+32]].forEach(function(l){T(s,6,l[1],l[0],'start','lb')})}
+  function relais(s,x,y,w,h){R(s,x,y,w,h,'gt','fill:var(--card)');R(s,x,y,h*.6,h,'bx');P(s,[[x+2,y+h-2],[x+h*.6-2,y+2]])}
+  function diode(s,x,y){el('polygon',{'class':'gt',points:[[x-6,y],[x+6,y],[x,y+10]].map(function(p){return p.join(',')}).join(' ')},s);P(s,[[x-6,y+10],[x+6,y+10]])}
+  // ---- 4 Ablaufglieder 6EC1 242 ----
+  var s=$('#sch40755');
+  if(s){labs(s,248);
+    var u=[{n:'1',sb:['A6','A1','A2','A3'],sd:'A4',ri:'B1',r:['A5'],q:'A7'},
+           {n:'2',sbi:1,sb:['A8','A9'],sd:'A10',r:['A11'],q:'A12'},
+           {n:'3',sbi:1,sb:['B8','B9'],sd:'B10',r:['B11'],q:'B12'},
+           {n:'4',sbi:1,sb:['B2','B3'],sd:'B4',r:['B5','B7'],q:'B6',last:1}];
+    var bx=74,G=38,Y0=147;
+    u.forEach(function(v){var x=bx+10;
+      if(v.sbi){v.sbx=x;x+=23}
+      v.sb.forEach(function(p){inp(s,x,'SB',p,Y0-17);x+=23});var aw=x-23+12-bx;
+      inp(s,x,'SD',v.sd,Y0);var sw=x+12-bx;x+=23;
+      var rx=x-12;v.rix=x;if(v.ri)inp(s,x,'RI',v.ri,Y0);else{if(!v.last)dot(s,x,100);P(s,[[x,100],[x,Y0]])}x+=23;
+      v.r.forEach(function(p){inp(s,x,'R',p,Y0);x+=23});
+      if(!v.last){v.rint=x;x+=23}
+      var w=x-23+14-bx,rw=x-23+12-rx;
+      R(s,bx,Y0-17,aw,17,'gt');T(s,bx+aw/2,Y0-4.5,'&');T(s,bx-4,Y0-6,v.n,'end');
+      R(s,bx,Y0,w,52,'blk');R(s,bx,Y0,sw,17,'gt');T(s,bx+sw/2,Y0+12.5,'≥1');T(s,bx+sw/2,Y0+38,'S');
+      P(s,[[bx+sw,Y0+17],[bx+sw,Y0+52]],'ds');R(s,rx,Y0,rw,17,'gt');T(s,rx+rw/2,Y0+12.5,'≥1');T(s,rx+rw/2,Y0+38,'R');
+      v.qx=bx+sw/2;P(s,[[v.qx,Y0+52],[v.qx,250]]);dot(s,v.qx,225);
+      R(s,v.qx-11,250,22,34,'bx');T(s,v.qx,263,'10');T(s,v.qx,279,'Q');T(s,v.qx+2.5,247,v.q,'start','m');
+      v.bx=bx;v.w=w;bx+=w+G;
+    });
+    dot(s,u[0].rix,100);P(s,[[u[0].rix,100],[u[3].rix,100]]);
+    for(var i=0;i<3;i++){var a=u[i],b=u[i+1],xa=a.bx+a.w+12,xb=a.bx+a.w+25;
+      P(s,[[a.qx,225],[xa,225],[xa,120],[b.sbx,120],[b.sbx,Y0-17]]);
+      P(s,[[b.qx,225],[xb,225],[xb,110],[a.rint,110],[a.rint,Y0]]);
+    }
+    T(s,u[3].bx+u[3].w,232,'40755','end','m');
+  }
+  // ---- 2 Remanenzzusätze 6EC1 250 ----
+  s=$('#sch36031');
+  if(s){labs(s,250);var K=.55,X=function(x){return 70+(x-170)*K},Yv=function(y){return 60+(y-95)*K};
+    [[0,{sd:3,s:1,r:2,qs:4,qr:5,n:'1'}],[375,{sd:9,s:7,r:8,qs:10,qr:11,n:'2'}]].forEach(function(a){var o=a[0],p=a[1],x=function(v){return X(v+o)};
+      if(!o){inp(s,X(178),'RI',6,0);inp(s,X(223),'X',12,0,'2')}
+      inp(s,x(266),'SD',p.sd,0);inp(s,x(360),'S',p.s,Yv(214));inp(s,x(474),'R',p.r,Yv(214));
+      R(s,x(306),Yv(214),(532-306)*K,(336-214)*K,'blk');
+      P(s,[[x(418),Yv(214)],[x(418),Yv(279)]],'ds');P(s,[[x(418),Yv(314)],[x(418),Yv(336)]],'ds');
+      relais(s,x(379),Yv(279),(451-379)*K,(314-279)*K);
+      P(s,[[x(266),47],[x(266),Yv(214)-2]]);diode(s,x(266),Yv(214)-2);T(s,x(266)+9,Yv(214)+4,p.n,'start');
+      P(s,[[x(266),Yv(214)+8],[x(266),Yv(364)],[x(361),Yv(364)]]);dot(s,x(361),Yv(364));
+      P(s,[[x(361),Yv(336)],[x(361),250]]);P(s,[[x(475),Yv(336)],[x(475),250]]);
+      R(s,x(361)-11,250,22,34,'bx');T(s,x(361),263,'1');T(s,x(361),279,'QS');T(s,x(361)+2.5,247,String(p.qs),'start','m');
+      R(s,x(475)-11,250,22,34,'bx');T(s,x(475),263,'1');T(s,x(475),279,'QR');T(s,x(475)+2.5,247,String(p.qr),'start','m');
+    });
+    P(s,[[X(178),47],[X(178),Yv(291)],[X(306),Yv(291)]]);dot(s,X(178),Yv(168));P(s,[[X(178),Yv(168)],[X(571),Yv(168)],[X(571),Yv(291)],[X(681),Yv(291)]]);
+    P(s,[[X(223),47],[X(223),Yv(255)],[X(306),Yv(255)]]);dot(s,X(223),Yv(139));P(s,[[X(223),Yv(139)],[X(596),Yv(139)],[X(596),Yv(255)],[X(681),Yv(255)]]);
+    T(s,X(178)+4,Yv(312),'36031a','start','m');
+  }
+  // ---- Ablaufkette mit Remanenzverhalten ----
+  s=$('#sch36032');
+  if(s){var K2=.55,x0=function(x){return x*K2},y0=function(y){return (y-10)*K2},E=1070;
+    var L=function(pts,c){return P(s,pts.map(function(p){return [x0(p[0]),y0(p[1])]}),c)};
+    var Tt=function(x,y,t,a,c){return T(s,x0(x),y0(y),t,a,c)},Dt=function(x,y){dot(s,x0(x),y0(y))},Rr=function(a,b,c,d,cl,st){return R(s,x0(a),y0(b),(c-a)*K2,(d-b)*K2,cl,st)};
+    Tt(34,34,'RI');Tt(100,34,'F');
+    L([[100,80],[E,80]]);L([[E,80],[E+30,80]],'ds');
+    [[0,{p:[9,10,11,12],sd:4,r:[1,2,3],q1:8,qn:6,q2:7,rs:1,rr:2,qs:4,qr:5,d:3}],[537,{p:[9,10,11,12],sd:4,r:[1,2,3],q1:8,qn:6,q2:7,rs:7,rr:8,qs:10,qr:11,d:9}]].forEach(function(a,k){var o=a[0],p=a[1],last=k===1,
+      Lo=function(pts,c){return L(pts.map(function(q){return [q[0]+o,q[1]]}),c)},To=function(x,y,t,an,c){return Tt(x+o,y,t,an,c)},Do=function(x,y){Dt(x+o,y)};
+      // Ablaufglied
+      Rr(127+o,140,291+o,175,'gt');To(209,166,'&');
+      Rr(127+o,175,493+o,267,'blk');Rr(127+o,175,333+o,212,'gt');To(230,199,'≥1');To(230,250,'S');
+      Lo([[335,212],[335,267]],'ds');Rr(352+o,175,473+o,212,'gt');To(412,199,'≥1');To(412,250,'R');
+      [145,192,232,273].forEach(function(x,i){if(i||!k)Lo([[x,119],[x,140]]);To(x+5,133,String(p.p[i]),'start','m')});
+      Lo([[315,175],[315,100],[58,100],[58,607],[235,607],[235,585]]);To(320,170,String(p.sd),'start','m');
+      Lo([[369,155],[369,175]]);To(374,170,'1','start','m');To(417,170,'2','start','m');To(460,170,'3','start','m');
+      // Q1, Freigabe-UND, Q1-negiert
+      Lo([[231,267],[231,448]]);To(236,281,String(p.q1),'start','m');To(238,312,'Q1','start');Do(231,290);
+      Lo([[231,290],[142,290],[142,308]]);Rr(78+o,308,165+o,352,'gt');To(121.5,336,'&');Lo([[122,352],[122,377]]);To(127,372,String(p.q2),'start','m');
+      Do(100,80);if(k)Lo([[100,80],[100,308]]);
+      Lo([[410,267],[410,319],[345,319],[345,448]]);To(415,281,String(p.qn),'start','m');
+      // Remanenzzusatz
+      Rr(175+o,448,401+o,565,'blk');To(180,496,'X','start','m');To(180,529,'RI','start','m');
+      Lo([[289,448],[289,507]],'ds');Lo([[289,543],[289,565]],'ds');
+      relais(s,x0(249+o),y0(507),75*K2,36*K2);
+      To(237,444,String(p.rs),'start','m');To(352,444,String(p.rr),'start','m');
+      Lo([[235,565],[235,607]]);Do(235,585);To(240,580,String(p.qs),'start','m');
+      Lo([[349,565],[349,585],[519,585],[519,128],[412,128],[412,175]]);To(354,580,String(p.qr),'start','m');
+      Lo([[150,427],[150,437]]);diode(s,x0(150+o),y0(437));To(156,432,String(p.d),'start','m');
+      Lo([[150,437+10/K2],[150,585],[235,585]]);
+      // Weiterleitung zum nächsten Glied
+      if(!last){Lo([[231,290],[542,290],[542,127],[682,127],[682,140]]);Lo([[455,175],[455,140],[562,140],[562,290],[768,290]])}
+      else{Lo([[231,290],[E-o,290]]);Lo([[E-o,290],[E-o+30,290]],'ds');Lo([[455,175],[455,140],[E-o,140]]);Lo([[E-o,140],[E-o+30,140]],'ds')}
+    });
+    // Richtimpuls, Hilfsanschluss X, Freigabe
+    L([[34,40],[34,523],[175,523]]);Dt(100,523);L([[100,523],[100,656],[665,656],[665,523],[712,523]]);
+    L([[100,40],[100,308]]);
+    L([[126,427],[126,635],[635,635],[635,490],[712,490]]);Dt(126,490);L([[126,490],[175,490]]);Tt(131,432,'12','start','m');
+    Tt(1100,640,'36032','end','m');
+  }
 })();
 
 /* ---------- Inhalte: Funktionsdiagramme (Zeiten 0…100 aus dem Original abgegriffen) ---------- */
