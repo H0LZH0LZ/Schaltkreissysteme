@@ -112,7 +112,7 @@
         95,
         101
       ],
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 1,
@@ -174,7 +174,7 @@
       "runde": 2,
       "teil": "Grafiken Kapitel 7",
       "datei": "index.html",
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 2,
@@ -658,6 +658,19 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "BERO-Programmübersicht mit 26 entrasterten Fotos, Ultraschall-BERO (Generator us16), Bestelldaten als Tabellen (Daten in /tmp-Skript aus Scan abgeschrieben), Sachverzeichnis mit Links auf vorhandene Seiten. Geschäftsstellenverzeichnis: im Scan nicht enthalten (A/1 nur Sachverzeichnis)."
+    },
+    {
+      "pdf": [
+        95,
+        101
+      ],
+      "katalog": [
+        "7/1",
+        "7/13"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Zubehör: 15 Fotos (KI-entrastert), Zeichnungen als Generatoren (K.psg … K.pruef); Maßbilder vereinfacht (Umriss und Hauptmaße). 220/380 V als 230/400 V."
     }
   ],
   "naechste_pdf_seite": 40,
@@ -839,6 +852,7 @@
     },
     "3/38: Original schreibt „Grenzwertfassung“ und in Beispiel 4 „Wenn die Vergleichsspannung U negativer …“ – als „Grenzwerterfassung“ bzw. „Messspannung U“ übernommen (offensichtliche Druckfehler). Bildnummer 32494a schwer lesbar.",
     "Kapitel 9: Geschäftsstellenverzeichnis fehlt im Scan (PDF endet mit A/1); Sachverzeichnis-Links auf Kapitel 4–7 werden aktiv, sobald diese Seiten existieren (Build in tools nicht automatisch – Links dann ergänzen).",
-    "3/42: Bilder nur 29 % – sehr volle Seite (drei Leistungsglieder, große Tabelle)."
+    "3/42: Bilder nur 29 % – sehr volle Seite (drei Leistungsglieder, große Tabelle).",
+    "Kapitel 7: Maß- und Aufbauzeichnungen (7/4–7/7) vereinfacht nachgezeichnet – Hauptmaße übernommen, Details (Lochbilder, Schrägansichten) nicht vollständig."
   ]
 }
