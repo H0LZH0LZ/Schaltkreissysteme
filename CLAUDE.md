@@ -55,6 +55,10 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   mehrere kleine nebeneinander in `div.figrow.fsmall`.
   **A4 ist fest** (960 × 1358 px), die **Schrift ist auf allen Blättern gleich groß** (CSS `.sheet …`, nicht ändern).
   Passt eine Seite nicht, verkleinert das Skript `fitSheets()` automatisch nur die Abbildungen (die größten zuerst).
+  Funktionsdiagramme (erkannt an „Funktionsdiagramm“ in `aria-label` oder Bildunterschrift) haben dabei Vorrang (Faktor 1,35),
+  andere wichtige Bilder bekommen `data-prio` an der `figure`. Signalzeiten und Funktionsdiagramm stehen wie im Original
+  nebeneinander (`drow rb`); Bilder, die im Original in einer Spalte stehen, kommen in die Spalte (z. B. Anwendungsbeispiel
+  links unter den Signalzeiten), nicht als eigene Zeile darunter – sonst bleibt Platz leer und alle Bilder werden kleiner.
   Prüfen: nach dem Rendern muss jedes Blatt `data-over="0"` haben; Bilder unter ca. 30 % (`data-fig`) deuten auf zu viel
   Inhalt für die Seite hin → Seitenzuordnung prüfen. Tabellen mit vier oder mehr Spalten laufen automatisch über beide Spalten.
   Auf dem Handy (unter 700 px) stehen die Spalten untereinander, die Blätter wachsen mit.
