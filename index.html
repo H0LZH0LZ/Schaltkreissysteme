@@ -613,6 +613,8 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s404a"><span>NOR-Glied mit 2 Eingängen</span></a>
   <a class="subnav sub2" href="#s404b"><span>Signalverstärker</span></a>
   <a class="subnav sub2" href="#s405"><span>UND-, ODER-, NOR-Glieder (gemischt)</span></a>
+  <a class="subnav" href="#kap4-2"><span>Zeitglieder</span></a>
+  <a class="subnav sub2" href="#s406"><span>Zeitglied 10 ms … 120 s (3-fach)</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a class="subnav" href="#kap5-1"><span>Verknüpfungsglieder</span></a>
   <a class="subnav sub2" href="#s502a"><span>UND-Glied mit 2 Eingängen</span></a>
@@ -12181,6 +12183,169 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">4/5</span></div>
 </article>
+<article class="sheet" id="p4-6" data-page="4/6">
+<div class="sh-head"><div class="sh-kap">Zeitglieder, Flachbaugruppen</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 110<br>SIMATIC&nbsp;C2: 6EC2 110</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap4-2">Zeitglieder</h3>
+<h3 class="mod" id="s406">3 Zeitglieder · 6EC1&nbsp;110, 6EC2&nbsp;110</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord"><span>Bestell-Nr.</span><span><span class="num">6EC1 110-0A (10 ms … 120 s)</span></span><span>Bestell-Nr.</span><span><span class="num">6EC2 110-0A (30 µs … 120 s)</span></span></div>
+<div class="dbl"><div class="dsch"><h4>Schaltung der Baugruppe</h4><div class="figrow" style="grid-template-columns:minmax(0,7fr) minmax(0,1fr)"><div><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4zg1" viewBox="0 0 760 290" role="img" aria-label="Schaltung 6EC1 110" style="max-width:760px"></svg></div><figcaption>Bild 31760a · 6EC1 110</figcaption></figure><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4zg2" viewBox="0 0 820 290" role="img" aria-label="Schaltung 6EC2 110" style="max-width:820px"></svg></div><figcaption>Bild 31760b · 6EC2 110</figcaption></figure></div><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:200px;margin:0 auto"><rect class="dd" x="50" y="6" width="124" height="68"/><text x="8" y="24">P</text><polyline class="ln" points="18,20 96,20"/><text x="61" y="16" class="m">z2</text><text x="100" y="24">+24 V</text><text x="8" y="44">M</text><polyline class="ln" points="18,40 96,40"/><text x="61" y="36" class="m">b2</text><text x="100" y="44">0 V</text><polyline class="ln" points="34,40 34,60 96,60"/><circle class="dot" cx="34" cy="40" r="2.2"/><text x="61" y="56" class="m">b32</text><text x="100" y="64">0 V</text><text class="m" transform="translate(188 72) rotate(-90)">36184b</text></svg></div><figcaption>Bild 36184b · Stromversorgung</figcaption></figure></div></div>
+<div class="drow r3"><div><h4>Kurzbeschreibung</h4><p>Zeitglied zum Verkürzen, Verlängern, Verzögern von binären Signalen, siehe Betriebsarten.</p><p>Durch eingebaute Widerstände und Kondensatoren können verschiedene feste Laufzeiten gewählt werden. Weitere Laufzeiteinstellungen sind durch Einlöten von Widerständen oder Kondensatoren möglich.</p><p><b>Stromaufnahme:</b> <span class="num">30 mA</span></p></div><div><h4>Ein- und Ausgänge</h4><div class="tw"><table class=""><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody><tr><td><span class="k">RI</span></td><td>Richtimpulseingang</td></tr><tr><td><span class="k">A</span></td><td>Sperreingang (Rücksetzen)</td></tr><tr><td><span class="k">B, C</span></td><td>ODER-Eingänge</td></tr><tr><td><span class="k">X</span></td><td>Hilfsanschluss für Betriebsarten Verlängern, Speichern</td></tr><tr><td><span class="k">XR, XC</span></td><td>Hilfsanschlüsse für Laufzeiteinstellung</td></tr><tr><td><span class="k">Q1</span></td><td>Impulsausgang</td></tr><tr><td><span class="k">Q2</span></td><td>Verzögerungsausgang</td></tr></tbody></table></div></div><div><h4>Wirkungsweise</h4><p><b>RI</b> – Beim Einschalten der Stromversorgung muss bei den Betriebsarten Verlängern und Verzögern mit anschließendem Speichern mit dem Richtimpuls das Zeitglied in die Ausgangslage gesetzt werden.</p><p><b>A</b> – Signal „1“ verhindert ein Starten des Zeitgliedes bzw. setzt das gestartete Zeitglied in die Ausgangslage zurück (Ausgänge Q1, Q2 = „0“).</p><p><b>B, C</b> – Signal „1“ an einem der ODER-Eingänge B oder C startet die Laufzeit.</p><p><b>X</b> – Der Hilfsanschluss X wird bei den Betriebsarten Verlängern oder Verzögern mit anschließendem Speichern mit einem der Ausgänge Q1 bzw. Q2 verbunden (Betriebsarten siehe Seite <a href="#p4-10">4/10</a>).</p><p><b>Q1</b> – Impulsausgang für Betriebsart Verkürzen, Verlängern: Gleichzeitig mit Signal „1“ am Eingang B oder C erscheint am Ausgang Q1 Signal „1“. Beim Umschalten des Eingangssignals von „1“ → „0“ bzw. spätestens nach dem Ende der Laufzeit wechselt der Ausgang Q1 von „1“ → „0“.</p><p><b>Q2</b> – Verzögerungsausgang: Nach dem Ende der Laufzeit erscheint am Ausgang Q2 Signal „1“. Abhängig von der Betriebsart wird das Signal gespeichert oder wechselt gleichzeitig mit dem Eingangssignal von „1“ → „0“. Betriebsarten siehe Seite <a href="#p4-10">4/10</a>.</p></div></div>
+<div class="warn dwide"><span class="wt">Zu beachten</span><p><b>Zulässige Leitungslängen</b> an den Hilfsanschlüssen XR, XC ≦10 cm.<br>Bei Verwendung einer geschirmten Leitung mit verdrillten Adern ist für ein an XR angeschlossenes Potentiometer eine <b>Leitungslänge</b> ≦5 m zulässig.</p></div></div><h4 class="sub">Prinzipschaltung <span style="font-weight:400">der zeitbestimmenden Bauelemente</span></h4><div class="figrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start"><div><h5>6EC1 110</h5><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4pr1" viewBox="0 0 490 170" role="img" aria-label="Prinzipschaltung 6EC1 110" style="max-width:490px"></svg></div><figcaption>Bild 36147a</figcaption></figure></div><div><h5>6EC2 110</h5><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4pr2" viewBox="0 0 540 170" role="img" aria-label="Prinzipschaltung 6EC2 110" style="max-width:540px"></svg></div><figcaption>Bild 35512a · zu den Lötstützpunkten für weitere Kondensatoren</figcaption></figure></div></div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">4/6</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p4-7" data-page="4/7">
+<div class="sh-head"><div class="sh-kap">Zeitglieder, Flachbaugruppen</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 110<br>SIMATIC&nbsp;C2: 6EC2 110</div></div>
+<div class="sh-body"><div class="sh-full">
+<div class="dbl"><div class="drow r2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><h4>Signalzeiten</h4><div class="tw"><table class=" class="num numw""><thead><tr><th></th><th>6EC1 110</th><th>6EC2 110</th></tr></thead><tbody><tr><td><b>Mindestdauer der Eingangssignale</b></td><td class="num">5 ms</td><td class="num">30 µs</td></tr><tr class="grp9"><td colspan="3"><b>Signallaufzeit</b></td></tr><tr class="cont"><td>t<sub>P min</sub></td><td class="num">1,8 ms</td><td class="num">10 µs</td></tr><tr class="cont"><td>t<sub>P typ</sub></td><td class="num">3 ms</td><td class="num">20 µs</td></tr><tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td><td class="num">29 µs</td></tr><tr><td><b>Laufzeitbereich</b>, minimal</td><td class="num numw">10 ms … 120 s</td><td class="num numw">30 µs … 120 s</td></tr><tr><td><b>Laufzeit t<sub>typ</sub></b><sup>1)</sup></td><td class="num numw">2,74 · (R · 2700/(R + 2700) + 36) · (C + 0,1)</td><td class="num numw">2,74 · (R · 2700/(R + 2700) + 36) · (C + 0,33 · 10<sup>−3</sup>)</td></tr><tr><td></td><td class="num numw" colspan="2">t [ms]; R [kΩ]; C [µF]</td></tr><tr class="grp9"><td colspan="3"><b>Laufzeitänderung</b> durch</td></tr><tr class="cont"><td>Temperatureinfluss</td><td class="num" colspan="2">1 %/10 K</td></tr><tr class="cont"><td>Spannungseinfluss</td><td class="num numw" colspan="2">2 % im zulässigen Spannungsbereich</td></tr><tr><td><b>Wartezeit</b><sup>2)</sup> t<sub>W</sub></td><td class="num numw" colspan="2">≦t<sub>P max</sub> + 0,2 · C (t [ms]; C [µF])</td></tr></tbody></table></div><h4>Funktionsdiagramm</h4><figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 516 206" role="img" aria-label="Funktionsdiagramm des Zeitglieds 6EC1 110" style="max-width:929px;margin:0 auto">
+  <text x="4" y="16" class="lb"><tspan data-l="de">Hilfsanschluss</tspan></text>
+  <text x="144" y="16" text-anchor="end">X</text>
+  <polyline class="ref" points="150,12 318,12"/>
+  <text x="353" y="16" class="m" text-anchor="middle"><tspan data-l="de">unbeschaltet</tspan></text>
+  <polyline class="ref" points="384.5,12 410.65,12"/>
+  <polygon class="dot" points="415.7,12.0 411.7,10.2 411.7,13.8"/>
+  <polygon class="dot" points="415.7,12.0 419.7,10.2 419.7,13.8"/>
+  <polyline class="ref" points="420.65,12 430,12"/>
+  <text x="437" y="16" class="m"><tspan data-l="de">mit P beschaltet</tspan></text>
+  <rect class="hi" x="320.8" y="34" width="45.5" height="14"/>
+  <rect class="hi" x="475.85" y="34" width="14" height="14"/>
+  <polyline class="ref" points="150,34 500,34"/>
+  <polyline class="sig" points="150,48 320.8,48 320.8,34 366.3,34 366.3,48 475.85,48 475.85,34 489.85,34 489.85,48 500,48"/>
+  <text x="4" y="48" class="lb"><tspan data-l="de">Sperreingang</tspan></text>
+  <text x="144" y="48" text-anchor="end">A</text>
+  <text x="504" y="38" class="m">1</text>
+  <text x="504" y="52" class="m">0</text>
+  <rect class="hi" x="164.7" y="74" width="23.8" height="14"/>
+  <rect class="hi" x="226.3" y="74" width="58.45" height="14"/>
+  <rect class="hi" x="307.15" y="74" width="34.65" height="14"/>
+  <rect class="hi" x="354.75" y="74" width="53.2" height="14"/>
+  <rect class="hi" x="426.85" y="74" width="14" height="14"/>
+  <polyline class="ref" points="150,74 500,74"/>
+  <polyline class="sig" points="150,88 164.7,88 164.7,74 188.5,74 188.5,88 226.3,88 226.3,74 284.75,74 284.75,88 307.15,88 307.15,74 341.8,74 341.8,88 354.75,88 354.75,74 407.95,74 407.95,88 426.85,88 426.85,74 440.85,74 440.85,88 500,88"/>
+  <text x="4" y="88" class="lb"><tspan data-l="de">ODER-Eingänge</tspan></text>
+  <text x="144" y="88" text-anchor="end">B,C</text>
+  <text x="504" y="78" class="m">1</text>
+  <text x="504" y="92" class="m">0</text>
+  <rect class="hi" x="164.7" y="114" width="23.8" height="14"/>
+  <rect class="hi" x="226.3" y="114" width="29.4" height="14"/>
+  <rect class="hi" x="307.15" y="114" width="13.65" height="14"/>
+  <rect class="hi" x="366.3" y="114" width="28" height="14"/>
+  <rect class="hi" x="426.85" y="114" width="27.65" height="14"/>
+  <polyline class="ref" points="150,114 500,114"/>
+  <polyline class="sig" points="150,128 164.7,128 164.7,114 188.5,114 188.5,128 226.3,128 226.3,114 255.7,114 255.7,128 307.15,128 307.15,114 320.8,114 320.8,128 366.3,128 366.3,114 394.3,114 394.3,128 426.85,128 426.85,114 454.5,114 454.5,128 500,128"/>
+  <text x="4" y="128" class="lb"><tspan data-l="de">Impulsausgang</tspan></text>
+  <text x="144" y="128" text-anchor="end">Q1</text>
+  <text x="504" y="118" class="m">1</text>
+  <text x="504" y="132" class="m">0</text>
+  <rect class="hi" x="255.7" y="154" width="29.05" height="14"/>
+  <rect class="hi" x="394.3" y="154" width="13.65" height="14"/>
+  <rect class="hi" x="454.5" y="154" width="20.3" height="14"/>
+  <polyline class="ref" points="150,154 500,154"/>
+  <polyline class="sig" points="150,168 255.7,168 255.7,154 284.75,154 284.75,168 394.3,168 394.3,154 407.95,154 407.95,168 454.5,168 454.5,154 474.8,154 474.8,168 500,168"/>
+  <text class="lb" x="4" y="156"><tspan data-l="de">Verzögerungs-</tspan><tspan x="4" dy="13" data-l="de">ausgang</tspan></text>
+  <text x="144" y="168" text-anchor="end">Q2</text>
+  <text x="504" y="158" class="m">1</text>
+  <text x="504" y="172" class="m">0</text>
+  <polyline class="grid" points="164.7,26 164.7,182"/>
+  <polyline class="grid" points="188.5,26 188.5,182"/>
+  <polyline class="grid" points="226.3,26 226.3,182"/>
+  <polyline class="grid" points="255.7,26 255.7,182"/>
+  <polyline class="grid" points="284.75,26 284.75,182"/>
+  <polyline class="grid" points="307.15,26 307.15,182"/>
+  <polyline class="grid" points="320.8,26 320.8,182"/>
+  <polyline class="grid" points="341.8,26 341.8,182"/>
+  <polyline class="grid" points="354.75,26 354.75,182"/>
+  <polyline class="grid" points="366.3,26 366.3,182"/>
+  <polyline class="grid" points="394.3,26 394.3,182"/>
+  <polyline class="grid" points="407.95,26 407.95,182"/>
+  <polyline class="grid" points="426.85,26 426.85,182"/>
+  <polyline class="grid" points="440.85,26 440.85,182"/>
+  <polyline class="grid" points="454.5,26 454.5,182"/>
+  <polyline class="grid" points="474.8,26 474.8,182"/>
+  <polyline class="grid" points="475.85,26 475.85,182"/>
+  <polyline class="grid" points="489.85,26 489.85,182"/>
+  <polyline class="ds" points="415.65,6 415.65,48"/>
+  <polyline class="ref" points="164.7,68 188.5,68"/>
+  <polygon class="dot" points="164.7,68.0 168.7,66.2 168.7,69.8"/>
+  <polygon class="dot" points="188.5,68.0 184.5,66.2 184.5,69.8"/>
+  <text class="m" x="176.6" y="65" text-anchor="middle">t<tspan font-size="7" dy="2">1</tspan>&lt;t</text>
+  <polyline class="ref" points="188.5,68 226.3,68"/>
+  <polygon class="dot" points="188.5,68.0 192.5,66.2 192.5,69.8"/>
+  <polygon class="dot" points="226.3,68.0 222.3,66.2 222.3,69.8"/>
+  <text class="m" x="207.4" y="65" text-anchor="middle">t<tspan font-size="7" dy="2">W</tspan></text>
+  <polyline class="ref" points="226.3,68 284.75,68"/>
+  <polygon class="dot" points="226.3,68.0 230.3,66.2 230.3,69.8"/>
+  <polygon class="dot" points="284.8,68.0 280.8,66.2 280.8,69.8"/>
+  <text class="m" x="255.525" y="65" text-anchor="middle">t<tspan font-size="7" dy="2">1</tspan>&gt;t</text>
+  <polyline class="ref" points="414.85,68 426.85,68"/>
+  <polygon class="dot" points="426.8,68.0 422.8,66.2 422.8,69.8"/>
+  <polyline class="ref" points="452.85,68 440.85,68"/>
+  <polygon class="dot" points="440.8,68.0 444.8,66.2 444.8,69.8"/>
+  <text class="m" x="412.85" y="71" text-anchor="end">t<tspan font-size="7" dy="2">1</tspan>&lt;t</text>
+  <polyline class="ref" points="164.7,184 188.5,184"/>
+  <polygon class="dot" points="164.7,184.0 168.7,182.2 168.7,185.8"/>
+  <polygon class="dot" points="188.5,184.0 184.5,182.2 184.5,185.8"/>
+  <text class="m" x="176.6" y="181" text-anchor="middle">t<tspan font-size="7" dy="2">1</tspan></text>
+  <polyline class="ref" points="226.3,184 255.7,184"/>
+  <polygon class="dot" points="226.3,184.0 230.3,182.2 230.3,185.8"/>
+  <polygon class="dot" points="255.7,184.0 251.7,182.2 251.7,185.8"/>
+  <text class="m" x="241" y="181" text-anchor="middle">t</text>
+  <polyline class="ref" points="255.7,184 284.75,184"/>
+  <polygon class="dot" points="255.7,184.0 259.7,182.2 259.7,185.8"/>
+  <polygon class="dot" points="284.8,184.0 280.8,182.2 280.8,185.8"/>
+  <text class="m" x="270.225" y="181" text-anchor="middle">t<tspan font-size="7" dy="2">1</tspan>−t</text>
+  <polyline class="ref" points="366.3,184 394.3,184"/>
+  <polygon class="dot" points="366.3,184.0 370.3,182.2 370.3,185.8"/>
+  <polygon class="dot" points="394.3,184.0 390.3,182.2 390.3,185.8"/>
+  <text class="m" x="380.3" y="181" text-anchor="middle">t</text>
+  <polyline class="ref" points="426.85,184 454.5,184"/>
+  <polygon class="dot" points="426.8,184.0 430.8,182.2 430.8,185.8"/>
+  <polygon class="dot" points="454.5,184.0 450.5,182.2 450.5,185.8"/>
+  <text class="m" x="440.675" y="181" text-anchor="middle">t</text>
+  <text x="500" y="200" class="m" text-anchor="end">35452b</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 35452b · t eingestellte Laufzeit · t<sub>1</sub> Signaldauer an den Eingängen B oder C · t<sub>W</sub> Wartezeit · schattiert = Signal „1“</span></figcaption>
+</figure><h4>Einstellen der Laufzeit</h4><p>Die Laufzeiteinstellung erfolgt mit RC-Gliedern. Für einige Laufzeiten enthält die Baugruppe fest eingebaute Widerstände und Kondensatoren. Die Anwahl der Laufzeiten erfolgt durch Verbinden der Hilfsanschlüsse XR bzw. XC mit M. Weitere Laufzeiten können durch Einlöten von Widerständen, Potentiometern und Kondensatoren eingestellt werden.</p><h5>Feste Laufzeiten 6EC1 110</h5><div class="tw"><table class=" class="num""><thead><tr><th>Laufzeit t<sub>typ</sub></th><th>XR mit M verbinden, Zeitglied 1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>10 ms</td><td class="num">z12</td><td class="num">z20</td><td class="num">z28</td></tr><tr><td>30 ms</td><td class="num">d12</td><td class="num">d20</td><td class="num">d28</td></tr><tr><td>100 ms</td><td class="num">z10</td><td class="num">z18</td><td class="num">z26</td></tr><tr><td>750 ms</td><td class="num" colspan="3">unbeschaltet</td></tr></tbody></table></div><h5>Feste Laufzeiten 6EC2 110</h5><div class="tw"><table class=" class="num""><thead><tr><th>Laufzeit t<sub>typ</sub></th><th>XR Zeitglied 1</th><th>2</th><th>3</th><th>XC Zeitglied 1</th><th>2</th><th>3</th></tr></thead><tbody><tr class="grp9"><td colspan="7">XC unbeschaltet</td></tr><tr><td>30 µs</td><td class="num">z12</td><td class="num">z20</td><td class="num" colspan="4">z28</td></tr><tr><td>100 µs</td><td class="num">d12</td><td class="num">d20</td><td class="num" colspan="4">d28</td></tr><tr><td>300 µs</td><td class="num">z10</td><td class="num">z18</td><td class="num" colspan="4">z26</td></tr><tr><td>1 ms</td><td class="num">b6</td><td class="num">b22</td><td class="num" colspan="4">b30</td></tr><tr><td>2,5 ms</td><td class="num" colspan="6">unbeschaltet</td></tr><tr class="grp9"><td colspan="7">XC mit M verbunden</td></tr><tr><td>3 ms</td><td class="num">z12</td><td class="num">z20</td><td class="num">z28</td><td class="num">z14</td><td class="num">d22</td><td class="num">z30</td></tr><tr><td>10 ms</td><td class="num">d12</td><td class="num">d20</td><td class="num">d28</td><td class="num">z14</td><td class="num">d22</td><td class="num">z30</td></tr><tr><td>30 ms</td><td class="num">z10</td><td class="num">z18</td><td class="num">z26</td><td class="num">z14</td><td class="num">d22</td><td class="num">z30</td></tr><tr><td>100 ms</td><td class="num">b6</td><td class="num">b22</td><td class="num">b30</td><td class="num">z14</td><td class="num">d22</td><td class="num">z30</td></tr><tr><td>250 ms</td><td class="num">unbeschaltet</td><td class="num"></td><td class="num"></td><td class="num">z14</td><td class="num">d22</td><td class="num">z30</td></tr></tbody></table></div><h5>Veränderbare Laufzeit</h5><p>Für Laufzeiten, die von den festen Laufzeiten abweichen, können die benötigten Widerstands- und Kapazitätswerte nach obenstehenden Formeln berechnet werden (siehe Signalzeiten).</p></div><div><h5>Widerstand</h5><p>Auf der Baugruppe können Festwiderstände oder Potentiometer eingelötet werden: Zeitglied 1 R 37, P 1; Zeitglied 2 R 38, P 2; Zeitglied 3 R 39, P 3.<br>Als Potentiometer wird der Typ 89 P der Fa. Beckman empfohlen.</p><p>Für ein außerhalb der Baugruppe angeordnetes Potentiometer ist bei Leitungslängen von 10 cm … 5 m eine geschirmte Leitung mit verdrillten Adern zu verwenden.</p><figure class="fig"><button class="zb" type="button" data-de="Vergrößern" data-en="Zoom" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 280 104" role="img" aria-label="Abgeschirmte Leitung zum Potentiometer" style="max-width:504px;margin:0 auto">
+  <rect class="gt" x="8" y="22" width="14" height="40"/>
+  <polyline class="ln" points="4,62 28,22"/>
+  <polygon class="dot" points="28.0,22.0 28.0,22.1 28.0,22.1"/>
+  <polyline class="ln" points="15,22 15,14 40,14 40,32"/>
+  <polyline class="ln" points="15,62 15,70 40,70 40,52"/>
+  <polyline class="ln" points="40,32 220,32"/>
+  <polyline class="ln" points="40,52 220,52"/>
+  <polyline class="ln" points="50,16 210,16"/>
+  <polyline class="ln" points="50,68 210,68"/>
+  <polyline class="ln" points="210,16 210,68"/>
+  <polyline class="ln" points="50,16 50,68"/>
+  <path class="ln" d="M50 32 C 70 32, 70 52, 90 52 M50 52 C 70 52, 70 32, 90 32"/>
+  <path class="ln" d="M90 32 C 110 32, 110 52, 130 52 M90 52 C 110 52, 110 32, 130 32"/>
+  <path class="ln" d="M130 32 C 150 32, 150 52, 170 52 M130 52 C 150 52, 150 32, 170 32"/>
+  <path class="ln" d="M170 32 C 190 32, 190 52, 210 52 M170 52 C 190 52, 190 32, 210 32"/>
+  <polyline class="ln" points="220,32 250,32"/>
+  <text x="254" y="36">XR</text>
+  <polyline class="ln" points="220,52 230,52 230,74"/>
+  <polyline class="ln" points="210,68 210,74 250,74"/>
+  <circle class="dot" cx="230" cy="74" r="2.3"/>
+  <circle class="dot" cx="240" cy="74" r="2.3"/>
+  <text x="254" y="78">M</text>
+  <polyline class="ln" points="90,16 100,6"/>
+  <text x="104" y="8" class="lb"><tspan data-l="de">Schirm</tspan></text>
+  <polyline class="ref" points="50,84 210,84"/>
+  <polygon class="dot" points="50.0,84.0 54.0,82.2 54.0,85.8"/>
+  <polygon class="dot" points="210.0,84.0 206.0,82.2 206.0,85.8"/>
+  <rect x="112" y="78" width="36" height="12" style="fill:var(--card)"/>
+  <text x="130" y="88" class="m" text-anchor="middle">&lt;5 m</text>
+  <text x="8" y="100" class="m">36993</text>
+</svg></div>
+<figcaption><span data-l="de">Bild 36993 · Zu beachten: geschirmte Leitung mit verdrillten Adern</span></figcaption>
+</figure><h5>Kondensator</h5><p>Jedem Zeitglied sind Lötstützpunkte für einen Kondensator fest zugeordnet. Werden weitere Kondensatoren benötigt, so können diese zwischen Lötstützpunkte nach folgendem Schaltplan befestigt und mit dem festen Lötstützpunkt für das betreffende Zeitglied verbunden werden. Die Gesamtkapazität eines Zeitgliedes soll 50 µF nicht überschreiten.</p><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4lst" viewBox="0 0 340 92" role="img" aria-label="Lötstützpunkte" style="max-width:340px"></svg></div><figcaption>Bild 32900 · Lötstützpunkte für Kondensatoren</figcaption></figure><p>Auswahl der Kondensatoren: Nur MK-Kondensatoren für erhöhte Anforderungen verwenden. Nennspannung ≧25 V–; Durchmesser ≦9,4 mm; Länge ≦25 mm.</p><p>Soll eine Laufzeiteinstellung mit den eingebauten Widerständen vorgenommen werden, kann die dafür erforderliche Größe des Zusatzkondensators C<sub>Z</sub> dem nachfolgenden Diagramm entnommen werden.</p><figure class="fig" data-prio="1.5"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4lz" viewBox="0 0 470 330" role="img" aria-label="Laufzeit über Zusatzkondensator" style="max-width:440px"></svg></div><figcaption>Bild 36521a · Laufzeit t<sub>typ</sub> über C<sub>Z</sub> (µF); gestrichelt: Kurven für Zeitglied 6EC1 110, durchgezogen: 6EC2 110</figcaption></figure><h5>6EC1 110</h5><div class="tw"><table class=" class="num""><thead><tr><th>Kurve</th><th>XR mit M verbinden, Zeitglied 1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>1</td><td class="num">z12</td><td class="num">z20</td><td class="num">z28</td></tr><tr><td>2</td><td class="num">d12</td><td class="num">d20</td><td class="num">d28</td></tr><tr><td>3</td><td class="num">z10</td><td class="num">z18</td><td class="num">z26</td></tr><tr><td>4</td><td class="num" colspan="3">unbeschaltet</td></tr></tbody></table></div><h5>6EC2 110</h5><div class="tw"><table class=" class="num""><thead><tr><th>Kurve</th><th>XR mit M verbinden, Zeitglied 1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>1</td><td class="num">z12</td><td class="num">z20</td><td class="num">z28</td></tr><tr><td>2</td><td class="num">d12</td><td class="num">d20</td><td class="num">d28</td></tr><tr><td>3</td><td class="num">z10</td><td class="num">z18</td><td class="num">z26</td></tr><tr><td>4</td><td class="num">b6</td><td class="num">b22</td><td class="num">b30</td></tr><tr><td>5</td><td class="num" colspan="3">unbeschaltet</td></tr></tbody></table></div></div></div></div><p class="note"><sup>1)</sup> Toleranz +50 %, −40 % (einschließlich ±20 % Toleranz der zeitbestimmenden Bauteile).<br><sup>2)</sup> Zwischen Ende des Signals „1“ und erneutem Signal „1“ an einem der Eingänge B oder C muss die angegebene Wartezeit t<sub>W</sub> eingehalten werden. Ist einer der Eingänge B oder C fest mit P beschaltet, muss die Dauer des Signals „1“ am Sperreingang A mindestens der erforderlichen Wartezeit t<sub>W</sub> entsprechen.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">4/7</span></div>
+</article>
 </section>
 </div>
 
@@ -15328,8 +15493,8 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     dec(o.cx[0],o.cx[1],function(v,m){P(s,[[lx(v),y0],[lx(v),y1]],m===1?'grid':'grid','stroke-width:'+(m===1?.8:.3))});
     dec(o.cy[0],o.cy[1],function(v,m){P(s,[[x0,ly(v)],[x1,ly(v)]],'grid','stroke-width:'+(m===1?.8:.3))});
     R(s,x0,y0,x1-x0,y1-y0,'bx');
-    o.xt.forEach(function(v){T(s,lx(v),y1+12,String(v).replace('.',','),'middle','m')});T(s,lx(Math.sqrt(o.cx[1]*o.cx[1]/2.5)),y1+12,'µF','middle','m');T(s,x1-20,y1+26,'C ⟶','middle','m');
-    o.yt.forEach(function(v){T(s,x0-4,ly(v)+3,String(v).replace('.',','),'end','m')});T(s,x0+6,y0+10,'s','start','m');T(s,18,(y0+y1)/2,'t','middle','m');P(s,[[18,(y0+y1)/2+18],[18,(y0+y1)/2-12]],'ln','stroke-width:.8');tri(s,18,(y0+y1)/2-12,'u');
+    o.xt.forEach(function(v){T(s,lx(v),y1+12,o.xf?o.xf(v):String(v).replace('.',','),'middle','m')});T(s,lx(Math.sqrt(o.cx[1]*o.cx[1]/2.5)),y1+12,'µF','middle','m');T(s,x1-20,y1+26,'C ⟶','middle','m');
+    o.yt.forEach(function(v){T(s,x0-4,ly(v)+3,o.yf?o.yf(v):String(v).replace('.',','),'end','m')});T(s,x0+6,y0+10,o.yu||'s','start','m');T(s,18,(y0+y1)/2,'t','middle','m');P(s,[[18,(y0+y1)/2+18],[18,(y0+y1)/2-12]],'ln','stroke-width:.8');tri(s,18,(y0+y1)/2-12,'u');
     o.lines.forEach(function(L){var f=L[0],a=o.cx[0],b=o.cx[1];var pts=[];for(var i=0;i<=60;i++){var c=a*Math.pow(b/a,i/60),t=f(c);if(t>=o.cy[0]&&t<=o.cy[1])pts.push([lx(c),ly(t)])}
       if(pts.length)P(s,pts,'sig',L[2]?'stroke-dasharray:6 3':'');
       if(L[1]&&pts.length){var q=pts[pts.length-1];T(s,q[1]<=y0+2?q[0]:x1+4,(q[1]<=y0+2?y0-4:q[1]+3)+(L[3]||0),L[1],q[1]<=y0+2?'middle':'start','m')}});
@@ -15498,6 +15663,47 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
   K.f4nor=function(s){gr4(s,{lab:['A','B'],pins:P15,sym:'≥1',qn:1,nr:'31628'})};
   K.f4sv=function(s){gr4(s,{lab:['A','B'],amp:1,qb:'60',yo:150,pins:[['z6','d6','d24'],['b4','b6','z28'],['d4','z8','d30'],['d10','b10','b30'],['z10','d8','z30'],['b8','z4','d32'],['b20','d20','z24'],['b14','b16','d26'],['d14','z14','b26'],['z20','z16','z26'],['z18','d18','d28'],['b18','d16','b28']],sym:'≥1',nr:'31623'})};
   K.f4mix=function(s){gr4(s,{lab:['A','B'],pins:P15,syms:['&','&','&','&','≥1','≥1','≥1','≥1','≥1','≥1','≥1','≥1','≥1','≥1','≥1'],qns:[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1],nr:'40683'})};
+  // 3 Zeitglieder 6EC1 110 / 6EC2 110
+  function zg3(s,o){var ins=[],outs=[],parts=[],U=o.u,bw=o.bw||250,yb=118,yo=250;
+    U.forEach(function(u,k){var bx=84+k*bw,x1=bx+112,nxr=u.xr.length;
+      if(k===0)ins.push([bx,'RI','3',o.ri,null]);
+      ins.push([bx+22,'A','1',u.a,yb-8]);ins.push([bx+50,'B','1',u.b,yb]);ins.push([bx+72,'C','1',u.c,yb]);ins.push([bx+104,'X','1',u.x,null]);
+      parts.push(['l',[[bx+104,47],[bx+104,yb+9],[x1,yb+9]]]);
+      u.xr.forEach(function(p,i){var x=bx+126+i*22;ins.push([x,'–','',p,null,20]);parts.push(['l',[[x,47],[x,yb+28+i*10],[x1,yb+28+i*10]]])});
+      var xl=bx+126+(nxr-1)*22;parts.push(['l',[[bx+116,10],[bx+116,6],[xl+10,6],[xl+10,10]]]);parts.push(['t',(bx+116+xl+10)/2,4,'XR','middle','m']);
+      if(u.xc){var x=xl+26;ins.push([x,'–','',u.xc,null,20]);parts.push(['l',[[x,47],[x,yb+28+nxr*10],[x1,yb+28+nxr*10]]]);parts.push(['t',x,4,'XC','middle','m'])}
+      // RI-Leitung
+      var yr=yb-16;if(k===0)parts.push(['l',[[bx,47],[bx,yb]]]);else parts.push(['l',[[bx,yr],[bx,yb]]]);parts.push(['mk',bx,yb-8]);parts.push(['mk',bx+22,yb-8]);
+      parts.push(['g',bx-14,x1,yb,yb+16,'']);parts.push(['g',bx-14,x1,yb+16,yb+96,'']);parts.push(['t',bx-10,yb+12,'RI','start','m']);parts.push(['t',bx+36,yb+12,'≥1','middle','m']);parts.push(['t',x1-4,yb+12,'X','end','m']);
+      if(o.teq)parts.push(['t',bx+40,yb+44,'t =','middle','m']);parts.push(['s','puls',bx+16,yb+76]);parts.push(['s','zeit',bx+66,yb+74]);
+      if(o.num)parts.push(['t',bx-17,yb+6,String(k+1),'end','m']);
+      outs.push([bx+10,'Q1','10',u.q1,yb+96]);outs.push([bx+62,'Q2','10',u.q2,yb+96])});
+    parts.push(['l',[[84,yb-16],[84+(U.length-1)*bw,yb-16]]]);parts.push(['d',84,yb-16]);for(var k=1;k<U.length-1;k++)parts.push(['d',84+k*bw,yb-16]);
+    kb(s,{ins:ins,outs:outs,parts:parts,yo:yo});T(s,84+(U.length-1)*bw+140,yb+96,o.nr,'start','m')}
+  K.f4zg1=function(s){zg3(s,{ri:'d2',nr:'31760a',u:[{a:'d8',b:'b8',c:'b10',x:'z8',xr:['z12','d12','z10'],q1:'b12',q2:'d10'},{a:'d16',b:'b16',c:'b18',x:'z16',xr:['z20','d20','z18'],q1:'b20',q2:'d18'},{a:'d24',b:'b24',c:'b26',x:'z24',xr:['z28','d28','z26'],q1:'b28',q2:'d26'}]})};
+  K.f4zg2=function(s){zg3(s,{ri:'d2',nr:'31760b',teq:1,num:1,bw:270,u:[{a:'d8',b:'b8',c:'b10',x:'z8',xr:['z12','d12','z10','b6'],xc:'z14',q1:'b12',q2:'d10'},{a:'d16',b:'b16',c:'b18',x:'z16',xr:['z20','d20','z18','b22'],xc:'d22',q1:'b20',q2:'d18'},{a:'d24',b:'b24',c:'b26',x:'z24',xr:['z28','d28','z26','b30'],xc:'z30',q1:'b28',q2:'d26'}]})};
+  // Prinzipschaltung der zeitbestimmenden Bauelemente
+  function prinz(s,o){R(s,10,40,o.w,114,'gt');R(s,10,40,120,18,'gt');T(s,16,53,'RI','start','m');T(s,58,53,'≥1','middle','m');T(s,124,53,'X','end','m');T(s,50,90,'t =','middle','m');sym(s,'puls',36,128);sym(s,'zeit',90,126);
+    [22,36].forEach(function(x){P(s,[[x,22],[x,40]]);P(s,[[x-5,30],[x+5,30]])});[60,78,96].forEach(function(x){P(s,[[x,22],[x,40]])});P(s,[[40,150],[40,166]]);P(s,[[90,150],[90,166]]);
+    var yb=124,yt=82;rh(s,120,170,yb);T(s,145,yb-8,'36k','middle','m');P(s,[[100,yb],[120,yb]],'ds');P(s,[[100,yb+12],[200,yb+12]],'ds');
+    var xs=o.r.map(function(r,i){return 200+i*26});P(s,[[170,yb],[xs[xs.length-1]+(o.c.length+2)*26,yb]]);
+    o.r.forEach(function(r,i){var x=xs[i];if(r[1]){P(s,[[x,yt-36],[x,yt]]);T(s,x+3,yt-28,r[1],'start','m')}rv(s,x,yt,yb);D(s,x,yb);T(s,x,yb+12,r[0],'middle','m')});
+    var xe=xs[xs.length-1]+26;P(s,[[xs[xs.length-1],yt],[xe+(o.c.length+1)*26,yt]]);
+    [0,1].forEach(function(i){var x=xe+i*26;P(s,[[x,yt],[x,yt+14]],i?'ds':'ln');R(s,x-3.5,yt+14,7,18,i?'ds':'bx');P(s,[[x,yt+32],[x,yb]],i?'ds':'ln');T(s,x,yb+12,i?'P..':'R..','middle','m');C(s,x,yt,2,'bub');C(s,x,yb,2,'bub')});
+    P(s,[[xe+26-8,yt+30],[xe+26+8,yt+14]],'ln','stroke-width:.8');
+    o.c.forEach(function(c,i){var x=xe+52+i*26;cp(s,x,yt,yb);D(s,x,yt);if(c[1])T(s,x+3,yt-28,c[1],'start','m');if(c[1])P(s,[[x,yt-36],[x,yt]]);T(s,x,yb+12,c[0],'middle','m')});
+    var xl=xe+52+o.c.length*26;cp(s,xl,yt,yb);P(s,[[xl,yt],[xl+16,yt]]);T(s,xl+18,yt+3,'M','start','m');
+    P(s,[[xs[0]-6,yt-42],[xs[0]-6,yt-46],[xs[o.r.filter(function(r){return r[1]}).length-1]+6,yt-46],[xs[o.r.filter(function(r){return r[1]}).length-1]+6,yt-42]]);T(s,(xs[0]+xs[o.r.filter(function(r){return r[1]}).length-1])/2,yt-50,'XR','middle','m');
+    T(s,(xs[0]+xl)/2,8,'Hilfsanschlüsse, Zeitglied 1','middle','m');T(s,o.w+8,160,o.nr,'end','m')}
+  K.f4pr1=function(s){prinz(s,{w:470,r:[['75k','z12'],['360k','d12'],['2,7M','z10']],c:[['100 nF','']],nr:'36147a'})};
+  K.f4pr2=function(s){prinz(s,{w:520,r:[['75k','z12'],['360k','d12'],['1,8M','z10'],['2,7M','b6']],c:[['33 nF','z14'],['330 pF','']],nr:'35512a'})};
+  K.f4lst=function(s){var cs=['c11','c10','c9','c8','c14','c15','c13','c12','c16','c17','c18','c19'];P(s,[[10,70],[330,70]]);T(s,6,74,'M','end','m');
+    cs.forEach(function(c,i){var x=24+i*26;C(s,x,28,2.2,'bub');P(s,[[x,30],[x,40]]);cp(s,x,40,58);P(s,[[x,58],[x,70]]);C(s,x,70,2.2,'bub');T(s,x+3,36,c,'start','m')});
+    [[24,'Zeitglied 1'],[128,'Zeitglied 2'],[232,'Zeitglied 3']].forEach(function(z){P(s,[[z[0],6],[z[0],26]]);T(s,z[0]+3,10,z[1],'start','m')});T(s,330,88,'32900','end','m')};
+  function sup10(v){var e=Math.round(Math.log10(v));if(e===0)return '1';if(e===1)return '10';return '10'+String(e).split('').map(function(c){return {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}[c]}).join('')}
+  K.f4lz=function(s){var L=[];[[10,'1'],[30,'2'],[100,'3'],[750,'4']].forEach(function(c){L.push([function(C){return c[0]*(C+0.1)/0.1},c[1],1])});
+    [[0.03,'1'],[0.1,'2'],[0.3,'3'],[1,'4'],[2.5,'5']].forEach(function(c){L.push([function(C){return c[0]*(C+0.00033)/0.00033},c[1]])});
+    lgchart(s,{cx:[0.0001,60],cy:[0.01,300000],w:380,h:280,xt:[0.0001,0.001,0.01,0.1,1,10],yt:[0.01,0.1,1,10,100,1000,10000,100000],nr:'36521a',yu:'ms',xf:sup10,yf:sup10,lines:L})};
   // ---------- Ende Kapitel 4
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
