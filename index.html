@@ -317,6 +317,24 @@ html:not(.a4) .sh-cols .barow{grid-template-columns:minmax(0,1fr)}
 html:not(.a4) .sh-cols .bahead{display:none}
 .sh-cols .colbr{break-before:column;margin-top:0 !important}
 .sheet .tw table.tight td,.sheet .tw table.tight th{padding-top:1px;padding-bottom:1px}
+
+/* Kapitel 8/9: BERO-Programmübersicht, Bestelldaten, Sachverzeichnis */
+.b8grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:0 18px}@media (max-width:699px){html:not(.a4) .b8grid{grid-template-columns:1fr}}
+.bero{border:1px solid var(--line);border-radius:var(--rad);padding:0 8px 4px}
+.bero-h{font-weight:600;border-bottom:1px solid var(--line);padding:4px 0 2px;margin-top:4px}
+.bero-s{font-size:.92em;padding-top:4px}
+.bero-row{display:flex;flex-wrap:wrap;gap:0 8px;align-items:flex-end;border-bottom:1px solid var(--line);padding:2px 0 4px}
+.bero-row figure.fig.bero{margin:0;flex:0 1 auto;width:auto}.bero-row .pic{display:block}.bero-row figure.fig.bero img{max-width:100%;height:auto}
+.bero-row figcaption{font-size:10px;margin-top:1px}
+table.best td,table.best th{vertical-align:top;line-height:1.2;padding-top:0 !important;padding-bottom:0 !important}table.best td:nth-child(1){min-width:34%}
+table.best th{font-family:inherit !important;font-weight:400;font-size:.9em;white-space:normal}
+table.best tr.grp9 td{font-weight:600;padding-top:6px}
+h3.best-h{font-size:1.05em;margin:10px 0 4px}h3.best-h b{font-weight:700}
+ul.sachv{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+ul.sachv li{display:flex;justify-content:space-between;gap:12px;break-inside:avoid;line-height:1.45}
+ul.sachv .num{font-family:inherit}
+ul.sachv li.gap{height:.7em}ul.sachv a{color:inherit}ul.sachv a:hover{color:var(--acc)}
+@media (max-width:699px){ul.sachv{columns:1}}
 .figrow.fsmall{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:0 20px}
 .awb td{vertical-align:top}.awb td:first-child{width:27%}.awb td:last-child{width:22%}.awb svg.sch{display:block;width:100%;height:auto}
 .awb td:nth-child(2) svg.sch{max-width:440px}.awb td:last-child svg.sch{max-width:170px}
@@ -558,7 +576,11 @@ html.pv .sheet *{pointer-events:none}
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
   <a href="#kap7"><span data-l="de">7 Zubehör</span></a>
   <a href="#kap8"><span data-l="de">8 Signalgeber</span></a>
+  <a class="subnav" href="#kap8-1"><span>Induktive und kapazitive Näherungsschalter BERO</span></a>
+  <a class="subnav" href="#kap8-2"><span>Ultraschall BERO</span></a>
   <a href="#kap9"><span data-l="de">9 Bestelldaten, Sachverzeichnis, Geschäftsstellenverzeichnis</span></a>
+  <a class="subnav" href="#kap9-1"><span>Bestelldaten</span></a>
+  <a class="subnav" href="#kap9-2"><span>Sachverzeichnis</span></a>
 </nav>
 
 <main><div class="wrap">
@@ -576,7 +598,7 @@ html.pv .sheet *{pointer-events:none}
 <div class="pj-kicker">Digitaler Nachbau · <span class="badge">v0.1</span></div>
 <div class="pj-tit">Schaltkreissysteme SIMATIC&nbsp;C1, C2</div>
 <div class="pj-sub">Siemens-Katalog ST 11 · 1981</div>
-<p class="pj-lead">Der Katalog Seite für Seite im Layout des Originals: Text und Tabellen als echtes HTML, Schaltungen und Diagramme als neu gezeichnete Vektorgrafiken – durchsuchbar und bei jeder Vergrößerung scharf. Die Kapitel entstehen nach und nach.</p>
+<p class="pj-lead">Der Katalog Seite für Seite im Layout des Originals: Text und Tabellen als echtes HTML, Schaltungen und Diagramme als neu gezeichnete Vektorgrafiken – durchsuchbar und bei jeder Vergrößerung scharf. Fertig sind Kapitel 1–3, 8 und 9 mit Sachverzeichnis; die Kapitel 4–7 folgen.</p>
 <div class="pj-grid">
 <div>
 <h3 class="mod" id="links">Links &amp; Dokumente</h3>
@@ -11969,16 +11991,439 @@ html.pv .sheet *{pointer-events:none}
 <!-- ============ Kapitel 8 ============ -->
 <div class="grp" id="kap8">
 <h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">8 Signalgeber</span></h2>
-<section class="card doc">
-<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span></p>
+<section class="card doc sheets">
+<article class="sheet" id="p8-1" data-page="8/1">
+<div class="sh-head"><div class="sh-kap">Elektronische Signalgeber</div><div class="sh-tit">Induktive und kapazitive Näherungsschalter BERO 3SG12, 3SG22, 3SG31, 3SG32</div></div>
+<div class="sh-body"><div class="sh-full"><div class="b8grid">
+<div><h3 class="mod" id="kap8-1">Induktive und kapazitive Näherungsschalter BERO</h3>
+<p>Der BERO ist ein berührungslos und kontaktlos arbeitender Positionsschalter. Nach dem Arbeitsprinzip unterscheidet man induktive und kapazitive BERO. Die Betätigung bei der induktiven Ausführung erfolgt ausschließlich durch Metalle, bei der kapazitiven Ausführung durch alle Materialien, die flüssig, fest oder pulverförmig sein können. Wenn sich BERO und zu erfassender Gegenstand in einem bestimmten Abstand gegenüber stehen (BERO schaltet), führt bei der Gleichspannungsausführung der Ausgang A1 (oder A) 1-Signal, der Ausgang A2 0-Signal (Schließer- und Öffner-Funktion). Bei der Wechselspannungsausführung ist die Last eingeschaltet (Schließerfunktion). Die eingebaute Lumineszenzdiode (LED) lässt den jeweiligen Schaltzustand des BERO erkennen.</p>
+<p>Alle BERO in Gleichspannungsausführung mit 3 und 4 Anschlüssen lassen sich direkt an verdrahtungsprogrammierte elektronische Steuerungssysteme (SIMATIC) anschließen. Bei speicherprogrammierbaren Steuerungen (SIMATIC&nbsp;S5) können darüber hinaus auch Gleichspannungs-BERO mit 2 Anschlüssen verwendet werden. Vorteilhaft sind ihre kurze Bauform, der geringe Verdrahtungsaufwand und die Drahtbruchsicherheit.</p>
+<p>Die BERO enthalten elektronische Bauelemente.</p>
+<h5><u>Vorteile:</u></h5>
+<ul><li>hohe Überfahrgeschwindigkeit (bis 150 m/s)</li><li>extrem hohe Schalthäufigkeit (bis 12 Mio. je Stunde ≙ 3000 Hz)</li><li>gute Wiederholgenauigkeit des Schaltpunktes (2/100 mm)</li><li>prellfreie Befehlsgabe</li><li>praktisch unbegrenzte, von der Schalthäufigkeit unabhängige Lebensdauer</li><li>verschleißfreier Dauerbetrieb</li><li>weitgehend unempfindlich gegen Umwelteinflüsse</li><li>unempfindlich gegen Staub</li><li>langzeitstabiles Verhalten aller Eigenschaften</li><li>in der Gleichspannungsausführung dauerkurzschlussfest und verpolungsgeschützt</li><li>eingebaute Schutzmaßnahmen gegen Stör- und Überspannungen</li><li>Ausgänge zum Teil antivalent (S+Ö-Funktion) oder programmierbar (wahlweise S- oder Ö-Funktion)</li></ul>
+<p class="note">Weitere Angaben siehe Katalog NS 2, Teil 3.</p>
+</div><div><h4 class="sub">Programmübersicht</h4>
+<div class="bero"><div class="bero-h">Flächen-BERO nach Norm oder Normvorschlag</div>
+<div class="bero-s"><b>DIN EN 50040</b></div>
+<div class="bero-row"><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_1.webp" width="94" height="36" style="width:77px;max-width:100%;height:auto" alt="BERO A51"></div><figcaption>BERO A51</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_2.webp" width="104" height="45" style="width:85px;max-width:100%;height:auto" alt="BERO A52, A62"></div><figcaption>BERO A52, A62</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_3.webp" width="113" height="50" style="width:93px;max-width:100%;height:auto" alt="BERO A53, A63"></div><figcaption>BERO A53, A63</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_4.webp" width="118" height="46" style="width:97px;max-width:100%;height:auto" alt="BERO A54, A64"></div><figcaption>BERO A54, A64</figcaption></figure></div>
+<div class="bero-s"><b>DIN EN 50008 und DIN EN 50036</b></div>
+<div class="bero-row"><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_5.webp" width="95" height="40" style="width:78px;max-width:100%;height:auto" alt="BERO A11"></div><figcaption>BERO A11</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_6.webp" width="108" height="40" style="width:89px;max-width:100%;height:auto" alt="BERO A12, A22"></div><figcaption>BERO A12, A22</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_7.webp" width="118" height="46" style="width:97px;max-width:100%;height:auto" alt="BERO A13, A33, A23, A43"></div><figcaption>BERO A13, A33, A23, A43</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_8.webp" width="128" height="44" style="width:105px;max-width:100%;height:auto" alt="BERO A14, A34, A24, A44"></div><figcaption>BERO A14, A34, A24, A44</figcaption></figure></div>
+<div class="bero-s"><b>DIN EN 50025 und DIN EN 50037</b></div>
+<div class="bero-row"><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_9.webp" width="101" height="85" style="width:83px;max-width:100%;height:auto" alt="BERO C11, C31, C51"></div><figcaption>BERO C11, C31, C51</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_10.webp" width="115" height="75" style="width:94px;max-width:100%;height:auto" alt="BERO C51, C61, C11, C21, C31, C41 – Lage der Aktivfläche veränderbar"></div><figcaption>BERO C51, C61, C11, C21, C31, C41 – Lage der Aktivfläche veränderbar</figcaption></figure></div>
+<div class="bero-s"><b>DIN EN 50026 und DIN EN 50038</b></div>
+<div class="bero-row"><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_11.webp" width="139" height="93" style="width:114px;max-width:100%;height:auto" alt="BERO 7/50"></div><figcaption>BERO 7/50</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_12.webp" width="128" height="87" style="width:105px;max-width:100%;height:auto" alt="BERO D11, D31"></div><figcaption>BERO D11, D31</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_13.webp" width="142" height="88" style="width:116px;max-width:100%;height:auto" alt="BERO D22, D42"></div><figcaption>BERO D22, D42</figcaption></figure></div>
+<div class="bero-h">Flächen-BERO in Sonderbauformen</div>
+<div class="bero-row"><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_14.webp" width="119" height="69" style="width:98px;max-width:100%;height:auto" alt="BERO 6/25"></div><figcaption>BERO 6/25</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_15.webp" width="70" height="86" style="width:57px;max-width:100%;height:auto" alt="BERO 1/2"></div><figcaption>BERO 1/2</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_16.webp" width="96" height="92" style="width:79px;max-width:100%;height:auto" alt="BERO 4/7"></div><figcaption>BERO 4/7</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_17.webp" width="84" height="75" style="width:69px;max-width:100%;height:auto" alt="BERO 2/2,5; 2/5; 3/2,5"></div><figcaption>BERO 2/2,5; 2/5; 3/2,5</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_18.webp" width="79" height="70" style="width:65px;max-width:100%;height:auto" alt="BERO 0/0,6"></div><figcaption>BERO 0/0,6</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_19.webp" width="80" height="66" style="width:66px;max-width:100%;height:auto" alt="BERO 0/0,6"></div><figcaption>BERO 0/0,6</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_20.webp" width="101" height="70" style="width:83px;max-width:100%;height:auto" alt="Verstärker 3SX6 286"></div><figcaption>Verstärker 3SX6 286</figcaption></figure></div>
+<div class="bero-h">Schlitz-BERO</div>
+<div class="bero-row"><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_21.webp" width="120" height="89" style="width:98px;max-width:100%;height:auto" alt="BERO 0"></div><figcaption>BERO 0</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_22.webp" width="89" height="85" style="width:73px;max-width:100%;height:auto" alt="BERO 3"></div><figcaption>BERO 3</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_23.webp" width="111" height="106" style="width:91px;max-width:100%;height:auto" alt="BERO 5"></div><figcaption>BERO 5</figcaption></figure></div>
+<div class="bero-h">Kapazitive BERO</div>
+<div class="bero-row"><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_24.webp" width="115" height="41" style="width:94px;max-width:100%;height:auto" alt="BERO A23 k"></div><figcaption>BERO A23 k</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_25.webp" width="128" height="53" style="width:105px;max-width:100%;height:auto" alt="BERO A24 k, A44 k"></div><figcaption>BERO A24 k, A44 k</figcaption></figure><figure class="fig bero"><div class="pic"><img src="bilder/s08-01_26.webp" width="115" height="67" style="width:94px;max-width:100%;height:auto" alt="BERO 6/30 k"></div><figcaption>BERO 6/30 k</figcaption></figure></div></div>
+</div></div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">8/1</span></div>
+</article>
+<article class="sheet" id="p8-2" data-page="8/2">
+<div class="sh-head"><div class="sh-kap">Elektronische Signalgeber</div><div class="sh-tit">Ultraschall BERO 3SG16</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap8-2">Ultraschall BERO 3SG16</h3>
+<div class="figrow" style="grid-template-columns:auto minmax(0,1fr);align-items:center">
+<figure class="fig"><div class="pic"><img src="bilder/s08-02_1.webp" width="74" height="194" style="width:74px;max-width:100%;height:auto" alt="Ultraschall-BERO"></div></figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="us16" viewBox="0 0 640 240" role="img" aria-label="Schaltbereiche des Ultraschall-BERO" style="max-width:860px"></svg></div><figcaption>Ultraschall-BERO: Nahbereich, Sperrbereich, eingestellter Schaltbereich, wählbare Schaltbereiche B1 … B8</figcaption></figure>
+</div>
+<div class="drow r3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px">
+<div><p>Der Ultraschall-BERO 3SG16 67-1BJ87 erfasst Objekte aus allen schallreflektierenden Materialien, die fest, flüssig oder pulverförmig sein können. Die Objekte können von beliebiger Oberflächenbeschaffenheit und Farbe sein. Auch kleine Objekte (ca. 2 × 2 cm) können in 100 cm Entfernung erfasst werden.</p>
+<p>Der im BERO eingebaute Wandler sendet Ultraschall-Impulse aus. Treffen diese auf ein Objekt, entsteht ein Echo, das der Wandler in elektrische Schwingungen umsetzt. Der Vorgang „Schall senden“ und „Echo empfangen“ wird fortlaufend getaktet wiederholt. Die sich ausbreitende, schlanke Schallkeule ist in acht gleiche Schaltbereiche B1–B8 unterteilt, die mit einem Programmstecker voreinstellbar sind. Objekte, die sich innerhalb des eingestellten Schaltbereiches befinden, werden an einem BERO-Ausgang signalisiert. Ein zusätzlicher Ausgang meldet Objekte, die sich im Sperrbereich befinden.</p>
+<p>Objekte im Nahbereich führen zu keinem nutzbaren Signalwechsel an den Ausgängen. Wird ein Reflektor in einem der eingestellten Schaltbereiche fest angeordnet, lassen sich die Ultraschall-Impulse durch Gegenstände in beliebigem Abstand zwischen BERO und Reflektor (also auch im Nahbereich) unterbrechen. Diese Betriebsart ist auch von Reflexschranken her bekannt.</p>
+<p class="note">Weitere Angaben siehe Katalog E, Teil 6.</p></div>
+<div><h4>Vorteile</h4><ul><li>Große Schaltabstände (20 cm bis 100 cm)</li><li>Wählbare Schaltbereiche zur Erfassung von Objekten in bestimmten Entfernungsbereichen</li><li>Betriebsart wahlweise als Näherungsschalter oder Reflexschranke</li><li>Erfassung kleiner Objekte (ca. 2 × 2 cm) in großer Entfernung</li><li>Erfassung von Objekten aus allen ultraschallreflektierenden Materialien</li><li>Störsicheres Funktionsprinzip durch eng gebündelte Abstrahlung getakteter Schall-Impulse und Kontrolle des empfangenen Echos. Parasitärer Schalleinfluss wird unterdrückt.</li><li>Störsicherer Betrieb, auch unter Einfluss von Fremdschall, Luftfeuchtigkeit, Staub, Temperaturschwankungen, magnetischer und elektrischer Störfelder.</li></ul></div>
+<div><h4>Anwendungsbeispiele</h4><ul><li>Überall dort, wo induktive oder kapazitive Näherungsschalter nicht geeignet sind (auch anstelle optoelektronischer Sensoren und Induktionsschleifen) und wo Gegenstände in größeren Abständen erfasst werden müssen.</li><li>Steuerungsaufgaben in Transferstraßen und Fertigungseinrichtungen</li><li>Positionierungsaufgaben an Verpackungsautomaten, Palettiermaschinen und Beladevorrichtungen</li><li>Durchgangskontrolle in kontinuierlichen Fertigungsprozessen</li><li>Kollisionsschutzaufgaben bei Hebezeugen und fahrbaren Rampen</li><li>Überwachung von Füllständen</li><li>Überwachung von Zugängen und Zufahrten</li><li>Überwachung der Belegung von Förderbändern</li></ul></div>
+</div>
+<div class="figrow" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end">
+<div><h4>Technische Daten</h4><div class="tw"><table class="tight"><tbody>
+<tr><td>Betriebsspannung</td><td class="num">20 bis 30 V–</td></tr>
+<tr><td>Schallfrequenz</td><td class="num">4 Hz</td></tr>
+<tr><td>Ausgangsfunktion</td><td>Schließer (je Ausgang)</td></tr>
+<tr><td>Ausgangsbelastung</td><td>300 mA bei 24 V– (je Ausgang)</td></tr>
+<tr><td>Anschluss der Last</td><td>Ausgang gegen M der Stromversorgung</td></tr>
+<tr><td>Stromaufnahme</td><td>150 mA (ohne Last)</td></tr>
+<tr><td>Funktionsanzeige</td><td>Lumineszenzdiode (je Ausgang)</td></tr>
+<tr><td>Öffnungswinkel der Schallkeule</td><td class="num">ca. 5°</td></tr>
+<tr><td>Umgebungstemperatur</td><td class="num">−10 °C bis +60 °C</td></tr>
+<tr><td>Gehäuseabmessungen (H × B × T)</td><td>40 × 80 × 135 (nach DIN EN 50026)</td></tr>
+</tbody></table></div></div>
+<figure class="fig"><div class="pic"><img src="bilder/s08-02_2.webp" width="149" height="114" style="width:149px;max-width:100%;height:auto" alt="Gehäuse des Ultraschall-BERO mit Maßen H, B, T"></div><figcaption>Gehäuse (H × B × T)</figcaption></figure>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">8/2</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
 </section>
 </div>
 
 <!-- ============ Kapitel 9 ============ -->
 <div class="grp" id="kap9">
 <h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">9 Bestelldaten, Sachverzeichnis, Geschäftsstellenverzeichnis</span></h2>
-<section class="card doc">
-<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span></p>
+<section class="card doc sheets">
+<article class="sheet" id="p9-1" data-page="9/1">
+<div class="sh-head"><div class="sh-kap">Bestelldaten</div><div class="sh-tit">Blöcke, Großblöcke</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap9-1">Bestelldaten</h3>
+<h3 class="best-h"><b>Blöcke, Großblöcke</b></h3>
+<div class="tw"><table class="tight best"><thead><tr><th>Benennung</th><th>Bauform</th><th>Bestell-Nr.</th><th>Haftbild-Nr.</th><th class="num">Stromaufnahme<sup>1)</sup> mA</th><th class="num">Einbaubreite · fach</th><th class="num">Gewicht netto kg</th></tr></thead><tbody>
+<tr class="grp9"><td colspan="7">Verknüpfungsglieder</td></tr>
+<tr class="cont"><td rowspan="2">4 UND-Glieder mit je 2 Eingängen</td><td>Block</td><td><b>6EC1 000-3A</b></td><td>E53252-T31-S1</td><td class="num">10</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 000-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">3 UND-Glieder mit je 3 Eingängen</td><td>Block</td><td><b>6EC1 001-3A</b></td><td>E53252-T31-S2</td><td class="num">10</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 001-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">3 Sperr-UND-Glieder</td><td>Block</td><td><b>6EC1 002-3A</b></td><td>E53252-T31-S49</td><td class="num">30</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 002-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">4 ODER-Glieder mit je 2 Eingängen</td><td>Block</td><td><b>6EC1 010-3A</b></td><td>E53252-T31-S3</td><td class="num">10</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 010-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">3 ODER-Glieder mit je 3 Eingängen</td><td>Block</td><td><b>6EC1 011-3A</b></td><td>E53252-T31-S4</td><td class="num">10</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 011-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">4 ODER-Vorsätze mit je 2 Eingängen</td><td>Block</td><td><b>6EC1 012-3A</b></td><td>E53252-T31-S37</td><td class="num">—</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 012-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">4 NOR-Glieder mit je 2 Eingängen</td><td>Block</td><td><b>6EC1 040-3A</b></td><td>E53252-T31-S5</td><td class="num">20</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 040-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">2 Signalverstärker</td><td>Block</td><td><b>6EC1 050-3A</b></td><td>E53252-T31-S39</td><td class="num">10<sup>2)</sup></td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 050-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="grp9"><td colspan="7">Zeitglieder</td></tr>
+<tr class="cont"><td rowspan="2">1 Zeitglied 3 ms … 250 s</td><td>Block</td><td><b>6EC1 110-3A</b></td><td>E53252-T31-S19</td><td class="num">20</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 110-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr><td>1 Zeitglied 20 µs … 250 s</td><td>Block</td><td><b>6EC2 110-3A</b></td><td>E53252-T44-S1</td><td class="num"></td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr class="cont"><td rowspan="2">1 RC-Zusatz für Zeitglied</td><td>Block</td><td><b>6EC1 111-3A</b></td><td>E53252-T31-S20</td><td class="num">—</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 111-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">1 Zeitglied 10 ms … 250 s</td><td>Block</td><td><b>6EC1 112-3A</b></td><td>E53252-T31-S38</td><td class="num">10</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 112-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr><td>1 Zeitglied, digital einstellbar</td><td>Block</td><td><b>6EC1 130-3A</b></td><td>E53252-T31-S81</td><td class="num">35</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr class="cont"><td rowspan="2">4 Impulsglieder</td><td>Block</td><td><b>6EC1 140-3A</b></td><td>E53252-T31-S50</td><td class="num">10</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 140-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="grp9"><td colspan="7">Taktgeber</td></tr>
+<tr class="cont"><td rowspan="2">1 Taktgeber, 0,1 Hz … 100 Hz</td><td>Block</td><td><b>6EC1 150-3B</b></td><td>E53252-T31-S27</td><td class="num">30</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 150-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr><td>1 Taktgeber, 10 Hz … 10 kHz</td><td>Block</td><td><b>6EC2 150-3A</b></td><td>E53252-T44-S2</td><td class="num"></td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr class="grp9"><td colspan="7">Speicherglieder</td></tr>
+<tr class="cont"><td rowspan="3">1 JK-Speicherglied</td><td>Block</td><td><b>6EC1 200-3A</b></td><td>E53252-T31-S13</td><td class="num">10</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr class="cont"><td>Großblock</td><td><b>6EC1 200-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr><td>Block</td><td><b>6EC2 200-3A</b></td><td>E53252-T44-S3</td><td class="num"></td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr class="cont"><td rowspan="2">1 JK-Speicherglied mit Remanenz</td><td>Block</td><td><b>6EC1 201-3A</b></td><td>E53252-T31-S28</td><td class="num">40</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 201-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="3">1 RS-Speicherglied</td><td>Block</td><td><b>6EC1 220-3A</b></td><td>E53252-T31-S6</td><td class="num">10</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr class="cont"><td>Großblock</td><td><b>6EC1 220-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr><td>Block</td><td><b>6EC2 220-3A</b></td><td>E53252-T44-S4</td><td class="num"></td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr class="cont"><td rowspan="2">1 RS-Speicherglied mit Remanenz</td><td>Block</td><td><b>6EC1 221-3A</b></td><td>E53252-T31-S29</td><td class="num">40</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 221-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">2 RS-Speicherglieder</td><td>Block</td><td><b>6EC1 230-3A</b></td><td>E53252-T31-S51</td><td class="num">30</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 230-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">1 Ablaufglied</td><td>Block</td><td><b>6EC1 240-3A</b></td><td>E53252-T31-S14</td><td class="num">20</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 240-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">2 Ablaufglieder</td><td>Block</td><td><b>6EC1 241-3A</b></td><td>E53252-T31-S52</td><td class="num">30</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 241-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr><td>4 Ablaufglieder</td><td>Block</td><td><b>6EC1 242-3A</b></td><td>E53252-T31-S89</td><td class="num">40</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr class="cont"><td rowspan="2">2 Remanenzzusätze</td><td>Block</td><td><b>6EC1 250-3A</b></td><td>E53252-T31-S53</td><td class="num">45</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 250-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="grp9"><td colspan="7">Zähler</td></tr>
+<tr><td>1 Vorwärts-Zähler, BCD, 2 Dekaden</td><td>Block</td><td><b>6EC1 301-3A</b></td><td>E53252-T31-S82</td><td class="num">50</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr class="cont"><td rowspan="2">1 Vorwärts-Zähler in 1 aus 10, 1 Dekade</td><td>Block</td><td><b>6EC1 310-3A</b></td><td>E53252-T31-S54</td><td class="num">50</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 310-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="3">1 Vorwärts-Rückwärts-Zähler, BCD/Dual, 1 Dekade/Tetrade</td><td>Block</td><td><b>6EC1 340-3A</b></td><td>E53252-T31-S55</td><td class="num">90</td><td class="num">4</td><td class="num">0,280</td></tr>
+<tr class="cont"><td>Großblock</td><td><b>6EC1 340-2A</b></td><td></td><td class="num"></td><td class="num">4</td><td class="num">0,280</td></tr>
+<tr><td>Block</td><td><b>6EC2 340-3A</b></td><td>E53252-T44-S5</td><td class="num"></td><td class="num">4</td><td class="num">0,280</td></tr>
+</tbody></table></div>
+<p class="note"><sup>1)</sup> Leerlaufstromaufnahme; Ermittlung des Strombedarfs siehe „Projektierung“.<br><sup>2)</sup> Ohne Ausgangsbelastung.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">9/1</span></div>
+</article>
+<article class="sheet" id="p9-2" data-page="9/2">
+<div class="sh-head"><div class="sh-kap">Bestelldaten</div><div class="sh-tit">Blöcke, Großblöcke, Flachbaugruppen</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="best-h"><b>Blöcke</b> – Fortsetzung</h3>
+<div class="tw"><table class="tight best"><thead><tr><th>Benennung</th><th>Bauform</th><th>Bestell-Nr.</th><th>Haftbild-Nr.</th><th class="num">Stromaufnahme<sup>1)</sup> mA</th><th class="num">Einbaubreite · fach</th><th class="num">Gewicht netto kg</th></tr></thead><tbody>
+<tr class="grp9"><td colspan="7">Schieberegister</td></tr>
+<tr class="cont"><td rowspan="3">1 Schieberegister, 8 bit</td><td>Block</td><td><b>6EC1 470-3A</b></td><td>E53252-T31-S56</td><td class="num">50</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr class="cont"><td>Großblock</td><td><b>6EC1 470-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr><td>Block</td><td><b>6EC2 470-3A</b></td><td>E53252-T44-S6</td><td class="num"></td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr class="grp9"><td colspan="7">Code-Umsetzer</td></tr>
+<tr class="cont"><td rowspan="2">1 Code-Umsetzer, BCD in 1 aus 10</td><td>Block</td><td><b>6EC1 570-3A</b></td><td>E53252-T31-S57</td><td class="num">55</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 570-2A</b></td><td></td><td class="num"></td><td class="num">4</td><td class="num">0,280</td></tr>
+<tr class="grp9"><td colspan="7">Eingabeglieder</td></tr>
+<tr class="cont"><td rowspan="2">6 Belastungswiderstände, 24 V</td><td>Block</td><td><b>6EC1 600-3A</b></td><td>E53252-T31-S18</td><td class="num">—</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 600-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">5 Belastungswiderstände, 48 V (±24 V)</td><td>Block</td><td><b>6EC1 603-3A</b></td><td>E53252-T31-S58</td><td class="num">—</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 603-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr><td>6 Eingabeglieder</td><td>Block</td><td><b>6EC2 603-3A</b></td><td>E53252-T44-S7</td><td class="num"></td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>1 Signalanpassung</td><td>Block</td><td><b>6EC1 607-3A</b></td><td>E53252-T31-S59</td><td class="num">5</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>2 Signalanpassungen</td><td>Block</td><td><b>6EC1 608-3A</b></td><td>E53252-T31-S60</td><td class="num">—</td><td class="num">4</td><td class="num">0,280</td></tr>
+<tr class="cont"><td rowspan="2">2 NAMUR-Verstärker</td><td>Block</td><td><b>6EC1 611-3A</b></td><td>E53252-T31-S30</td><td class="num">30</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 611-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">2 Grenzwertglieder</td><td>Block</td><td><b>6EC1 620-3A</b></td><td>E53252-T31-S43</td><td class="num">25</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 620-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">1 Differenzverstärker</td><td>Block</td><td><b>6EC1 621-3A</b></td><td>E53252-T31-S61</td><td class="num">+30, −20</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 621-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr><td>1 Grenzwertglied für Eingangsstrom 1 A</td><td>Block</td><td><b>6EC1 622-3A</b></td><td>E53252-T31-S83</td><td class="num">30</td><td class="num">5</td><td class="num">0,220</td></tr>
+<tr><td>1 Anpassverstärker 2 kHz</td><td>Block</td><td><b>6EC1 630-3A</b></td><td>E53252-T31-S62</td><td class="num">30</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>1 Anpassverstärker 10 kHz</td><td>Block</td><td><b>6EC1 631-3B</b></td><td>E53252-T31-S63</td><td class="num">40</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Zusatzwiderstände für Anpassverstärker</td><td>Block</td><td><b>6EC1 632-3B</b></td><td>E53252-T31-S84</td><td class="num">—</td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr class="grp9"><td colspan="7">Ausgabeglieder</td></tr>
+<tr class="cont"><td rowspan="2">2 Leistungsglieder 0,25 A</td><td>Block</td><td><b>6EC1 651-3A</b></td><td>E53252-T31-S44</td><td class="num">10<sup>2)</sup></td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 651-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">1 Leistungsglied 0,4 A</td><td>Block</td><td><b>6EC1 652-3A</b></td><td>E53252-T31-S21</td><td class="num">10<sup>2)</sup></td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 652-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">1 Leistungsglied 0,4 A, mit Speicher</td><td>Block</td><td><b>6EC1 653-3A</b></td><td>E53252-T31-S40</td><td class="num">30<sup>2)</sup></td><td class="num">1</td><td class="num">0,075</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 653-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="cont"><td rowspan="2">1 Leistungsglied 2 A, mit Speicher</td><td>Block</td><td><b>6EC1 654-3A</b></td><td>E53252-T31-S41</td><td class="num">35<sup>2)</sup></td><td class="num">4</td><td class="num">0,280</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 654-2A</b></td><td></td><td class="num"></td><td class="num">4</td><td class="num">0,280</td></tr>
+<tr class="cont"><td rowspan="3">1 Leistungsglied 2 A</td><td>Block</td><td><b>6EC1 655-3A</b></td><td>E53252-T31-S22</td><td class="num">20<sup>2)</sup></td><td class="num">4</td><td class="num">0,280</td></tr>
+<tr class="cont"><td>Großblock</td><td><b>6EC1 655-2A</b></td><td></td><td class="num"></td><td class="num">4</td><td class="num">0,280</td></tr>
+<tr><td>Block</td><td><b>6EC1 656-3A</b></td><td>E53252-T31-S85</td><td class="num">15</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr class="cont"><td rowspan="3">1 Ausgaberelais 5 A</td><td>Block</td><td><b>6EC1 660-3A</b></td><td>E53252-T31-S23</td><td class="num">30</td><td class="num">2</td><td class="num">0,075</td></tr>
+<tr class="cont"><td>Großblock</td><td><b>6EC1 660-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr><td>Block</td><td><b>6EC1 661-3A</b></td><td>E53252-T31-S86</td><td class="num">35</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>1 Leistungsglied 2 A, 230 V~</td><td>Block</td><td><b>6EC1 755-3AA</b></td><td>—</td><td class="num">3</td><td class="num">2</td><td class="num">0,150</td></tr>
+<tr class="grp9"><td colspan="7">Richtimpulsgeber</td></tr>
+<tr class="cont"><td rowspan="2">1 Richtimpulsgeber</td><td>Block</td><td><b>6EC1 700-3A</b></td><td>E53252-T31-S24</td><td class="num">20</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 700-2A</b></td><td></td><td class="num"></td><td class="num">2</td><td class="num">0,150</td></tr>
+</tbody></table></div>
+<h3 class="best-h"><b>Flachbaugruppen</b></h3>
+<div class="tw"><table class="tight best"><thead><tr><th>Benennung</th><th>Bestell-Nr.</th><th>Haftbild-Nr.</th><th class="num">Stromaufnahme<sup>1)</sup> mA</th><th class="num">Einbauplätze SEP</th><th class="num">Gewicht netto kg</th></tr></thead><tbody>
+<tr class="grp9"><td colspan="7">Verknüpfungsglieder</td></tr>
+<tr><td>15 UND-Glieder mit je 2 Eingängen</td><td><b>6EC1 000-0A</b></td><td>E53252-T32-S1</td><td class="num">40</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>11 UND-Glieder mit je 2 Eingängen</td><td><b>6EC1 001-0A</b></td><td>E53252-T32-S2</td><td class="num">30</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>11 Sperr-UND-Glieder</td><td><b>6EC1 002-0A</b></td><td>E53252-T32-S33</td><td class="num">55</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>15 ODER-Glieder mit je 2 Eingängen</td><td><b>6EC1 010-0A</b></td><td>E53252-T32-S3</td><td class="num">40</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>11 ODER-Glieder mit je 3 Eingängen</td><td><b>6EC1 011-0A</b></td><td>E53252-T32-S4</td><td class="num">30</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>15 ODER-Vorsätze mit je 2 Eingängen</td><td><b>6EC1 012-0A</b></td><td>E53252-T32-S22</td><td class="num">—</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>15 NOR-Glieder mit je 2 Eingängen</td><td><b>6EC1 040-0A</b></td><td>E53252-T32-S5</td><td class="num">80</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>12 Signalverstärker, 50 mA</td><td><b>6EC1 050-0A</b></td><td>E53252-T32-S19</td><td class="num">120</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>4 UND-, 4 ODER-, 7 NOR-Glieder je 2 Eingänge</td><td><b>6EC1 060-0A</b></td><td>E53252-T32-S43</td><td class="num">60</td><td class="num">1</td><td class="num">0,1</td></tr>
+</tbody></table></div>
+<p class="note"><sup>1)</sup> Leerlaufstromaufnahme; Ermittlung des Strombedarfs siehe „Projektierung“.<br><sup>2)</sup> Ohne Ausgangsbelastung.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">9/2</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p9-3" data-page="9/3">
+<div class="sh-head"><div class="sh-kap">Bestelldaten</div><div class="sh-tit">Flachbaugruppen</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="best-h"><b>Flachbaugruppen</b> – Fortsetzung</h3>
+<div class="tw"><table class="tight best"><thead><tr><th>Benennung</th><th>Bestell-Nr.</th><th>Haftbild-Nr.</th><th class="num">Stromaufnahme<sup>1)</sup> mA</th><th class="num">Einbaubreite · fach</th><th class="num">Gewicht netto kg</th></tr></thead><tbody>
+<tr class="grp9"><td colspan="7">Zeitglieder</td></tr>
+<tr><td>3 Zeitglieder, 10 ms … 120 s</td><td><b>6EC1 110-0A</b></td><td>E53252-T32-S6</td><td class="num">30</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>3 Zeitglieder, 30 µs … 120 s</td><td><b>6EC2 110-0A</b></td><td>E53252-T34-S1</td><td class="num">30</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>2 Zeitglieder, 0,27 ms … 135 s</td><td><b>6EC1 120-0A</b></td><td>E53252-T32-S7</td><td class="num">25</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>2 Zeitglieder, 13 µs … 16 s</td><td><b>6EC2 120-0A</b></td><td>E53252-T34-S2</td><td class="num">25</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>1 Zeitglied, 1 s … 10000 s</td><td><b>6EC1 130-0A</b></td><td>E53252-T32-S23</td><td class="num">50</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr class="grp9"><td colspan="7">Taktgeber</td></tr>
+<tr><td>1 Taktgeber, 0,1 Hz … 100 Hz</td><td><b>6EC1 150-0A</b></td><td>E53252-T32-S8</td><td class="num">30</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>1 Taktgeber, 10 Hz … 10 kHz</td><td><b>6EC2 150-0A</b></td><td>E53252-T34-S3</td><td class="num">30</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr class="grp9"><td colspan="7">Speicherglieder</td></tr>
+<tr class="cont"><td rowspan="2">4 JK-Speicherglieder</td><td><b>6EC1 200-0A</b></td><td>E53252-T32-S13</td><td class="num">40</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td><b></b></td><td>6EC2 200-0A</td><td class="num">E53252-T34-S4</td><td class="num">40</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>4 JK-Speicherglieder mit Remanenz</td><td><b>6EC1 201-0A</b></td><td>E53252-T32-S27</td><td class="num">130</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr class="cont"><td rowspan="2">6 RS-Speicherglieder</td><td><b>6EC1 220-0A</b></td><td>E53252-T32-S9</td><td class="num">35</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td><b></b></td><td>6EC2 220-0B</td><td class="num">E53252-T34-S5<sup>2)</sup>, E53252-T34-S30<sup>2)</sup></td><td class="num">35</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>4 RS-Speicherglieder mit Remanenz</td><td><b>6EC1 221-0A</b></td><td>E53252-T32-S26</td><td class="num">180</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>6 RS-Speicherglieder</td><td><b>6EC1 230-0A</b></td><td>E53252-T32-S34</td><td class="num">55</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>5 Ablaufglieder</td><td><b>6EC1 240-0A</b></td><td>E53252-T32-S15</td><td class="num">85</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr class="grp9"><td colspan="7">Zähler</td></tr>
+<tr class="cont"><td rowspan="2">2 Vorwärts-Zähler BCD/DUAL; je 1 Tetrade</td><td><b>6EC1 300-0A</b></td><td>E53252-T32-S16</td><td class="num">120</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td><b></b></td><td>6EC2 300-0A</td><td class="num">E53252-T34-S6</td><td class="num">120</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr class="cont"><td rowspan="2">1 Vorwärts-Zähler in 1 aus 10, 2 Dekaden</td><td><b>6EC1 310-0A</b></td><td>E53252-T32-S38</td><td class="num">85</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td><b></b></td><td>6EC2 310-0A</td><td class="num">E53252-T34-S17</td><td class="num">85</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr class="cont"><td rowspan="2">1 Vorwärts-Rückwärts-Zähler, BCD/Dual, 2 Dekaden/Tetraden</td><td><b>6EC1 340-0A</b></td><td>E53252-T32-S39</td><td class="num">90</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td><b></b></td><td>6EC2 340-0A</td><td class="num">E53252-T34-S18</td><td class="num">90</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>Impulsauswertung</td><td><b>6EC2 380-0A</b></td><td>E53252-T34-S19</td><td class="num">40</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>Vorzeichenumschaltung</td><td><b>6EC2 381-0A</b></td><td>E53252-T34-S20</td><td class="num">65</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>Impulsabfrage</td><td><b>6EC2 382-0A</b></td><td>E53252-T34-S21</td><td class="num">30</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>Hilfstaktgeber</td><td><b>6EC2 383-0A</b></td><td>E53252-T34-S22</td><td class="num">35</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr class="grp9"><td colspan="7">Register</td></tr>
+<tr class="cont"><td rowspan="2">2 RS-Register für je 4 bit</td><td><b>6EC1 400-0A</b></td><td>E53252-T32-S24</td><td class="num">100</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td><b></b></td><td>6EC2 400-0A</td><td class="num">E53252-T34-S8</td><td class="num">100</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr class="cont"><td rowspan="2">2 JK-Register für je 4 bit</td><td><b>6EC1 440-0A</b></td><td>E53252-T32-S14</td><td class="num">90</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td><b></b></td><td>6EC2 440-0A</td><td class="num">E53252-T34-S9</td><td class="num">90</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr class="cont"><td rowspan="2">1 Schieberegister, 8 bit</td><td><b>6EC1 470-0A</b></td><td>E53252-T32-S35</td><td class="num">50</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td><b></b></td><td>6EC2 470-0A</td><td class="num">E53252-T34-S23</td><td class="num">50</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>2-Kanal-Anwahlschaltung, 2 × 4 bit</td><td><b>6EC2 480-0A</b></td><td>E53252-T34-S24</td><td class="num">60</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>4 Zahleneinsteller-Abfrage</td><td><b>6EC2 490-0A</b></td><td>E53252-T34-S25</td><td class="num">15</td><td class="num">2</td><td class="num">0,15</td></tr>
+<tr><td>4 Zahleneinsteller-Einstellen</td><td><b>6EC2 491-0A</b></td><td>E53252-T34-S26</td><td class="num">—</td><td class="num">2</td><td class="num">0,15</td></tr>
+<tr class="grp9"><td colspan="7">Vergleicher</td></tr>
+<tr><td>2 Koinzidenz-Vergleicher 2 × 4 bit</td><td><b>6EC2 500-0A</b></td><td>E53252-T34-S10<sup>3)</sup><br>E53252-T34-S27<sup>3)</sup></td><td class="num">60</td><td class="num">1</td><td class="num">0,11</td></tr>
+<tr><td>2 Größer-Kleiner-Vergleicher für je 4 bit</td><td><b>6EC2 501-0A</b></td><td>E53252-T34-S28</td><td class="num">40</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>Addierer, BCD, 1 Dekade</td><td><b>6EC2 511-0A</b></td><td>E53252-T34-S29</td><td class="num">45</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr class="grp9"><td colspan="7">Code-Umsetzer</td></tr>
+<tr><td>2 Code-Umsetzer, BCD in 1 aus 10</td><td><b>6EC2 570-0A</b></td><td>E53252-T34-S11</td><td class="num">100</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr class="grp9"><td colspan="7">Eingabeglieder</td></tr>
+<tr><td>12 Eingabeglieder für Kontakte, 24 V</td><td><b>6EC1 601-0A</b></td><td>E53252-T32-S18</td><td class="num">35</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>12 Eingabeglieder für Kontakte, 48 V</td><td><b>6EC1 602-0B</b></td><td>E53252-T32-S25</td><td class="num">35<sup>4)</sup></td><td class="num">1</td><td class="num">0,1</td></tr>
+</tbody></table></div>
+<p class="note"><sup>1)</sup> Leerlaufstromaufnahme; Ermittlung des Strombedarfs siehe „Projektierung“.<br><sup>2)</sup> Haftbild-Nr. E53252-T34-S5 für Speicher; Haftbild-Nr. E53252-T34-S30 für verzögertes ODER-Glied.<br><sup>3)</sup> Haftbild-Nr. E53252-T34-S10 für allgemeinen Einsatz; Haftbild-Nr. E53252-T34-S27 für Einsatz als Exklusiv-ODER-Glied.<br><sup>4)</sup> I<sub>N</sub> = 18 mA.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">9/3</span></div>
+</article>
+<article class="sheet" id="p9-4" data-page="9/4">
+<div class="sh-head"><div class="sh-kap">Bestelldaten</div><div class="sh-tit">Flachbaugruppen, Kleinblöcke</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="best-h"><b>Flachbaugruppen</b> – Fortsetzung</h3>
+<div class="tw"><table class="tight best"><thead><tr><th>Benennung</th><th>Bestell-Nr.</th><th>Haftbild-Nr.</th><th class="num">Stromaufnahme<sup>1)</sup> mA</th><th class="num">Einbauplätze SEP</th><th class="num">Gewicht netto kg</th></tr></thead><tbody>
+<tr><td>12 Eingabeglieder</td><td><b>6EC2 603-0A</b></td><td>E53252-T34-S14</td><td class="num">45</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>24 Belastungswiderstände für 48 V (±24 V)</td><td><b>6EC1 604-5B</b></td><td>E53252-T32-S40</td><td class="num">—</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>24 Belastungswiderstände für 24 V</td><td><b>6EC1 605-5A</b></td><td>E53252-T32-S41</td><td class="num">—</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>6 NAMUR-Verstärker, Gefahrenzone 2</td><td><b>6EC1 611-0A</b></td><td>E53252-T32-S29</td><td class="num">45</td><td class="num">1</td><td class="num">0,1</td></tr>
+<tr><td>4 Grenzwertglieder</td><td><b>6EC1 620-0A</b></td><td>E53252-T32-S30</td><td class="num">20</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr><td>2 Differenzverstärker</td><td><b>6EC1 621-0A</b></td><td>E53252-T32-S31</td><td class="num">120</td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr class="grp9"><td colspan="7">Ausgabeglieder</td></tr>
+<tr><td>8 Leistungsglieder 24 V/0,4 A</td><td><b>6EC1 652-0A</b></td><td>E53252-T32-S11</td><td class="num">20</td><td class="num">2</td><td class="num">0,15</td></tr>
+<tr><td>2 Leistungsglieder 24 V/1,5 A</td><td><b>6EC1 654-0B</b></td><td>E53252-T32-S21</td><td class="num">20</td><td class="num">2</td><td class="num">0,16</td></tr>
+<tr><td>8 Ausgaberelais</td><td><b>6EC1 660-0A</b></td><td>E53252-T32-S28</td><td class="num">100</td><td class="num">1</td><td class="num">0,2</td></tr>
+<tr><td>4 Ausgaberelais</td><td><b>6EC1 661-0A</b></td><td>E53252-T32-S42</td><td class="num">10</td><td class="num">1</td><td class="num">0,16</td></tr>
+<tr><td>2 Leistungsglieder 24/48 V/1,5 A</td><td><b>6EC1 670-0A</b></td><td>E53252-T32-S37</td><td class="num">30</td><td class="num">2</td><td class="num">0,16</td></tr>
+<tr class="grp9"><td colspan="7">Digital-Analog-Umsetzer</td></tr>
+<tr><td>1 Digital-Analog-Umsetzer, BCD</td><td><b>6EC2 680-0A</b></td><td>E53252-T34-S15</td><td class="num">±40<sup>2)</sup></td><td class="num">1</td><td class="num">0,12</td></tr>
+<tr class="grp9"><td colspan="7">Richtimpulsgeber</td></tr>
+<tr><td>1 Richtimpulsgeber</td><td><b>6EC1 700-0A</b></td><td>E53252-T32-S12</td><td class="num">20</td><td class="num">1</td><td class="num">0,1</td></tr>
+</tbody></table></div>
+<h3 class="best-h"><b>Kleinblöcke</b></h3>
+<div class="tw"><table class="tight best"><thead><tr><th>Benennung</th><th>Bestell-Nr.</th><th>Haftbild-Nr.</th><th class="num">Stromaufnahme<sup>1)</sup> mA</th><th class="num">Größe</th><th class="num">Gewicht netto kg</th></tr></thead><tbody>
+<tr class="grp9"><td colspan="7">Verknüpfungsglieder</td></tr>
+<tr><td>4 UND-Glieder mit je 2 Eingängen</td><td><b>6EC1 000-4A</b></td><td>E53252-T31-S7</td><td class="num">10</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr><td>3 UND-Glieder mit je 3 Eingängen</td><td><b>6EC1 001-4A</b></td><td>E53252-T31-S8</td><td class="num">10</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr><td>4 ODER-Glieder mit je 2 Eingängen</td><td><b>6EC1 010-4A</b></td><td>E53252-T31-S9</td><td class="num">10</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr><td>3 ODER-Glieder mit je 3 Eingängen</td><td><b>6EC1 011-4A</b></td><td>E53252-T31-S10</td><td class="num">10</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr><td>4 NOR-Glieder mit je 2 Eingängen</td><td><b>6EC1 040-4A</b></td><td>E53252-T31-S11</td><td class="num">20</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr><td>1 Signalverstärker, 50 mA</td><td><b>6EC1 050-4A</b></td><td>E53252-T31-S25</td><td class="num">10</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr class="grp9"><td colspan="7">Zeitglieder</td></tr>
+<tr><td>1 Zeitglied, 3 ms … 250 s</td><td><b>6EC1 110-4A</b></td><td>E53252-T31-S26</td><td class="num">20</td><td class="num">2</td><td class="num">0,025</td></tr>
+<tr><td>1 Zeitglied, 10 ms … 250 s</td><td><b>6EC1 112-4A</b></td><td>E53252-T31-S36</td><td class="num">10</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr><td>1 Zeitglied, 20 µs … 250 s</td><td><b>6EC1 116-4A</b></td><td>E53252-T31-S73</td><td class="num">20</td><td class="num">2</td><td class="num">0,025</td></tr>
+<tr class="grp9"><td colspan="7">Taktgeber</td></tr>
+<tr><td>1 Taktgeber, 0,1 Hz … 10 kHz</td><td><b>6EC1 150-4B</b></td><td>E53252-T31-S32</td><td class="num">30</td><td class="num">2</td><td class="num">0,025</td></tr>
+<tr class="grp9"><td colspan="7">Speicherglieder</td></tr>
+<tr class="cont"><td rowspan="2">1 JK-Speicherglied</td><td><b>6EC1 200-4A</b></td><td>E53252-T31-S17</td><td class="num">10</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr><td><b></b></td><td>6EC1 206-4A</td><td class="num">E53252-T31-S74</td><td class="num">10</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr class="cont"><td rowspan="2">1 RS-Speicherglied</td><td><b>6EC1 220-4A</b></td><td>E53252-T31-S12<sup>3)</sup><br>E53252-T31-S15<sup>3)</sup></td><td class="num">10</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr><td><b></b></td><td>6EC1 226-4A</td><td class="num">E53252-T31-S75</td><td class="num">10</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr><td>1 Ablaufglied</td><td><b>6EC1 240-4A</b></td><td>E53252-T31-S16</td><td class="num">20</td><td class="num">2</td><td class="num">0,025</td></tr>
+<tr class="grp9"><td colspan="7">Eingabeglieder</td></tr>
+<tr><td>2 Grenzwertglieder</td><td><b>6EC1 620-4B</b></td><td>E53252-T31-S33</td><td class="num">25</td><td class="num">2</td><td class="num">0,025</td></tr>
+<tr><td>1 Eingangsverstärker</td><td><b>6EC1 621-4B</b></td><td>E53252-T31-S87</td><td class="num">20</td><td class="num">1</td><td class="num">0,015</td></tr>
+<tr><td>2 Kippverstärker</td><td><b>6EC1 622-4B</b></td><td>E53252-T31-S88</td><td class="num">35</td><td class="num">2</td><td class="num">0,025</td></tr>
+<tr class="grp9"><td colspan="7">Ausgabeglieder</td></tr>
+<tr><td>1 Leistungsglied 0,25 A</td><td><b>6EC1 651-4A</b></td><td>E53252-T31-S34</td><td class="num">10</td><td class="num">2</td><td class="num">0,025</td></tr>
+<tr class="grp9"><td colspan="7">Richtimpulsgeber</td></tr>
+<tr><td>1 Richtimpulsgeber</td><td><b>6EC1 700-4A</b></td><td>E53252-T31-S35</td><td class="num">10</td><td class="num">2</td><td class="num">0,025</td></tr>
+</tbody></table></div>
+<p class="note"><sup>1)</sup> Leerlaufstromaufnahme; Ermittlung des Strombedarfs siehe „Projektierung“.<br><sup>2)</sup> Stromversorgung ±15 V.<br><sup>3)</sup> Haftbild-Nr. E53252-T31-S12 für Ausführung als Speicherglied; Haftbild-Nr. E53252-T31-S15 für Ausführung als verzögertes ODER-Glied.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">9/4</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p9-5" data-page="9/5">
+<div class="sh-head"><div class="sh-kap">Bestelldaten</div><div class="sh-tit">Sicherheitsgerichtete SIMATIC-Steuerungen, Zubehör</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="best-h"><b>Sicherheitsgerichtete SIMATIC-Steuerungen</b>, Blöcke</h3>
+<div class="tw"><table class="tight best"><thead><tr><th>Benennung</th><th>Bestell-Nr.</th><th>Haftbild-Nr.</th><th class="num">Stromaufnahme<sup>1)</sup> mA</th><th class="num">Einbaubreite · fach</th><th class="num">Gewicht netto kg</th></tr></thead><tbody>
+<tr><td>Überwachungs-Baugruppe</td><td><b>6EC1 730-3A</b></td><td>E53252-T31-S77</td><td class="num">12</td><td class="num">1</td><td class="num">0,15</td></tr>
+<tr><td>Ausgabeversorgungs-Baugruppe</td><td><b>6EC1 735-3B</b></td><td>E53252-T31-S78</td><td class="num">200</td><td class="num">173<sup>2)</sup></td><td class="num">1</td></tr>
+<tr><td>Frequenzauswertungs-Baugruppe</td><td><b>6EC1 740-3A</b></td><td>E53252-T31-S79</td><td class="num">12</td><td class="num">45<sup>2)</sup></td><td class="num">0,15</td></tr>
+</tbody></table></div>
+<h4>Besondere Ausführung</h4><p>Blöcke, Flachbaugruppen und Kleinblöcke mit erweitertem Umgebungstemperaturbereich <b>−25 °C … +70 °C</b>: Bestell-Nr. <b>6EC. … – . . – Z</b>, zusätzlicher Klartext: <b>−25 °C</b></p>
+<h3 class="best-h"><b>Zubehör für Blöcke, Flachbaugruppen, Kleinblöcke</b></h3>
+<div class="tw"><table class="tight best"><thead><tr><th>Benennung</th><th>Bauform</th><th>Bestell-Nr.</th><th>Haftbild-Nr.</th><th class="num">Stromaufnahme<sup>1)</sup> mA</th><th class="num">Einbaubreite · fach</th><th class="num">Gewicht netto kg</th></tr></thead><tbody>
+<tr><td>1 Prüfsignalgeber 10 V</td><td>Block</td><td><b>6EC1 701-3A</b></td><td>E53252-T31-S42</td><td class="num">5</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>1 Netzgerät</td><td>Block</td><td><b>6EC1 702-3A</b></td><td>E53252-T31-S65</td><td class="num">—</td><td class="num">4</td><td class="num">0,280</td></tr>
+<tr class="cont"><td rowspan="2">Anzeigeblock</td><td>Block</td><td><b>6EC1 710-3A</b></td><td>E53252-T31-S47</td><td class="num">40</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 710-2A</b></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Anzeigebaugruppe</td><td>Flachbaugruppe</td><td><b>6EC1 710-0A</b></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>SIMATIC-Prüfstift</td><td></td><td><b>6EC1 713-8A</b></td><td>—</td><td class="num">0,2 … 0,85</td><td class="num"></td><td class="num">0,2</td></tr>
+<tr><td>Federleiste</td><td></td><td><b>6EC1 800-8B</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr class="cont"><td rowspan="2">Leerblock</td><td>Block</td><td><b>6EC1 802-3A</b></td><td>—</td><td class="num">—</td><td class="num">2</td><td class="num">0,05</td></tr>
+<tr><td>Großblock</td><td><b>6EC1 802-2A</b></td><td>—</td><td class="num">—</td><td class="num">2</td><td class="num">0,10</td></tr>
+<tr><td>Universal-Baugruppe für Kleinblöcke</td><td>Flachbaugruppe</td><td><b>6EC1 804-0A</b></td><td><sup>3)</sup></td><td class="num">—</td><td class="num">1 SEP</td><td class="num">0,10</td></tr>
+<tr><td>Federleiste</td><td></td><td><b>6EC1 810-8B</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>SIMATIC-C1-Lehrbaukasten</td><td></td><td><b>6EC1 820-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">20</td></tr>
+<tr class="grp9"><td colspan="7">Lehrbausteine</td></tr>
+<tr><td>UND-Glieder, 4 × 2 Eingänge</td><td></td><td><b>6EC1 821-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>UND-Glieder, 3 × 3 Eingänge</td><td></td><td><b>6EC1 822-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>ODER-Glieder, 4 × 2 Eingänge</td><td></td><td><b>6EC1 823-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>ODER-Glieder, 3 × 3 Eingänge</td><td></td><td><b>6EC1 824-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>NOR-Glied</td><td></td><td><b>6EC1 825-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>Zeitglied</td><td></td><td><b>6EC1 826-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>JK-Speicherglied</td><td></td><td><b>6EC1 827-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>RS-Speicherglied</td><td></td><td><b>6EC1 828-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>Ablaufglied</td><td></td><td><b>6EC1 830-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>Signalverstärker</td><td></td><td><b>6EC1 831-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>Anzeigebaustein</td><td></td><td><b>6EC1 832-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>Taktgeber 0,1 Hz … 100 Hz</td><td></td><td><b>6EC1 833-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>Ziffernanzeige BCD</td><td></td><td><b>6EC1 834-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>Relaisbaustein 50 mA</td><td></td><td><b>6EC1 835-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">0,14</td></tr>
+<tr><td>Adapter für Blöcke</td><td></td><td><b>6EC1 836-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Adapter für Kleinblöcke</td><td></td><td><b>6EC1 837-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr class="grp9"><td colspan="7">Steckverbindungen für Lehrbausteine</td></tr>
+<tr><td>Länge 100 mm</td><td></td><td><b>6EC1 840-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Länge 200 mm</td><td></td><td><b>6EC1 841-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Länge 400 mm</td><td></td><td><b>6EC1 842-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Länge 800 mm</td><td></td><td><b>6EC1 843-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr class="grp9"><td colspan="7">&nbsp;</td></tr>
+<tr><td>Abschlussblech, komplett</td><td></td><td><b>6EC1 850-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Befestigungsplatte</td><td></td><td><b>6EC1 851-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Tragschiene, verstärkt</td><td></td><td><b>6EC1 852-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+</tbody></table></div>
+<p class="note"><sup>1)</sup> Leerlaufstromaufnahme; Ermittlung des Strombedarfs siehe „Projektierung“.<br><sup>2)</sup> Einbaumaße in mm.<br><sup>3)</sup> Genaue Abbildung der Leiterplatte, Zeichnungs-Nr. (<sup>3)</sup> 53241-V227-V48.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">9/5</span></div>
+</article>
+<article class="sheet" id="p9-6" data-page="9/6">
+<div class="sh-head"><div class="sh-kap">Bestelldaten</div><div class="sh-tit">Zubehör</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="best-h"><b>Zubehör für Blöcke, Flachbaugruppen, Kleinblöcke</b></h3>
+<div class="tw"><table class="tight best"><thead><tr><th>Benennung</th><th>Bauform</th><th>Bestell-Nr.</th><th>Haftbild-Nr.</th><th class="num">Stromaufnahme<sup>1)</sup> mA</th><th class="num">Einbaubreite · fach</th><th class="num">Gewicht etwa kg</th></tr></thead><tbody>
+<tr><td>Aufbaurahmen</td><td></td><td><b>6EC1 853-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Befestigungsteile für Aufbaurahmen aus ES 902-Teilen</td><td></td><td><b>6EC1 854-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr class="grp9"><td colspan="7">Schaltmodell für SIMATIC-C1-Blöcke</td></tr>
+<tr><td>Schaltbrett</td><td></td><td><b>6EC1 856-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Grundausstattung</td><td></td><td><b>6EC1 857-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Zusatzausstattung</td><td></td><td><b>6EC1 858-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr class="grp9"><td colspan="7">&nbsp;</td></tr>
+<tr><td>Schleifenleitung, rot</td><td></td><td><b>6EC1 871-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Schleifenleitung, blau</td><td></td><td><b>6EC1 872-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>1 Anschlussblock</td><td></td><td><b>6EC1 873-3A</b></td><td>E53252-T31-S64</td><td class="num">—</td><td class="num">2</td><td class="num">0,145</td></tr>
+<tr><td>Signalleitungen</td><td></td><td><b>6EC1 874-8A …</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Signalleitungen</td><td></td><td><b>6EC1 875-8A …</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Signalleitungen für Großblöcke</td><td></td><td><b>6EC1 877-8A …</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr class="grp9"><td colspan="7">&nbsp;</td></tr>
+<tr><td>Aufsteckwerkzeug</td><td></td><td><b>6EC1 881-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Wire-Wrap-Elektrowickelpistole</td><td></td><td><b>6EC1 882-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Drahtabschneider</td><td></td><td><b>6EC1 883-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Selbstabisolierendes Wickelwerkzeug für 0,5 mm ∅ Draht</td><td></td><td><b>6EC1 884-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Selbstabisolierendes Wickelwerkzeug für 0,4 mm ∅ Draht</td><td></td><td><b>6EC1 886-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Abwickelwerkzeug</td><td></td><td><b>6EC1 885-8A</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr class="grp9"><td colspan="7">&nbsp;</td></tr>
+<tr><td>Netzgerät</td><td></td><td><b>6EV1 312-7AK00</b></td><td>—</td><td class="num">48</td><td class="num">170<sup>2)</sup></td><td class="num">2,9</td></tr>
+<tr><td>Netzgerät</td><td></td><td><b>6EV1 322-7AK00</b></td><td>—</td><td class="num">70</td><td class="num">220<sup>2)</sup></td><td class="num">4,7</td></tr>
+<tr><td>Netzgerät</td><td></td><td><b>6EV1 333-7AK00</b></td><td>—</td><td class="num">42/25</td><td class="num">320<sup>2)</sup></td><td class="num">8,2</td></tr>
+<tr><td>Netzgerät</td><td></td><td><b>6EV2 300-4AK00</b></td><td>—</td><td class="num">50</td><td class="num">100<sup>2)</sup></td><td class="num">0,5</td></tr>
+<tr class="grp9"><td colspan="7">&nbsp;</td></tr>
+<tr><td>Verbindungsschiene für 28 SEP, hinten oben</td><td></td><td><b>6XB7 168-3B</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Verbindungsschiene für 28 SEP, hinten unten</td><td></td><td><b>6XB7 168-4B</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Verbindungsschiene für 32 SEP, hinten oben</td><td></td><td><b>6XB7 192-3B</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Verbindungsschiene für 32 SEP, hinten unten</td><td></td><td><b>6XB7 192-4B</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Streifenleiter, zweibahnig, für 28 SEP</td><td></td><td><b>6XB9 527</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Streifenleiter, zweibahnig, für 32 SEP</td><td></td><td><b>6XB9 528</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Streifenleiter, vierbahnig, für 28 SEP</td><td></td><td><b>6XB9 547</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Streifenleiter, vierbahnig, für 32 SEP</td><td></td><td><b>6XB9 548</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Endwinkel</td><td></td><td><b>8WA1 807</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Bezeichnungsschilder, Einzelschilder</td><td></td><td><b>8WA8 812</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Bezeichnungsschilder, Schilderband</td><td></td><td><b>8WA8 827</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+<tr><td>Bezeichnungsschilder, Schilderband</td><td></td><td><b>8WA8 867</b></td><td>—</td><td class="num">—</td><td class="num">—</td><td class="num"></td></tr>
+</tbody></table></div>
+<p class="note"><sup>1)</sup> Leerlaufstromaufnahme.<br><sup>2)</sup> Einbaumaße in mm.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">9/6</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="pA-1" data-page="A/1">
+<div class="sh-head"><div class="sh-kap">Sachverzeichnis, Geschäftsstellenverzeichnis</div><div class="sh-tit"></div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap9-2">Sachverzeichnis</h3>
+<ul class="sachv"><li><span>Ablaufglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p3-20">3/20</a>, 4/19, 5/13</span></li><li><span>Ablaufketten</span><span class="num"><a href="#p2-3">2/3</a></span></li><li><span>Ablaufsteuerung</span><span class="num"><a href="#p2-3">2/3</a></span></li><li><span>Abschirmung und Erdung</span><span class="num"><a href="#p2-11">2/11</a></span></li><li><span>Abziehwerkzeug</span><span class="num">7/7</span></li><li><span>Addierer</span><span class="num">4/42</span></li><li><span>Allgemeine Aufbauregeln</span><span class="num"><a href="#p2-9">2/9</a></span></li><li><span>Anschlussblock</span><span class="num">7/10</span></li><li><span>Anschlusszubehör</span><span class="num">7/8</span></li><li><span>Anwahlschaltung</span><span class="num">4/37</span></li><li><span>Anzeigebaugruppe</span><span class="num">7/11</span></li><li><span>Anzeigeblock</span><span class="num">7/3</span></li><li><span>Aufbaumaterial</span><span class="num">7/4</span></li><li><span>Ausgabeglieder</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p3-42">3/42</a>, 4/56, 5/18</span></li><li><span>Ausgabeversorgungs-Baugruppe</span><span class="num">6/1, 6/4</span></li><li class="gap"></li><li><span>Bauformen</span><span class="num"><a href="#p1-6">1/6</a></span></li><li><span>Baugruppen</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>Belastbarkeit</span><span class="num"><a href="#p1-3">1/3</a></span></li><li><span>BERO, Näherungsschalter</span><span class="num"><a href="#p8-1">8/1</a></span></li><li><span>Bezeichnungsschilder</span><span class="num">7/8</span></li><li><span>Blöcke</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-6">1/6</a>, <a href="#p3-1">3/1</a></span></li><li class="gap"></li><li><span>Code-Umsetzer</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p3-29">3/29</a>, 4/44</span></li><li class="gap"></li><li><span>Digital-Analog-Umsetzer</span><span class="num">4/61</span></li><li class="gap"></li><li><span>Eingabeglieder</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p3-30">3/30</a>, 4/46, 5/14</span></li><li><span>Erdung</span><span class="num"><a href="#p2-11">2/11</a></span></li><li><span>Erzwingen der Signalzustände „0“ oder „1“</span><span class="num"><a href="#p2-7">2/7</a></span></li><li class="gap"></li><li><span>Fehlersichere Baugruppen</span><span class="num">6/1</span></li><li><span>Flachbaugruppen</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-6">1/6</a>, 4/1</span></li><li><span>Frequenzauswertungs-Baugruppe</span><span class="num">6/1, 6/6</span></li><li class="gap"></li><li><span>Geräte für Stromversorgung</span><span class="num">7/10</span></li><li><span>Großblöcke</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-6">1/6</a>, <a href="#p3-1">3/1</a></span></li><li class="gap"></li><li><span>Hilfstaktgeber</span><span class="num">4/32</span></li><li><span>Hilfsschütze</span><span class="num">7/14</span></li><li class="gap"></li><li><span>Impulsabfrage</span><span class="num">4/28</span></li><li><span>Impulsauswertung</span><span class="num">4/24</span></li><li><span>Induktiver Näherungsschalter BERO</span><span class="num"><a href="#p8-1">8/1</a></span></li><li><span>Isolation</span><span class="num"><a href="#p1-4">1/4</a></span></li><li class="gap"></li><li><span>Kleinblöcke</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-7">1/7</a>, 5/1</span></li><li><span>Klimatische Bedingungen</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>Kurzschlussschutz</span><span class="num"><a href="#p1-3">1/3</a></span></li><li class="gap"></li><li><span>Leerblock</span><span class="num">7/3</span></li><li><span>Lehrbaukasten, C1</span><span class="num">7/12</span></li><li><span>Leistungsglieder</span><span class="num"><a href="#p2-6">2/6</a></span></li><li><span>Leitungen</span><span class="num"><a href="#p2-9">2/9</a></span></li><li><span>Leitungslängen</span><span class="num"><a href="#p2-10">2/10</a></span></li><li class="gap"></li><li><span>Matrix-Baugruppen</span><span class="num"><a href="#p2-1">2/1</a></span></li><li class="gap"></li><li><span>Netzgeräte</span><span class="num"><a href="#p1-5">1/5</a>, 7/2, 7/10</span></li><li><span>Numerische Rechenwerke</span><span class="num"><a href="#p1-5">1/5</a></span></li><li class="gap"></li><li><span>ODER-Glieder</span><span class="num"><a href="#p2-1">2/1</a>, <a href="#p3-3">3/3</a>, 4/3, 5/2</span></li><li class="gap"></li><li><span>Parallelschalten</span><span class="num"><a href="#p1-3">1/3</a></span></li><li><span>Prüfsignalgeber</span><span class="num">7/2</span></li><li><span>Prüfstift</span><span class="num">7/13</span></li><li class="gap"></li><li><span>Register</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-4">2/4</a>, 4/33</span></li><li><span>Richtimpulsgeber</span><span class="num"><a href="#p3-48">3/48</a>, 4/62, 5/19</span></li><li class="gap"></li><li><span>Signale</span><span class="num"><a href="#p1-3">1/3</a></span></li><li><span>Signaleingabe</span><span class="num"><a href="#p2-5">2/5</a></span></li><li><span>Signalleitungen</span><span class="num">7/9</span></li><li><span>Signalverstärker</span><span class="num"><a href="#p3-4">3/4</a>, 4/4, 5/4</span></li><li><span>Signalzeiten</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>SIMATIC-C1-Lehrbaukasten</span><span class="num">7/12</span></li><li><span>SIMATIC-Prüfstift</span><span class="num">7/13</span></li><li><span>Speicherglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p3-15">3/15</a>, 4/14, 5/11</span></li><li><span>Systemdaten</span><span class="num"><a href="#p1-2">1/2</a></span></li><li class="gap"></li><li><span>Schalten induktiver Verbraucher</span><span class="num"><a href="#p2-6">2/6</a></span></li><li><span>Schalten von Lampen</span><span class="num"><a href="#p2-7">2/7</a></span></li><li><span>Schaltmodell für SIMATIC-C1-Blöcke</span><span class="num">7/13</span></li><li><span>Schlitz-BERO</span><span class="num"><a href="#p8-1">8/1</a></span></li><li><span>Schieberegister</span><span class="num"><a href="#p3-27">3/27</a>, 4/35</span></li><li class="gap"></li><li><span>Störsicherer Steuerungsaufbau</span><span class="num"><a href="#p2-8">2/8</a></span></li><li><span>Störsicherheit</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>Stromversorgung</span><span class="num"><a href="#p2-11">2/11</a></span></li><li class="gap"></li><li><span>Taktgeber</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p3-14">3/14</a>, 4/13, 5/9</span></li><li class="gap"></li><li><span>UND-Glieder</span><span class="num"><a href="#p2-1">2/1</a></span></li><li><span>Universal-Baugruppe</span><span class="num">7/11</span></li><li><span>Überwachungs-Baugruppe</span><span class="num">6/1, 6/2</span></li><li><span>Überspannungsschutz</span><span class="num"><a href="#p1-4">1/4</a></span></li><li class="gap"></li><li><span>Verdrahtungshinweise</span><span class="num">7/9</span></li><li><span>Vergleicher</span><span class="num">4/40</span></li><li><span>Verknüpfungsglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-1">2/1</a>, <a href="#p3-2">3/2</a>, 4/2, 5/2</span></li><li><span>Vorzeichenumschaltung</span><span class="num">4/27</span></li><li class="gap"></li><li><span>Zahleneinsteller</span><span class="num">4/38</span></li><li><span>Zähler</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-4">2/4</a>, <a href="#p3-24">3/24</a>, 4/20</span></li><li><span>Zeitglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-2">2/2</a>, <a href="#p3-5">3/5</a>, 4/6, 5/5</span></li><li><span>Zulässige Leitungslängen</span><span class="num"><a href="#p2-10">2/10</a></span></li></ul>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">A/1</span></div>
+</article>
 </section>
 </div>
 
@@ -13372,6 +13817,17 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
   K.st2=function(s){var k=4.2,x=40,b=110;P(s,[[x-10,b-6*k],[x+26*k,b-6*k]],'bx');P(s,[[x-10,b-6*k],[x-6,b]],'bx');
     [0,10.02].forEach(function(o){var px=x+o*k;el('rect',{'class':'bx',x:px,y:b-19*k,width:2.4*k,height:13*k},s);el('circle',{'class':'bub',cx:px+1.2*k,cy:b-14*k,r:3},s)});
     P(s,[[x+2.4*k,b-8*k],[x+10.02*k,b-8*k]]);hd(s,x+1.2*k,x+11.22*k,b-20*k-6,'10,02',1);vd(s,x-14,b-19*k,b-6*k,'13');vd(s,x-4,b-17*k,b-6*k,'11');hd(s,x+2.4*k,x+10.02*k,b+8,'7,62');T(s,x-36,b-21*k-14,'2,4 × 0,8','start','m');P(s,[[x-10,b-21*k-10],[x+4,b-17*k]],'ln','stroke-width:.6');T(s,x-30,b+16,'42138','start','m')};
+  K.us16=function(s){var X=function(cm){return 90+(cm-20)*6.2};
+    el('polygon',{points:'20,70 '+X(100)+',20 '+X(100)+',120',style:'fill:var(--hi);opacity:.6'},s);
+    P(s,[[X(76),8],[X(76),64]],'ln','stroke-width:.8');T(s,X(76)+4,14,'Objekt','start','m');
+    P(s,[[X(100)+6,20],[X(100)+6,120]],'ln','stroke-width:.6');tri(s,X(100)+6,20,'u');tri(s,X(100)+6,120,'d');T(s,X(100)-4,60,'Schallkeulen-','end','m');T(s,X(100)-4,71,'winkel etwa 5°','end','m');
+    [20,30,40,50,60,70,80,90,100].forEach(function(c){P(s,[[X(c),76],[X(c),134]],'ref');P(s,[[X(c),148],[X(c),168]],'ref');T(s,X(c),144,String(c)+(c===100?' cm':''),'middle','m')});
+    var y=162;for(var i=0;i<8;i++){var a=X(20+i*10),b=X(30+i*10);P(s,[[a+4,y],[b-4,y]],'ln','stroke-width:.8');tri(s,a,y,'l');tri(s,b,y,'r');el('rect',{x:(a+b)/2-9,y:y-7,width:18,height:12,style:'fill:var(--card)'},s);T(s,(a+b)/2,y+3,'B'+(i+1),'middle','m')}
+    y=186;P(s,[[24,y],[X(20)-4,y]],'ln','stroke-width:.8');tri(s,20,y,'l');tri(s,X(20),y,'r');T(s,(20+X(20))/2,y-4,'Nahbereich','middle','m');
+    P(s,[[X(20)+4,y],[X(80)-4,y]],'ln','stroke-width:.8');tri(s,X(20),y,'l');tri(s,X(80),y,'r');T(s,(X(20)+X(80))/2,y-4,'Sperrbereich','middle','m');
+    P(s,[[X(80)+4,y],[X(90)-4,y]],'ln','stroke-width:.8');tri(s,X(80),y,'l');tri(s,X(90),y,'r');T(s,(X(80)+X(90))/2,y+11,'eingestellter','middle','m');T(s,(X(80)+X(90))/2,y+21,'Schaltbereich','middle','m');
+    y=222;P(s,[[X(20)+4,y],[X(100)-4,y]],'ln','stroke-width:.8');tri(s,X(20),y,'l');tri(s,X(100),y,'r');T(s,(X(20)+X(100))/2,y-4,'wählbare Schaltbereiche','middle','m');
+    P(s,[[20,40],[20,y]],'ref');T(s,2,236,'Ultraschall-BERO','start','m')};
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
 
@@ -13509,7 +13965,7 @@ function zOpen(fig){
   zv.classList.add('open');zv.setAttribute('aria-hidden','false');D.body.style.overflow='hidden';zFit();$('#zvX').focus();
 }
 function zClose(){zv.classList.remove('open');zv.setAttribute('aria-hidden','true');D.body.style.overflow='';inner.innerHTML='';if(last)last.focus()}
-$$('figure.fig').forEach(function(f){$('.zb',f).addEventListener('click',function(){zOpen(f)})});
+$$('figure.fig').forEach(function(f){var z=$('.zb',f);if(z)z.addEventListener('click',function(){zOpen(f)})});
 $('#zvX').addEventListener('click',zClose);$('#zvFit').addEventListener('click',zFit);
 $('#zvIn').addEventListener('click',function(){zAt(1.5,stage.clientWidth/2,stage.clientHeight/2)});
 $('#zvOut').addEventListener('click',function(){zAt(1/1.5,stage.clientWidth/2,stage.clientHeight/2)});

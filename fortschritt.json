@@ -122,7 +122,7 @@
         102,
         103
       ],
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 1,
@@ -132,7 +132,7 @@
         104,
         108
       ],
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 2,
@@ -180,13 +180,13 @@
       "runde": 2,
       "teil": "Grafiken Kapitel 8",
       "datei": "index.html",
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 2,
       "teil": "Grafiken Kapitel 9",
       "datei": "index.html",
-      "status": "offen"
+      "status": "fertig"
     }
   ],
   "fertig": [
@@ -633,6 +633,31 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Richtimpulsgeber 6EC1 700 (32318, 32003a), Abmessungen (Maßbild-Generatoren mb1–mb3, st1, st2: 31649b, 42136a, 36830a, 36743a, 42138); Inhalt 3/1 um Ausgabeglieder, Richtimpulsgeber, Abmessungen ergänzt"
+    },
+    {
+      "pdf": [
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ],
+      "katalog": [
+        "8/1",
+        "8/2",
+        "9/1",
+        "9/2",
+        "9/3",
+        "9/4",
+        "9/5",
+        "9/6",
+        "A/1"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "BERO-Programmübersicht mit 26 entrasterten Fotos, Ultraschall-BERO (Generator us16), Bestelldaten als Tabellen (Daten in /tmp-Skript aus Scan abgeschrieben), Sachverzeichnis mit Links auf vorhandene Seiten. Geschäftsstellenverzeichnis: im Scan nicht enthalten (A/1 nur Sachverzeichnis)."
     }
   ],
   "naechste_pdf_seite": 40,
@@ -812,6 +837,8 @@
       "stelle": "Bild 37064b",
       "notiz": "Innenschaltung des Eingangsverstärkers (Widerstände, Kondensatoren) nach dem Scan vereinfacht; Lage der Bauteile angenähert."
     },
-    "3/38: Original schreibt „Grenzwertfassung“ und in Beispiel 4 „Wenn die Vergleichsspannung U negativer …“ – als „Grenzwerterfassung“ bzw. „Messspannung U“ übernommen (offensichtliche Druckfehler). Bildnummer 32494a schwer lesbar."
+    "3/38: Original schreibt „Grenzwertfassung“ und in Beispiel 4 „Wenn die Vergleichsspannung U negativer …“ – als „Grenzwerterfassung“ bzw. „Messspannung U“ übernommen (offensichtliche Druckfehler). Bildnummer 32494a schwer lesbar.",
+    "Kapitel 9: Geschäftsstellenverzeichnis fehlt im Scan (PDF endet mit A/1); Sachverzeichnis-Links auf Kapitel 4–7 werden aktiv, sobald diese Seiten existieren (Build in tools nicht automatisch – Links dann ergänzen).",
+    "3/42: Bilder nur 29 % – sehr volle Seite (drei Leistungsglieder, große Tabelle)."
   ]
 }
