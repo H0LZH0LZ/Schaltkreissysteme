@@ -98,7 +98,9 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   (Container-Abfrage): ab 820 px drei Spalten, ab 600 px zwei (Wirkungsweise darunter), sonst untereinander.
 - **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Deckblatt, dann je Kapitel
   ein Hauptpunkt („1 Systembeschreibung“) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts. Bei Datenblatt-Kapiteln
-  darunter je Datenblatt ein Punkt `<a class="subnav sub2" href="#s309"><span>1 Zeitglied 10 ms … 250 s</span></a>`.
+  darunter je Datenblatt ein Punkt `<a class="subnav sub2" href="#s309"><span>Zeitglied 10 ms … 250 s</span></a>`
+  (Einzahl, **ohne Anzahl der Glieder** je Baustein – also „ODER-Glied mit 3 Eingängen“ statt „3 ODER-Glieder mit je 3 Eingängen“;
+  nur wenn sich Datenblätter allein durch die Anzahl unterscheiden, in Klammern „(2-fach)“).
   **Im Menü keine Seitenzahlen und keine Bestellnummern** (Übersichtlichkeit); die stehen auf den Blättern selbst.
   Das Inhaltsverzeichnis eines Kapitels steht zusätzlich auf dessen erster Seite (`.sh-toc`), wie im Katalog; jede Zeile
   verlinkt (Titel und Seitenzahl) auf den Anker `#kapN-M`.
