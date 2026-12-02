@@ -44,7 +44,7 @@
         46
       ],
       "status": "begonnen",
-      "hinweis": "PDF 21–34 (3/1–3/27) und 3/28 (PDF 35 links) sind fertig; weiter mit 3/29 (PDF 35 rechts).",
+      "hinweis": "PDF 21–35 (3/1–3/29) sind fertig; weiter mit PDF 36 (3/30–3/31).",
       "erledigt_pdf": [
         21,
         22,
@@ -59,7 +59,8 @@
         31,
         32,
         33,
-        34
+        34,
+        35
       ]
     },
     {
@@ -511,14 +512,15 @@
     {
       "pdf": 35,
       "katalog": [
-        "3/28"
+        "3/28",
+        "3/29"
       ],
       "datei": "index.html",
       "runde": 1,
-      "notiz": "Anwendungsbeispiele Schieberegister als SVG per JS-Generator (36711b, 36696a, 36694); 3/29 folgt"
+      "notiz": "Grafiken als SVG per JS-Generator (36711b, 36696a, 36694, 36675b, 32354, 32353, 32355), 37084a; Zuordnungstabelle als HTML-Tabelle"
     }
   ],
-  "naechste_pdf_seite": 35,
+  "naechste_pdf_seite": 36,
   "offen": [
     {
       "datei": "index.html",
@@ -646,6 +648,18 @@
       "katalog": "3/26",
       "stelle": "Blattfüllung",
       "notiz": "Seite sehr voll, Bilder auf ca. 36 % verkleinert (über Zoom lesbar)."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/29",
+      "stelle": "Bildnummern 32354, 32353, 32355",
+      "notiz": "Im Scan sehr klein und nur teilweise lesbar; als 32354 (BCD in 1 aus 10), 32353 (Dual in 1 aus 8), 32355 (BCD in 1 aus 40) übernommen."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/29",
+      "stelle": "Bild 32355, Leitungsführung",
+      "notiz": "Verdrahtung der NOR-Glieder für die Dekade 10¹ aus dem Scan erschlossen (N1 = NOR(A,B) → Umsetzer 0; NOR(B,N1) → 1; NOR(A,N1) → 2; ODER(N1,N2,N3) mit Negation → 3), Linienführung vereinfacht."
     }
   ]
 }

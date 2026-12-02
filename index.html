@@ -526,6 +526,8 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s326"><span>1 Vorwärts-Rückwärts-Zähler</span></a>
   <a class="subnav" href="#kap3-6"><span>Schieberegister</span></a>
   <a class="subnav sub2" href="#s327"><span>Schieberegister, 8 Bits</span></a>
+  <a class="subnav" href="#kap3-7"><span>Code-Umsetzer</span></a>
+  <a class="subnav sub2" href="#s329"><span>1 Code-Umsetzer, BCD in 1 aus 10</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -4712,7 +4714,7 @@ html.pv .sheet *{pointer-events:none}
 <section class="card doc sheets">
 <article class="sheet" id="p3-1" data-page="3/1">
 <div class="sh-head"><div class="sh-kap">Datenblätter</div><div class="sh-tit">Blöcke, Großblöcke</div></div>
-<div class="sh-body"><div class="sh-toc"><div class="sh-toc-h">Inhalt</div><table><thead><tr><th>Benennung</th><th>Seite</th></tr></thead><tbody><tr><td><a href="#kap3-1">Verknüpfungsglieder</a></td><td class="num"><a href="#kap3-1">3/2</a></td></tr><tr><td><a href="#kap3-2">Zeitglieder</a></td><td class="num"><a href="#kap3-2">3/5</a></td></tr><tr><td><a href="#kap3-3">Taktgeber</a></td><td class="num"><a href="#kap3-3">3/14</a></td></tr><tr><td><a href="#kap3-4">Speicherglieder</a></td><td class="num"><a href="#kap3-4">3/15</a></td></tr><tr><td><a href="#kap3-5">Zähler</a></td><td class="num"><a href="#kap3-5">3/24</a></td></tr><tr><td><a href="#kap3-6">Schieberegister</a></td><td class="num"><a href="#kap3-6">3/27</a></td></tr><tr><td>Code-Umsetzer</td><td class="num">3/29</td></tr><tr><td>Eingabeglieder</td><td class="num">3/30</td></tr><tr><td>Ausgabeglieder</td><td class="num">3/42</td></tr><tr><td>Richtimpulsgeber</td><td class="num">3/48</td></tr><tr><td>Abmessungen</td><td class="num">3/49</td></tr></tbody></table></div><div class="sh-full">
+<div class="sh-body"><div class="sh-toc"><div class="sh-toc-h">Inhalt</div><table><thead><tr><th>Benennung</th><th>Seite</th></tr></thead><tbody><tr><td><a href="#kap3-1">Verknüpfungsglieder</a></td><td class="num"><a href="#kap3-1">3/2</a></td></tr><tr><td><a href="#kap3-2">Zeitglieder</a></td><td class="num"><a href="#kap3-2">3/5</a></td></tr><tr><td><a href="#kap3-3">Taktgeber</a></td><td class="num"><a href="#kap3-3">3/14</a></td></tr><tr><td><a href="#kap3-4">Speicherglieder</a></td><td class="num"><a href="#kap3-4">3/15</a></td></tr><tr><td><a href="#kap3-5">Zähler</a></td><td class="num"><a href="#kap3-5">3/24</a></td></tr><tr><td><a href="#kap3-6">Schieberegister</a></td><td class="num"><a href="#kap3-6">3/27</a></td></tr><tr><td><a href="#kap3-7">Code-Umsetzer</a></td><td class="num"><a href="#kap3-7">3/29</a></td></tr><tr><td>Eingabeglieder</td><td class="num">3/30</td></tr><tr><td>Ausgabeglieder</td><td class="num">3/42</td></tr><tr><td>Richtimpulsgeber</td><td class="num">3/48</td></tr><tr><td>Abmessungen</td><td class="num">3/49</td></tr></tbody></table></div><div class="sh-full">
 
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/1</span></div>
@@ -10125,6 +10127,130 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-pn">3/28</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
 </article>
+<article class="sheet" id="p3-29" data-page="3/29">
+<div class="sh-head"><div class="sh-kap">Code-Umsetzer, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 570</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap3-7">Code-Umsetzer</h3>
+<h3 class="mod" id="s329">1 Code-Umsetzer, BCD in 1 aus 10 · 6EC1&nbsp;570</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 570-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 570-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36675" width="230" viewBox="0 0 290 290" role="img" aria-label="Schaltung der Baugruppe 6EC1 570" style="max-width:230px"></svg></div>
+<figcaption>Bild 36675b · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="76.5 40.5 148 83" role="img" aria-label="Stromversorgung 6EC1 570" style="max-width:266px;margin:0 auto">
+  <text x="90" y="59.4" text-anchor="end" class="m">P</text>
+  <polyline class="ln" points="92.2,57.1 114.8,57.1"/>
+  <text x="90" y="74.2" text-anchor="end" class="m">P</text>
+  <polyline class="ln" points="92.2,72 114.8,72"/>
+  <text x="90" y="90.5" text-anchor="end" class="m">M</text>
+  <polyline class="ln" points="92.2,88.2 114.8,88.2"/>
+  <text x="90" y="105.8" text-anchor="end" class="m">M</text>
+  <polyline class="ln" points="92.2,103.5 114.8,103.5"/>
+  <text x="117.9" y="54.9" class="m">A13</text>
+  <text x="117.9" y="69.8" class="m">B13</text>
+  <text x="117.9" y="86" class="m">A14</text>
+  <text x="117.9" y="101.2" class="m">B14</text>
+  <polyline class="ln" points="114.8,57.1 139.5,57.1 139.5,72"/>
+  <polyline class="ln" points="114.8,72 155.2,72"/>
+  <circle class="dot" cx="139.5" cy="72" r="2.3"/>
+  <text x="158.4" y="74.2" class="m">+24V</text>
+  <polyline class="ln" points="114.8,88.2 139.5,88.2 139.5,103.5"/>
+  <polyline class="ln" points="114.8,103.5 155.2,103.5"/>
+  <circle class="dot" cx="139.5" cy="103.5" r="2.3"/>
+  <text x="158.4" y="105.8" class="m">0V</text>
+  <polyline class="dd" points="114.8,45 211.5,45"/>
+  <polyline class="dd" points="114.8,45 114.8,117.9 204.8,117.9"/>
+  <polyline class="dd" points="204.8,45 204.8,117.9"/>
+  <text class="m" transform="translate(215.1 108) rotate(-90)">37084a</text>
+</svg></div>
+<figcaption>Bild 37084a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Der Code-Umsetzer setzt im BCD Code vorliegende Zahlen in den 1 aus 10 Code oder in den 1 aus n Code um. Weiterhin eignet er sich zur Umsetzung vom Dual Code in den 1 aus 8- oder 1 aus n Code.</p>
+<p><b>Stromaufnahme:</b> <span class="num">55 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">ZI</td><td>Eingangsdigitalwert</td></tr>
+<tr><td class="k">F</td><td>Freigabe</td></tr>
+<tr><td class="k">ZQ</td><td>Ausgangsdigitalwert</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">ZI</td><td>Zahl im BCD Code oder Dual Code.</td></tr>
+<tr><td class="k">ZQ</td><td>Zahl im „1 aus 10“ Code. Bei Umsetzung vom Dual- in den „1 aus 8“ Code werden die Ausgänge 8 und 9 nicht benutzt.</td></tr>
+<tr><td class="k">ZI, F</td><td>Bei Umsetzung einer Dual-Zahl oder BCD-Zahl in den „1 aus n“ Code wird die Grundadresse den Eingängen A bis D (bei Dual Code A bis C) zugeführt, während die Zusatzadresse (bei BCD Code Dekade 10<sup>1</sup> usw.; bei Dual Code bit 2<sup>3</sup>, 2<sup>4</sup> usw., D, E) über einen Code-Umsetzer BCD in 1 aus 10 oder NOR-Glieder dem jeweiligen Freigabeeingang F zugeführt wird, siehe Anwendungsbeispiel.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p>Nicht benutzte Freigabeeingänge F müssen mit P beschaltet werden.<br><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)<br><b>4fache Einbaubreite</b> = 40,64 mm (Vierfachblock bei Großblock)</p>
+</div>
+<div class="drow rb">
+<div>
+<h4>Zuordnungstabelle eines Code-Umsetzers</h4>
+<div class="tw"><table><thead><tr><th colspan="5">Eingänge</th><th colspan="10">Ausgänge</th></tr>
+<tr><th class="num">F</th><th class="num">D</th><th class="num">C</th><th class="num">B</th><th class="num">A</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">9</th></tr></thead><tbody>
+<tr class="cont"><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr class="cont"><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="num">0</td><td colspan="4">beliebig</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Anwendungsbeispiele</h4>
+<div class="figrow fsmall">
+<figure class="fig" data-scale="0.72"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32354" viewBox="0 0 210 176" role="img" aria-label="Code-Umsetzer BCD in 1 aus 10"></svg></div>
+<figcaption>Bild 32354 · Code-Umsetzer BCD in 1 aus 10</figcaption>
+</figure>
+<figure class="fig" data-scale="0.72"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32353" viewBox="0 0 210 176" role="img" aria-label="Code-Umsetzer Dual in 1 aus 8"></svg></div>
+<figcaption>Bild 32353 · Code-Umsetzer Dual in 1 aus 8</figcaption>
+</figure>
+</div>
+<h5>Code-Umsetzer BCD in 1 aus 40</h5>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32355" viewBox="0 0 600 272" role="img" aria-label="Code-Umsetzer BCD in 1 aus 40"></svg></div>
+<figcaption>Bild 32355 · Code-Umsetzer BCD in 1 aus 40</figcaption>
+</figure>
+</div>
+</div>
+</div>
+
+<p>Für die Code-Umsetzung &gt;1 aus 40 wird zweckmäßig anstelle der NOR-Glieder ein zusätzlicher Code-Umsetzer BCD in 1 aus 10 verwendet.<br>Die Code-Umsetzung Dual in 1 aus 32 erfolgt ähnlich wie die Code-Umsetzung BCD in 1 aus 40.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/29</span></div>
+</article>
 </section>
 </div>
 
@@ -10831,6 +10957,71 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     c.P([[12,215],[6,215],[6,215+3*P],[12,215+3*P]],'bx');c.P([[6,215+1.5*P],[0,215+1.5*P]],'bx');c.T(-6,219+1.5*P,'Eingänge','end');
     c.P([[720,375+3*P],[880,375+3*P]],'bx');c.A(888,375+3*P);c.T(800,400+3*P,'Erweitern der Schrittzahl');
     c.T(95,325+3*P,'36694','start','m');
+  }
+})();
+
+(function(){ // Code-Umsetzer 6EC1 570: Schaltung (36675b) und Anwendungsbeispiele (32354, 32353, 32355)
+  function f(v){return +(+v).toFixed(1)}
+  function P(s,pts,cl){return el('polyline',{'class':cl||'ln',points:pts.map(function(p){return f(p[0])+','+f(p[1])}).join(' ')},s)}
+  function T(s,x,y,t,a,cl,st){var e=el('text',{x:f(x),y:f(y),'text-anchor':a||'middle','class':cl||''},s,t);if(st)e.setAttribute('style',st);return e}
+  function D(s,x,y){el('circle',{'class':'dot',cx:f(x),cy:f(y),r:2.2},s)}
+  function fsym(s,x,y){el('circle',{'class':'bub',cx:f(x),cy:f(y-7),r:2.4},s);el('rect',{x:f(x-4),y:f(y-4.2),width:8,height:2.4,style:'fill:var(--fg)'},s)} // Freigabeeingang F
+  // Code-Umsetzer-Block: Eingänge ins (Liste [Text,x]), Ausgänge 0…9 an xs
+  function cu(s,x0,y0,w,h,ins,xs){el('rect',{'class':'blk',x:x0,y:y0,width:w,height:h},s);
+    ins.forEach(function(a){T(s,a[1],y0+11,a[0],'middle','m')});
+    T(s,x0+w*.22,y0+h*.42,'BCD','middle','',"font-weight:700");P(s,[[x0,y0+h],[x0+w,y0]],'bx');
+    T(s,x0+w*.82,y0+h*.62,'(10)','middle','m');T(s,x0+w*.82,y0+h*.75,'1','middle','m');
+    xs.forEach(function(x,i){T(s,x,y0+h-3,String(i),'middle','m')})}
+  function bub(s,x,y){el('circle',{'class':'bub',cx:f(x),cy:f(y+2.8),r:2.6},s)}
+  function gate(s,x0,y0,w,h,t){el('rect',{'class':'gt',x:x0,y:y0,width:w,height:h},s);T(s,x0+w/2,y0+h-3,t||'≥1','middle','m')}
+  var s=$('#sch36675');
+  if(s){[['Signal',28],['S-Bel.',42],['Stift Nr.',56],['Stift Nr.',252],['S-Bel.',266],['Signal',280]].forEach(function(l){T(s,6,l[1],l[0],'start','lb')});
+    var xi=[96,124,152,180],xf=210;
+    T(s,138,9,'ZI');P(s,[[84,16],[84,12],[192,12],[192,16]],'bx');
+    xi.forEach(function(x,i){el('rect',{'class':'bx',x:x-10,y:22,width:20,height:25},s);T(s,x,40,'1');T(s,x+2.5,56,'A'+(i+1),'start','m');P(s,[[x,47],[x,110]])});
+    el('rect',{'class':'bx',x:xf-10,y:16,width:20,height:31},s);T(s,xf,28,'F');T(s,xf,42,'1');T(s,xf+2.5,56,'B12','start','m');P(s,[[xf,47],[xf,100]]);fsym(s,xf,110);P(s,[[xf,105.8],[xf,110]]);
+    var xs=[];for(var i=0;i<10;i++)xs.push(84+i*20.5);
+    cu(s,76,110,200,100,[['A',xi[0]],['B',xi[1]],['C',xi[2]],['D',xi[3]],['F',xf]],xs);
+    var pins=['B10','B1','B2','B3','B4','B5','B6','B7','B8','B9'];
+    xs.forEach(function(x,i){P(s,[[x,210],[x,250]]);T(s,x+2.5,247,pins[i],'start','m');el('rect',{'class':'bx',x:f(x-9.5),y:250,width:19,height:17},s);T(s,x,263,'10')});
+    T(s,176,281,'ZQ');T(s,0,0,'36675b','start','m').setAttribute('transform','translate(66 200) rotate(-90)');
+  }
+  function app(s,dual,nr){var xi=dual?[40,66,92,118]:[40,66,92,118],xf=160;
+    T(s,79,9,'ZI');P(s,[[32,16],[32,12],[dual?100:126,12],[dual?100:126,16]],'bx');P(s,[[79,12],[79,8]],'bx');
+    ['A','B','C','D'].forEach(function(l,i){if(dual&&i===3){P(s,[[xi[i],38],[xi[i],48]]);return}T(s,xi[i]+4,26,l,'start');P(s,[[xi[i],18],[xi[i],48]])});
+    T(s,xf+4,26,'P','start');P(s,[[xf,18],[xf,38]]);fsym(s,xf,48);P(s,[[xf,43.8],[xf,48]]);
+    var xs=[];for(var i=0;i<10;i++)xs.push(30+i*16);
+    cu(s,22,48,170,80,[['A',xi[0]],['B',xi[1]],['C',xi[2]],['D',xi[3]],['F',xf]],xs);
+    var n=dual?8:10;xs.forEach(function(x,i){if(i<n){P(s,[[x,128],[x,146]]);T(s,x+2,144,String(i),'start','m')}else P(s,[[x,128],[x,136]])});
+    P(s,[[xs[0]-4,150],[xs[0]-4,154],[xs[n-1]+4,154],[xs[n-1]+4,150]],'bx');P(s,[[(xs[0]+xs[n-1])/2,154],[(xs[0]+xs[n-1])/2,158]],'bx');T(s,(xs[0]+xs[n-1])/2,170,'ZQ');
+    T(s,0,0,nr,'start','m').setAttribute('transform','translate(201 46) rotate(-90)');
+  }
+  s=$('#sch32354');if(s)app(s,0,'32354');
+  s=$('#sch32353');if(s)app(s,1,'32353');
+  s=$('#sch32355');
+  if(s){var bx=[15,160,305,450],off=[12,28,44,60],fo=92,yb=146,ys={D:112,C:118,B:124,A:130};
+    T(s,70,8,'ZI');P(s,[[22,15],[22,11],[121,11],[121,15]],'bx');
+    var t=T(s,51,21,'10');el('tspan',{'font-size':7,dy:-4},t,'0');P(s,[[22,25],[22,23],[80,23],[80,25]],'bx');
+    t=T(s,107,21,'10');el('tspan',{'font-size':7,dy:-4},t,'1');P(s,[[93,25],[93,23],[121,23],[121,25]],'bx');
+    ['A','B','C','D'].forEach(function(l,i){var x=bx[0]+off[i];T(s,x+3,34,l,'start','m');P(s,[[x,28],[x,yb]]);D(s,x,ys[l]);P(s,[[x,ys[l]],[bx[3]+off[i],ys[l]]])});
+    T(s,101,34,'A','start','m');T(s,119,34,'B','start','m');
+    // NOR-Glieder für die Zusatzadresse (Dekade 10¹)
+    P(s,[[98,28],[98,76]]);D(s,98,68);P(s,[[98,68],[389,68],[389,76]]);
+    P(s,[[116,28],[116,76]]);D(s,116,62);P(s,[[116,62],[244,62],[244,76]]);
+    var g=[[107,0],[252,1],[397,2]];
+    g.forEach(function(a){gate(s,a[0]-15,76,30,12);bub(s,a[0],88);P(s,[[a[0],93.6],[a[0],yb-10]]);D(s,a[0],98)});
+    P(s,[[107,98],[128,98],[128,56],[551,56],[551,74]]);D(s,260,56);P(s,[[260,56],[260,76]]);D(s,405,56);P(s,[[405,56],[405,76]]);
+    P(s,[[252,98],[272,98],[272,50],[542,50],[542,74]]);
+    P(s,[[397,98],[417,98],[417,44],[533,44],[533,74]]);
+    gate(s,525,74,34,12);P(s,[[542,86],[542,92]]);gate(s,527,92,30,12);bub(s,542,104);P(s,[[542,109.6],[542,yb-10]]);
+    bx.forEach(function(x,k){var fx=x+fo;fsym(s,fx,yb);P(s,[[fx,yb-10.2],[fx,yb-10]]);
+      if(k)off.forEach(function(o,i){var l='ABCD'[i];if(k<3)D(s,x+o,ys[l]);P(s,[[x+o,ys[l]],[x+o,yb]])});
+      var xs=[];for(var i=0;i<10;i++)xs.push(x+7+i*12.2);
+      cu(s,x,yb,125,78,off.map(function(o,i){return ['ABCD'[i],x+o]}).concat([['F',fx]]),xs);
+      xs.forEach(function(xx,i){P(s,[[xx,yb+78],[xx,yb+96]]);T(s,xx+1.5,yb+94,String(k*10+i),'start','m',"font-size:7px")});
+    });
+    P(s,[[22,yb+100],[22,yb+104],[566,yb+104],[566,yb+100]],'bx');P(s,[[294,yb+104],[294,yb+108]],'bx');T(s,294,yb+120,'ZQ');
+    T(s,0,0,'32355','start','m').setAttribute('transform','translate(586 140) rotate(-90)');
   }
 })();
 
