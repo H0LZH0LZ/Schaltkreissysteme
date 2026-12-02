@@ -44,7 +44,7 @@
         46
       ],
       "status": "begonnen",
-      "hinweis": "PDF 21–38 (3/1–3/35) sind fertig; weiter mit PDF 39 (3/36–3/37).",
+      "hinweis": "PDF 21–39 (3/1–3/37) sind fertig; weiter mit PDF 40 (3/38–3/39).",
       "erledigt_pdf": [
         21,
         22,
@@ -63,7 +63,8 @@
         35,
         36,
         37,
-        38
+        38,
+        39
       ]
     },
     {
@@ -551,9 +552,19 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafiken als SVG per JS-Generator (32228a, 32005a, 32175, 32176a, 32314, 32173a, 32174b), 37085a"
+    },
+    {
+      "pdf": 39,
+      "katalog": [
+        "3/36",
+        "3/37"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafiken als SVG per JS-Generator (37064b, 37082a, Kippverhalten 36712a/36713a als Generator kv)"
     }
   ],
-  "naechste_pdf_seite": 39,
+  "naechste_pdf_seite": 40,
   "offen": [
     {
       "datei": "index.html",
@@ -717,6 +728,18 @@
       "katalog": "3/34",
       "stelle": "Bild 32176a",
       "notiz": "Z-Barrieren-Innenschaltung (Widerstände, Z-Dioden) vereinfacht nachgezeichnet."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/37",
+      "stelle": "max. zulässige Eingangsspannung A2 „220 V“, Temperaturfehler „≧ ±2 mV/10 K“",
+      "notiz": "220 V ist ein Grenzwert (keine Netzspannung), nicht auf 230 V geändert; „≧“ beim Temperaturfehler so aus dem Original übernommen (vermutlich „≦“ gemeint)."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/36",
+      "stelle": "Bild 37064b",
+      "notiz": "Innenschaltung des Eingangsverstärkers (Widerstände, Kondensatoren) nach dem Scan vereinfacht; Lage der Bauteile angenähert."
     }
   ]
 }
