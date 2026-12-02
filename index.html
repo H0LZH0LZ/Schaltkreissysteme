@@ -516,6 +516,8 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s317"><span>1 RS-Speicherglied</span></a>
   <a class="subnav sub2" href="#s318"><span>1 RS-Speicherglied mit Remanenz</span></a>
   <a class="subnav sub2" href="#s319"><span>2 RS-Speicherglieder</span></a>
+  <a class="subnav sub2" href="#s320"><span>1 Ablaufglied</span></a>
+  <a class="subnav sub2" href="#s321"><span>2 Ablaufglieder</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -9302,6 +9304,185 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/19</span></div>
 </article>
+<article class="sheet" id="p3-20" data-page="3/20">
+<div class="sh-head"><div class="sh-kap">Speicherglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 240</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s320">1 Ablaufglied · 6EC1&nbsp;240</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 240-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 240-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch31363" viewBox="0 8 345 282" role="img" aria-label="Schaltung der Baugruppe 6EC1 240" style="max-width:330px;margin:0 auto"></svg></div>
+<figcaption>Bild 31363 · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 240" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption>Bild 37089a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Befehlsspeicher für die Ansteuerung von Ausgabegliedern in Ablaufsteuerungen.<br>Die Ausgangssignale Q und <span class="ov">Q</span> sind immer antivalent.<br>Die Ausgabe eines Befehls an nachgeschaltete Ausgabeglieder erfolgt nur, wenn bei Signal „1“ am Ausgang Q1 auch am Freigabeeingang F Signal „1“ vorhanden ist. Durch diese Freigabe der Befehlsausgänge sind zusätzliche Verriegelungen bei den verschiedenen Betriebsarten der Ablaufsteuerung möglich.<br>Das Ablaufglied hat unterschiedliche Verzögerungszeiten für Setzen und Rücksetzen.</p>
+<p><b>Stromaufnahme:</b> <span class="num">20 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Richtimpulseingang</td></tr>
+<tr><td class="k">F</td><td>Freigabeeingang</td></tr>
+<tr><td class="k">R</td><td>Rücksetzeingang</td></tr>
+<tr><td class="k">SB</td><td>Setzeingang für Verriegelungsbedingung</td></tr>
+<tr><td class="k">SD</td><td>direkter Setzeingang</td></tr>
+<tr><td class="k">Q1, <span class="ov">Q1</span></td><td>Speicherausgang</td></tr>
+<tr><td class="k">Q2</td><td>Befehlsausgang</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Beim Einschalten der Stromversorgung muss das Ablaufglied mit dem Richtimpuls RI in die Ausgangslage gesetzt werden.</td></tr>
+<tr><td class="k">F, Q2</td><td>Signal „1“ am Eingang F schaltet das Signal „1“ des Ausgangs Q1 auf den Ausgang Q2. Anwendung bei Umschaltung von „Hand“ auf „Automatik“.</td></tr>
+<tr><td class="k">SB, Q1</td><td>Haben alle UND-Eingänge SB Signal „1“, so hat der Ausgang Q1 auch Signal „1“. Bei dem Aufbau von Ablaufketten wird ein UND-Eingang SB mit dem Ausgang Q1 des vorhergehenden Ablaufgliedes verbunden.</td></tr>
+<tr><td class="k">SD, Q1</td><td>Signal „1“ erzwingt am Ausgang Q1 Signal „1“.</td></tr>
+<tr><td class="k">R, Q1</td><td>Signal „1“ am Rücksetzeingang erzwingt am Ausgang Q1 Signal „0“ bzw. am Ausgang <span class="ov">Q1</span> Signal „1“. Bei gleichzeitigem Setz- und Rücksetzsignal wird das Ablaufglied zurückgesetzt (Q1 Signal „0“). Bei dem Aufbau von Ablaufketten wird ein Rücksetzeingang R mit dem Ausgang Q1 des nächstfolgenden Ablaufgliedes verbunden.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="drow">
+<div>
+<h4>Signalzeiten</h4>
+<div class="tw" style="max-width:440px"><table><tbody>
+<tr><td colspan="3"><b>Signallaufzeiten</b> an den</td></tr>
+<tr class="cont"><td rowspan="3">Setzeingängen SB, SD</td><td>t<sub>P min</sub></td><td class="num">6,3 ms</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">11 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">25 ms</td></tr>
+<tr class="cont"><td rowspan="3">Rücksetzeingängen R</td><td>t<sub>P min</sub></td><td class="num">2,9 ms</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">4 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">5,2 ms</td></tr>
+<tr><td colspan="3"><b>Mindestdauer der Signale</b> am</td></tr>
+<tr class="cont"><td colspan="2">Setzeingang SB, SD</td><td class="num">25 ms</td></tr>
+<tr><td colspan="2">Rücksetzeingänge R</td><td class="num">5,5 ms</td></tr>
+<tr><td colspan="2"><b>Schrittfolgefrequenz</b></td><td class="num">≦ 30 Hz</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+<h4>Anwendungsbeispiel</h4>
+<p>Aufbau einer Ablaufkette</p>
+<div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32186" viewBox="0 12 672 226" role="img" aria-label="Anwendungsbeispiel: Ablaufkette mit 6EC1 240" style="max-width:907px;margin:0 auto"></svg></div>
+<figcaption>Bild 32186a · Aufbau einer Ablaufkette</figcaption>
+</figure></div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/20</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-21" data-page="3/21">
+<div class="sh-head"><div class="sh-kap">Speicherglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 241</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s321">2 Ablaufglieder · 6EC1&nbsp;241</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 241-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 241-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36028" viewBox="0 8 372 282" role="img" aria-label="Schaltung der Baugruppe 6EC1 241" style="max-width:446px;margin:0 auto"></svg></div>
+<figcaption>Bild 36028 · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 241" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption>Bild 37089a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Befehlsspeicher für die Ansteuerung von Ausgabegliedern in Ablaufsteuerungen.<br>Das Ablaufglied hat unterschiedliche Verzögerungszeiten für Setzen und Rücksetzen.</p>
+<p><b>Stromaufnahme:</b> <span class="num">30 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Richtimpulseingang</td></tr>
+<tr><td class="k">R</td><td>Rücksetzeingang</td></tr>
+<tr><td class="k">SB</td><td>Setzeingang für Verriegelungsbedingung</td></tr>
+<tr><td class="k">SD</td><td>direkter Setzeingang</td></tr>
+<tr><td class="k">Q</td><td>Speicherausgang</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Beim Einschalten der Stromversorgung muss das Ablaufglied mit dem Richtimpuls RI in die Ausgangslage gesetzt werden.</td></tr>
+<tr><td class="k">SB, Q</td><td>Haben beide UND-Eingänge SB Signal „1“, so hat der Ausgang Q auch Signal „1“. Bei dem Aufbau von Ablaufketten wird ein UND-Eingang SB mit dem Ausgang Q des vorhergehenden Ablaufgliedes verbunden.</td></tr>
+<tr><td class="k">SD, Q</td><td>Signal „1“ erzwingt am Ausgang Q Signal „1“.</td></tr>
+<tr><td class="k">R, Q</td><td>Signal „1“ am Rücksetzeingang erzwingt am Ausgang Q Signal „0“. Bei gleichzeitigem Setz- und Rücksetzsignal wird das Ablaufglied zurückgesetzt (Q Signal „0“). Bei dem Aufbau von Ablaufketten wird der Rücksetzeingang R mit dem Ausgang Q des nächstfolgenden Ablaufgliedes verbunden.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="drow">
+<div>
+<h4>Signalzeiten</h4>
+<div class="tw" style="max-width:440px"><table><tbody>
+<tr><td colspan="3"><b>Signallaufzeiten</b> an den</td></tr>
+<tr class="cont"><td rowspan="3">Setzeingängen SB, SD</td><td>t<sub>P min</sub></td><td class="num">6,3 ms</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">11 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">25 ms</td></tr>
+<tr class="cont"><td rowspan="3">Rücksetzeingängen R</td><td>t<sub>P min</sub></td><td class="num">2,9 ms</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">4 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">5,2 ms</td></tr>
+<tr><td colspan="3"><b>Mindestdauer der Signale</b> am</td></tr>
+<tr class="cont"><td colspan="2">Setzeingang SB, SD</td><td class="num">25 ms</td></tr>
+<tr><td colspan="2">Rücksetzeingänge R</td><td class="num">5,5 ms</td></tr>
+<tr><td colspan="2"><b>Schrittfolgefrequenz</b></td><td class="num">≦ 30 Hz</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+<h4>Anwendungsbeispiel</h4>
+<p>Aufbau einer Ablaufkette</p>
+<div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36029" viewBox="0 12 622 226" role="img" aria-label="Anwendungsbeispiel: Ablaufkette mit 6EC1 241" style="max-width:680px;margin:0 auto"></svg></div>
+<figcaption>Bild 36029 · Aufbau einer Ablaufkette</figcaption>
+</figure></div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/21</span></div>
+</article>
 </section>
 </div>
 
@@ -9549,6 +9730,69 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
   P([[st[2]+148,190],[st[2]+156,190],[st[2]+156,403],[st[2]+148,403]],'bx');P([[st[2]+156,296],[st[2]+164,296]],'bx');
   T(st[2]+170,290,'Serien-');T(st[2]+170,322,'Ausgabe');
   T(175,612,'33023','start','m');
+})();
+
+(function(){ // Ablaufglieder 6EC1 240 / 6EC1 241: Schaltungen (Bilder 31363, 36028) und Ablaufketten (Bilder 32186a, 36029)
+  function P(s,pts,c){return el('polyline',{'class':c||'ln',points:pts.map(function(p){return p.join(',')}).join(' ')},s)}
+  function T(s,x,y,t,a,c){return el('text',{x:x,y:y,'text-anchor':a||'middle','class':c||''},s,t)}
+  function R(s,x,y,w,h,c){return el('rect',{'class':c,x:x,y:y,width:w,height:h},s)}
+  function dot(s,x,y){el('circle',{'class':'dot',cx:x,cy:y,r:2.2},s)}
+  // Block: UND-Glied (optional) über ODER-Glied S, daneben ODER-Glied R
+  function blk(s,x,y,w,aw,sw,rx,rw){
+    if(aw){R(s,x,y-17,aw,17,'gt');T(s,x+aw/2,y-4.5,'&')}
+    R(s,x,y,w,52,'blk');R(s,x,y,sw,17,'gt');T(s,x+sw/2,y+12.5,'≥1');T(s,x+sw/2,y+38,'S');
+    P(s,[[x+sw,y+17],[x+sw,y+52]],'ds');R(s,rx,y,rw,17,'gt');T(s,rx+rw/2,y+12.5,'≥1');T(s,rx+rw/2,y+38,'R');
+  }
+  function inp(s,x,n,pin,y1){R(s,x-10,16,20,31,'bx');T(s,x,28,n);T(s,x,42,'1');T(s,x+2.5,56,String(pin),'start','m');P(s,[[x,47],[x,y1]])}
+  function out(s,x,w,a,b,pins,ov){R(s,x-w/2,250,w,34,'bx');T(s,x,263,a);T(s,x,279,b);
+    if(ov)el('line',{'class':'ln',x1:x-6.5,y1:268.5,x2:x+6.5,y2:268.5,style:'stroke-width:1'},s);
+    pins.forEach(function(p){T(s,p[0]+2.5,247,String(p[1]),'start','m')})}
+  function labs(s){[['Eingänge',28],['S-Bel.',42],['Stift Nr.',56],['Stift Nr.',254],['S-Bel.',268],['Ausgänge',282]].forEach(function(l){T(s,6,l[1],l[0],'start','lb')})}
+  var s=$('#sch31363');
+  if(s){labs(s);var X=function(x){return +(70+.55*(x-140)).toFixed(1)};
+    inp(s,X(165),'F',5,185);
+    [[213,9],[255,10],[297,11],[340,12]].forEach(function(a){inp(s,X(a[0]),'SB',a[1],85)});
+    inp(s,X(383),'SD',4,102);[[462,'RI',1],[505,'R',2],[548,'R',3]].forEach(function(a){inp(s,X(a[0]),a[1],a[2],102)});
+    blk(s,X(197),102,X(608)-X(197),X(360)-X(197),X(400)-X(197),X(445),X(565)-X(445));
+    var q=X(300),g0=X(147),g1=X(232);
+    P(s,[[q,154],[q,250]]);dot(s,q,170);P(s,[[q,170],[X(210),170],[X(210),185]]);
+    R(s,g0,185,+(g1-g0).toFixed(1),21,'gt');T(s,(g0+g1)/2,199.5,'&');P(s,[[X(190),206],[X(190),250]]);
+    P(s,[[X(505),154],[X(505),250]]);
+    out(s,X(190),26,'10','Q2',[[X(190),7]]);out(s,q,26,'9','Q1',[[q,8]]);out(s,X(505),26,'10','Q1',[[X(505),6]],1);
+    T(s,0,0,'31363','start','m').setAttribute('transform','translate(342 150) rotate(-90)');
+  }
+  s=$('#sch36028');
+  if(s){labs(s);
+    [[0,'1',[1,2,3,4,5],6],[154,'2',[12,11,10,9,8],7]].forEach(function(u){var X=function(x){return +(u[0]+70+.55*(x-120)).toFixed(1)};
+      [150,192].forEach(function(x,i){inp(s,X(x),'SB',u[2][i],85)});inp(s,X(235),'SD',u[2][2],102);
+      inp(s,X(293),'RI',u[2][3],102);inp(s,X(335),'R',u[2][4],102);
+      blk(s,X(130),102,X(375)-X(130),X(215)-X(130),X(250)-X(130),X(275),X(360)-X(275));
+      T(s,X(130)-4,96,u[1],'end');P(s,[[X(190),154],[X(190),250]]);out(s,X(190),22,'10','Q',[[X(190),u[3]]]);
+    });
+    T(s,360,190,'36028','end','m');
+  }
+  // Ablaufketten: Q1 eines Glieds → Setzeingang SB des nächsten, Q1 des nächsten → Rücksetzeingang R
+  function kette(s,o){var n=3,P0=o.p,x0=o.x0,end=x0+(n-1)*P0+P0-12,ys=210;
+    T(s,x0+o.ri,20,'RI');P(s,[[x0+o.ri,24],[x0+o.ri,40],[end,40]]);P(s,[[end,40],[end+30,40]],'ds');
+    if(o.f){T(s,x0-11,20,'F');P(s,[[x0-11,24],[x0-11,52],[end,52]]);P(s,[[end,52],[end+30,52]],'ds')}
+    for(var i=0;i<n;i++){var b=x0+i*P0,last=i===n-1,nb=b+P0;
+      blk(s,b,100,o.w,o.aw,o.sw,b+o.rx,o.rw);
+      o.sb.forEach(function(d,k){if(k||!i)P(s,[[b+d,72],[b+d,83]])});
+      P(s,[[b+o.sd,72],[b+o.sd,100]]);if(o.r2)P(s,[[b+o.r2,72],[b+o.r2,100]]);
+      dot(s,b+o.ri,40);P(s,[[b+o.ri,40],[b+o.ri,100]]);
+      // Q1 und Weiterleitung
+      P(s,[[b+o.q,152],[b+o.q,224]]);dot(s,b+o.q,ys);
+      if(o.lab){T(s,b+o.q+3,164,'Q','start','m');T(s,b+o.rr+3,96,'R','start','m');if(i)T(s,b+o.sb[0]+3,79,'SB','start','m')}
+      if(!last){P(s,[[b+o.q,ys],[nb-36,ys],[nb-36,76],[nb+o.sb[0],76],[nb+o.sb[0],83]]);
+        P(s,[[nb+o.q,ys],[nb-26,ys],[nb-26,66],[b+o.rr,66],[b+o.rr,100]])}
+      else{P(s,[[b+o.q,ys],[end,ys]]);P(s,[[end,ys],[end+30,ys]],'ds');P(s,[[b+o.rr,100],[b+o.rr,66],[end,66]]);P(s,[[end,66],[end+30,66]],'ds')}
+      if(o.f){dot(s,b-11,52);P(s,[[b-11,52],[b-11,172]]);dot(s,b+o.q,163);P(s,[[b+o.q,163],[b+6,163],[b+6,172]]);
+        R(s,b-17,172,31,18,'gt');T(s,b-1.5,185,'&');P(s,[[b-1.5,190],[b-1.5,200]]);P(s,[[b+o.qn,152],[b+o.qn,162]])}
+    }
+    T(s,end+30,236,o.nr,'end','m');
+  }
+  s=$('#sch32186');if(s)kette(s,{p:205,x0:30,w:151,aw:60,sw:75,rx:92,rw:50,sb:[7,21,35,49],sd:68,ri:100,r2:117,rr:134,q:39,qn:117,f:1,nr:'32186a'});
+  s=$('#sch36029');if(s)kette(s,{p:190,x0:16,w:140,aw:48,sw:72,rx:88,rw:46,sb:[10,30],sd:58,ri:98,rr:126,q:36,lab:1,nr:'36029'});
 })();
 
 /* ---------- Inhalte: Funktionsdiagramme (Zeiten 0…100 aus dem Original abgegriffen) ---------- */
