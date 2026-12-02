@@ -316,6 +316,7 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 html:not(.a4) .sh-cols .barow{grid-template-columns:minmax(0,1fr)}
 html:not(.a4) .sh-cols .bahead{display:none}
 .sh-cols .colbr{break-before:column;margin-top:0 !important}
+.sheet .tw table.tight td,.sheet .tw table.tight th{padding-top:1px;padding-bottom:1px}
 .figrow.fsmall{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:0 20px}
 .awb td{vertical-align:top}.awb td:first-child{width:27%}.awb td:last-child{width:22%}.awb svg.sch{display:block;width:100%;height:auto}
 .awb td:nth-child(2) svg.sch{max-width:440px}.awb td:last-child svg.sch{max-width:170px}
@@ -542,6 +543,8 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s339"><span>Grenzwertglied für Eingangsstrom 1&nbsp;A~</span></a>
   <a class="subnav sub2" href="#s340"><span>Anpassverstärker</span></a>
   <a class="subnav sub2" href="#s341b"><span>Zusatzwiderstände für Anpassverstärker</span></a>
+  <a class="subnav sub2" href="#s342"><span>Leistungsglied</span></a>
+  <a class="subnav sub2" href="#s343"><span>Leistungsglied mit RS-Speicher</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -11262,6 +11265,211 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/41</span></div>
 </article>
+<article class="sheet" id="p3-42" data-page="3/42">
+<div class="sh-head"><div class="sh-kap">Ausgabeglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 651<br>SIMATIC&nbsp;C1: 6EC1 652<br>SIMATIC&nbsp;C1: 6EC1 655</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s342">2 Leistungsglieder 0,25 A · 6EC1&nbsp;651<br>1 Leistungsglied 0,4 A · 6EC1&nbsp;652<br>1 Leistungsglied 2,0 A · 6EC1&nbsp;655</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 651-3A</span> (Block), <span class="num">6EC1 651-2A</span> (Großblock)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 652-3A</span> (Block), <span class="num">6EC1 652-2A</span> (Großblock)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 655-3A</span> (Block), <span class="num">6EC1 655-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="l651" viewBox="0 0 300 292" role="img" aria-label="Schaltung der Baugruppen 6EC1 651 und 6EC1 652, 6EC1 655" style="max-width:340px"></svg></div>
+<figcaption>Bilder 32252, 31815.2a · links 6EC1 651, rechts 6EC1 652, 6EC1 655; *) Ausgangsbelastung siehe Technische Daten</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:220px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r2">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Leistungsglieder mit ODER-Eingängen. Der Block wird eingesetzt, wenn Lampen oder andere ohmsche und induktive Verbraucher angesteuert werden müssen.<br>Die Leistungsglieder, die gegen P schalten, sind <u>kurzschlussfest</u> (Ausgangssignal kehrt wieder, wenn der Kurzschluss aufgehoben ist). Dadurch können Glühlampen auch ohne Zusatzbeschaltung angeschlossen werden. Bei induktiver Last wird die Abschaltspannung auf −2 V beim Leistungsglied 6EC1 651 begrenzt.<br>Bei den Leistungsgliedern 6EC1 652 und 6EC1 655 erfolgt eine Begrenzung auf −15 V, so dass kurze Abschaltzeiten erreicht werden. Der maximale Kurzschlusswiderstand darf 10 % beim Leistungsglied 6EC1 651 und 20 % bei den Leistungsgliedern 6EC1 652 und 6EC1 655 des Mindestlastwiderstandes nicht überschreiten, siehe „Technische Daten“.</p>
+<p>Für <b>Leistungsglied 6EC1 651</b><br>Induktive Verbraucher (z. B. Ventilspulen) können nur dann angeschlossen werden, wenn eine längere Abfallzeit ohne Bedeutung ist.</p>
+<p><b>Stromaufnahme:</b> 6EC1 651 <span class="num">10 mA</span><sup>1)</sup>, 6EC1 652 <span class="num">10 mA</span><sup>1)</sup>, 6EC1 655 <span class="num">20 mA</span><sup>1)</sup></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">A, B</td><td>ODER-Eingänge</td></tr>
+<tr><td class="k">Q</td><td>Ausgänge</td></tr>
+</tbody></table></div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">A, B, Q</td><td>Ein zwischen Ausgang Q und Potential M angeschlossener Verbraucher wird eingeschaltet, wenn einer der ODER-Eingänge A oder B Signal „1“ hat.</td></tr>
+</tbody></table></div>
+<h4>Anschlüsse der Ausgänge der Leistungsglieder</h4>
+<p>Flachstecker 2,4 mm × 0,8 mm und 1 mm × 1 mm<br><b>6EC1 651:</b> Stift-Nr. 5, 6, 7, 8<br><b>6EC1 652:</b> Stift-Nr. 6, 7<br><b>6EC1 655:</b> Stift-Nr. 6, 7</p>
+<p>Die Stromversorgungsleitungen sollen ≦10 m sein. Absicherung der Leistungsglieder: Siehe Aufbau von Steuerungen.</p>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="ltg" viewBox="0 0 230 236" role="img" aria-label="Leitungswiderstand bei der Steuerentfernung" style="max-width:260px"></svg></div>
+<figcaption>Bild 31958 · R<sub>Ltg</sub> = 17 · 2 · l / q; R<sub>Ltg</sub> [Ω]; l [km]; q [mm²]</figcaption>
+</figure>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p>Die Leistungsglieder dürfen nur im Spannungsbereich U<sub>P</sub> = +20 V … +30 V betrieben werden.<br><b>Leistungsglied</b>, Bestell-Nr. 6EC1 655: <b>4fache Einbaubreite</b> = 40,64 mm</p>
+</div>
+<div class="drow rb" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div>
+<h4>Technische Daten</h4>
+<div class="tw"><table class="tight"><thead><tr><th>Leistungsglied, Bestell-Nr.</th><th></th><th class="num">6EC1 651</th><th class="num">6EC1 652</th><th class="num">6EC1 655</th></tr></thead><tbody>
+<tr><td><b>Zulässige Versorgungsspannung U<sub>P</sub></b></td><td></td><td colspan="3" class="num">+20 V … +30 V</td></tr>
+<tr><td><b>Nennspannung U<sub>PNenn</sub></b></td><td></td><td colspan="3" class="num">+24 V</td></tr>
+<tr class="cont"><td rowspan="3"><b>Signalschwelle Eingänge</b></td><td>min</td><td colspan="3" class="num">3,3 V</td></tr>
+<tr class="cont"><td>typ</td><td colspan="3" class="num">6,5 V</td></tr>
+<tr><td>max</td><td colspan="3" class="num">9,0 V</td></tr>
+<tr><td><b>Eingangsstrom</b></td><td>max</td><td colspan="3" class="num">0,95 mA</td></tr>
+<tr><td><b>Nennausgangsstrom</b> I<sub>N</sub> bei U<sub>PNenn</sub></td><td></td><td class="num">0,25 A<sup>2)</sup></td><td class="num">0,4 A<sup>2)</sup></td><td class="num">2,0 A<sup>3)</sup></td></tr>
+<tr class="cont"><td rowspan="2"><b>Spannung am Ausgang Q</b> bei Signal „1“</td><td>typ</td><td class="num">U<sub>P</sub> − 1,7 V</td><td class="num">U<sub>P</sub> − 1,7 V</td><td class="num">U<sub>P</sub> − 2,6 V</td></tr>
+<tr><td>min</td><td class="num">U<sub>P</sub> − 2,6 V</td><td class="num">U<sub>P</sub> − 2,7 V</td><td class="num">U<sub>P</sub> − 3,7 V</td></tr>
+<tr><td><b>Mindestlastwiderstand R<sub>Lmin</sub></b></td><td></td><td class="num">96 Ω</td><td class="num">60 Ω</td><td class="num">12 Ω</td></tr>
+<tr><td><b>maximaler Kurzschlusswiderstand R<sub>Kmax</sub></b></td><td></td><td class="num">10 Ω</td><td class="num">12 Ω</td><td class="num">2,4 Ω</td></tr>
+<tr><td><b>Einschaltverzögerung</b></td><td></td><td class="num">≦2 ms</td><td class="num">≦2 ms</td><td class="num">≦2 ms</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>&nbsp;</h4>
+<div class="tw"><table class="tight"><thead><tr><th>Leistungsglied, Bestell-Nr.</th><th></th><th class="num">6EC1 651</th><th class="num">6EC1 652</th><th class="num">6EC1 655</th></tr></thead><tbody>
+<tr><td colspan="5"><b>Maximale Steuerentfernung</b> bei einem</td></tr>
+<tr class="cont"><td>Leiterquerschnitt 0,5 mm² ≙ 0,8 mm ∅</td><td></td><td class="num">140 m</td><td class="num">170 m</td><td class="num">34 m</td></tr>
+<tr><td>Leiterquerschnitt 1,5 mm² ≙ 1,4 mm ∅</td><td></td><td class="num">420 m</td><td class="num">500 m</td><td class="num">100 m</td></tr>
+<tr><td colspan="5"><b>Spannung am Verbraucher U<sub>V</sub> bei U<sub>P</sub> = +24 V, I = I<sub>N</sub></b></td></tr>
+<tr class="cont"><td rowspan="2">bei R<sub>Ltg</sub> = 0,1 × R<sub>Kmax</sub></td><td>typisch U<sub>V</sub></td><td class="num">22 V</td><td class="num">21,8 V</td><td class="num">20,8 V</td></tr>
+<tr class="cont"><td>minimal U<sub>V</sub></td><td class="num">21 V</td><td class="num">20,8 V</td><td class="num">19,8 V</td></tr>
+<tr class="cont"><td rowspan="2">bei R<sub>Ltg</sub> = 0,5 × R<sub>Kmax</sub></td><td>typisch U<sub>V</sub></td><td class="num">21 V</td><td class="num">19,9 V</td><td class="num">18,9 V</td></tr>
+<tr><td>minimal U<sub>V</sub></td><td class="num">20 V</td><td class="num">18,9 V</td><td class="num">17,9 V</td></tr>
+<tr><td>Impuls-Pausenverhältnis des Ausgangsstromes im Kurzschlussfall typ</td><td></td><td class="num">40 µs/2 ms</td><td class="num">40 µs/2 ms</td><td class="num">40 µs/2 ms</td></tr>
+</tbody></table></div>
+<p class="note"><sup>1)</sup> Ohne Ausgangsbelastung. <sup>2)</sup> Mindestlaststrom 1 mA. <sup>3)</sup> Mindestlaststrom 5 mA.</p>
+</div>
+
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/42</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-43" data-page="3/43">
+<div class="sh-head"><div class="sh-kap">Ausgabeglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 653<br>SIMATIC&nbsp;C1: 6EC1 654</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s343">1 Leistungsglied 0,4 A, mit RS-Speicher · 6EC1&nbsp;653<br>1 Leistungsglied 2,0 A, mit RS-Speicher · 6EC1&nbsp;654</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 653-3A</span> (Block), <span class="num">6EC1 653-2A</span> (Großblock)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 654-3A</span> (Block), <span class="num">6EC1 654-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="l653" viewBox="0 0 264 292" role="img" aria-label="Schaltung der Baugruppe 6EC1 653, 6EC1 654" style="max-width:300px"></svg></div>
+<figcaption>Bild 32309c · Schaltung der Baugruppe; 1) Ausgangsbelastung siehe Technische Daten</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:260px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r2">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Der Block wird zum Schalten von ohmschen und induktiven Verbrauchern und von Glühlampen verwendet. Das Leistungsglied kann als normaler Leistungsverstärker oder als Leistungsverstärker mit Speicherverhalten verwendet werden.<br>Die Leistungsglieder bestehen aus Speichern mit ODER-Eingängen für statisches Setzen und Rücksetzen und einem Schaltverstärker. Die Ausgangssignale des Speichers sind immer antivalent. Die Schaltung lässt sich auch als verzögertes ODER-Glied mit Sperreingängen verwenden.</p>
+<h5>Schaltverstärker</h5>
+<p>Der Ausgang ist kurzschlussfest (Ausgangssignal kehrt wieder, wenn der Kurzschluss aufgehoben ist). Der maximale Kurzschlusswiderstand darf 20 % des Mindestlastwiderstandes nicht überschreiten, siehe „Technische Daten“. Die Verbraucher werden zwischen Ausgang Q und M angeschlossen. Da bei induktiver Last die Abschaltspannung auf −15 V begrenzt ist, werden kurze Abschaltzeiten erreicht.</p>
+<p><b>Stromaufnahme:</b> 6EC1 653 <span class="num">30 mA</span><sup>2)</sup>, 6EC1 654 <span class="num">35 mA</span><sup>2)</sup></p>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">C, D</td><td>Sperreingänge</td></tr>
+<tr><td class="k">F</td><td>Freigabeeingang</td></tr>
+<tr><td class="k">A, B</td><td>ODER-Eingänge</td></tr>
+<tr><td class="k">X</td><td>Hilfsanschluss</td></tr>
+<tr><td class="k">Q1, <span class="ov">Q1</span></td><td>Speicherausgänge</td></tr>
+<tr><td class="k">Q</td><td>Leistungsausgang</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<h5>X unbeschaltet, Signal „0“</h5>
+<p>Leistungsglied <b>ohne</b> Speicherfunktion</p>
+<div class="tw"><table><tbody>
+<tr><td class="k">C, D, A, B, F, Q, Q1, <span class="ov">Q1</span></td><td>Haben die Eingänge A oder B und der Freigabeeingang F Signal „1“ sowie die Sperreingänge C und D beide Signal „0“, so haben die Ausgänge Q und Q1 Signal „1“ und Ausgang <span class="ov">Q1</span> Signal „0“.<br>Wenn alle Eingänge A, B, F Signal „0“ haben oder einer der Eingänge C oder D Signal „1“ hat, so haben die Ausgänge Q und Q1 Signal „0“ und der Ausgang <span class="ov">Q1</span> Signal „1“.</td></tr>
+</tbody></table></div>
+<h5>X mit P beschaltet, Signal „1“</h5>
+<p>Leistungsglied <b>mit</b> Speicherverhalten</p>
+<div class="tw"><table><tbody>
+<tr><td colspan="2"><b>Richtimpuls</b></td></tr>
+<tr><td class="k">C, D</td><td>Beim Einschalten der Stromversorgung muss an einem der Eingänge C oder D mit dem Richtimpuls das Leistungsglied in die Ausgangslage gesetzt werden.</td></tr>
+<tr><td colspan="2"><b>Setzen</b></td></tr>
+<tr><td class="k">A, B, F, C, D, Q, Q1, <span class="ov">Q1</span></td><td>Haben die Eingänge A oder B und der Freigabeeingang F Signal „1“ sowie beide Sperreingänge C, D Signal „0“, so wird der Speicher gesetzt; Ausgänge Q, Q1 haben Signal „1“, Ausgang <span class="ov">Q1</span> hat Signal „0“.</td></tr>
+<tr><td colspan="2"><b>Rücksetzen</b></td></tr>
+<tr><td class="k"></td><td>Haben die Eingänge C oder D Signal „1“ oder der Freigabeeingang F Signal „0“, so wird der Speicher zurückgesetzt; Ausgänge Q, Q1 haben Signal „0“, Ausgang <span class="ov">Q1</span> hat Signal „1“. Die Eingänge C, D und F haben Vorrang gegenüber den Eingängen A, B.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p>Die Leistungsglieder dürfen nur im Spannungsbereich U<sub>P</sub> = +20 V … +30 V betrieben werden.<br><b>Leistungsglied</b>, Bestell-Nr. <b>6EC1 654</b>: <b>4fache Einbaubreite</b> = 40,64 mm</p>
+</div>
+<div class="drow rb" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)">
+<div>
+<h4>Technische Daten</h4>
+<div class="tw"><table class="tight"><thead><tr><th>Leistungsglied, Bestell-Nr.</th><th></th><th class="num">6EC1 653</th><th class="num">6EC1 654</th></tr></thead><tbody>
+<tr><td><b>Zulässige Versorgungsspannung U<sub>P</sub></b></td><td></td><td colspan="2" class="num">+20 V … +30 V</td></tr>
+<tr><td><b>Nennspannung U<sub>PNenn</sub></b></td><td></td><td colspan="2" class="num">+24 V</td></tr>
+<tr class="cont"><td rowspan="3"><b>Signalschwelle Eingang F</b></td><td>min</td><td colspan="2" class="num">3,3 V</td></tr>
+<tr class="cont"><td>typ</td><td colspan="2" class="num">6,5 V</td></tr>
+<tr><td>max</td><td colspan="2" class="num">9,0 V</td></tr>
+<tr><td><b>Eingangsstrom Eingang F</b></td><td>max</td><td colspan="2" class="num">0,95 mA</td></tr>
+<tr><td><b>Nennausgangsstrom</b> I<sub>N</sub> bei U<sub>PNenn</sub></td><td></td><td class="num">0,4 A<sup>3)</sup></td><td class="num">2,0 A<sup>4)</sup></td></tr>
+<tr class="cont"><td rowspan="2"><b>Spannung am Ausgang Q</b> bei Signal „1“</td><td>typ</td><td class="num">U<sub>PNenn</sub> − 1,7 V</td><td class="num">U<sub>PNenn</sub> − 2,6 V</td></tr>
+<tr><td>min</td><td class="num">U<sub>PNenn</sub> − 2,7 V</td><td class="num">U<sub>PNenn</sub> − 3,7 V</td></tr>
+<tr><td><b>Mindestlastwiderstand R<sub>Lmin</sub></b></td><td></td><td class="num">60 Ω</td><td class="num">12 Ω</td></tr>
+<tr><td>max. Kurzschlusswiderstand R<sub>Kmax</sub></td><td></td><td class="num">12 Ω</td><td class="num">2,4 Ω</td></tr>
+<tr><td><b>Einschaltverzögerung</b></td><td></td><td class="num">≦7 ms</td><td class="num">≦7 ms</td></tr>
+<tr><td colspan="4"><b>Maximale Steuerentfernung</b> bei einem</td></tr>
+<tr class="cont"><td>Leiterquerschnitt 0,5 mm² ≙ 0,8 mm ∅</td><td></td><td class="num">170 m</td><td class="num">34 m</td></tr>
+<tr><td>Leiterquerschnitt 1,5 mm² ≙ 1,4 mm ∅</td><td></td><td class="num">500 m</td><td class="num">100 m</td></tr>
+</tbody></table></div>
+
+</div>
+<div>
+<h4>&nbsp;</h4>
+<div class="tw"><table class="tight"><thead><tr><th>Leistungsglied, Bestell-Nr.</th><th></th><th class="num">6EC1 653</th><th class="num">6EC1 654</th></tr></thead><tbody>
+<tr><td colspan="4"><b>Spannung am Verbraucher U<sub>V</sub> bei U<sub>P</sub> = +24 V, I = I<sub>N</sub></b></td></tr>
+<tr class="cont"><td rowspan="2">bei R<sub>Ltg</sub> = 0,1 × R<sub>Kmax</sub></td><td>typ</td><td class="num">21,8 V</td><td class="num">20,8 V</td></tr>
+<tr><td>min</td><td class="num">20,8 V</td><td class="num">19,8 V</td></tr>
+<tr class="cont"><td rowspan="2">bei R<sub>Ltg</sub> = 0,5 × R<sub>Kmax</sub></td><td>typ</td><td class="num">19,9 V</td><td class="num">18,9 V</td></tr>
+<tr><td>min</td><td class="num">18,9 V</td><td class="num">17,9 V</td></tr>
+<tr><td>Impuls-Pausenverhältnis im Kurzschlussfall typ</td><td></td><td class="num">40 µs/2 ms</td><td class="num">40 µs/2 ms</td></tr>
+</tbody></table></div>
+<p>R<sub>Ltg</sub> = 17 · 2 l / q<br>R<sub>Ltg</sub> [Ω]; l [km]; q [mm²]</p>
+<p><b>Anschlüsse der Ausgänge</b> Stift Nr. 6, 7<br>Die Stromversorgungsleitungen sollen ≦10 m sein.<br>Absicherung der Leistungsglieder: Siehe Aufbau von Steuerungen.</p>
+<p class="note"><sup>1)</sup> Ausgangsbelastung siehe technische Daten. <sup>2)</sup> Ohne Ausgangsbelastung. <sup>3)</sup> Mindestlaststrom 1 mA. <sup>4)</sup> Mindestlaststrom 5 mA.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/43</span></div>
+</article>
 </section>
 </div>
 
@@ -12550,6 +12758,33 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     el('rect',{'class':'bx',x:118,y:210,width:20,height:34},s);T(s,128,223,'–');T(s,128,239,'XP');T(s,130.5,207,'4','start','m');
     obox(s,185,210,'–','X3',10);
     T(s,0,0,'41744b','start','m').setAttribute('transform','translate(68 190) rotate(-90)')};
+  // Leistungsglieder 6EC1 651, 652/655, 653/654 und Leitungsbild 31958
+  function lgb(s,x,y,w,h,top){el('rect',{'class':'blk',x:x,y:y,width:w,height:h},s);P(s,[[x,y+h/2],[x+w,y+h/2]],'bx');T(s,x+w/2,y+h/4+4,top||'≥1');
+    el('polygon',{'class':'gt',points:[[x+w/2-8,y+h*.62],[x+w/2+8,y+h*.62],[x+w/2,y+h*.86]].map(function(p){return p.map(f).join(',')}).join(' ')},s)}
+  function wbox(s,x0,x1,y,t1,t2,neg){el('rect',{'class':'bx',x:x0,y:y,width:x1-x0,height:34},s);T(s,(x0+x1)/2,y+13,t1,'middle','m');if(neg)Tov(s,(x0+x1)/2,y+29,t2);else T(s,(x0+x1)/2,y+29,t2)}
+  function lunit(s,x,pa,pb,po,bel,nr){var bw=50;box(s,x+12,'A',pa,'1');box(s,x+38,'B',pb,'1');P(s,[[x+12,47],[x+12,110]]);P(s,[[x+38,47],[x+38,110]]);
+    lgb(s,x,110,bw,64);if(nr)T(s,x-3,118,nr,'end','m');P(s,[[x+25,174],[x+25,198]]);D(s,x+25,198);P(s,[[x+15,198],[x+35,198]]);P(s,[[x+15,198],[x+15,250]]);P(s,[[x+35,198],[x+35,250]]);
+    T(s,x+17.5,246,String(po[0]),'start','m');T(s,x+37.5,246,String(po[1]),'start','m');wbox(s,x+5,x+45,250,bel,'Q')}
+  function lab3(s,a,b){[['Eingänge',28],['S-Bel.',42],['Stift Nr.',56],['Stift Nr.',254],[b||'Bel.',268],['Ausgänge',282]].forEach(function(l){T(s,6,l[1],l[0],'start','lb')})}
+  K.l651=function(s){lab3(s);lunit(s,80,1,2,[5,6],'0,25 A','1');lunit(s,150,11,12,[7,8],'0,25 A','2');T(s,0,0,'32252','start','m').setAttribute('transform','translate(212 172) rotate(-90)');
+    lunit(s,236,11,12,[6,7],'*)');T(s,0,0,'31815.2a','start','m').setAttribute('transform','translate(298 176) rotate(-90)');P(s,[[226,8],[226,284]],'ref')};
+  K.l652=function(s){lunit(s,80,11,12,[6,7],'*)');T(s,0,0,'31815.2a','start','m').setAttribute('transform','translate(142 176) rotate(-90)')};
+  K.l653=function(s){lab3(s,0,'S-Bel.');var bx=80,by=110,bw=150,bh=100,pins=[['C',90,1],['D',114,2],['F',138,3],['A',162,11],['B',186,12],['X',210,10]];
+    pins.forEach(function(p){box(s,p[1],p[0],p[2],'1')});
+    P(s,[[90,47],[90,by]]);P(s,[[114,47],[114,by]]);[90,114].forEach(function(x){P(s,[[x-5,by-4],[x+5,by-4]],'ln','stroke-width:1.6')});
+    P(s,[[138,47],[138,by-5.2]]);el('circle',{'class':'bub',cx:138,cy:by-2.6,r:2.6},s);P(s,[[162,47],[162,by]]);P(s,[[186,47],[186,by]]);P(s,[[210,47],[210,by]]);
+    el('rect',{'class':'blk',x:bx,y:by,width:bw,height:bh},s);P(s,[[bx,by+26],[bx+bw,by+26]],'bx');T(s,150,by+18,'≥1');
+    el('rect',{'class':'bx',x:198,y:by,width:32,height:22},s);T(s,214,by+15,'&');
+    el('polygon',{'class':'gt',points:'94,178 114,178 104,196'},s);
+    P(s,[[110,by+bh],[110,226]]);D(s,110,226);P(s,[[100,226],[120,226]]);P(s,[[100,226],[100,250]]);P(s,[[120,226],[120,250]]);T(s,102.5,246,'6','start','m');T(s,122.5,246,'7','start','m');wbox(s,90,130,250,'1)','Q');
+    el('circle',{'class':'bub',cx:180,cy:by+bh+2.6,r:2.6},s);P(s,[[180,by+bh+5.2],[180,250]]);obox(s,180,250,'10','Q1',8,1);
+    P(s,[[212,by+bh],[212,250]]);D(s,212,226);obox(s,212,250,'9','Q1',5);P(s,[[212,226],[244,226],[244,96],[222,96],[222,by]]);
+    T(s,0,0,'32309c','start','m').setAttribute('transform','translate(256 60) rotate(-90)')};
+  K.ltg=function(s){var a=40,b=90;el('rect',{'class':'bx',x:22,y:24,width:36,height:46},s);P(s,[[30,10],[30,24]]);P(s,[[50,10],[50,24]]);el('polygon',{'class':'gt',points:'32,40 48,40 40,54'},s);
+    P(s,[[a,70],[a,110]]);P(s,[[b,96],[b,110]]);P(s,[[b-14,96],[b+14,96]]);D(s,b,96);T(s,b+18,100,'M','start');
+    P(s,[[6,110],[150,110]],'dd');P(s,[[6,180],[150,180]],'dd');[a,b].forEach(function(x){el('circle',{'class':'bub',cx:x,cy:110,r:2.4},s);el('circle',{'class':'bub',cx:x,cy:180,r:2.4},s);rV(s,x,112.4,177.6,10,34);Ts(s,x+8,150,'R','Ltg/2','start','m')});
+    P(s,[[a,182.4],[a,212],[56,212]]);P(s,[[b,182.4],[b,212],[74,212]]);el('rect',{'class':'bx',x:56,y:208,width:18,height:8},s);Ts(s,52,230,'R','Last','start','m');
+    P(s,[[170,116],[170,174]],'ln','stroke-width:.8');tri(s,170,110,'u');tri(s,170,180,'d');T(s,176,140,'Steuer-','start','m');T(s,176,151,'entfernung','start','m');T(s,224,196,'31958','end','m')};
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
 

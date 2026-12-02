@@ -44,7 +44,7 @@
         46
       ],
       "status": "begonnen",
-      "hinweis": "PDF 21–41 (3/1–3/41) sind fertig; weiter mit PDF 42 (3/42–3/43).",
+      "hinweis": "PDF 21–42 (3/1–3/43) sind fertig; weiter mit PDF 43 (3/44–3/45).",
       "erledigt_pdf": [
         21,
         22,
@@ -66,9 +66,10 @@
         38,
         39,
         40,
-        41
+        41,
+        42
       ],
-      "naechste_pdf_seite": 42
+      "naechste_pdf_seite": 43
     },
     {
       "runde": 1,
@@ -585,6 +586,16 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Anpassverstärker 6EC1 630/631 (36698a, 36697b, 37085, Funktionsdiagramme 36684, 36692), Anwendungsbeispiele 36699d, 41743, Zusatzwiderstände 6EC1 632 (41744b); Generatoren im Block „Kapitel 3 ab Seite 3/40“ (svg.k3s, data-k)"
+    },
+    {
+      "pdf": 42,
+      "katalog": [
+        "3/42",
+        "3/43"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Leistungsglieder 6EC1 651/652/655 (32252, 31815.2a, 31958), 6EC1 653/654 mit RS-Speicher (32309c)"
     }
   ],
   "naechste_pdf_seite": 40,
