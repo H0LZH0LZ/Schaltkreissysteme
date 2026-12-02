@@ -82,7 +82,8 @@
         47,
         78
       ],
-      "status": "begonnen"
+      "status": "fertig",
+      "hinweis": "Fertig (4/1–4/62)."
     },
     {
       "runde": 1,
@@ -156,7 +157,7 @@
       "runde": 2,
       "teil": "Grafiken Kapitel 4",
       "datei": "index.html",
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 2,
@@ -190,6 +191,19 @@
     }
   ],
   "fertig": [
+    {
+      "pdf": [
+        47,
+        78
+      ],
+      "katalog": [
+        "4/1",
+        "4/62"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Flachbaugruppen: alle Schaltungen als Generatoren (kb, gr4, lgl, og, dv4 …), Funktionsdiagramme mit fdg; Kippverhalten 36712a/36713a, Grenzwert 32173a/32174b, Richtimpuls 32003a und Diagramme aus Kapitel 3 wiederverwendet; Technische Daten der Leistungsglieder (4/56, 4/57) in drei Spalten gesetzt, damit die Schaltung lesbar bleibt."
+    },
     {
       "pdf": 30,
       "katalog": [
@@ -699,7 +713,7 @@
       "notiz": "Kleinblöcke: alle Schaltungen als Generatoren (kb, gr, zgl, zgb, tgb, conv, dva …), Funktionsdiagramme mit fdg; Schieberegister 33023, Ablaufkette 32186a, Kippverhalten 32173a/36712a/36713a, Hysterese 32174b, Leitung 31958 und Diagramme 32492a–32497b aus Kapitel 3 wiederverwendet (data-copy bzw. svg.dvd)."
     }
   ],
-  "naechste_pdf_seite": 78,
+  "naechste_pdf_seite": null,
   "offen": [
     {
       "datei": "index.html",
@@ -886,6 +900,11 @@
     "5/17: Anwendungsschaltungen (41039a … 41038b) nachgezeichnet; bei Grenzwerterfassung (41040a, 41042a) ist die Verbindung X3 → B1 nur über die Beschriftung U_V angedeutet.",
     "5/6: Bildnummer des Funktionsdiagramms der letzten Betriebsart im Scan schwer lesbar (37145?).",
     "Kapitel 5: Zeitlinien der Funktionsdiagramme aus dem Scan abgegriffen; Maßbilder 5/20 vereinfacht.",
-    "Grenzwertglied 5/14: „max. zul. Eingangsspannung +220 V“ ist ein Messbereich, keine Netzspannung – daher nicht auf 230 V geändert (wie in Kapitel 3)."
+    "Grenzwertglied 5/14: „max. zul. Eingangsspannung +220 V“ ist ein Messbereich, keine Netzspannung – daher nicht auf 230 V geändert (wie in Kapitel 3).",
+    "Kapitel 4: einige Schaltungen vereinfacht nachgezeichnet – 32456b (Differenzverstärker), 36493a, 32955, 36730, 36695b, Ablaufkette 32196/32077, Belastungswiderstände 40723a/32179c; Anwendungsbeispiele 4/55 als Prinzipbilder.",
+    "Kapitel 4: Stift für ZV am 6EC1 310 im Scan unleserlich (als „z[?]“ markiert).",
+    "Kapitel 4: Diagramme und Kennlinien teilweise aus Kapitel 3 übernommen (gleiche Bildnummern) statt neu gezeichnet.",
+    "4/61: Bildnummer der Stromversorgung im Scan unleserlich (36562?, Suffix fehlt).",
+    "4/56, 4/57, 4/60, 4/61: sehr volle Seiten – Schaltungen kleiner als im Original, Zoom-Knopf nutzen."
   ]
 }
