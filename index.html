@@ -616,6 +616,10 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s507"><span>Zeitglied 10 ms … 250 s</span></a>
   <a class="subnav" href="#kap5-3"><span>Taktgeber</span></a>
   <a class="subnav sub2" href="#s509"><span>Taktgeber 0,1 Hz … 10 kHz</span></a>
+  <a class="subnav" href="#kap5-4"><span>Speicherglieder</span></a>
+  <a class="subnav sub2" href="#s511"><span>JK-Speicherglied</span></a>
+  <a class="subnav sub2" href="#s512"><span>RS-Speicherglied</span></a>
+  <a class="subnav sub2" href="#s513"><span>Ablaufglied</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
   <a class="subnav" href="#kap6-1"><span>Fehlersichere Baugruppen</span></a>
   <a class="subnav" href="#kap6-2"><span>Aufbau einer sicherheitsgerichteten Steuerung</span></a>
@@ -12275,6 +12279,121 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-pn">5/10</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
 </article>
+<article class="sheet" id="p5-11" data-page="5/11">
+<div class="sh-head"><div class="sh-kap">Speicherglieder, Kleinblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 200<br>SIMATIC&nbsp;C1: 6EC1 206</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap5-4">Speicherglieder</h3>
+<h3 class="mod" id="s511">1 JK-Speicherglied · 6EC1&nbsp;200, 6EC1&nbsp;206</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord"><span>Bestell-Nr.</span><span><span class="num">6EC1 200-4A</span></span><span>Bestell-Nr.</span><span><span class="num">6EC1 206-4A</span></span></div>
+<div class="dbl"><div class="dsch"><h4>Schaltung der Baugruppe</h4><div class="figrow" style="grid-template-columns:minmax(0,3fr) minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="k5jk" viewBox="0 0 330 262" role="img" aria-label="Schaltung der Baugruppe 6EC1 200, 6EC1 206" style="max-width:330px"></svg></div><figcaption>Bild 31360a · Schaltung der Baugruppe</figcaption></figure><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:220px;margin:0 auto"><rect class="dd" x="50" y="10" width="124" height="54"/><text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">14</text><text x="100" y="29">+24 V</text><text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">7</text><text x="100" y="49">0 V</text><text class="m" transform="translate(188 58) rotate(-90)">37145a</text></svg></div><figcaption>Bild 37145a · Stromversorgung</figcaption></figure></div></div>
+<div class="drow r3"><div><h4>Kurzbeschreibung</h4><p>Mit diesem Speicherglied ist die Speicherung von binären Signalen, Untersetzen von Frequenzen und Aufbau von Schrittschaltwerken möglich.</p><p>Taktzustandgesteuertes Speicherglied mit einem Kommandoeingang.<br>Ein an den vorbereitenden Eingängen anstehendes Signal wird durch einen Impuls am Kommandoeingang im Speicherglied gespeichert. Durch Signal „1“ an den statischen Setz- und Rücksetzeingängen wird das Speicherglied direkt gesetzt bzw. rückgesetzt. Die Ausgangssignale sind immer antivalent.</p><p><b>JK-Speicherglied, Bestell-Nr. 6EC1 206-4A</b><br>JK-Speicherglied mit geringerer Verzögerungszeit. Einsetzbar bis zu einer maximalen Verarbeitungsfrequenz von 10 kHz.</p><p><b>Stromaufnahme:</b> <span class="num">10 mA</span></p></div><div><h4>Ein- und Ausgänge</h4><div class="tw"><table class=""><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody><tr><td><span class="k">C</span></td><td>Kommandoeingang</td></tr><tr><td><span class="k">J</span></td><td>vorbereitender Setzeingang</td></tr><tr><td><span class="k">K</span></td><td>vorbereitender Rücksetzeingang</td></tr><tr><td><span class="k">R</span></td><td>statischer Rücksetzeingang</td></tr><tr><td><span class="k">S</span></td><td>statischer Setzeingang</td></tr><tr><td><span class="k">Q, <span class="ov">Q</span></span></td><td>Ausgänge</td></tr></tbody></table></div></div><div><h4>Wirkungsweise</h4><p><b>J, K, C, Q, <span class="ov">Q</span></b> – Mit dem Signalwechsel von „0“ → „1“ am Kommandoeingang C werden die vorbereitenden Eingänge J und K freigegeben. Für die Dauer des Signals „1“ an C kann der Signalzustand des Speichers verändert werden (siehe Funktionsdiagramm und Funktionsbeschreibung). Der geänderte Signalzustand erscheint an den Ausgängen Q und <span class="ov">Q</span> erst mit dem Signalwechsel von „1“ → „0“ am Kommandoeingang C. Haben die Eingänge C und R oder S gleichzeitig Signal „1“, so wird das Speicherglied zurückgesetzt oder gesetzt. Treten alle Signale gleichzeitig auf, wird das Speicherglied zurückgesetzt.</p><p><b>R, Q, <span class="ov">Q</span></b> – Beim Einschalten der Stromversorgung muss das Speicherglied durch einen Richtimpuls am Eingang R in die Ausgangslage gesetzt werden (Q hat Signal „0“; <span class="ov">Q</span> hat Signal „1“). Führen die Eingänge R und S gleichzeitig Signal „1“, wird das Speicherglied zurückgesetzt (<span class="ov">Q</span> hat Signal „1“).</p><p><b>S, Q, <span class="ov">Q</span></b> – Signal „1“ an beiden Setzeingängen erzwingt am Ausgang Q Signal „1“ bzw. am Ausgang <span class="ov">Q</span> Signal „0“.</p></div></div>
+<div class="drow rb"><div><h4>Signalzeiten</h4><h5>Signallaufzeiten</h5><div class="tw"><table class=" class="num""><thead><tr><th></th><th>6EC1 200<br>C, J, K, R</th><th>6EC1 200<br>S</th><th>6EC1 206<br>C, J, K, R</th><th>6EC1 206<br>S</th></tr></thead><tbody><tr><td>t<sub>P min</sub></td><td class="num">1,8 ms</td><td class="num">3,6 ms</td><td class="num">10 µs</td><td class="num">20 µs</td></tr><tr><td>t<sub>P typ</sub></td><td class="num">3,0 ms</td><td class="num">6,0 ms</td><td class="num">20 µs</td><td class="num">40 µs</td></tr><tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td><td class="num">9,8 ms</td><td class="num">29 µs</td><td class="num">58 µs</td></tr><tr><td><b>Mindestdauer der Signale</b></td><td class="num">5,0 ms</td><td class="num">10,0 ms</td><td class="num">30 µs</td><td class="num">60 µs</td></tr></tbody></table></div><h4>Funktionsbeschreibung für JK-Speicherglied</h4><div class="tw"><table class=" class="num numw""><thead><tr><th>Eingangssignal</th><th>Funktion</th></tr></thead><tbody><tr><td><span style="white-space:nowrap">J = 1; K = 0</span></td><td class="num numw">Speicherglied wird mit dem nächsten Impuls am Kommandoeingang gesetzt (Ausgang Q hat Signal „1“), der Zustand des Speicherglieds ändert sich nicht, wenn es bereits gesetzt war (Q = Signal „1“).</td></tr><tr><td><span style="white-space:nowrap">J = 0; K = 0</span></td><td class="num numw">Zustand des Speicherglieds ändert sich nicht.</td></tr><tr><td><span style="white-space:nowrap">J = 0; K = 1</span></td><td class="num numw">Speicherglied wird mit dem nächsten Impuls am Kommandoeingang zurückgesetzt (Ausgang <span class="ov">Q</span> hat Signal „1“), der Zustand des Speicherglieds ändert sich nicht, wenn es bereits zurückgesetzt war (<span class="ov">Q</span> = Signal „1“).</td></tr><tr><td><span style="white-space:nowrap">J = 1; K = 1</span></td><td class="num numw">Ist das Speicherglied zurückgesetzt, wird es mit dem nächsten Impuls am Kommandoeingang gesetzt; ist das Speicherglied gesetzt, wird es mit dem nächsten Impuls zurückgesetzt, d. h. es arbeitet als Frequenzumsetzer.</td></tr></tbody></table></div></div><div><h4>Funktionsdiagramm</h4><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 456 126" role="img" aria-label="Funktionsdiagramm 6EC1 200" style="max-width:820px;margin:0 auto">
+  <rect class="hi" x="47.1" y="30" width="7.1" height="12"/>
+  <rect class="hi" x="110.8" y="30" width="5.7" height="12"/>
+  <rect class="hi" x="140.5" y="30" width="5.7" height="12"/>
+  <rect class="hi" x="205.0" y="30" width="5.0" height="12"/>
+  <rect class="hi" x="236.1" y="30" width="5.7" height="12"/>
+  <rect class="hi" x="300.5" y="30" width="5.0" height="12"/>
+  <rect class="hi" x="332.4" y="30" width="5.0" height="12"/>
+  <rect class="hi" x="364.2" y="30" width="5.0" height="12"/>
+  <rect class="hi" x="396.1" y="30" width="5.0" height="12"/>
+  <rect class="hi" x="425.8" y="30" width="5.0" height="12"/>
+  <polyline class="ref" points="40,30 440,30"/>
+  <polyline class="sig" points="40.0,42 47.1,42 47.1,30 54.2,30 54.2,42 110.8,42 110.8,30 116.5,30 116.5,42 140.5,42 140.5,30 146.2,30 146.2,42 205.0,42 205.0,30 209.9,30 209.9,42 236.1,42 236.1,30 241.8,30 241.8,42 300.5,42 300.5,30 305.5,30 305.5,42 332.4,42 332.4,30 337.3,30 337.3,42 364.2,42 364.2,30 369.2,30 369.2,42 396.1,42 396.1,30 401.1,30 401.1,42 425.8,42 425.8,30 430.8,30 430.8,42 440.0,42"/>
+  <rect x="56.3" y="40" width="52.4" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="56.3,42 108.7,42" style="stroke-width:2"/>
+  <rect x="148.3" y="40" width="54.5" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="148.3,42 202.8,42" style="stroke-width:2"/>
+  <rect x="243.9" y="40" width="54.5" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="243.9,42 298.4,42" style="stroke-width:2"/>
+  <text x="34" y="42" text-anchor="end">C</text>
+  <text x="443" y="34" class="m">1</text>
+  <text x="443" y="46" class="m">0</text>
+  <rect class="hi" x="54.2" y="62" width="187.6" height="12"/>
+  <rect class="hi" x="337.3" y="62" width="31.9" height="12"/>
+  <rect class="hi" x="401.1" y="62" width="29.7" height="12"/>
+  <polyline class="ref" points="40,62 440,62"/>
+  <polyline class="sig" points="40.0,74 54.2,74 54.2,62 241.8,62 241.8,74 337.3,74 337.3,62 369.2,62 369.2,74 401.1,74 401.1,62 430.8,62 430.8,74 440.0,74"/>
+  <rect x="56.3" y="60" width="52.4" height="2" style="fill:var(--card)"/>
+  <polyline class="ds" points="56.3,62 108.7,62" style="stroke-width:2"/>
+  <rect x="148.3" y="60" width="54.5" height="2" style="fill:var(--card)"/>
+  <polyline class="ds" points="148.3,62 202.8,62" style="stroke-width:2"/>
+  <rect x="243.9" y="72" width="54.5" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="243.9,74 298.4,74" style="stroke-width:2"/>
+  <text x="34" y="74" text-anchor="end">Q</text>
+  <text x="443" y="66" class="m">1</text>
+  <text x="443" y="78" class="m">0</text>
+  <rect class="hi" x="40.0" y="94" width="14.2" height="12"/>
+  <rect class="hi" x="241.8" y="94" width="95.6" height="12"/>
+  <rect class="hi" x="369.2" y="94" width="31.9" height="12"/>
+  <rect class="hi" x="430.8" y="94" width="9.2" height="12"/>
+  <polyline class="ref" points="40,94 440,94"/>
+  <polyline class="sig" points="40.0,94 54.2,94 54.2,106 241.8,106 241.8,94 337.3,94 337.3,106 369.2,106 369.2,94 401.1,94 401.1,106 430.8,106 430.8,94 440.0,94"/>
+  <rect x="56.3" y="104" width="52.4" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="56.3,106 108.7,106" style="stroke-width:2"/>
+  <rect x="148.3" y="104" width="54.5" height="4" style="fill:var(--card)"/>
+  <polyline class="ds" points="148.3,106 202.8,106" style="stroke-width:2"/>
+  <rect x="243.9" y="92" width="54.5" height="2" style="fill:var(--card)"/>
+  <polyline class="ds" points="243.9,94 298.4,94" style="stroke-width:2"/>
+  <text x="34" y="106" text-anchor="end" text-decoration="overline">Q</text>
+  <text x="443" y="98" class="m">1</text>
+  <text x="443" y="110" class="m">0</text>
+  <polyline class="grid" points="54.2,30 54.2,106"/>
+  <polyline class="grid" points="241.8,30 241.8,106"/>
+  <polyline class="grid" points="337.3,30 337.3,106"/>
+  <polyline class="grid" points="369.2,30 369.2,106"/>
+  <polyline class="grid" points="401.1,30 401.1,106"/>
+  <polyline class="grid" points="430.8,30 430.8,106"/>
+  <polyline class="ref" points="114.3,6 114.3,30"/>
+  <polyline class="ref" points="208.5,6 208.5,30"/>
+  <polyline class="ref" points="303.4,6 303.4,30"/>
+  <polyline class="ref" points="51.6,12 113.3,12"/>
+  <rect x="52.5" y="5" width="60" height="12" style="fill:var(--card)"/><text class="m" x="82.5" y="15" text-anchor="middle">J = 1; K = 0</text>
+  <polyline class="ref" points="115.3,12 207.5,12"/>
+  <rect x="131.4" y="5" width="60" height="12" style="fill:var(--card)"/><text class="m" x="161.4" y="15" text-anchor="middle">J = 0; K = 0</text>
+  <polyline class="ref" points="209.5,12 302.4,12"/>
+  <rect x="225.9" y="5" width="60" height="12" style="fill:var(--card)"/><text class="m" x="255.9" y="15" text-anchor="middle">J = 0; K = 1</text>
+  <polyline class="ref" points="304.4,12 435.5,12"/>
+  <rect x="339.9" y="5" width="60" height="12" style="fill:var(--card)"/><text class="m" x="369.9" y="15" text-anchor="middle">J = 1; K = 1</text>
+  <text x="34" y="15" text-anchor="end" class="m">J, K</text><text x="440" y="122" class="m" text-anchor="end">31319a</text>
+</svg></div>
+<figcaption>Bild 31319a · Funktionsdiagramm</figcaption>
+</figure><h4>Anwendungsbeispiel</h4><p>Schieberegister (1 bit) für Parallel- und Serien-Eingabe sowie für Parallel- und Serien-Ausgabe</p><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" data-copy="sch33023" viewBox="0 30 572 316" role="img" aria-label="Anwendungsbeispiel Schieberegister mit 6EC1 200" style="max-width:1030px;margin:0 auto"></svg></div>
+<figcaption>Bild 33023 · Schieberegister für Parallel- und Serien-Eingabe sowie für Parallel- und Serien-Ausgabe</figcaption>
+</figure><p>Wird keine Serien-Eingabe benötigt, müssen beide Eingänge K mit P beschaltet werden; beide Eingänge J bleiben unbeschaltet (NOR-Glied entfällt).</p></div></div></div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">5/11</span></div>
+</article>
+<article class="sheet" id="p5-12" data-page="5/12">
+<div class="sh-head"><div class="sh-kap">Speicherglieder, Kleinblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 220<br>SIMATIC&nbsp;C1: 6EC1 226</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s512">1 RS-Speicherglied · 6EC1&nbsp;220, 6EC1&nbsp;226</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord"><span>Bestell-Nr.</span><span><span class="num">6EC1 220-4A</span></span><span>Bestell-Nr.</span><span><span class="num">6EC1 226-4A</span></span></div>
+<div class="dbl"><div class="dsch"><h4>Schaltung der Baugruppe</h4><div class="figrow" style="grid-template-columns:minmax(0,3fr) minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="k5rs" viewBox="0 0 290 262" role="img" aria-label="Schaltung der Baugruppe 6EC1 220, 6EC1 226" style="max-width:290px"></svg></div><figcaption>Bild 31812a · Schaltung der Baugruppe</figcaption></figure><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:220px;margin:0 auto"><rect class="dd" x="50" y="10" width="124" height="54"/><text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">14</text><text x="100" y="29">+24 V</text><text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">7</text><text x="100" y="49">0 V</text><text class="m" transform="translate(188 58) rotate(-90)">37145a</text></svg></div><figcaption>Bild 37145a · Stromversorgung</figcaption></figure></div></div>
+<div class="drow r3"><div><h4>Kurzbeschreibung</h4><p>Speicherglied mit ODER-Eingängen für statisches Setzen und Rücksetzen. Die Ausgangssignale sind immer antivalent.<br>Die Schaltung lässt sich auch als verzögertes ODER-Glied einsetzen.</p><p><b>RS-Speicherglied, Bestell-Nr. 6EC1 226-4A</b><br>RS-Speicherglied mit geringerer Verzögerungszeit. Einsetzbar bis zu einer maximalen Verarbeitungsfrequenz von 10 kHz.</p><p><b>Stromaufnahme:</b> <span class="num">10 mA</span></p></div><div><h4>Ein- und Ausgänge</h4><div class="tw"><table class=""><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody><tr><td><span class="k">RI</span></td><td>Richtimpulseingang</td></tr><tr><td><span class="k">R</span></td><td>statischer Rücksetzeingang</td></tr><tr><td><span class="k">S</span></td><td>statischer Setzeingang</td></tr><tr><td><span class="k">X</span></td><td>Hilfsanschluss</td></tr><tr><td><span class="k">Q, <span class="ov">Q</span></span></td><td>Ausgänge</td></tr></tbody></table></div></div><div><h4>Wirkungsweise</h4><p><b>RI</b> – Beim Einschalten der Stromversorgung müssen die Speicherglieder durch den Richtimpuls in die Ausgangslage gesetzt werden (Q = Signal „0“, <span class="ov">Q</span> = Signal „1“).</p><h5>X mit P beschaltet</h5><p>Die Schaltung arbeitet als Speicher:</p><p><b>R, Q, <span class="ov">Q</span></b> – Signal „1“ erzwingt am Ausgang Q Signal „0“ bzw. am Ausgang <span class="ov">Q</span> Signal „1“. Führen die Eingänge R und S gleichzeitig Signal „1“, wird das Speicherglied zurückgesetzt (Q hat Signal „0“).</p><p><b>S, Q, <span class="ov">Q</span></b> – Signal „1“ erzwingt am Ausgang Q Signal „1“ bzw. am Ausgang <span class="ov">Q</span> Signal „0“.</p><h5>X unbeschaltet</h5><p>Die Schaltung arbeitet als verzögertes ODER-Glied:</p><p><b>S</b> – ODER-Eingänge</p><p><b>R</b> – Sperreingänge</p></div></div>
+<div class="warn dwide"><span class="wt">Zu beachten</span><p><b>RS-Speicherglied:</b> Ist X mit P <b>beschaltet</b>, arbeitet die Schaltung als Speicher. Ist X <b>unbeschaltet</b>, arbeitet die Schaltung als verzögertes ODER-Glied.</p></div><div class="drow rb"><div><h4>Signalzeiten</h4><h5>Signallaufzeiten</h5><div class="tw"><table class=" class="num""><thead><tr><th></th><th>6EC1 220<br>für die Eingänge R, S</th><th>6EC1 226<br>für die Eingänge R, S</th></tr></thead><tbody><tr><td>t<sub>P min</sub></td><td class="num">1,8 ms</td><td class="num">10 µs</td></tr><tr><td>t<sub>P typ</sub></td><td class="num">3,0 ms</td><td class="num">20 µs</td></tr><tr><td>t<sub>P max</sub></td><td class="num">4,9 ms</td><td class="num">29 µs</td></tr><tr><td><b>Mindestdauer der Signale</b></td><td class="num">5,0 ms</td><td class="num">30 µs</td></tr></tbody></table></div></div><div><h4>Funktionsdiagramme</h4><p>Hilfsanschluss X mit P <b>beschaltet</b>: Verwendung als RS-Speicherglied</p><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="k5rsf1" viewBox="0 0 400 150" role="img" aria-label="Funktionsdiagramm RS-Speicherglied" style="max-width:400px"></svg></div><figcaption>Bild 31317</figcaption></figure><p>Hilfsanschluss X <b>unbeschaltet</b>: Verwendung als verzögertes ODER-Glied</p><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="k5rsf2" viewBox="0 0 400 150" role="img" aria-label="Funktionsdiagramm verzögertes ODER-Glied" style="max-width:400px"></svg></div><figcaption>Bild 31318</figcaption></figure></div></div></div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">5/12</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p5-13" data-page="5/13">
+<div class="sh-head"><div class="sh-kap">Speicherglieder, Kleinblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 240</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s513">1 Ablaufglied · 6EC1&nbsp;240</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord"><span>Bestell-Nr.</span><span><span class="num">6EC1 240-4A</span></span></div>
+<div class="dbl"><div class="dsch"><h4>Schaltung der Baugruppe</h4><div class="figrow" style="grid-template-columns:minmax(0,3fr) minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="k5ab" viewBox="0 0 390 310" role="img" aria-label="Schaltung der Baugruppe 6EC1 240" style="max-width:390px"></svg></div><figcaption>Bild 31362 · Schaltung der Baugruppe</figcaption></figure><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:220px;margin:0 auto"><rect class="dd" x="50" y="10" width="124" height="54"/><text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">14</text><text x="100" y="29">+24 V</text><text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">7</text><text x="100" y="49">0 V</text><text class="m" transform="translate(188 58) rotate(-90)">37145a</text></svg></div><figcaption>Bild 37145a · Stromversorgung</figcaption></figure></div></div>
+<div class="drow r3"><div><h4>Kurzbeschreibung</h4><p>Befehlsspeicher für die Ansteuerung von Ausgabegliedern in Ablaufsteuerungen. Der Speicher kann direkt mit Signal „1“ am Setzeingang SD oder über die UND-Eingänge SB gesetzt werden. Zurückgesetzt wird der Speicher mit Signal „1“ auf einen der nach einer ODER-Bedingung verknüpften Rücksetzeingänge R.</p><p>Die Ausgabe eines Befehls an nachgeschaltete Ausgabeglieder erfolgt nur, wenn bei Signal „1“ am Ausgang Q1 auch am Freigabeeingang F Signal „1“ vorhanden ist. Durch diese Freigabe der Befehlsausgänge sind zusätzliche Verriegelungen bei den verschiedenen Betriebsarten der Ablaufsteuerung möglich.</p><p>Das Ablaufglied hat unterschiedliche Verzögerungszeiten für Setzen und Rücksetzen.</p><p><b>Stromaufnahme:</b> <span class="num">20 mA</span></p></div><div><h4>Ein- und Ausgänge</h4><div class="tw"><table class=""><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody><tr><td><span class="k">RI</span></td><td>Richtimpulseingang</td></tr><tr><td><span class="k">F</span></td><td>Freigabeeingang</td></tr><tr><td><span class="k">R</span></td><td>Rücksetzeingang</td></tr><tr><td><span class="k">SB</span></td><td>Setzeingang für Weiterschaltbedingung</td></tr><tr><td><span class="k">SD</span></td><td>direkter Setzeingang</td></tr><tr><td><span class="k">Q1, <span class="ov">Q1</span></span></td><td>Speicherausgang</td></tr><tr><td><span class="k">Q2</span></td><td>Befehlsausgang</td></tr></tbody></table></div></div><div><h4>Wirkungsweise</h4><p><b>RI</b> – Beim Einschalten der Stromversorgung muss das Ablaufglied mit dem Richtimpuls RI in die Ausgangslage gesetzt werden.</p><p><b>F, Q2</b> – Signal „1“ am Eingang F schaltet das Signal „1“ des Ausgangs Q1 auf den Ausgang Q2. Anwendung bei Umschaltung von „Hand“ auf „Automatik“.</p><p><b>SB, Q1</b> – Haben alle UND-Eingänge SB Signal „1“, so hat der Ausgang Q1 auch Signal „1“. Bei dem Aufbau von Ablaufketten wird ein UND-Eingang SB mit dem Ausgang Q1 des vorhergehenden Ablaufgliedes verbunden.</p><p><b>SD, Q1</b> – Signal „1“ erzwingt am Ausgang Q1 Signal „1“.</p><p><b>R, Q1</b> – Signal „1“ am Rücksetzeingang erzwingt am Ausgang Q1 Signal „0“. Bei gleichzeitigem Setz- und Rücksetzsignal wird das Ablaufglied zurückgesetzt (Q1 = Signal „0“). Bei dem Aufbau von Ablaufketten wird ein Rücksetzeingang R mit dem Ausgang Q1 des nächstfolgenden Ablaufgliedes verbunden.</p></div></div>
+<div class="warn dwide"><span class="wt">Zu beachten</span><p><b>Kleinblock Größe 2</b></p></div><div class="drow rb"><div><h4>Signalzeiten</h4><h5>Signallaufzeiten</h5><div class="tw"><table class=" class="num""><thead><tr><th></th><th>Eingänge SB, SD</th><th>R</th></tr></thead><tbody><tr><td>t<sub>P min</sub></td><td class="num">6,3 ms</td><td class="num">2,9 ms</td></tr><tr><td>t<sub>P typ</sub></td><td class="num">11 ms</td><td class="num">4,0 ms</td></tr><tr><td>t<sub>P max</sub></td><td class="num">25 ms</td><td class="num">5,2 ms</td></tr><tr><td><b>Mindestdauer der Signale</b></td><td class="num">25 ms</td><td class="num">5,5 ms</td></tr></tbody></table></div></div><div></div></div></div><h4 class="sub">Anwendungsbeispiel</h4><p>Aufbau einer Ablaufkette</p><div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" data-copy="sch32186" viewBox="0 12 672 226" role="img" aria-label="Anwendungsbeispiel: Ablaufkette mit 6EC1 240" style="max-width:907px;margin:0 auto"></svg></div>
+<figcaption>Bild 32186a · Aufbau einer Ablaufkette</figcaption>
+</figure></div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">5/13</span></div>
+</article>
 </section>
 </div>
 
@@ -14729,7 +14848,7 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
   function TS(s,x,y,t,a,c){var q=String(t).split('_');var e=T(s,x,y,q[0],a,c);for(var i=1;i<q.length;i++){if(q[i])el('tspan',{dy:i%2?2.5:-2.5,style:i%2?'font-size:.8em':''},e,q[i]);else el('tspan',{dy:i%2?2.5:-2.5},e,'')}return e}
   function fdg(s,o){var x0=o.x0||150,W=o.w||300,X=function(t){return x0+t*W/100},y=14,rh=o.rh||28;
     (o.vl||[]).forEach(function(t){P(s,[[X(t),8],[X(t),14+o.rows.length*rh]],'ds')});
-    o.rows.forEach(function(r,i){var yb=y+i*rh+18,yt=yb-12;T(s,4,yb-2,r[0],'start','m');if(r[1]){var lt=T(s,x0-6,yb-2,r[1].split('_')[0],'end','m');if(r[1].indexOf('_')>0){var ts=el('tspan',{dy:3,style:'font-size:.75em'},lt,r[1].split('_')[1]);el('tspan',{dy:-3},lt,'')}}
+    o.rows.forEach(function(r,i){var yb=y+i*rh+18,yt=yb-12;T(s,4,yb-2,r[0],'start','m');if(r[1]){var lt=(r[1][0]==='~'&&typeof OV==='function')?OV(s,x0-6,yb-2,r[1].slice(1),'end','m'):T(s,x0-6,yb-2,r[1].split('_')[0],'end','m');if(r[1].indexOf('_')>0){var ts=el('tspan',{dy:3,style:'font-size:.75em'},lt,r[1].split('_')[1]);el('tspan',{dy:-3},lt,'')}}
       if(r[2]==='txt'){P(s,[[X(0),yb-6],[X(100),yb-6]],'ref');r[3].forEach(function(m){el('rect',{x:X(m[0])-m[1].length*2.6-3,y:yb-12,width:m[1].length*5.2+6,height:11,style:'fill:var(--card)'},s);T(s,X(m[0]),yb-3,m[1],'middle','m')});(r[4]||[]).forEach(function(v){P(s,[[X(v),yb-12],[X(v),yb]],'ln','stroke-width:.8')});return}
       if(r[2]==='mark'){r[3].forEach(function(m){var mx=X(m[0]);if(m[1]){C(s,mx,yb-6,4,'dot')}else{C(s,mx,yb-6,4);P(s,[[mx-2.8,yb-8.8],[mx+2.8,yb-3.2]],'ln','stroke-width:.8');P(s,[[mx+2.8,yb-8.8],[mx-2.8,yb-3.2]],'ln','stroke-width:.8')}});return}
       P(s,[[X(0),yt],[X(100),yt]],'ref');var pts=[[X(0),yb]],segs=r[2];
@@ -15057,6 +15176,23 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     for(var i=0;i<4;i++){var a=168+i*44;P(s,[[a,58],[a+22,86],[a+44,58]],'ln','stroke-width:.9');P(s,[[a,86],[a+22,58],[a+44,86]],'ln','stroke-width:.9')}
     P(s,[[356,58],[380,58]]);P(s,[[356,86],[380,86]]);D(s,356,96);P(s,[[356,96],[372,96],[372,110],[380,110]]);T(s,384,62,'X1','start','m');T(s,384,90,'X2','start','m');T(s,384,114,'M','start','m');
     T(s,250,26,'Schirm','middle','m');P(s,[[248,30],[232,48]],'ln','stroke-width:.6');hd(s,164,352,126,'<5 m');T(s,12,146,'37107','start','m')};
+  // Speicherglieder
+  function corner(s,x,y){P(s,[[x-6,y],[x,y],[x,y+6]],'ln','stroke-width:1')}
+  K.k5jk=function(s){var I=[[84,'R','13'],[110,'K','9'],[136,'K','10'],[162,'C','12'],[188,'J','4'],[214,'J','5'],[240,'S','1'],[266,'S','2']];
+    kb(s,{yo:222,ins:I.map(function(p){return [p[0],p[1],'1',p[2],112]}),outs:[[123,'~Q','10','6',170],[201,'Q','10','8',170]],
+      parts:[['g',70,280,112,170,''],['r',100,146,112,130,'gt'],['t',123,125,'&'],['r',178,224,112,130,'gt'],['t',201,125,'&'],['r',230,276,112,130,'gt'],['t',253,125,'&'],['t',78,125,'R','start','m'],['t',162,126,'C','middle','m'],['l',[[162,130],[162,170]],'ds'],['t',253,146,'S','middle','m']]});
+    TS(s,123,150,'K_C','middle');TS(s,201,150,'J_C','middle');corner(s,129,160);corner(s,207,160);nr(s,292,168,'31360a')};
+  K.k5rs=function(s){kb(s,{yo:222,ins:[[84,'RI','1','1',112],[110,'R','1','2',112],[136,'R','1','3',112],[190,'S','1','11',112],[216,'S','1','12',112],[244,'X','–','13',112]],outs:[[123,'~Q','10','6',170],[216,'Q','10','8',170]],
+      parts:[['g',70,258,112,170,''],['r',76,150,112,132,'gt'],['t',113,126,'≥1'],['r',180,230,112,132,'gt'],['t',205,126,'≥1'],['t',244,126,'X','middle','m'],['t',123,154,'R'],['t',205,154,'S'],['l',[[166,112],[166,170]],'ds']],nr:[64,166,'31812a']})};
+  K.k5ab=function(s){kb(s,{yo:270,ins:[[84,'F','1','1',214],[120,'SB','1','10',112],[146,'SB','1','11',112],[172,'SB','1','12',112],[198,'SB','1','13',112],[226,'SD','1','5',130],[280,'RI','1','2',130],[306,'R','1','3',130],[332,'R','1','4',130]],
+      outs:[[94,'Q2','10','8',234],[186,'Q1','9','9',172],[306,'~Q1','10','6',172]],
+      parts:[['r',108,212,112,130,'gt'],['t',160,125,'&'],['g',108,360,130,172,''],['r',108,240,130,148,'gt'],['t',174,143,'≥1'],['r',266,346,130,148,'gt'],['t',306,143,'≥1'],['t',174,165,'S'],['t',306,165,'R'],['l',[[252,148],[252,172]],'ds'],
+        ['d',186,206],['l',[[186,206],[104,206],[104,214]]],['g',72,116,214,234,'&']],nr:[370,168,'31362']})};
+  var RSs=[[6,18,'h'],[48,67,'h'],[80,93,'h']],RSr=[[26,39,'h'],[52,63,'h'],[76,96,'h']];
+  function rsfd(s,nr,q,qn){fdg(s,{lv:1,x0:40,w:330,rh:30,nr:nr,vl:[6,18,26,39,48,52,63,67,76,80],rows:[['','S',RSs],['','R',RSr],['','Q',q],['','~Q',qn]]})}
+  K.k5rsf1=function(s){rsfd(s,'31317',[[6,26,'h'],[48,52,'h'],[63,76,'h']],[[0,6,'h'],[26,48,'h'],[52,63,'h'],[76,100,'h']])};
+  K.k5rsf2=function(s){rsfd(s,'31318',[[6,18,'h'],[48,52,'h'],[63,67,'h']],[[0,6,'h'],[18,48,'h'],[52,63,'h'],[67,100,'h']])};
+  $$('svg[data-copy]').forEach(function(v){var src=$('#'+v.dataset.copy);if(src){v.innerHTML=src.innerHTML;v.setAttribute('viewBox',src.getAttribute('viewBox'))}});
   // ---------- Ende Kapitel 5
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
