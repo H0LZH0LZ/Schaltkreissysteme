@@ -534,6 +534,8 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s331b"><span>6 Eingabeglieder</span></a>
   <a class="subnav sub2" href="#s332"><span>1 Signalanpassung 230 V≃</span></a>
   <a class="subnav sub2" href="#s333"><span>2 Signalanpassungen 230 V~</span></a>
+  <a class="subnav sub2" href="#s334"><span>2 NAMUR-Verstärker</span></a>
+  <a class="subnav sub2" href="#s335"><span>2 Grenzwertglieder</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -10587,6 +10589,219 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/33</span></div>
 </article>
+<article class="sheet" id="p3-34" data-page="3/34">
+<div class="sh-head"><div class="sh-kap">Eingabeglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 611</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s334">2 NAMUR-Verstärker · 6EC1&nbsp;611</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 611-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 611-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32228" width="340" viewBox="0 0 340 290" role="img" aria-label="Schaltung der Baugruppe 6EC1 611" style="max-width:340px"></svg></div>
+<figcaption>Bild 32228a · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 611" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085a</text>
+</svg></div>
+<figcaption>Bild 37085a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Eingabeglied für berührungslose Geber (BERO) mit zwei Zuleitungen entsprechend den NAMUR-Bestimmungen.<br>Durch Einsatz von Z-Barrieren außerhalb des Ex-Bereiches und Verlegen von Potentialausgleichsleitungen ist eine Verwendung des Eingabegliedes auch für Signale von Gebern (Kontakte, BERO) der Schutzart Ex(i), Gefahrenzone 1, möglich.<br>Das Eingabeglied enthält eine Stromquelle und einen Schaltverstärker. Über zwei Zuleitungen wird der Geber an die Eingänge Y1 (+) und Y2 (−) des Eingabegliedes angeschlossen. Abhängig von dem zwischen den Eingängen fließenden Steuerstrom schaltet der Verstärker und formt das Eingangssignal in ein systemgerechtes Ausgangssignal um.</p>
+<p><b>Stromaufnahme:</b> <span class="num">30 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">Y1, Y2</td><td>Eingänge</td></tr>
+<tr><td class="k">Q, <span class="ov">Q</span></td><td>Ausgänge</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">Y1, Y2, Q, <span class="ov">Q</span></td><td>Ist der zwischen den Eingängen Y1, Y2 fließende Steuerstrom ≦ I<sub>H</sub> − I<sub>S</sub> (Kontakt offen bzw. BERO hochohmig, &gt; 8,9 kΩ), so hat Ausgang Q Signal „0“ bzw. Ausgang <span class="ov">Q</span> Signal „1“. Ist der Steuerstrom ≧ I<sub>S</sub> (Kontakt geschlossen bzw. BERO niederohmig, &lt; 3,5 kΩ), so hat Ausgang Q Signal „1“ bzw. Ausgang <span class="ov">Q</span> Signal „0“. Die Schaltschwellen differieren um den Wert des Hysteresestromes I<sub>H</sub>. Dadurch wird immer ein eindeutiger Signalzustand an den Ausgängen erreicht.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="drow rb" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)">
+<div>
+<h4>Technische Daten</h4>
+<div class="tw"><table><tbody>
+<tr><td colspan="2"><b>Eingang Y1</b></td><td class="num numw">Geberanschluss +</td></tr>
+<tr><td colspan="2"><b>Eingang Y2</b></td><td class="num numw">Geberanschluss −</td></tr>
+<tr class="cont"><td rowspan="3"><b>Leerlaufspannung U<sub>Y1</sub>, U<sub>Y2</sub></b></td><td>min.</td><td class="num">7,4 V</td></tr>
+<tr class="cont"><td>typ.</td><td class="num">8,2 V</td></tr>
+<tr><td>max.</td><td class="num">8,9 V</td></tr>
+<tr class="cont"><td rowspan="3"><b>Schaltstrom I<sub>S</sub></b></td><td>min.</td><td class="num">1,2 mA</td></tr>
+<tr class="cont"><td>typ.</td><td class="num">1,8 mA</td></tr>
+<tr><td>max.</td><td class="num">2,1 mA</td></tr>
+<tr><td colspan="2"><b>Hysteresestrom I<sub>H</sub></b></td><td class="num">≦ 0,2 mA</td></tr>
+<tr><td colspan="2"><b>Temperaturabhängigkeit</b></td><td class="num numw">±0,2 mA, über gesamten Temperaturbereich 0 °C … 70 °C</td></tr>
+<tr><td colspan="2"><b>maximale Schaltfrequenz</b></td><td class="num">500 kHz</td></tr>
+<tr><td colspan="2"><b>Innenwiderstand</b></td><td class="num">etwa 630 Ω</td></tr>
+<tr><td colspan="2"><b>zulässige äußere Kapazität</b></td><td class="num">≦ 1 µF</td></tr>
+<tr><td colspan="2"><b>zulässiger Leitungswiderstand</b></td><td class="num">≦ 50 Ω</td></tr>
+<tr class="cont"><td rowspan="2"><b>Kurzschluss von Y1, Y2</b></td><td>mit P</td><td class="num numw">nicht zulässig</td></tr>
+<tr><td>mit M</td><td class="num numw">dauernd zulässig</td></tr>
+</tbody></table></div>
+<h4>Funktionsdiagramm</h4>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32005" width="290" viewBox="0 0 340 202" role="img" aria-label="Funktionsdiagramm 6EC1 611" style="max-width:290px"></svg></div>
+<figcaption>Bild 32005a · Funktionsdiagramm; schattiert = Signal „1“</figcaption>
+</figure>
+</div>
+<div>
+<h4>Anwendungsbeispiele</h4>
+<div class="figrow fsmall">
+<div><p>BERO nach den NAMUR-Bestimmungen nicht im (Ex)-Bereich</p>
+<figure class="fig" data-scale="0.7"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32175" width="62" viewBox="0 0 92 316" role="img" aria-label="BERO nach den NAMUR-Bestimmungen nicht im Ex-Bereich" style="max-width:62px"></svg></div>
+<figcaption>Bild 32175</figcaption>
+</figure></div>
+<div><p>Geber (NAMUR-BERO, Kontakt) im (Ex)-Bereich, Schutzart Ex(i), Gefahrenzone 1</p>
+<figure class="fig" data-scale="0.75"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32176" width="200" viewBox="0 0 264 292" role="img" aria-label="Geber im Ex-Bereich, Schutzart Ex(i), Gefahrenzone 1" style="max-width:200px"></svg></div>
+<figcaption>Bild 32176a</figcaption>
+</figure></div>
+</div>
+<p class="note"><sup>1)</sup> Z-Barriere z. B. von der Fa. Stahl Typ 8901/31-126/075/00 für +<br>Typ 8901/30-126/075/00 für −</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/34</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-35" data-page="3/35">
+<div class="sh-head"><div class="sh-kap">Eingabeglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 620</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s335">2 Grenzwertglieder · 6EC1&nbsp;620</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 620-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 620-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32314" width="400" viewBox="0 0 420 290" role="img" aria-label="Schaltung der Baugruppe 6EC1 620" style="max-width:400px"></svg></div>
+<figcaption>Bild 32314 · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 620" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085a</text>
+</svg></div>
+<figcaption>Bild 37085a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Das Grenzwertglied wird verwendet zum Überwachen von vorgegebenen Grenz- und Sollwerten elektrischer Größen, zum Umformen von Signalen beliebigen zeitlichen Verlaufs in systemgerechte binäre Signale.<br>Die Eingangsspannung U<sub>E</sub> durchläuft die Kippschleife des Grenzwertgliedes. Die Spannungsdifferenz U<sub>K</sub> − U<sub>R</sub> wird Hysterese genannt.<br>Kippspannung und Rückkippspannung können durch Wahl geeigneter Eingänge und Brücken in weiten Grenzen verändert werden.<br>Die Feineinstellung erfolgt mit eingebautem Potentiometer.</p>
+<p><b>Stromaufnahme:</b> <span class="num">25 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">A1, A2</td><td>Eingänge für Messspannung</td></tr>
+<tr><td class="k">X1, X2</td><td>Hilfsanschlüsse für Verzögerung des Eingangssignals</td></tr>
+<tr><td class="k">X3</td><td>Hilfsanschluss für Hysterese</td></tr>
+<tr><td class="k">Q</td><td>Ausgang</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">A1, A2</td><td>Die Messspannung wird je nach Höhe der Kippwerte auf die Eingänge A1 oder A2 geschaltet.<br>Überschreitet die Eingangsspannung U<sub>E</sub> die Kippspannung U<sub>K</sub>, hat der Ausgang Q Signal „1“. Das Signal „1“ am Ausgang Q bleibt so lange erhalten, bis die Eingangsspannung U<sub>E</sub> die Rückfallspannung U<sub>R</sub> unterschreitet.</td></tr>
+<tr><td class="k">X1, X2</td><td>Durch Beschalten der Hilfsanschlüsse wird das Eingangssignal verzögert. Die Verzögerungszeit kann durch externe Kondensatoren verändert werden.</td></tr>
+<tr><td class="k">X3</td><td>Mit dem Hilfsanschluss X3 lässt sich die Rückkippspannung durch wahlweises Beschalten mit M grob verändern.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)</p>
+</div>
+<div class="drow rb">
+<div>
+<h4>Technische Daten</h4>
+<h5>Kippspannung U<sub>K</sub></h5>
+<div class="tw"><table><thead><tr><th rowspan="2"></th><th colspan="2">Eingänge</th></tr><tr><th class="num">A1</th><th class="num">A2</th></tr></thead><tbody>
+<tr><td>Bereich<sup>1)</sup></td><td class="num">+1 V … +11 V</td><td class="num">+10 V … 71 V</td></tr>
+<tr><td>max. zul. Eingangsspannung</td><td class="num">+110 V</td><td class="num">+220 V</td></tr>
+<tr><td>Temperaturfehler</td><td class="num">&lt; +4 %/10 K</td><td class="num">&lt; +4 %/10 K</td></tr>
+<tr><td>Einfluss der Versorgungsspannung (im Bereich von +14,25 V … +30 V)</td><td class="num">&lt; 1 %</td><td class="num">&lt; 1 %</td></tr>
+<tr><td>Eingangswiderstand R<sub>E</sub></td><td class="num">55 kΩ</td><td class="num">320 kΩ</td></tr>
+<tr><td>erforderliche Brücke</td><td class="num">—</td><td class="num">A1 – M</td></tr>
+</tbody></table></div>
+<h5>Zeitkonstante τ<sup>2)</sup></h5>
+<div class="tw"><table><thead><tr><th rowspan="2">Beschaltung</th><th colspan="2">Zeitkonstante t [ms] bei Messspannung an:</th></tr><tr><th class="num">A1</th><th class="num">A2</th></tr></thead><tbody>
+<tr><td>X1 und X2 unbeschaltet</td><td class="num">60 µs</td><td class="num">60 µs</td></tr>
+<tr><td>Brücke von X1 nach X2</td><td class="num">4,7 ms</td><td class="num">4,1 ms</td></tr>
+<tr><td>Kondensator<sup>3)</sup> zwischen X1 und M</td><td class="num numw">47 kΩ · C (C [µF])</td><td class="num numw">41 kΩ · C (C [µF])</td></tr>
+</tbody></table></div>
+<p><b>Grenzfrequenz</b> 15 kHz</p>
+<h5>Hystereseverhalten</h5>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32174" width="290" viewBox="0 0 290 130" role="img" aria-label="Hystereseverhalten 6EC1 620" style="max-width:290px"></svg></div>
+<figcaption>Bild 32174b · Hystereseverhalten</figcaption>
+</figure>
+</div>
+<div>
+<h5>Ausgang Q, Kippverhalten</h5>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch32173" width="300" viewBox="0 0 300 236" role="img" aria-label="Kippverhalten 6EC1 620" style="max-width:300px"></svg></div>
+<figcaption>Bild 32173a · Kippverhalten; schattiert = Signal „1“</figcaption>
+</figure>
+<div class="tw"><table><tbody>
+<tr><td>U<sub>E</sub> &gt; U<sub>K</sub></td><td>Ausgang Q hat Signal „1“</td></tr>
+<tr><td>U<sub>E</sub> &lt; U<sub>K</sub></td><td>Ausgang Q hat Signal „0“</td></tr>
+<tr><td>U<sub>K</sub> &gt; U<sub>E</sub> &gt; U<sub>R</sub></td><td>Hysteresebereich</td></tr>
+</tbody></table></div>
+<h5>Rückkippspannung U<sub>R</sub></h5>
+<div class="tw"><table><thead><tr><th>Beschaltung</th><th>Rückkippspannung U<sub>R</sub></th></tr></thead><tbody>
+<tr><td>X3 unbeschaltet</td><td class="num">0,36 … 0,52 · U<sub>K</sub></td></tr>
+<tr><td>X3 mit M verbunden</td><td class="num">0,9 … 0,97 · U<sub>K</sub></td></tr>
+</tbody></table></div>
+<h5>Beispiel für die Einstellung von Kipp- und Rückkippspannung</h5>
+<p>Die Kippspannung soll 15 V betragen.<br>Die Eingangsspannung wird an A2 angeschlossen (A1 an M), das ergibt den Kippbereich 10 V … 71 V. Mit dem eingebauten Potentiometer wird der Wert 15 V eingestellt. Ohne Beschaltung beträgt die Rückkippspannung U<sub>R</sub> etwa 0,42 · 15 V = 6,3 V. Wird Hilfsanschluss X3 mit M beschaltet, beträgt die Rückkippspannung U<sub>R</sub> etwa 0,93 · 15 V = 13,95 V.</p>
+<p class="note"><sup>1)</sup> Feineinstellung mit Potentiometer.<br><sup>2)</sup> Abhängig von der Stellung des Potentiometers für die Feineinstellung der Kippspannung U<sub>K</sub>.<br><sup>3)</sup> Es dürfen nur MK-Kondensatoren für erhöhte Anforderungen verwendet werden.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/35</span></div>
+</article>
 </section>
 </div>
 
@@ -11474,6 +11689,109 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
       if(u[4]){P(s,[[x+w,y+44],[x+w+18,y+44],[x+w+18,250]]);obox(s,x+w+18,250,'–','Y','A10')}
     });
     T(s,0,0,'36038b','start','m').setAttribute('transform','translate(344 236) rotate(-90)');
+  }
+})();
+
+(function(){ // NAMUR-Verstärker 6EC1 611 (32228a, 32005a, 32175, 32176a) und Grenzwertglieder 6EC1 620 (32314, 32173a, 32174b)
+  function f(v){return +(+v).toFixed(1)}
+  function P(s,pts,cl,st){var e=el('polyline',{'class':cl||'ln',points:pts.map(function(p){return f(p[0])+','+f(p[1])}).join(' ')},s);if(st)e.setAttribute('style',st);return e}
+  function T(s,x,y,t,a,cl){return el('text',{x:f(x),y:f(y),'text-anchor':a||'middle','class':cl||''},s,t)}
+  function Ts(s,x,y,b,sub,a,cl){var t=T(s,x,y,b,a,cl);el('tspan',{'font-size':7,dy:2.5},t,sub);return t}
+  function D(s,x,y){el('circle',{'class':'dot',cx:f(x),cy:f(y),r:2.2},s)}
+  function box(s,x,t1,t2,pin){el('rect',{'class':'bx',x:x-10,y:16,width:20,height:31},s);T(s,x,28,t1);T(s,x,42,t2);T(s,x+2.5,56,String(pin),'start','m')}
+  function obox(s,x,y,t1,t2,pin,ov){el('rect',{'class':'bx',x:x-10,y:y,width:20,height:34},s);T(s,x,y+13,t1);T(s,x,y+29,t2);if(ov)P(s,[[x-4.5,y+18.5],[x+4.5,y+18.5]],'ln','stroke-width:1');T(s,x+2.5,y-3,String(pin),'start','m')}
+  function labs(s,yo){[['Eingänge',28],['S-Bel.',42],['Stift Nr.',56],['Stift Nr.',yo+4],['S-Bel.',yo+18],['Ausgänge',yo+32]].forEach(function(l){T(s,6,l[1],l[0],'start','lb')})}
+  function step(s,x,y){P(s,[[x,y],[x+6,y],[x+6,y-12],[x+12,y-12]],'bx')}
+  function arrow(s,x,y,dir){var d={r:[[x,y],[x-6,y-2.5],[x-6,y+2.5]],u:[[x,y],[x-2.5,y+6],[x+2.5,y+6]],d:[[x,y],[x-2.5,y-6],[x+2.5,y-6]]}[dir];el('polygon',{'class':'dot',points:d.map(function(p){return p.map(f).join(',')}).join(' ')},s)}
+  function namur(s,x,y,w,h){el('rect',{'class':'blk',x:x,y:y,width:w,height:h},s);P(s,[[x,y+h],[x+w,y]],'bx');
+    T(s,x+4,y+h*.32,'NAMUR','start','m');P(s,[[x+6,y+h*.42],[x+16,y+h*.42]],'ln','stroke-width:1.2');step(s,x+w-20,y+h-10)}
+  function bero(s,x,y,w,h){el('rect',{'class':'blk',x:x,y:y,width:w,height:h},s);var cx=x+w/2,cy=y+h*.42;
+    el('rect',{x:f(cx-9),y:f(cy-2.5),width:18,height:5,style:'fill:var(--fg)'},s);P(s,[[cx-6,cy+7],[cx+6,cy-7]],'bx');P(s,[[cx-11,cy+7],[cx-6,cy+7]],'bx')}
+  var s=$('#sch32228');
+  if(s){labs(s,250);[[0,[1,2],[9,8]],[150,[3,4],[11,10]]].forEach(function(u){var o=u[0],x=96+o,y=104,w=76,h=76,a=x+16,b=x+38;
+      box(s,a,'Y1','–',u[1][0]);box(s,b,'Y2','–',u[1][1]);P(s,[[a,47],[a,y]]);P(s,[[b,47],[b,y]]);
+      namur(s,x,y,w,h);T(s,a,y+10,'+','middle','m');T(s,b,y+10,'−','middle','m');
+      el('circle',{'class':'bub',cx:a,cy:y+h+2.8,r:2.6},s);P(s,[[a,y+h+5.6],[a,250]]);P(s,[[b,y+h],[b,250]]);
+      obox(s,a,250,'10','Q',u[2][0],1);obox(s,b,250,'9','Q',u[2][1])});
+    T(s,0,0,'32228a','start','m').setAttribute('transform','translate(88 240) rotate(-90)');
+  }
+  s=$('#sch32005');
+  if(s){var x0=40,x1=320,yS1=56,yS2=78;
+    P(s,[[x0,12],[x0,124],[x1,124]],'ln','stroke-width:1');arrow(s,x0,8,'u');arrow(s,x1+6,124,'r');T(s,x1+10,128,'t','start','m');
+    var t=T(s,0,0,'Steuerstrom','middle','m');t.setAttribute('transform','translate(30 70) rotate(-90)');
+    P(s,[[x0,yS1],[x1,yS1]],'ds');P(s,[[x0,yS2],[x1,yS2]],'ds');
+    el('path',{'class':'ln',d:'M48 104 L 90 56 C 105 40, 120 30, 140 42 L 196 85 C 206 100, 214 100, 225 85 L 250 58 C 262 44, 270 44, 282 56 L 330 102'},s);
+    P(s,[[112,30],[112,56]],'ln','stroke-width:.8');arrow(s,112,56,'d');P(s,[[112,78],[112,98]],'ln','stroke-width:.8');arrow(s,112,78,'u');Ts(s,104,72,'I','H','end');
+    Ts(s,224,30,'I','S','start');P(s,[[222,34],[212,54]],'ln','stroke-width:.8');
+    [90,192,246,300].forEach(function(x){P(s,[[x,yS1],[x,186]],'grid')});
+    var y1=140,y0=152;el('rect',{'class':'hi',x:90,y:y1,width:102,height:12},s);el('rect',{'class':'hi',x:246,y:y1,width:54,height:12},s);
+    P(s,[[x0,y0],[90,y0],[90,y1],[192,y1],[192,y0],[246,y0],[246,y1],[300,y1],[300,y0],[x1,y0]],'sig');P(s,[[x0,y1],[x1,y1]],'ref');
+    T(s,10,y0-2,'Q','start');T(s,x1+5,y1+3,'1','start','m');T(s,x1+5,y0+3,'0','start','m');
+    var y1b=170,y0b=182;el('rect',{'class':'hi',x:x0,y:y1b,width:50,height:12},s);el('rect',{'class':'hi',x:192,y:y1b,width:54,height:12},s);el('rect',{'class':'hi',x:300,y:y1b,width:20,height:12},s);
+    P(s,[[x0,y1b],[90,y1b],[90,y0b],[192,y0b],[192,y1b],[246,y1b],[246,y0b],[300,y0b],[300,y1b],[x1,y1b]],'sig');P(s,[[x0,y1b],[x1,y1b]],'ref');
+    T(s,10,y0b-2,'Q','start');P(s,[[10.5,y0b-12.5],[18,y0b-12.5]],'ln','stroke-width:1');T(s,x1+5,y1b+3,'1','start','m');T(s,x1+5,y0b+3,'0','start','m');
+    T(s,x1,198,'32005a','end','m');
+  }
+  s=$('#sch32175');
+  if(s){bero(s,12,8,44,40);T(s,24,44,'+','middle','m');T(s,44,44,'−','middle','m');P(s,[[24,48],[24,214]]);P(s,[[44,48],[44,214]]);
+    namur(s,4,214,80,76);T(s,24,224,'+','middle','m');T(s,44,224,'−','middle','m');el('circle',{'class':'bub',cx:24,cy:292.8,r:2.6},s);P(s,[[24,295.6],[24,306]]);P(s,[[44,290],[44,306]]);
+    T(s,0,312,'32175','start','m');
+  }
+  s=$('#sch32176');
+  if(s){var ox=46;
+    P(s,[[ox+30,6],[ox+150,6],[ox+150,62],[ox+30,62],[ox+30,6]],'dd');T(s,ox+156,40,'(Ex)-Bereich','start','m');
+    P(s,[[ox+46,20],[ox+46,30]]);P(s,[[ox+46,30],[ox+40,46]]);P(s,[[ox+46,44],[ox+46,56]]);
+    bero(s,ox+68,12,48,36);T(s,ox+82,44,'+','middle','m');T(s,ox+102,44,'−','middle','m');
+    // Leitungen zur Z-Barriere
+    P(s,[[ox+82,48],[ox+82,80]]);P(s,[[ox+102,48],[ox+102,74],[ox+120,74],[ox+120,80]]);
+    P(s,[[ox+46,56],[ox+46,70],[ox+82,70]]);D(s,ox+82,70);
+    P(s,[[ox+30,58],[ox+20,58],[ox+20,186]]);
+    P(s,[[ox+14,186],[ox+26,186]]);P(s,[[ox+16,190],[ox+24,190]]);P(s,[[ox+18,194],[ox+22,194]]);
+    T(s,ox+16,118,'Potential-','end','m');T(s,ox+16,128,'ausgleichs-','end','m');T(s,ox+16,138,'leitung','end','m');
+    // Z-Barrieren (je Widerstand – Z-Diode – Widerstand)
+    [[ox+82,0],[ox+120,1]].forEach(function(z){var x=z[0];P(s,[[x-14,80],[x+14,80],[x+14,170],[x-14,170],[x-14,80]],'dd');
+      P(s,[[x,80],[x,88]]);el('rect',{'class':'bx',x:x-3.5,y:88,width:7,height:16},s);P(s,[[x,104],[x,116]]);D(s,x,110);
+      P(s,[[x,110],[x+8,110],[x+8,113]]);el('polygon',{'class':'gt',points:[[x+3,113],[x+13,113],[x+8,120]].map(function(p){return p.join(',')}).join(' ')},s);P(s,[[x+3,120],[x+13,120]]);P(s,[[x+8,120],[x+8,124]]);
+      el('rect',{'class':'bx',x:x-3.5,y:116,width:7,height:16},s);P(s,[[x,132],[x,144]]);el('rect',{'class':'bx',x:x-3.5,y:144,width:7,height:16},s);P(s,[[x,160],[x,170]])});
+    P(s,[[ox+90,124],[ox+128,124]]);D(s,ox+90,124);D(s,ox+128,124);P(s,[[ox+109,124],[ox+109,176],[ox+20,176]]);D(s,ox+20,176);
+    T(s,ox+140,112,'Z-Barriere¹⁾','start','m');T(s,ox+140,122,'kein (Ex)-Bereich','start','m');
+    P(s,[[ox+82,170],[ox+82,190]]);P(s,[[ox+120,170],[ox+120,184],[ox+102,184],[ox+102,190]]);
+    namur(s,ox+66,190,80,76);T(s,ox+82,200,'+','middle','m');T(s,ox+102,200,'−','middle','m');el('circle',{'class':'bub',cx:ox+82,cy:268.8,r:2.6},s);P(s,[[ox+82,271.6],[ox+82,282]]);P(s,[[ox+102,266],[ox+102,282]]);
+    T(s,ox+40,282,'32176a','start','m');
+  }
+  s=$('#sch32314');
+  if(s){labs(s,250);[[0,[4,3,1,2],[6,5]],[160,[9,10,12,11],[7,8]]].forEach(function(u){var o=u[0],x=112+o,y=110,w=86,h=86,x2=x-30,x1=x-12,a1=x+30,a2=x+50,xo=x+44,xx=x+w+18;
+      box(s,x2,'X2','–',u[1][0]);box(s,x1,'X1','–',u[1][1]);box(s,a1,'A1','–',u[1][2]);box(s,a2,'A2','–',u[1][3]);
+      P(s,[[a1,47],[a1,y]]);P(s,[[a2,47],[a2,y]]);P(s,[[x1,47],[x1,y+24],[x,y+24]]);
+      P(s,[[x2,47],[x2,y+58],[x-10,y+58]]);P(s,[[x-10,y+52],[x-10,y+64]]);P(s,[[x-6,y+52],[x-6,y+64]]);P(s,[[x-6,y+58],[x,y+58]]);
+      el('rect',{'class':'blk',x:x,y:y,width:w,height:h},s);P(s,[[x,y+h],[x+w,y]],'bx');P(s,[[x+18,y+34],[x+30,y+34]],'ln','stroke-width:1.2');step(s,x+w-26,y+h-14);
+      P(s,[[xo,y+h],[xo,250]]);obox(s,xo,250,'10','Q',u[2][0]);
+      P(s,[[x+w,y+44],[xx,y+44],[xx,250]]);el('rect',{'class':'bx',x:xx-10,y:250,width:20,height:34},s);T(s,xx,263,'–');T(s,xx,279,'X3');T(s,xx+2.5,247,String(u[2][1]),'start','m')});
+    T(s,0,0,'32314','start','m').setAttribute('transform','translate(100 230) rotate(-90)');
+  }
+  s=$('#sch32173');
+  if(s){var x0=30,x1=280,yK=56,yR=72,yb=120;
+    P(s,[[x0,12],[x0,yb],[x1,yb]],'ln','stroke-width:1');arrow(s,x0,8,'u');arrow(s,x1+6,yb,'r');T(s,x1+10,yb+4,'t','start','m');
+    Ts(s,x0-4,22,'U','E','end');Ts(s,x0-4,yK+3,'U','K','end');Ts(s,x0-4,yR+3,'U','R','end');T(s,x0-4,yb+4,'0','end');
+    P(s,[[x0,yK],[x1,yK]],'ds');P(s,[[x0,yR],[x1,yR]],'ds');
+    el('path',{'class':'ln',d:'M34 104 C 50 108, 64 90, 80 64 C 92 46, 106 42, 116 50 C 126 58, 128 92, 136 96 C 142 98, 146 60, 152 34 C 156 22, 162 28, 164 50 C 168 80, 170 108, 176 108 C 186 104, 196 72, 210 62 C 222 52, 236 50, 250 52 C 262 54, 270 50, 278 52'},s);
+    [80,126,140,160,208].forEach(function(x){P(s,[[x,yK],[x,232]],'grid')});
+    var y1=190,y0=222;T(s,x0-4,180,'Ausgangssignal an Q','start','m');P(s,[[x0,166],[x0,y0],[x1,y0]],'ln','stroke-width:1');arrow(s,x0,162,'u');arrow(s,x1+6,y0,'r');T(s,x1+10,y0+4,'t','start','m');
+    T(s,x0-4,y1+4,'1','end');T(s,x0-4,y0+4,'0','end');P(s,[[x0,y1],[x1,y1]],'ref');
+    [[80,126],[140,160],[208,x1]].forEach(function(p){el('rect',{'class':'hi',x:p[0],y:y1,width:p[1]-p[0],height:y0-y1},s)});
+    P(s,[[x0,y0],[80,y0],[80,y1],[126,y1],[126,y0],[140,y0],[140,y1],[160,y1],[160,y0],[208,y0],[208,y1],[x1,y1]],'sig');
+    T(s,0,0,'32173a','start','m').setAttribute('transform','translate(292 50) rotate(-90)');
+  }
+  s=$('#sch32174');
+  if(s){var x0=24,xR=110,xK=200,y1=40,y0=104;
+    T(s,4,12,'Ausgangs-','start','m');T(s,4,22,'signal an Q','start','m');
+    P(s,[[x0,26],[x0,y0],[260,y0]],'ln','stroke-width:1');arrow(s,x0,22,'u');arrow(s,266,y0,'r');
+    P(s,[[x0,36],[xR,y1]],'ds');el('rect',{'class':'hi',x:xR,y:y1,width:xK-xR,height:y0-y1},s);
+    P(s,[[xR,y1],[220,y1]],'sig');P(s,[[xR,y1],[xR,y0]],'sig');P(s,[[xK,y1],[xK,y0]],'sig');P(s,[[x0,y0],[xK,y0]],'sig');
+    arrow(s,xR,76,'d');arrow(s,xK,70,'u');
+    T(s,206,34,'Signal „1“','start','m');T(s,206,92,'Signal „0“','start','m');
+    T(s,x0,122,'0','middle');Ts(s,xR,122,'U','R');Ts(s,xK,122,'U','K');Ts(s,262,122,'U','E');
+    T(s,0,0,'32174b','start','m').setAttribute('transform','translate(272 60) rotate(-90)');
   }
 })();
 

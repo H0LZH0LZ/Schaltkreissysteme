@@ -44,7 +44,7 @@
         46
       ],
       "status": "begonnen",
-      "hinweis": "PDF 21–37 (3/1–3/33) sind fertig; weiter mit PDF 38 (3/34–3/35).",
+      "hinweis": "PDF 21–38 (3/1–3/35) sind fertig; weiter mit PDF 39 (3/36–3/37).",
       "erledigt_pdf": [
         21,
         22,
@@ -62,7 +62,8 @@
         34,
         35,
         36,
-        37
+        37,
+        38
       ]
     },
     {
@@ -540,9 +541,19 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafiken als SVG per JS-Generator (36036 Optokoppler, 36038b Transformator), Technische Daten als Tabellen"
+    },
+    {
+      "pdf": 38,
+      "katalog": [
+        "3/34",
+        "3/35"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafiken als SVG per JS-Generator (32228a, 32005a, 32175, 32176a, 32314, 32173a, 32174b), 37085a"
     }
   ],
-  "naechste_pdf_seite": 38,
+  "naechste_pdf_seite": 39,
   "offen": [
     {
       "datei": "index.html",
@@ -694,6 +705,18 @@
       "katalog": "3/33",
       "stelle": "Kopfvermerk",
       "notiz": "Seite 3/33 trägt die Vermerke „Änderung 2.84“ und „Unverändert“ (Austauschseite); nicht übernommen. Tabelle: Druckfehler „Eingagsspannung“ berichtigt."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/35",
+      "stelle": "max. zul. Eingangsspannung A2",
+      "notiz": "„+220 V“ ist ein Grenzwert der Messspannung (keine Netzspannung) und wurde daher nicht auf 230 V geändert."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/34",
+      "stelle": "Bild 32176a",
+      "notiz": "Z-Barrieren-Innenschaltung (Widerstände, Z-Dioden) vereinfacht nachgezeichnet."
     }
   ]
 }
