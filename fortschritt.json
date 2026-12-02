@@ -44,7 +44,7 @@
         46
       ],
       "status": "begonnen",
-      "hinweis": "PDF 21–36 (3/1–3/31) sind fertig; weiter mit PDF 37 (3/32–3/33).",
+      "hinweis": "PDF 21–37 (3/1–3/33) sind fertig; weiter mit PDF 38 (3/34–3/35).",
       "erledigt_pdf": [
         21,
         22,
@@ -61,7 +61,8 @@
         33,
         34,
         35,
-        36
+        36,
+        37
       ]
     },
     {
@@ -529,9 +530,19 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Grafiken als SVG per JS-Generator (32320, 32271, 36033a, 36034, 40859b), Stromversorgung 37083, 37086, 37085"
+    },
+    {
+      "pdf": 37,
+      "katalog": [
+        "3/32",
+        "3/33"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Grafiken als SVG per JS-Generator (36036 Optokoppler, 36038b Transformator), Technische Daten als Tabellen"
     }
   ],
-  "naechste_pdf_seite": 37,
+  "naechste_pdf_seite": 38,
   "offen": [
     {
       "datei": "index.html",
@@ -671,6 +682,18 @@
       "katalog": "3/29",
       "stelle": "Bild 32355, Leitungsführung",
       "notiz": "Verdrahtung der NOR-Glieder für die Dekade 10¹ aus dem Scan erschlossen (N1 = NOR(A,B) → Umsetzer 0; NOR(B,N1) → 1; NOR(A,N1) → 2; ODER(N1,N2,N3) mit Negation → 3), Linienführung vereinfacht."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/32, 3/33",
+      "stelle": "Netzspannung 220 V → 230 V",
+      "notiz": "Nennwerte nach Vorgabe auf 230 V gesetzt (auch „3 mA bei 230 V≃“, „etwa 4 mA bei 230 V~“); die Bereichsgrenzen (z. B. 145 V … 242 V, 140 V … 264 V) sind unverändert aus dem Original übernommen und beziehen sich auf 220 V."
+    },
+    {
+      "datei": "index.html",
+      "katalog": "3/33",
+      "stelle": "Kopfvermerk",
+      "notiz": "Seite 3/33 trägt die Vermerke „Änderung 2.84“ und „Unverändert“ (Austauschseite); nicht übernommen. Tabelle: Druckfehler „Eingagsspannung“ berichtigt."
     }
   ]
 }
