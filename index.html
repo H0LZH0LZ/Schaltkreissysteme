@@ -437,7 +437,7 @@ html:not(.a4) .pj-tit{font-size:26px}
 
 /* Einklappen gilt auch für Blatt-Abschnitte (im Raster bleiben alle offen) */
 .grp.closed>section.sheets{display:none}
-html.pv .grp.closed>section.sheets{display:flex}
+html.pv .grp.closed>section.sheets{display:none}
 /* Projektblatt: mehr Luft zwischen Überschriften und Inhalten */
 .proj h3.mod{margin:22px 0 10px}
 .proj .pj-grid>div>h3.mod:first-child{margin-top:4px}
@@ -460,10 +460,9 @@ html.pv .grp>section.sheets{padding:14px 0 14px !important}
 .shw{overflow:clip}
 html.pv .shw{overflow:visible}
 /* ===== Seitenansicht: alle Seiten verkleinert als Raster (wie die Miniaturen in einem PDF-Programm) ===== */
-html.pv .tools,html.pv .grp:not(:has(>section.sheets)){display:none}
-html.pv .grp.closed>section{display:flex}
-html.pv .grp>h2{cursor:default;pointer-events:none;min-height:40px;font-size:16px}
-html.pv .grp>h2::before{display:none}
+html.pv .grp:not(:has(>section.sheets)){display:none}
+html.pv .grp.closed>section{display:none}
+html.pv .grp>h2{min-height:40px;font-size:16px}
 @media (min-width:1000px){html.pv main .wrap{max-width:1500px}}
 html.pv .grp>section.sheets{flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:var(--pvgap,16px);overflow:visible;padding:2px 0 12px}
 html.pv .sheet{cursor:zoom-in;box-shadow:0 1px 6px rgba(0,0,0,.18);transition:outline-color .15s;outline:8px solid transparent;outline-offset:-8px}
@@ -12476,7 +12475,7 @@ $$('#nav a').forEach(function(a){a.addEventListener('click',function(){
 
 /* ---------- Abschnitte auf/zu ---------- */
 var grps=$$('.grp'),allBtn=$('#allBtn');
-function grpSet(g,o){g.classList.toggle('closed',!o);$('h2',g).setAttribute('aria-expanded',o);if(o&&fits)setTimeout(figLayout,0);if(o)setTimeout(function(){fitSheets();sheetZoom()},0)}
+function grpSet(g,o){g.classList.toggle('closed',!o);$('h2',g).setAttribute('aria-expanded',o);if(o&&fits)setTimeout(figLayout,0);setTimeout(function(){if(o)fitSheets();sheetZoom()},0)}
 function allSync(){
   var anyOpen=grps.some(function(g){return !g.classList.contains('closed')});
   $('.lbl',allBtn).textContent=anyOpen?(L()==='de'?'Alle einklappen':'Collapse all'):(L()==='de'?'Alle aufklappen':'Expand all');
@@ -14060,7 +14059,8 @@ function sheetZoom(){H.classList.toggle('pv',zl>0);a4Sync();var a4=isA4(),pv=zl>
       $$('.sheet',sec).forEach(function(sh){scaleSheet(sh,tw/960)})}
     else if(a4){var z=Math.min(1,(w-4)/962)*uz;sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){scaleSheet(sh,z)})}
     else{sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){if(uz===1)scaleSheet(sh,1);else scaleSheet(sh,uz,Math.floor(w/uz))})}});
-  var v=$('#pzVal');if(v)v.textContent=zl>0?(zl===1?'1 Seite':zl+' Seiten'):Math.round(uz*100)+' %';var pi=$('#pzIn');if(pi)pi.disabled=zl<=0}
+  var v=$('#pzVal');if(v)v.textContent=zl>0?(zl===1?'1 Seite':zl+' Seiten'):Math.round(uz*100)+' %';var pi=$('#pzIn');if(pi)pi.disabled=zl<=0;
+  var ab=$('#allBtn'),pj=$('#projekt');if(ab){var r=pj&&!D.documentElement.classList.contains('pv')?pj.getBoundingClientRect():null;ab.style.right=r&&r.width?Math.max(0,ab.parentNode.getBoundingClientRect().right-r.right)+'px':'0px'}}
 /* Stufe wechseln und dabei die Seite im Blick behalten */
 function anchorSheet(y){var best=null,bd=1e9;$$('.sheet').forEach(function(sh){if(sh.offsetParent===null)return;var r=sh.getBoundingClientRect();
   var d=(y>=r.top&&y<=r.bottom)?0:Math.min(Math.abs(r.top-y),Math.abs(r.bottom-y));if(d<bd){bd=d;best=sh}});return best}
