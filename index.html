@@ -675,6 +675,9 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s460"><span>Leistungsglied 24/48 V/1,5 A</span></a>
   <a class="subnav" href="#kap4-19"><span>Digital-Analog-Umsetzer</span></a>
   <a class="subnav sub2" href="#s461"><span>Digital-Analog-Umsetzer, BCD</span></a>
+  <a class="subnav" href="#kap4-20"><span>Richtimpulsgeber</span></a>
+  <a class="subnav sub2" href="#s462"><span>Richtimpulsgeber</span></a>
+  <a class="subnav" href="#kap4-21"><span>Maße</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a class="subnav" href="#kap5-1"><span>Verknüpfungsglieder</span></a>
   <a class="subnav sub2" href="#s502a"><span>UND-Glied mit 2 Eingängen</span></a>
@@ -13663,6 +13666,19 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">4/61</span></div>
 </article>
+<article class="sheet" id="p4-62" data-page="4/62">
+<div class="sh-head"><div class="sh-kap">Richtimpulsgeber, Flachbaugruppen</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 700</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap4-20">Richtimpulsgeber</h3>
+<h3 class="mod" id="s462">1 Richtimpulsgeber · 6EC1&nbsp;700</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord"><span>Bestell-Nr.</span><span><span class="num">6EC1 700-0A</span></span></div>
+<div class="dbl"><div class="dsch"><h4>Schaltung der Baugruppe</h4><div class="figrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><figure class="fig" data-prio="1"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4ri" viewBox="0 0 200 210" role="img" aria-label="Schaltung 6EC1 700" style="max-width:170px"></svg></div><figcaption>Bild 32144 · Schaltung der Baugruppe</figcaption></figure><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:200px;margin:0 auto"><rect class="dd" x="50" y="6" width="124" height="68"/><text x="8" y="24">P</text><polyline class="ln" points="18,20 96,20"/><text x="61" y="16" class="m">z2</text><text x="100" y="24">+24 V</text><text x="8" y="44">M</text><polyline class="ln" points="18,40 96,40"/><text x="61" y="36" class="m">b2</text><text x="100" y="44">0 V</text><polyline class="ln" points="34,40 34,60 96,60"/><circle class="dot" cx="34" cy="40" r="2.2"/><text x="61" y="56" class="m">b32</text><text x="100" y="64">0 V</text><text class="m" transform="translate(188 72) rotate(-90)">36184b</text></svg></div><figcaption>Bild 36184b · Stromversorgung</figcaption></figure></div></div>
+<div class="drow r3"><div><h4>Kurzbeschreibung</h4><p>Der Richtimpulsgeber liefert nach dem Einschalten der Versorgungsspannung einen Impuls (Richtimpuls), mit dem alle Speicherglieder, Zähler usw. in die Ausgangslage gesetzt werden. Ebenso liefert der Richtimpulsgeber die erforderlichen Steuersignale für Speicher mit Remanenz.</p><p>Unterschreitet die Versorgungsspannung den Schwellwert für länger als 1,5 ms, so erscheint wieder bei Überschreiten des Schwellwertes am Ausgang RI Signal „1“. Auf diese Weise werden alle Einbrüche der Versorgungsspannung erfasst, die einen Informationsverlust der Speicherglieder mit Remanenz verursachen können.</p><p><b>Stromaufnahme:</b> <span class="num">100 mA</span></p></div><div><h4>Ein- und Ausgänge</h4><div class="tw"><table class=""><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody><tr><td><span class="k">RI</span></td><td>Richtimpulsausgang</td></tr></tbody></table></div></div><div><h4>Wirkungsweise</h4><p><b>RI</b> – Nach Einschalten der Versorgungsspannung und nach Erreichen des Schwellwertes hat der Ausgang RI für 500 ms Signal „1“, siehe Funktionsdiagramm.</p><p>Bei längeren Einbrüchen der Versorgungsspannung (&gt;1,5 ms) erscheint ebenfalls ein Richtimpuls.</p><p>Speicherglieder ohne Remanenz werden mit dem Richtimpuls in die Ausgangslage gesetzt. Bei Speichergliedern mit Remanenz wird mit dem Richtimpuls der vor dem Spannungseinbruch oder Netzausfall gespeicherte Signalzustand wieder hergestellt. Die Eingänge RI der Speicherglieder mit Remanenz dürfen nur direkt (ohne zwischengeschaltete Signalverstärker) mit dem Ausgang RI des Richtimpulsgebers verbunden werden.</p></div></div>
+<div class="drow"><div><h4>Funktionsdiagramm</h4><figure class="fig" data-prio="1.5"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="fd700" viewBox="0 0 460 170" role="img" aria-label="Funktionsdiagramm 6EC1 700" style="max-width:440px"></svg></div><figcaption>Bild 32003a · Funktionsdiagramm; schattiert = Signal „1“</figcaption></figure></div></div></div><h3 class="mod" id="kap4-21">Maße</h3><div class="dbl"><div class="drow rb" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)"><div><p>in Millimeter</p><figure class="fig" data-prio="2"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4mass" viewBox="0 0 468 256" role="img" aria-label="Maße Flachbaugruppe" style="max-width:468px"></svg></div><figcaption>Bild 32944a</figcaption></figure></div><div><h4>Platzbedarf</h4><p>Die Flachbaugruppen sind zum Einsetzen in Baugruppenträger des Einbausystems ES 902 vorgesehen. Der Platzbedarf, d. h. die Einbaubreite einer Baugruppe wird in „Standard-Einbauplätzen“ (SEP) angegeben. Falls in den Datenblättern unter „Zu beachten“ nichts anderes angegeben ist, benötigen die SIMATIC-C1-Flachbaugruppen einen Standard-Einbauplatz (1 SEP).</p><div class="tw"><table class="tight xs"><tbody><tr><td>Flachbaugruppe mit 1 SEP</td><td class="num numw">15,24 mm Breite</td></tr><tr><td>Flachbaugruppe mit 2 SEP</td><td class="num numw">30,48 mm Breite</td></tr></tbody></table></div><p>Die Baugruppenträger des Systems ES 902 sind für 28 SEP oder 32 SEP lieferbar, siehe Katalog ET.</p></div></div></div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">4/62</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
 </section>
 </div>
 
@@ -17727,6 +17743,26 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     P(s,[[24,y1+2],[24,104]],'ln','stroke-width:.6');tri(s,24,y1,'u');P(s,[[24,140],[24,y0-2]],'ln','stroke-width:.6');tri(s,24,y0,'d');T(s,24,118,'Änderung','middle','m');T(s,24,130,'von ZI','middle','m');
     P(s,[[x0+2,y0+16],[x1-2,y0+16]],'ln','stroke-width:.6');tri(s,x0,y0+16,'l');tri(s,x1,y0+16,'r');el('rect',{x:102,y:y0+8,width:16,height:14,style:'fill:var(--card)'},s);T(s,110,y0+20,'t','middle','m');
     P(s,[[200,22],[200,36]],'ln','stroke-width:.6');tri(s,200,38,'d');P(s,[[200,64],[200,76]],'ln','stroke-width:.6');tri(s,200,62,'u');T(s,244,16,'Fehler in %','end','m');nr(s,190,y0+18,'36563')};
+  // Richtimpulsgeber 6EC1 700 (Flachbaugruppe) und Maße
+  K.f4ri=function(s){var x=60,y=10,w=90;el('rect',{'class':'blk',x:x,y:y,width:w,height:w},s);P(s,[[x,y+w],[x+w,y]],'bx');
+    P(s,[[x+12,y+40],[x+24,y+40],[x+26,y+28],[x+32,y+22],[x+40,y+20]],'bx');P(s,[[x+22,y+30],[x+34,y+30]],'bx');P(s,[[x+46,y+76],[x+54,y+76],[x+56,y+66],[x+60,y+62],[x+68,y+62],[x+68,y+76],[x+78,y+76]],'bx');
+    P(s,[[105,y+w],[105,170]]);T(s,108,166,'d2','start','m');R(s,94,170,22,32,'bx');T(s,105,183,'100','middle','m');T(s,105,198,'RI','middle');
+    T(s,6,166,'Stift Nr.','start','lb');T(s,6,183,'S-Bel.','start','lb');T(s,6,198,'Ausgänge','start','lb');nr(s,164,96,'32144')};
+  K.f4mass=function(s){var k=.32,X=function(v){return 6+v*k},Y=function(v){return v*k};
+    function r(a,b,c,d,cl){R(s,X(a),Y(b),X(c)-X(a),Y(d)-Y(b),cl||'bx')}
+    function plus(a,b){T(s,X(a),Y(b)+3,'+','middle','m')}
+    function dh(a,b,yy,t,out){var ya=Y(yy);P(s,[[X(a),ya],[X(b),ya]],'ln','stroke-width:.6');if(out){tri(s,X(a),ya,'r');tri(s,X(b),ya,'l');P(s,[[X(a)-14,ya],[X(a),ya]],'ln','stroke-width:.6');P(s,[[X(b),ya],[X(b)+14,ya]],'ln','stroke-width:.6')}else{tri(s,X(a),ya,'l');tri(s,X(b),ya,'r')}
+      var tx=out?X(a)-16:(X(a)+X(b))/2;if(!out)el('rect',{x:tx-t.length*3.2-3,y:ya-8,width:t.length*6.4+6,height:14,style:'fill:var(--card)'},s);T(s,tx,ya+4,t,out?'end':'middle','m')}
+    function dv(xx,a,b,t){var xa=X(xx);P(s,[[xa,Y(a)],[xa,Y(b)]],'ln','stroke-width:.6');tri(s,xa,Y(a),'u');tri(s,xa,Y(b),'d');el('rect',{x:xa-8,y:(Y(a)+Y(b))/2-14,width:16,height:28,style:'fill:var(--card)'},s);var e=T(s,0,0,t,'middle','m');e.setAttribute('transform','translate('+(xa+4)+' '+(Y(a)+Y(b))/2+') rotate(-90)')}
+    r(88,35,125,670);r(52,500,88,595,'gt');r(125,65,1030,640);
+    [[75,110],[590,625]].forEach(function(g){P(s,[[X(125),Y(g[0])],[X(170),Y(g[0])],[X(176),Y(g[0]+8)],[X(176),Y(g[1])],[X(125),Y(g[1])]],'bx');plus(150,(g[0]+g[1])/2)});
+    r(965,100,1035,590);r(995,82,1035,105);r(995,590,1035,615);P(s,[[X(1035),Y(95)],[X(1095),Y(95)],[X(1095),Y(118)],[X(1088),Y(118)],[X(1088),Y(580)],[X(1095),Y(580)],[X(1095),Y(600)],[X(1035),Y(600)]],'bx');
+    [[995,140],[995,342],[995,372],[1013,95],[1013,603]].forEach(function(p){plus(p[0],p[1])});
+    P(s,[[X(1035),Y(65)],[X(1150),Y(65)]],'ln','stroke-width:.5');P(s,[[X(1035),Y(640)],[X(1150),Y(640)]],'ln','stroke-width:.5');dv(1140,65,640,'100');
+    r(1280,35,1365,670);r(1290,42,1318,658);P(s,[[X(1215),Y(35)],[X(1280),Y(35)]],'ln','stroke-width:.5');P(s,[[X(1215),Y(670)],[X(1280),Y(670)]],'ln','stroke-width:.5');dv(1228,35,670,'110');
+    [52,88,1030,1095,1280,1365].forEach(function(v){P(s,[[X(v),Y(v===1030?640:v===1095?600:v<100?680:670)],[X(v),Y(v===1095?770:725)]],'ln','stroke-width:.5')});
+    dh(52,88,715,'5',1);dh(88,1030,715,'165');dh(88,1095,762,'175,94');dh(1280,1365,715,'14,7',1);
+    var e=T(s,0,0,'32944a','start','m');e.setAttribute('transform','translate('+X(1420)+' '+Y(630)+') rotate(-90)')};
   // ---------- Ende Kapitel 4
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
