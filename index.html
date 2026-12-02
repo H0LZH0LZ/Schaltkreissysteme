@@ -653,6 +653,8 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav" href="#kap4-14"><span>Vergleicher</span></a>
   <a class="subnav sub2" href="#s440"><span>Koinzidenz-Vergleicher</span></a>
   <a class="subnav sub2" href="#s441"><span>Größer-Kleiner-Vergleicher</span></a>
+  <a class="subnav" href="#kap4-15"><span>Addierer</span></a>
+  <a class="subnav sub2" href="#s442"><span>Addierer, BCD</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a class="subnav" href="#kap5-1"><span>Verknüpfungsglieder</span></a>
   <a class="subnav sub2" href="#s502a"><span>UND-Glied mit 2 Eingängen</span></a>
@@ -13395,6 +13397,26 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">4/41</span></div>
 </article>
+<article class="sheet" id="p4-42" data-page="4/42">
+<div class="sh-head"><div class="sh-kap">Addierer, Flachbaugruppen</div><div class="sh-tit">SIMATIC&nbsp;C2: 6EC2 511</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap4-15">Addierer</h3>
+<h3 class="mod" id="s442">Addierer, BCD, 1 Dekade · 6EC2&nbsp;511</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord"><span>Bestell-Nr.</span><span><span class="num">6EC2 511-0A</span></span></div>
+<div class="dbl"><div class="dsch"><h4>Schaltung der Baugruppe</h4><div class="figrow" style="grid-template-columns:minmax(0,7fr) minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4add" viewBox="0 -8 420 334" role="img" aria-label="Schaltung 6EC2 511" style="max-width:420px"></svg></div><figcaption>Bild 36480b · Schaltung der Baugruppe</figcaption></figure><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:200px;margin:0 auto"><rect class="dd" x="50" y="6" width="124" height="68"/><text x="8" y="24">P</text><polyline class="ln" points="18,20 96,20"/><text x="61" y="16" class="m">z2</text><text x="100" y="24">+24 V</text><text x="8" y="44">M</text><polyline class="ln" points="18,40 96,40"/><text x="61" y="36" class="m">b2</text><text x="100" y="44">0 V</text><polyline class="ln" points="34,40 34,60 96,60"/><circle class="dot" cx="34" cy="40" r="2.2"/><text x="61" y="56" class="m">b32</text><text x="100" y="64">0 V</text><text class="m" transform="translate(188 72) rotate(-90)">36184b</text></svg></div><figcaption>Bild 36184b · Stromversorgung</figcaption></figure></div></div>
+<div class="drow r3"><div><h4>Kurzbeschreibung</h4><p>Summenbildung von 2 Summanden (BCD-codiert). Die auf der Baugruppe vorhandene Komplementbildung ermöglicht weiterhin die Subtraktion der Zahl Z1 von der Zahl Z2. Mit zusätzlichen Verknüpfungsgliedern sind Additionen im Vierquadrantenbetrieb möglich (siehe Anwendungsbeispiele).</p><p><b>Stromaufnahme:</b> <span class="num">45 mA</span></p></div><div><h4>Ein- und Ausgänge</h4><div class="tw"><table class=""><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody><tr><td><span class="k">Z1</span></td><td>Summand 1</td></tr><tr><td><span class="k">Z2</span></td><td>Summand 2</td></tr><tr><td><span class="k">SZ1</span></td><td>Vorzeichen für Summand 1</td></tr><tr><td><span class="k">ÜI</span></td><td>Eingangsübertrag</td></tr><tr><td><span class="k">KQ</span></td><td>Komplementbildung für Ausgang Z3</td></tr><tr><td><span class="k">Z3</span></td><td>Ergebnis der Summenbildung</td></tr><tr><td><span class="k">Z0</span></td><td>Ergebnis „Null“</td></tr><tr><td><span class="k">ÜQ</span></td><td>Ausgangsübertrag</td></tr></tbody></table></div></div><div><h4>Wirkungsweise</h4><p><b>SZ1</b> – Signal „0“ an SZ1, wenn Z1 positiv (Addition), Signal „1“ an SZ1, wenn Z1 negativ (Subtraktion).</p><p><b>ÜI, ÜQ, KQ</b> – Bei mehr als einer Dekade wird der Eingang ÜI der nächst höherwertigen Dekade mit dem Ausgang ÜQ der nächst niedrigeren Dekade verbunden.<br><i>Addition:</i> Eingang ÜI der niederwertigsten Dekade unbeschaltet oder mit M verbinden. Eingänge KQ aller Dekaden unbeschaltet oder mit M verbinden.<br><i>Addition oder Subtraktion:</i> Signal ÜQ der höchstwertigsten Dekade wird mit dem Signal SZ1 nach einer UND-Bedingung verknüpft und mit dem Eingang ÜI der niederwertigsten Dekade verbunden. Invertiertes Signal ÜQ der höchstwertigen Dekade wird mit dem Signal SZ1 nach einer UND-Bedingung verknüpft und mit allen Eingängen KQ verbunden.</p><p><b>Z0</b> – Signal „1“, wenn Ergebnis Null.</p><p><b>ÜQ</b> – Addition: Signal „0“ ≙ kein Übertrag, Signal „1“ ≙ Übertrag (zur nächsthöheren Dekade wird Wert 1 addiert). Subtraktion (Z2 − Z1): Signal „0“ ≙ Z3 negativ oder Null, Signal „1“ ≙ Z3 positiv.</p></div></div>
+<h4>Signalzeiten</h4><p><b>Mindestdauer der Eingangssignale</b> 7,7 µs</p></div><h4 class="sub">Anwendungsbeispiele</h4><p>Addieren (Z1 + Z2) oder Subtrahieren (Z2 − Z1) zweier Zahlen</p><div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig" data-prio="2"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4addapp" viewBox="0 0 880 300" role="img" aria-label="Addieren oder Subtrahieren zweier Zahlen" style="max-width:880px"></svg></div><figcaption>Bild 36556</figcaption></figure></div><div class="tw"><table class="tight"><tbody><tr class="grp9"><td colspan="2"><b>Vorzeichen SZ1</b></td></tr><tr class="cont"><td>SZ1 = „0“</td><td class="num numw">≙ Addition Z1 + Z2</td></tr><tr><td>SZ1 = „1“</td><td class="num numw">≙ Subtraktion Z2 − Z1</td></tr><tr class="grp9"><td colspan="2"><b>Ausgangsübertrag ÜQ</b></td></tr><tr class="cont"><td>Addition: ÜQ = „0“</td><td class="num numw">≙ kein Überlauf</td></tr><tr class="cont"><td>Addition: ÜQ = „1“</td><td class="num">≙ Überlauf</td></tr><tr class="cont"><td>Subtraktion: ÜQ = „0“</td><td class="num numw">≙ Ergebnis Z3 negativ oder „Null“</td></tr><tr><td>Subtraktion: ÜQ = „1“</td><td class="num numw">≙ Ergebnis Z3 positiv</td></tr></tbody></table></div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">4/42</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p4-43" data-page="4/43">
+<div class="sh-head"><div class="sh-kap">Addierer, Flachbaugruppen</div><div class="sh-tit">SIMATIC&nbsp;C2: 6EC2 511</div></div>
+<div class="sh-body"><div class="sh-full">
+<h4 class="sub">Anwendungsbeispiele</h4><p>Addieren im Vierquadrantenbetrieb</p><div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f4add4q" viewBox="0 0 1130 250" role="img" aria-label="Addieren im Vierquadrantenbetrieb" style="max-width:1130px"></svg></div><figcaption>Bild 36493a (Vorzeichenlogik vereinfacht dargestellt)</figcaption></figure></div><div class="tw"><table class="tight"><tbody><tr class="grp9"><td colspan="2"><b>Vorzeichen SZ1, SZ2</b></td></tr><tr class="cont"><td>SZ1 (SZ2) = „0“</td><td class="num numw">≙ Z1 (Z2) positiv</td></tr><tr><td>SZ1 (SZ2) = „1“</td><td class="num numw">≙ Z1 (Z2) negativ</td></tr><tr class="grp9"><td colspan="2"><b>Vorzeichen SZ3</b></td></tr><tr class="cont"><td>SZ3 = „0“</td><td class="num numw">≙ Ergebnis Z3 positiv oder „Null“</td></tr><tr><td>SZ3 = „1“</td><td class="num numw">≙ Ergebnis Z3 negativ</td></tr><tr class="grp9"><td colspan="2"><b>Ausgangsübertrag ÜQ</b></td></tr><tr class="cont"><td>ÜQ = „0“</td><td class="num numw">≙ kein Überlauf</td></tr><tr><td>ÜQ = „1“</td><td class="num">≙ Überlauf</td></tr></tbody></table></div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">4/43</span></div>
+</article>
 </section>
 </div>
 
@@ -17200,6 +17222,39 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
       if(k){[100,122,142].forEach(function(y){P(s,[[x-60,y],[x,y]])})}else{P(s,[[36,100],[60,100]]);T(s,32,104,'P','end','m');P(s,[[44,100],[44,122],[60,122]]);P(s,[[36,142],[60,142]]);T(s,32,146,'M','end','m')}});
     T(s,90,10,'Z1','middle','m');T(s,170,10,'Z2','middle','m');P(s,[[90,14],[90,30],[700,30]]);P(s,[[170,14],[170,38],[700,38]]);
     [100,122,142].forEach(function(y){P(s,[[750,y],[770,y]])});T(s,774,118,'Vergleicher-','start','m');T(s,774,128,'ausgänge','start','m');T(s,40,168,'35467a','start','m')};
+  // Addierer 6EC2 511
+  function addb(s,x,y){R(s,x,y,190,90,'blk');['A','B','C','D','A','B','C','D'].forEach(function(l,i){T(s,x+16+i*22+(i>3?8:0),y+12,l,'middle','m')});T(s,x+47,y+30,'Z1','middle','m');T(s,x+141,y+30,'Z2','middle','m');
+    T(s,x+4,y+26,'SZ1','start','m');T(s,x+4,y+46,'ÜI','start','m');T(s,x+4,y+66,'KQ','start','m');T(s,x+186,y+46,'ÜQ','end','m');T(s,x+95,y+40,'+','middle');P(s,[[x+86,y+46],[x+104,y+46]],'ln','stroke-width:.8');T(s,x+95,y+56,'BCD','middle','m');
+    T(s,x+80,y+70,'Z3','middle','m');['A','B','C','D'].forEach(function(l,i){T(s,x+50+i*22,y+86,l,'middle','m')});T(s,x+146,y+86,'Z0','middle','m')}
+  K.f4add=function(s){var ins=[],outs=[],parts=[],yb=100,x=170;
+    [['KQ','d2',96,66],['ÜI','d28',118,46],['SZ1','b28',140,26]].forEach(function(g){ins.push([g[2],g[0],'1',g[1],null]);parts.push(['l',[[g[2],47],[g[2],yb+g[3]],[x,yb+g[3]]]])});
+    ['d4','z6','z4','b4','d30','b30','z30','z28'].forEach(function(p,i){ins.push([x+16+i*22+(i>3?8:0),'–','1',p,yb,20])});parts.push(['l',[[x+6,10],[x+6,6],[x+90,6],[x+90,10]]]);parts.push(['t',x+48,4,'Z1','middle','m']);parts.push(['l',[[x+100,10],[x+100,6],[x+184,6],[x+184,10]]]);parts.push(['t',x+142,4,'Z2','middle','m']);
+    ['z24','b24','d24','z26'].forEach(function(p,i){outs.push([x+50+i*22,'','10',p,yb+90,20])});outs.push([x+146,'Z0','10','z32',yb+90,22]);parts.push(['l',[[x+40,yb+178],[x+40,yb+182],[x+126,yb+182],[x+126,yb+178]]]);parts.push(['t',x+83,yb+194,'Z3','middle','m']);
+    parts.push(['l',[[x+190,yb+46],[x+210,yb+46],[x+210,yb+140]]]);outs.push([x+210,'ÜQ','10','d32',null,22]);
+    kb(s,{ins:ins,outs:outs,parts:parts,yo:yb+140});addb(s,x,yb);T(s,x-6,yb+80,'36480b','end','m')};
+  K.f4addapp=function(s){var y=80;[0,1,2].forEach(function(k){var x=60+k*240;addb(s,x,y);circ(s,x-14,y+26,'SZ1');circ(s,x-14,y+66,'KQ');P(s,[[x-7.5,y+26],[x,y+26]]);P(s,[[x-7.5,y+66],[x,y+66]]);T(s,x+95,y-30,'10'+['⁰','¹','²'][k],'middle','m');
+      [0,1].forEach(function(h){var xa=x+16+h*102;P(s,[[xa-6,y-20],[xa+72,y-20]]);[0,1,2,3].forEach(function(i){P(s,[[xa+i*22,y-20],[xa+i*22,y]])});P(s,[[xa+33,y-50+h*8],[xa+33,y-20]]);D(s,xa+33,y-50+h*8)});
+      P(s,[[x+44,y+106],[x+110,y+106]]);[0,1,2,3].forEach(function(i){P(s,[[x+50+i*22,y+90],[x+50+i*22,y+106]])});P(s,[[x+77,y+106],[x+77,y+130]]);T(s,x+80,y+126,'10'+['⁰','¹','²'][k],'start','m');P(s,[[x+146,y+90],[x+146,y+170-k*6],[620,y+170-k*6]]);
+      if(k<2)P(s,[[x+190,y+46],[x+240,y+46]]);});
+    T(s,280,8,'Summand oder Subtrahend Z1','middle','m');P(s,[[80,y-50],[620,y-50]]);T(s,600,8,'Summand oder Minuend Z2','middle','m');P(s,[[180,y-42],[680,y-42]]);
+    P(s,[[30,y+46],[60,y+46]].slice(0,0));T(s,20,y+50,'','end','m');
+    R(s,620,y+150,40,26,'gt');T(s,640,y+167,'&','middle','m');P(s,[[640,y+176],[640,y+196]]);T(s,640,y+208,'Ergebnis „Null“','middle','m');T(s,520,y+200,'Summe oder Differenz Z3','middle','m');
+    var xo=60+2*240+190;P(s,[[xo,y+46],[xo+40,y+46],[xo+40,y+196]]);T(s,xo+40,y+208,'ÜQ','middle','m');
+    T(s,800,y-60,'Vorzeichen SZ1','middle','m');P(s,[[800,y-54],[800,y+120]]);circ(s,822,y-10,'SZ1');P(s,[[800,y-10],[815.5,y-10]]);D(s,800,y-10);
+    R(s,760,y+120,32,18,'gt');T(s,776,y+133,'&','middle','m');R(s,810,y+120,32,18,'gt');T(s,826,y+133,'&','middle','m');R(s,826,y+50,26,18,'gt');T(s,839,y+63,'≥1','middle','m');C(s,839,y+70.6,2.6);
+    P(s,[[xo+40,y+80],[760+8,y+80],[768,y+120]]);P(s,[[800,y+110],[784,y+110],[784,y+120]]);P(s,[[839,y+73.2],[839,y+100],[834,y+100],[834,y+120]]);P(s,[[xo+40,y+40],[839,y+40],[839,y+50]]);P(s,[[800,y+104],[818,y+104],[818,y+120]]);
+    P(s,[[776,y+138],[776,y+150],[50,y+150],[50,y+46],[60,y+46]]);P(s,[[826,y+138],[826,y+180]]);circ(s,826,y+187,'KQ');T(s,60,y+190,'36556','start','m')};
+  K.f4add4q=function(s){var y=90;[0,1,2].forEach(function(k){var x=380+k*230;addb(s,x,y);T(s,x-4,y+6,String(k+1),'end','m');
+      [0,1].forEach(function(h){var xa=x+16+h*102;P(s,[[xa-6,y-20],[xa+72,y-20]]);[0,1,2,3].forEach(function(i){P(s,[[xa+i*22,y-20],[xa+i*22,y]])});P(s,[[xa+33,y-50+h*8],[xa+33,y-20]]);D(s,xa+33,y-50+h*8)});
+      P(s,[[x+44,y+106],[x+110,y+106]]);[0,1,2,3].forEach(function(i){P(s,[[x+50+i*22,y+90],[x+50+i*22,y+106]])});P(s,[[x+77,y+106],[x+77,y+120],[x+77,y+120]]);
+      if(k<2)P(s,[[x+190,y+46],[x+230,y+46]]);if(k){circ(s,x-14,y+26,'1');circ(s,x-14,y+66,'3');P(s,[[x-7.5,y+26],[x,y+26]]);P(s,[[x-7.5,y+66],[x,y+66]])}});
+    P(s,[[427,y+120],[887,y+120]]);T(s,657,y+134,'Summe oder Differenz Z3','middle','m');circ(s,1110,y+46,'2');P(s,[[1070,y+46],[1103.5,y+46]]);
+    T(s,600,y-80,'Summand oder Subtrahend Z1','middle','m');P(s,[[400,y-50],[920,y-50]]);T(s,800,y-66,'Summand oder Minuend Z2','middle','m');P(s,[[500,y-42],[1020,y-42]]);
+    // Vorzeichenlogik vereinfacht
+    T(s,220,10,'SZ1','middle','m');T(s,260,10,'SZ2','middle','m');circ(s,16,y+26,'1');circ(s,16,y+46,'2');P(s,[[22.5,y+26],[380,y+26]]);P(s,[[22.5,y+46],[380,y+46]]);circ(s,330,y+66,'3');P(s,[[336.5,y+66],[380,y+66]]);
+    R(s,180,40,140,40,'ds');T(s,250,64,'Vorzeichenlogik','middle','m');P(s,[[220,14],[220,40]]);P(s,[[260,14],[260,40]]);P(s,[[250,80],[250,y+26]]);D(s,250,y+26);
+    R(s,60,y+80,260,40,'ds');T(s,190,y+104,'Verknüpfung (6 UND-, 3 ODER-Glieder)','middle','m');P(s,[[100,y+46],[100,y+80]]);D(s,100,y+46);P(s,[[130,y+26],[130,y+80]]);D(s,130,y+26);
+    P(s,[[140,y+120],[140,y+140]]);T(s,140,y+152,'SZ3','middle','m');P(s,[[240,y+120],[240,y+140]]);T(s,240,y+152,'ÜQ','middle','m');P(s,[[320,y+100],[330,y+100],[330,y+72.5]]);T(s,1100,y+150,'36493a','end','m')};
   // ---------- Ende Kapitel 4
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
