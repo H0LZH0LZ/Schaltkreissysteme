@@ -70,7 +70,8 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Skaliert wird per `transform: scale()` in einem Rahmen `.shw`, den das Skript um jedes Blatt legt (kein CSS-`zoom`,
   das in Safari anders wirkt). Menü-Links springen aus dem Raster immer in die Lesegröße. Vor dem Push zusätzlich mit
   Playwright-WebKit (Safari) prüfen.
-- **Projektblatt** (`#start` → `article.sheet.plain.proj#projekt`) ist das erste Blatt: Titel, Kurzbeschreibung,
+- **Projektblatt** (`#start` → `article.sheet.plain.proj#projekt`) ist das erste Blatt: Titelfoto mit Titel und Kurzbeschreibung,
+  „Inhalt und Stand“ (`#stand`, Kacheln je Kapitel „fertig“/„folgt“ – beim Kapitelabschluss die Kachel von `todo` auf fertig umstellen),
   „Links & Dokumente“ (`#links`), „Bedienung“, „Zur Digitalisierung“ (`#about`) – einspaltig untereinander. Keine separaten Abschnitte dafür.
   Blätter ohne Kopf-/Fußzeile (Projektblatt, Umschlag, Titelblatt): `article.sheet.plain`.
 - **Datenblatt-Raster (Pflicht für jedes Datenblatt, wie im Original-Katalog):** nach Überschrift, „SIMATIC C1 …“ und

@@ -316,7 +316,7 @@ figure.fig.fit.flt{float:right;clear:right;max-width:58%;min-width:0;margin:4px 
 .sh-cols .bahead{font-size:13px;color:var(--mute);padding-bottom:4px}
 html:not(.a4) .sh-cols .barow{grid-template-columns:minmax(0,1fr)}
 html:not(.a4) .sh-cols .bahead{display:none}
-.sh-cols .colbr{break-before:column;margin-top:0 !important}
+html.a4 .sh-cols .colbr{break-before:column;margin-top:0 !important}
 .sheet .tw table.tight td,.sheet .tw table.tight th{padding-top:1px;padding-bottom:1px}
 
 /* Kapitel 8/9: BERO-Programmübersicht, Bestelldaten, Sachverzeichnis */
@@ -391,7 +391,7 @@ html:not(.a4) .sheet .tw{overflow-x:auto}
 .cover .sh-full{display:flex;flex-direction:column}
 .cv-logo{font-weight:700;font-size:30px;letter-spacing:.06em;margin:6px 0 64px}
 .cv-tit{font-weight:700;font-size:38px;line-height:1.15;margin-bottom:34px}
-.cv-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:26px}
+.cv-row{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:26px}
 .cv-kat{font-weight:700;font-size:28px}.cv-nd{font-weight:600;font-size:16px}
 .cv-pic{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start}
 .cv-pic img{max-width:100%;max-height:100%;object-fit:contain;display:block}
@@ -435,6 +435,24 @@ html:not(.a4) .sheet.plain{min-height:0}html:not(.a4) #p-2{display:none}
 html:not(.a4) .pj-grid{grid-template-columns:minmax(0,1fr)}
 html:not(.a4) .pj-tit{font-size:26px}
 
+
+/* Projektblatt, überarbeitet */
+.pj-grid{max-width:none !important}
+.pj-hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding-bottom:18px;border-bottom:3px solid var(--fg);margin-bottom:6px}
+.pj-cover{width:200px;height:200px;object-fit:cover;border-radius:var(--rad);display:block}
+.pj-hero .pj-lead{border:0 !important;padding:0 !important;margin:0 !important;font-size:15px !important}
+.proj .tiles{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px}
+.proj .tile{padding:12px 14px;font-size:14px}.proj .tile .n{font-size:12px}
+.pj-kaps{margin-bottom:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pj-kaps a{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;padding:9px 12px;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:var(--rad);color:inherit;text-decoration:none;font-size:13px;line-height:1.3}
+.pj-kaps a:hover{background:var(--hov)}
+.pj-kaps b{grid-row:1/3;font-size:18px;color:var(--acc);align-self:center}
+.pj-kaps em{font-style:normal;font-size:11px;color:var(--acc);font-weight:600}
+.pj-kaps a.todo{border-left-color:var(--line)}.pj-kaps a.todo b,.pj-kaps a.todo em{color:var(--mute)}
+.proj .pj-ul,.proj p,.proj .step{font-size:13.5px;line-height:1.55}
+.proj .step::before{width:22px !important;height:22px !important;font-size:12px !important}
+@media (max-width:699px){html:not(.a4) .pj-hero{grid-template-columns:96px minmax(0,1fr);gap:14px}html:not(.a4) .pj-cover{width:96px;height:96px}
+ html:not(.a4) .proj .tiles,html:not(.a4) .pj-kaps{grid-template-columns:1fr !important}html:not(.a4) .pj-hero .pj-lead{grid-column:1/-1}}
 /* Einklappen gilt auch für Blatt-Abschnitte (im Raster bleiben alle offen) */
 .grp.closed>section.sheets{display:none}
 html.pv .grp.closed>section.sheets{display:none}
@@ -595,10 +613,17 @@ html.pv .sheet *{pointer-events:none}
 <section class="card doc sheets">
 <article class="sheet plain proj" id="projekt" data-page="Projekt">
 <div class="sh-body"><div class="sh-full">
+<div class="pj-hero">
+<img class="pj-cover" src="bilder/titel.jpg" width="200" height="200" alt="Titelfoto des Katalogs: Block, Kleinblock und Flachbaugruppe SIMATIC C1">
+<div>
 <div class="pj-kicker">Digitaler Nachbau · <span class="badge">v0.1</span></div>
 <div class="pj-tit">Schaltkreissysteme SIMATIC&nbsp;C1, C2</div>
 <div class="pj-sub">Siemens-Katalog ST 11 · 1981</div>
-<p class="pj-lead">Der Katalog Seite für Seite im Layout des Originals: Text und Tabellen als echtes HTML, Schaltungen und Diagramme als neu gezeichnete Vektorgrafiken – durchsuchbar und bei jeder Vergrößerung scharf. Fertig sind Kapitel 1–3, 8 und 9 mit Sachverzeichnis; die Kapitel 4–7 folgen.</p>
+<p class="pj-lead">Der Katalog Seite für Seite im Layout des Originals: Text und Tabellen als echtes HTML, Schaltungen und Diagramme als neu gezeichnete Vektorgrafiken – durchsuchbar und bei jeder Vergrößerung scharf.</p>
+</div>
+</div>
+<h3 class="mod" id="stand">Inhalt und Stand</h3>
+<div class="pj-kaps"><a class="pj-k" href="#kap1"><b>1</b><span>Systembeschreibung</span><em>fertig</em></a><a class="pj-k" href="#kap2"><b>2</b><span>Projektierungshinweise</span><em>fertig</em></a><a class="pj-k" href="#kap3"><b>3</b><span>Datenblätter Blöcke, Großblöcke</span><em>fertig</em></a><a class="pj-k todo" href="#kap4"><b>4</b><span>Datenblätter Flachbaugruppen</span><em>folgt</em></a><a class="pj-k todo" href="#kap5"><b>5</b><span>Datenblätter Kleinblöcke</span><em>folgt</em></a><a class="pj-k todo" href="#kap6"><b>6</b><span>Sicherheitsgerichtete SIMATIC-Steuerungen</span><em>folgt</em></a><a class="pj-k todo" href="#kap7"><b>7</b><span>Zubehör</span><em>folgt</em></a><a class="pj-k" href="#kap8"><b>8</b><span>Signalgeber</span><em>fertig</em></a><a class="pj-k" href="#kap9"><b>9</b><span>Bestelldaten, Sachverzeichnis, Geschäftsstellenverzeichnis</span><em>fertig</em></a></div>
 <div class="pj-grid">
 <div>
 <h3 class="mod" id="links">Links &amp; Dokumente</h3>
