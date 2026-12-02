@@ -43,8 +43,8 @@
         21,
         46
       ],
-      "status": "begonnen",
-      "hinweis": "PDF 21–44 (3/1–3/47) sind fertig; weiter mit PDF 45 (3/48–3/49).",
+      "status": "fertig",
+      "hinweis": "Fertig (3/1–3/50).",
       "erledigt_pdf": [
         21,
         22,
@@ -69,9 +69,10 @@
         41,
         42,
         43,
-        44
-      ],
-      "naechste_pdf_seite": 45
+        44,
+        45,
+        46
+      ]
     },
     {
       "runde": 1,
@@ -149,7 +150,7 @@
       "runde": 2,
       "teil": "Grafiken Kapitel 3",
       "datei": "index.html",
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 2,
@@ -618,6 +619,20 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Ausgaberelais 6EC1 661 (42307a, Frontansicht 42308), Leistungsglied 230 V~ 6EC1 755 (36725a, Belastungsdiagramm 35804 als Generator; Kurven aus dem Scan abgegriffen)"
+    },
+    {
+      "pdf": [
+        45,
+        46
+      ],
+      "katalog": [
+        "3/48",
+        "3/49",
+        "3/50"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Richtimpulsgeber 6EC1 700 (32318, 32003a), Abmessungen (Maßbild-Generatoren mb1–mb3, st1, st2: 31649b, 42136a, 36830a, 36743a, 42138); Inhalt 3/1 um Ausgabeglieder, Richtimpulsgeber, Abmessungen ergänzt"
     }
   ],
   "naechste_pdf_seite": 40,
