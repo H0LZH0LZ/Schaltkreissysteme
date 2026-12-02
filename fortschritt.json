@@ -644,7 +644,7 @@
       "stelle": "Kopfvermerk der Seite",
       "notiz": "Seite 2/7 trägt in beiden Scans den Vermerk „Änderung Februar 1984 zum Katalog ST 11 · 1981 – Wir bitten, folgende Seiten auszutauschen: 2/7, 2/8, 3/33 bis 3/36, 4/3, 4/4, 4/9, 4/10, 4/21, 4/22, 4/51, 4/52, 5/3, 5/4, 5/17, 5/18, 7/1, 7/2, 7/11 bis 7/14.“ Nicht in den Text übernommen (Seitenkopf); ggf. unter „Zur Digitalisierung“ erwähnen."
     },
-    "3/5 läuft 2 px über, Bilder nur 25 % – Seitenzuordnung gegen das Original prüfen (tools/layoutpruefung.py).",
+    "3/5: Bilder nur ca. 20 % – Seite ist sehr voll, Seitenzuordnung gegen das Original prüfen (tools/layoutpruefung.py).",
     {
       "datei": "index.html",
       "katalog": "Kapitel 2",
