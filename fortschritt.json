@@ -102,7 +102,7 @@
         90,
         94
       ],
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 1,
@@ -168,7 +168,7 @@
       "runde": 2,
       "teil": "Grafiken Kapitel 6",
       "datei": "index.html",
-      "status": "offen"
+      "status": "fertig"
     },
     {
       "runde": 2,
@@ -671,6 +671,19 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Zubehör: 15 Fotos (KI-entrastert), Zeichnungen als Generatoren (K.psg … K.pruef); Maßbilder vereinfacht (Umriss und Hauptmaße). 220/380 V als 230/400 V."
+    },
+    {
+      "pdf": [
+        90,
+        94
+      ],
+      "katalog": [
+        "6/1",
+        "6/8"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Sicherheitsgerichtete Steuerungen: 3 Datenblätter, Betriebsarten, Funktionsdiagramme (Generator fdg), Prüfbescheinigungen als Bilder (s06-03/05/07), Maßbilder vereinfacht."
     }
   ],
   "naechste_pdf_seite": 40,
@@ -853,6 +866,8 @@
     "3/38: Original schreibt „Grenzwertfassung“ und in Beispiel 4 „Wenn die Vergleichsspannung U negativer …“ – als „Grenzwerterfassung“ bzw. „Messspannung U“ übernommen (offensichtliche Druckfehler). Bildnummer 32494a schwer lesbar.",
     "Kapitel 9: Geschäftsstellenverzeichnis fehlt im Scan (PDF endet mit A/1); Sachverzeichnis-Links auf Kapitel 4–7 werden aktiv, sobald diese Seiten existieren (Build in tools nicht automatisch – Links dann ergänzen).",
     "3/42: Bilder nur 29 % – sehr volle Seite (drei Leistungsglieder, große Tabelle).",
-    "Kapitel 7: Maß- und Aufbauzeichnungen (7/4–7/7) vereinfacht nachgezeichnet – Hauptmaße übernommen, Details (Lochbilder, Schrägansichten) nicht vollständig."
+    "Kapitel 7: Maß- und Aufbauzeichnungen (7/4–7/7) vereinfacht nachgezeichnet – Hauptmaße übernommen, Details (Lochbilder, Schrägansichten) nicht vollständig.",
+    "6/7: In der Vorlage sind die Legenden der Funktionsdiagramme 42316/42315 vertauscht (links „t_W eingestellte Wartezeit“, rechts „t_Ü …“). Auf der Webseite passend zum Text zugeordnet: links t_Ü, rechts t_W.",
+    "Kapitel 6: Maßbilder 6/8 (42323, 42324, 42325) vereinfacht nachgezeichnet – Hauptmaße übernommen, Kühlkörper- und Schraubdetails vereinfacht."
   ]
 }

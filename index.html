@@ -605,6 +605,13 @@ html.pv .sheet *{pointer-events:none}
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
+  <a class="subnav" href="#kap6-1"><span>Fehlersichere Baugruppen</span></a>
+  <a class="subnav" href="#kap6-2"><span>Aufbau einer sicherheitsgerichteten Steuerung</span></a>
+  <a class="subnav" href="#kap6-3"><span>Datenblätter</span></a>
+  <a class="subnav sub2" href="#s602"><span>Überwachungs-Baugruppe</span></a>
+  <a class="subnav sub2" href="#s604"><span>Ausgabeversorgungs-Baugruppe</span></a>
+  <a class="subnav sub2" href="#s606"><span>Frequenzauswertungs-Baugruppe</span></a>
+  <a class="subnav sub2" href="#s608"><span>Maße</span></a>
   <a href="#kap7"><span data-l="de">7 Zubehör</span></a>
   <a class="subnav" href="#kap7-1"><span>Prüfsignalgeber (Block)</span></a>
   <a class="subnav" href="#kap7-2"><span>Netzgerät (Block)</span></a>
@@ -12073,8 +12080,164 @@ html.pv .sheet *{pointer-events:none}
 <!-- ============ Kapitel 6 ============ -->
 <div class="grp" id="kap6">
 <h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></h2>
-<section class="card doc">
-<p class="src"><span data-l="de">Folgt – dieses Kapitel ist noch nicht digitalisiert.</span></p>
+<section class="card doc sheets">
+<article class="sheet" id="p6-1" data-page="6/1">
+<div class="sh-head"><div class="sh-kap">Sicherheitsgerichtete SIMATIC-Steuerungen</div><div class="sh-tit"></div></div>
+<div class="sh-body"><div class="sh-toc"><table><thead><tr><th>Benennung</th><th class="num">Seite</th></tr></thead><tbody><tr><td><a href="#kap6-1">Fehlersichere Baugruppen</a></td><td class="num"><a href="#kap6-1">6/1</a></td></tr><tr><td><a href="#kap6-2">Aufbau einer sicherheitsgerichteten Steuerung</a></td><td class="num"><a href="#kap6-2">6/1</a></td></tr><tr><td><a href="#kap6-3">Datenblätter</a></td><td class="num"><a href="#kap6-3">6/2</a></td></tr></tbody></table></div><div class="sh-cols">
+<h3 class="mod" id="kap6-1">Fehlersichere Baugruppen</h3>
+<p>Für den Aufbau sicherheitsgerichteter Steuerungen stehen als Ergänzung zum Schaltkreissystem SIMATIC&nbsp;C1 folgende fehlersichere, TÜV-geprüfte Baugruppen zur Verfügung.</p>
+<h5>Überwachungs-Baugruppe</h5>
+<p>Zum Überwachen von je zwei statischen Signalen auf Äquivalenz (Signalgleichheit) oder Antivalenz (Signalungleichheit). Ein Kontrollsignal wird bei zulässigen Signalkombinationen durchgeschaltet, bzw. bei unzulässigen Signalkombinationen oder einem Fehler in der Baugruppe selbst gesperrt. Als Kontrollsignal dient eine Rechteckspannung von 24 V<sub>SS</sub> mit einer Frequenz von 20 kHz.</p>
+<h5>Ausgabeversorgungs-Baugruppe</h5>
+<p>Zur Stromversorgung der Ausgabe- und Stellgeräte sowie zum Erzeugen des Kontrollsignales. Die Ausgangsspannung wird unterbrochen: bei Wegfall des Kontrollsignales oder einem Fehler in der Baugruppe selbst.</p>
+<h5>Frequenzauswertungs-Baugruppe</h5>
+<p>Zum Überbrücken kurzzeitiger Kontrollsignalunterbrechungen, hervorgerufen durch vorgeschaltete Überwachungsglieder. Als Wiedereinschaltsperre nach einer längeren Kontrollunterbrechung. Bei einem Fehler in der Baugruppe selbst wird das Kontrollsignal gesperrt.</p>
+<h3 class="mod" id="kap6-2">Aufbau einer sicherheitsgerichteten Steuerung</h3>
+<p>Sicherheitsgerichtete Steuerungen verhindern, dass Fehler in der Steuerung eine Auswirkung auf die zu steuernde Anlage haben. Das folgende Bild zeigt den grundsätzlichen Aufbau einer sicherheitsgerichteten SIMATIC-Steuerung. Sie ist mit SIMATIC-C1-Baugruppen 2-kanalig aufgebaut und wird durch fehlersichere Ergänzungsbaugruppen überwacht.</p>
+<div class="colbr"></div><figure class="fig" data-prio="1"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="bb6" viewBox="0 0 530 500" role="img" aria-label="Aufbau einer sicherheitsgerichteten SIMATIC-Steuerung" style="max-width:470px"></svg></div><figcaption>Bild 42322a · Grundsätzlicher Aufbau</figcaption></figure>
+<p>Alle Steuerungsfunktionen werden in zwei voneinander unabhängigen Kanälen ausgeführt. Je nach Aufbau werden die Signale beider Kanäle von Überwachungsgliedern auf Äquivalenz (Signalgleichheit) oder Antivalenz (Signalungleichheit) überprüft.</p>
+<p>Das Kontrollsignal, erzeugt vom Taktgeber auf der Ausgabeversorgungs-Baugruppe, durchläuft die Überwachungsglieder sowie eine oder mehrere Frequenzauswertungen und wird der Ausgabeversorgung zugeführt.</p>
+<p>Bei einem Fehler wird die Signalausgabe spannungslos.</p>
+<p>Führt ein Fehler zum „Einfrieren“ eines momentanen Signalzustandes, so wird er erst beim nächsten Signalwechsel erkannt. Die Anwendung dieses Systems setzt daher eine Betriebsweise voraus, bei der sich sämtliche Signale der Steuerung mindestens einmal innerhalb von 24 Stunden ändern.</p>
+<p>Eine „Projektierungsanleitung für sicherheitsgerichtete Steuerung“ gibt wichtige Hinweise für den Aufbau derartiger Steuerungen.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">6/1</span></div>
+</article>
+<article class="sheet" id="p6-2" data-page="6/2">
+<div class="sh-head"><div class="sh-kap">Überwachungs-Baugruppe, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 730</div></div>
+<div class="sh-body"><div class="sh-full">
+<span id="kap6-3"></span><h3 class="mod" id="s602">Überwachungs-Baugruppe · 6EC1&nbsp;730</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord"><span>Bestell-Nr.</span><span><span class="num">6EC1 730-3A</span> (Block)</span></div>
+<div class="dbl"><div class="dsch"><h4>Schaltung der Baugruppe</h4><div class="figrow"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="u730" viewBox="0 0 370 340" role="img" aria-label="Schaltung Überwachungs-Baugruppe 6EC1 730" style="max-width:370px"></svg></div><figcaption>Bild 42309a · Schaltung der Baugruppe</figcaption></figure><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:220px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung</figcaption>
+</figure>
+</div></div>
+<div class="drow r3"><div><h4>Kurzbeschreibung</h4><p>Die Baugruppe enthält zwei Überwachungsglieder mit zwei NICHT-Gliedern. Jedes Überwachungsglied dient zur Überwachung von je zwei statischen Signalen auf Äquivalenz (Signalgleichheit) oder Antivalenz (Signalungleichheit) und Fehleranzeige mit einer Leuchtdiode.</p><p>Die Baugruppe ist fehlersicher (siehe Prüfbescheinigung), d. h. bei einem Fehler in der Baugruppe wird das Kontrollsignal gesperrt.</p><p><b>Stromaufnahme:</b> <span class="num">12 mA</span> (bei 24 V, ohne Ausgangsbelastung)</p></div>
+<div><h4>Ein- und Ausgänge</h4><div class="tw"><table class=""><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody><tr><td><span class="k">A, B</span></td><td>Eingänge für Antivalenzüberwachung</td></tr><tr><td><span class="k">C</span></td><td>NICHT-Glieder-Eingang</td></tr><tr><td><span class="k">Q</span></td><td>NICHT-Glieder-Ausgang</td></tr><tr><td><span class="k">If</span></td><td>Kontrollsignaleingang</td></tr><tr><td><span class="k">Qf</span></td><td>Kontrollsignalausgang</td></tr><tr><td><span class="k">XP</span></td><td>Eingang für Prüfsignal</td></tr></tbody></table></div></div>
+<div><h4>Wirkungsweise</h4><h5>Überwachung auf Antivalenz</h5><div class="tw"><table class=""><tbody><tr><td><span class="k">A, B</span></td><td>Signale an A und B.</td></tr><tr><td><span class="k">If, Qf</span></td><td>Bei Antivalenz der Signale wird das Kontrollsignal von If auf Qf durchgeschaltet, bzw. bei Äquivalenz gesperrt.</td></tr></tbody></table></div><h5>Überwachung auf Äquivalenz</h5><div class="tw"><table class=""><tbody><tr><td><span class="k">A, C</span></td><td>Signale an A und C; Verbindung Q mit B.</td></tr><tr><td><span class="k">B, Q, If, Qf</span></td><td>Bei Äquivalenz der Signale wird das Kontrollsignal durchgeschaltet, bzw. bei Antivalenz gesperrt.</td></tr></tbody></table></div><h5>Überprüfung der Leuchtdiode</h5><div class="tw"><table class=""><tbody><tr><td><span class="k">XP, Qf</span></td><td>Prüfsignal (Potential P) an XP. Bei durchgeschaltetem Kontrollsignal leuchtet die Leuchtdiode auf.</td></tr></tbody></table></div></div></div>
+<div class="warn dwide"><span class="wt">Zu beachten</span><p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)</p></div>
+<div class="drow"><div><h4>Technische Daten</h4><div class="tw"><table class="tight"><tbody><tr class="grp9"><td colspan="2">Eingänge A, B, C</td></tr><tr class="cont"><td>Spannungsbereich für Signal „0“</td><td class="num">−2 V … +3 V</td></tr><tr><td>Spannungsbereich für Signal „1“</td><td class="num">+8,8 V … +60 V</td></tr><tr class="grp9"><td colspan="2">Eingang If (Kontrollsignal)</td></tr><tr class="cont"><td>Spannung bei Impuls</td><td class="num">&gt;+15 V</td></tr><tr><td>Spannung bei Pause</td><td class="num">&lt;+3 V</td></tr></tbody></table></div></div></div></div>
+<p class="note"><sup>1)</sup> 1S-Belastung (Standard-Belastung): Eingangsstrom eines typischen SIMATIC-C1-Signaleinganges (+0,2 mA … +0,85 mA). 1F-Belastung entspricht 100 kΩ.</p><p class="note"><sup>2)</sup> 12 mA.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">6/2</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p6-3" data-page="6/3">
+<div class="sh-head"><div class="sh-kap">Überwachungs-Baugruppe, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 730</div></div>
+<div class="sh-body"><div class="sh-full">
+<h4 class="sub">Betriebsarten</h4>
+<p>Signal 1 und Signal 2 stammen von den beiden zu überwachenden Kanälen.</p>
+<div class="dbl"><div class="drow r2"><div><h5>Äquivalenzüberwachung</h5><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="b42310" viewBox="0 0 222 212" role="img" aria-label="Äquivalenzüberwachung" style="max-width:200px"></svg></div><figcaption>Bild 42310b</figcaption></figure></div><div><h4>Funktionsdiagramm</h4><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f42317" viewBox="0 0 470 200" role="img" aria-label="Funktionsdiagramm Äquivalenzüberwachung" style="max-width:470px"></svg></div><figcaption>Bild 42317</figcaption></figure></div></div>
+<div class="drow r2"><div><h5>Antivalenzüberwachung</h5><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="b42311" viewBox="0 0 222 212" role="img" aria-label="Antivalenzüberwachung" style="max-width:200px"></svg></div><figcaption>Bild 42311b</figcaption></figure></div><div><h4>Funktionsdiagramm</h4><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f42318" viewBox="0 0 470 200" role="img" aria-label="Funktionsdiagramm Antivalenzüberwachung" style="max-width:470px"></svg></div><figcaption>Bild 42318</figcaption></figure></div></div>
+<div class="drow rb"><div><h4>Prüfbescheinigung</h4><figure class="fig photo"><div class="pic"><img src="bilder/s06-03_1.webp" width="254" height="356" style="width:254px;max-width:100%;height:auto" alt="Prüfbescheinigung"></div><figcaption>Prüfbescheinigung</figcaption></figure></div><div><p><b>Maße</b> siehe Seite <a href="#p6-8">6/8</a>.</p></div></div></div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">6/3</span></div>
+</article>
+<article class="sheet" id="p6-4" data-page="6/4">
+<div class="sh-head"><div class="sh-kap">Ausgabeversorgungs-Baugruppe, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 735</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s604">Ausgabeversorgungs-Baugruppe · 6EC1&nbsp;735</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord"><span>Bestell-Nr.</span><span><span class="num">6EC1 735-3B</span></span></div>
+<div class="dbl"><div class="dsch"><h4>Schaltung der Baugruppe</h4><div class="figrow" style="grid-template-columns:minmax(0,3fr) minmax(0,1fr)"><figure class="fig" data-prio="1"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="av735" viewBox="0 0 500 240" role="img" aria-label="Schaltung Ausgabeversorgungs-Baugruppe 6EC1 735" style="max-width:520px"></svg></div><figcaption>Bild 42320b</figcaption></figure><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:220px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 26,25"/><rect class="bx" x="26" y="21" width="16" height="8"/><polyline class="ln" points="42,25 96,25"/><text x="34" y="18" class="m" text-anchor="middle">4A</text>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung (mit Einlötsicherung 4 A)</figcaption>
+</figure>
+</div></div>
+<div class="drow r3"><div><h4>Kurzbeschreibung</h4><p>Die Baugruppe enthält einen Laststromversorgungsteil sowie Hilfseinrichtungen wie Taktgeber, Starteinrichtung und Prüftaste (T2).</p><p>Die Laststromversorgung speist die Signalausgabe und Stellgeräte. Ihre Ausgangsspannung wird bei Wegfall des Kontrollsignals unterbrochen. Der Taktgeber erzeugt das für die Überwachung erforderliche Kontrollsignal. Die Starteinrichtung erzeugt ein Startsignal für die Frequenzauswertungs-Baugruppe. Die Prüftaste dient der Fehlerlokalisierung in der Überwachungsschleife der Überwachungsbaugruppen.</p><p>Die Baugruppe ist fehlersicher (siehe Prüfbescheinigung), d. h. bei einem Fehler in der Baugruppe wird das Kontrollsignal gesperrt.</p>
+<p><b>Stromaufnahme:</b> Elektronik <span class="num">200 mA</span>, Last <span class="num">1,3 · I<sub>PL</sub></span></p>
+</div><div><h4>Ein- und Ausgänge</h4><div class="tw"><table class=""><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody><tr><td><span class="k">If</span></td><td>Kontrollsignaleingang</td></tr><tr><td><span class="k">F</span></td><td>Freigabeeingang</td></tr><tr><td><span class="k">ML, PL</span></td><td>Laststromversorgungsausgänge</td></tr><tr><td><span class="k">XS</span></td><td>Ausgang für Startsignal</td></tr><tr><td><span class="k">Qf</span></td><td>Kontrollsignalausgang</td></tr><tr><td><span class="k">XP</span></td><td>Ausgang für Prüfsignal</td></tr></tbody></table></div></div>
+<div><h4>Wirkungsweise</h4><div class="tw"><table class=""><tbody><tr><td><span class="k">If, ML, PL, Qf</span></td><td>Die Laststromversorgung (Gegentaktgleichstromwandler) arbeitet mit dem Kontrollsignal als Steuertakt und liefert über die Anschlüsse ML, PL eine galvanisch getrennte Spannung U<sub>PL</sub>.</td></tr><tr><td><span class="k">F</span></td><td>Die Spannung U<sub>PL</sub> kann bei vorhandenem Kontrollsignal über den Freigabeeingang F ein- und ausgeschaltet werden.</td></tr><tr><td><span class="k">XS</span></td><td>Beim Einschalten der Stromversorgung wird über den Ausgang XS selbsttätig ein Startsignal abgegeben. Nach Ansprechen der Wiedereinschaltsperre muss die Taste T1 betätigt werden, damit ein Startsignal abgegeben werden kann. Während der Dauer des Startsignals wird die Spannung U<sub>PL</sub> abgeschaltet.</td></tr><tr><td><span class="k">XP</span></td><td>Der Ausgang XP wird mit den Eingängen XP der Überwachungsbaugruppen verbunden.</td></tr></tbody></table></div></div></div>
+<div class="warn dwide"><span class="wt">Zu beachten</span><p>Hilfsanschluss XS darf direkt nur mit einem Hilfsanschluss XS einer Baugruppe „Frequenzauswertung“ verbunden werden. Müssen mehrere Hilfsanschlüsse XS der Baugruppe „Frequenzauswertung“ angeschlossen werden, sind diese mit Dioden gegenseitig voneinander zu entkoppeln.</p></div>
+<h4>Technische Daten</h4><div class="drow r2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><div class="tw"><table class="tight"><tbody><tr class="grp9"><td colspan="2">Ausgangsspannung U<sub>PL</sub></td></tr><tr class="cont"><td>Nennwert</td><td class="num">+24 V</td></tr><tr><td>Bereich</td><td class="num">+20 V … +30 V <sup>2)</sup></td></tr><tr class="grp9"><td colspan="2">Ausgangsstrom I<sub>PL</sub></td></tr><tr class="cont"><td>Nennwert</td><td class="num">2,5 A</td></tr><tr><td>Maximalwert</td><td class="num">3,0 A</td></tr><tr class="grp9"><td colspan="2">Kurzschlussschutz</td></tr><tr class="cont"><td>Eingang</td><td class="num numw">4 A Einlötsicherung</td></tr><tr><td>Ausgang</td><td class="num numw">4 A, G-Schmelzeinsatz FF4G nach DIN 41571</td></tr><tr class="grp9"><td colspan="2">Abschaltzeit t<sub>A</sub> <sup>3)</sup></td></tr><tr class="cont"><td>bei I<sub>PL</sub> = 0 A</td><td class="num">≦30 ms</td></tr><tr><td>bei I<sub>PL</sub> = 2,5 A</td><td class="num">≦1 ms</td></tr></tbody></table></div></div><div><div class="tw"><table class="tight"><tbody><tr class="grp9"><td colspan="2">Eingang F</td></tr><tr class="cont"><td>Signal „0“</td><td class="num">−2 V … +8,8 V</td></tr><tr><td>Signal „1“</td><td class="num">+15 V … +30 V</td></tr><tr class="grp9"><td colspan="2">Kontrollsignal</td></tr><tr class="cont"><td>Frequenz</td><td class="num">20 kHz</td></tr><tr class="cont"><td>Spannung bei Impuls</td><td class="num">&gt;+15 V</td></tr><tr><td>Spannung bei Pause</td><td class="num">&lt;+3 V</td></tr></tbody></table></div></div></div></div>
+<p class="note"><sup>1)</sup> 1S-Belastung (Standard-Belastung): Eingangsstrom eines typischen SIMATIC-C1-Signaleinganges (+0,2 mA … +0,85 mA). 1F-Belastung entspricht 100 kΩ.</p><p class="note"><sup>2)</sup> Abhängig von der Versorgungsspannung U<sub>P</sub>. &nbsp;<sup>3)</sup> Vom Augenblick der Frequenzunterbrechung ab. &nbsp;<sup>4)</sup> An den Ausgang XS darf nur 1 Eingang XS der Frequenzauswertungs-Baugruppe angeschlossen werden.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">6/4</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p6-5" data-page="6/5">
+<div class="sh-head"><div class="sh-kap">Ausgabeversorgungs-Baugruppe, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 735</div></div>
+<div class="sh-body"><div class="sh-full">
+<div class="dbl"><div class="drow rb"><div><h4>Anwendungsbeispiel</h4><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="aw735" viewBox="0 0 480 300" role="img" aria-label="Anwendungsbeispiel Ausgabeversorgungs-Baugruppe" style="max-width:430px"></svg></div><figcaption>Bild 42321b · Anwendungsbeispiel</figcaption></figure></div><div><h4>Funktionsdiagramm</h4><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f42319" viewBox="0 0 470 280" role="img" aria-label="Funktionsdiagramm Ausgabeversorgungs-Baugruppe" style="max-width:470px"></svg></div><figcaption>Bild 42319b · t<sub>A</sub> Abschaltzeit</figcaption></figure></div></div>
+<div class="drow rb"><div><h4>Prüfbescheinigung</h4><figure class="fig photo"><div class="pic"><img src="bilder/s06-05_1.webp" width="233" height="329" style="width:233px;max-width:100%;height:auto" alt="Prüfbescheinigung"></div><figcaption>Prüfbescheinigung</figcaption></figure></div><div><p><b>Maße</b> siehe Seite <a href="#p6-8">6/8</a>.</p></div></div></div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">6/5</span></div>
+</article>
+<article class="sheet" id="p6-6" data-page="6/6">
+<div class="sh-head"><div class="sh-kap">Frequenzauswertungs-Baugruppe, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 740</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s606">Frequenzauswertungs-Baugruppe · 6EC1&nbsp;740</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord"><span>Bestell-Nr.</span><span><span class="num">6EC1 740-3A</span> (Block)</span></div>
+<div class="dbl"><div class="dsch"><h4>Schaltung der Baugruppe</h4><div class="figrow"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="fa740" viewBox="0 0 290 435" role="img" aria-label="Schaltung Frequenzauswertungs-Baugruppe 6EC1 740" style="max-width:290px"></svg></div><figcaption>Bild 42314a · Schaltung der Baugruppe</figcaption></figure><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:220px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung</figcaption>
+</figure>
+</div></div>
+<div class="drow r2"><div><h4>Kurzbeschreibung</h4><p>Die Baugruppe enthält zwei Torschaltungen für je ein Kontrollsignal und eine Verzögerungsschaltung mit einstellbarer Ausschaltverzögerung. Sie wird verwendet zum Überbrücken kurzzeitiger Kontrollsignalunterbrechungen und als Wiedereinschaltsperre nach einer längeren Kontrollsignalunterbrechung, siehe Betriebsarten.</p><p>Die Baugruppe ist fehlersicher (siehe Prüfbescheinigung), d. h. bei einem Fehler wird das Kontrollsignal gesperrt.</p><p><b>Stromaufnahme:</b> <span class="num">12 mA</span></p>
+<h4>Ein- und Ausgänge</h4><div class="tw"><table class=""><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody><tr><td><span class="k">If1, If2</span></td><td>Kontrollsignaleingang</td></tr><tr><td><span class="k">Qf1, Qf2</span></td><td>Kontrollsignalausgang</td></tr><tr><td><span class="k">XS</span></td><td>Eingang für Startsignal</td></tr></tbody></table></div></div>
+<div><h4>Wirkungsweise</h4><div class="tw"><table class=""><tbody><tr><td><span class="k">If1, If2, XS, Qf1, Qf2</span></td><td>Ein an Eingang If1 anliegendes Kontrollsignal wird erst bei Freigabe durch ein kurzes Startsignal an Eingang XS auf Ausgang Qf1 weitergeschaltet. Aus dem freigegebenen Kontrollsignal wird ein statisches Signal zum Ansteuern der Verzögerungsschaltung abgeleitet. Diese hält einerseits die Freigabe für das Kontrollsignal am Eingang If1 nach dem Verschwinden des Startsignals weiter aufrecht und gibt andererseits ein an Eingang If2 anliegendes Kontrollsignal zum Weiterschalten auf Ausgang Qf2 frei. Bei Unterbrechung des Kontrollsignals am Eingang If1 verschwindet gleichzeitig das Kontrollsignal an Ausgang Qf1 und die Zeit der Verzögerungsschaltung beginnt abzulaufen. Nach Ablauf der eingestellten Zeit wird das Kontrollsignal am Ausgang Qf2 weggenommen. Erst nach einem erneuten Startversuch und Vorhandensein des Kontrollsignals am Eingang If1 wird das Kontrollsignal vom Eingang If2 auf den Ausgang Qf2 durchgeschaltet.</td></tr></tbody></table></div></div></div>
+<div class="drow"><div><h4>Technische Daten</h4><p><b>Zeiteinstellung:</b> Grobeinstellung mit Schalter, Feineinstellung mit Potentiometer.</p><div class="tw"><table class="tight"><thead><tr><th>Schalterstellung</th><th>Zeitbereich</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1 ms … 5 ms</td></tr><tr><td class="num">2</td><td class="num">6 ms … 30 ms</td></tr><tr><td class="num">3</td><td class="num">30 ms … 150 ms</td></tr><tr><td class="num">4</td><td class="num">150 ms … 1000 ms</td></tr><tr class="grp9"><td colspan="2">Kontrollsignal</td></tr><tr class="cont"><td>Spannung bei Impuls</td><td class="num">&gt;+15 V</td></tr><tr><td>Spannung bei Pause</td><td class="num">&lt;+3 V</td></tr></tbody></table></div></div></div></div>
+<p class="note"><sup>1)</sup> 1S-Belastung (Standard-Belastung): Eingangsstrom eines typischen SIMATIC-C1-Signaleinganges (+0,2 mA … +0,85 mA). 1F-Belastung entspricht 100 kΩ.</p><p class="note"><sup>2)</sup> Eingang XS darf nur an den Ausgang XS der Ausgabeversorgungs-Baugruppe angeschlossen werden.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">6/6</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p6-7" data-page="6/7">
+<div class="sh-head"><div class="sh-kap">Frequenzauswertungs-Baugruppe, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 740</div></div>
+<div class="sh-body"><div class="sh-full">
+<h4 class="sub span">Betriebsarten</h4>
+<div class="dbl"><div class="drow r2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><h5>Überbrücken von Frequenzunterbrechungen und Wiedereinschaltsperre</h5><div class="figrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="c42312" viewBox="0 0 200 560" role="img" aria-label="Überbrücken von Frequenzunterbrechungen und Wiedereinschaltsperre" style="max-width:190px"></svg></div><figcaption>Bild 42312c</figcaption></figure><div>
+<p>Das Kontrollsignal wird einmal über ein oder mehrere hintereinander geschaltete Überwachungsglieder zum Eingang If1 und zum anderen unter Umgehung der Überwachungsglieder auf Eingang If2 der Frequenzauswertungs-Baugruppe geführt.</p>
+<p>Das Kontrollsignal an Qf2 bleibt bei einer Unterbrechungszeit des Kontrollsignals an Eingang If1 &lt;t<sub>Ü</sub> erhalten. Es wird bei einer Unterbrechungszeit &gt;t<sub>Ü</sub> nach Ablauf der Überbrückungszeit gesperrt und kehrt erst nach einem erneuten Startsignal wieder.</p></div></div><h4>Funktionsdiagramm</h4><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f42316" viewBox="0 0 440 140" role="img" aria-label="Funktionsdiagramm Überbrücken von Frequenzunterbrechungen" style="max-width:440px"></svg></div><figcaption>Bild 42316 · Funktionsdiagramm; t<sub>Ü</sub> eingestellte Überbrückungszeit</figcaption></figure></div>
+<div><h5>Wiedereinschaltsperre</h5><div class="figrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="c42313" viewBox="0 0 200 560" role="img" aria-label="Wiedereinschaltsperre" style="max-width:190px"></svg></div><figcaption>Bild 42313c</figcaption></figure><div>
+<p>Das Kontrollsignal wird über die Überwachungsglieder an Eingang If1 geführt. Eine Kontrollsignalunterbrechung am Eingang If1 bewirkt eine unmittelbare Unterbrechung des Kontrollsignals am Ausgang Qf2.</p>
+<p>Das Kontrollsignal an Qf2 kehrt wieder bei einer Unterbrechungszeit &lt;t<sub>W</sub>. Es wird bei einer Unterbrechungszeit &gt;t<sub>W</sub> gesperrt und kehrt erst nach einem erneuten Startsignal wieder.</p></div></div><h4>Funktionsdiagramm</h4><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="f42315" viewBox="0 0 440 140" role="img" aria-label="Funktionsdiagramm Wiedereinschaltsperre" style="max-width:440px"></svg></div><figcaption>Bild 42315 · Funktionsdiagramm; t<sub>W</sub> eingestellte Wartezeit</figcaption></figure></div></div>
+<div class="drow rb"><div><h4>Prüfbescheinigung</h4><figure class="fig photo"><div class="pic"><img src="bilder/s06-07_1.webp" width="239" height="330" style="width:239px;max-width:100%;height:auto" alt="Prüfbescheinigung"></div><figcaption>Prüfbescheinigung</figcaption></figure></div><div><p><b>Maße</b> siehe Seite <a href="#p6-8">6/8</a>.</p></div></div></div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">6/7</span></div>
+</article>
+<article class="sheet" id="p6-8" data-page="6/8">
+<div class="sh-head"><div class="sh-kap">Maße</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 730<br>SIMATIC&nbsp;C1: 6EC1 735<br>SIMATIC&nbsp;C1: 6EC1 740</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s608">Maße <span style="font-weight:400">in Millimetern</span></h3>
+<div class="dbl"><div class="drow rb"><div><h5>Überwachungs-Baugruppe 6EC1 730</h5><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="m730" viewBox="0 0 385 260" role="img" aria-label="Maße Überwachungs-Baugruppe" style="max-width:385px"></svg></div><figcaption>Bild 42323</figcaption></figure></div><div><h5>Frequenzauswertungs-Baugruppe 6EC1 740</h5><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="m740" viewBox="0 0 360 480" role="img" aria-label="Maße Frequenzauswertungs-Baugruppe" style="max-width:340px"></svg></div><figcaption>Bild 42325</figcaption></figure></div></div>
+<h5>Ausgabeversorgungs-Baugruppe 6EC1 735</h5><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="pic"><svg class="sch k3s" data-k="m735" viewBox="0 0 680 420" role="img" aria-label="Maße Ausgabeversorgungs-Baugruppe" style="max-width:620px"></svg></div><figcaption>Bild 42324</figcaption></figure></div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">6/8</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
 </section>
 </div>
 
@@ -12831,7 +12994,7 @@ html.pv .sheet *{pointer-events:none}
 <div class="sh-head"><div class="sh-kap">Sachverzeichnis, Geschäftsstellenverzeichnis</div><div class="sh-tit"></div></div>
 <div class="sh-body"><div class="sh-full">
 <h3 class="mod" id="kap9-2">Sachverzeichnis</h3>
-<ul class="sachv"><li><span>Ablaufglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p3-20">3/20</a>, 4/19, 5/13</span></li><li><span>Ablaufketten</span><span class="num"><a href="#p2-3">2/3</a></span></li><li><span>Ablaufsteuerung</span><span class="num"><a href="#p2-3">2/3</a></span></li><li><span>Abschirmung und Erdung</span><span class="num"><a href="#p2-11">2/11</a></span></li><li><span>Abziehwerkzeug</span><span class="num"><a href="#p7-7">7/7</a></span></li><li><span>Addierer</span><span class="num">4/42</span></li><li><span>Allgemeine Aufbauregeln</span><span class="num"><a href="#p2-9">2/9</a></span></li><li><span>Anschlussblock</span><span class="num"><a href="#p7-10">7/10</a></span></li><li><span>Anschlusszubehör</span><span class="num"><a href="#p7-8">7/8</a></span></li><li><span>Anwahlschaltung</span><span class="num">4/37</span></li><li><span>Anzeigebaugruppe</span><span class="num"><a href="#p7-11">7/11</a></span></li><li><span>Anzeigeblock</span><span class="num"><a href="#p7-3">7/3</a></span></li><li><span>Aufbaumaterial</span><span class="num"><a href="#p7-4">7/4</a></span></li><li><span>Ausgabeglieder</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p3-42">3/42</a>, 4/56, 5/18</span></li><li><span>Ausgabeversorgungs-Baugruppe</span><span class="num">6/1, 6/4</span></li><li class="gap"></li><li><span>Bauformen</span><span class="num"><a href="#p1-6">1/6</a></span></li><li><span>Baugruppen</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>Belastbarkeit</span><span class="num"><a href="#p1-3">1/3</a></span></li><li><span>BERO, Näherungsschalter</span><span class="num"><a href="#p8-1">8/1</a></span></li><li><span>Bezeichnungsschilder</span><span class="num"><a href="#p7-8">7/8</a></span></li><li><span>Blöcke</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-6">1/6</a>, <a href="#p3-1">3/1</a></span></li><li class="gap"></li><li><span>Code-Umsetzer</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p3-29">3/29</a>, 4/44</span></li><li class="gap"></li><li><span>Digital-Analog-Umsetzer</span><span class="num">4/61</span></li><li class="gap"></li><li><span>Eingabeglieder</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p3-30">3/30</a>, 4/46, 5/14</span></li><li><span>Erdung</span><span class="num"><a href="#p2-11">2/11</a></span></li><li><span>Erzwingen der Signalzustände „0“ oder „1“</span><span class="num"><a href="#p2-7">2/7</a></span></li><li class="gap"></li><li><span>Fehlersichere Baugruppen</span><span class="num">6/1</span></li><li><span>Flachbaugruppen</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-6">1/6</a>, 4/1</span></li><li><span>Frequenzauswertungs-Baugruppe</span><span class="num">6/1, 6/6</span></li><li class="gap"></li><li><span>Geräte für Stromversorgung</span><span class="num"><a href="#p7-10">7/10</a></span></li><li><span>Großblöcke</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-6">1/6</a>, <a href="#p3-1">3/1</a></span></li><li class="gap"></li><li><span>Hilfstaktgeber</span><span class="num">4/32</span></li><li><span>Hilfsschütze</span><span class="num">7/14</span></li><li class="gap"></li><li><span>Impulsabfrage</span><span class="num">4/28</span></li><li><span>Impulsauswertung</span><span class="num">4/24</span></li><li><span>Induktiver Näherungsschalter BERO</span><span class="num"><a href="#p8-1">8/1</a></span></li><li><span>Isolation</span><span class="num"><a href="#p1-4">1/4</a></span></li><li class="gap"></li><li><span>Kleinblöcke</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-7">1/7</a>, 5/1</span></li><li><span>Klimatische Bedingungen</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>Kurzschlussschutz</span><span class="num"><a href="#p1-3">1/3</a></span></li><li class="gap"></li><li><span>Leerblock</span><span class="num"><a href="#p7-3">7/3</a></span></li><li><span>Lehrbaukasten, C1</span><span class="num"><a href="#p7-12">7/12</a></span></li><li><span>Leistungsglieder</span><span class="num"><a href="#p2-6">2/6</a></span></li><li><span>Leitungen</span><span class="num"><a href="#p2-9">2/9</a></span></li><li><span>Leitungslängen</span><span class="num"><a href="#p2-10">2/10</a></span></li><li class="gap"></li><li><span>Matrix-Baugruppen</span><span class="num"><a href="#p2-1">2/1</a></span></li><li class="gap"></li><li><span>Netzgeräte</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p7-2">7/2</a>, <a href="#p7-10">7/10</a></span></li><li><span>Numerische Rechenwerke</span><span class="num"><a href="#p1-5">1/5</a></span></li><li class="gap"></li><li><span>ODER-Glieder</span><span class="num"><a href="#p2-1">2/1</a>, <a href="#p3-3">3/3</a>, 4/3, 5/2</span></li><li class="gap"></li><li><span>Parallelschalten</span><span class="num"><a href="#p1-3">1/3</a></span></li><li><span>Prüfsignalgeber</span><span class="num"><a href="#p7-2">7/2</a></span></li><li><span>Prüfstift</span><span class="num"><a href="#p7-13">7/13</a></span></li><li class="gap"></li><li><span>Register</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-4">2/4</a>, 4/33</span></li><li><span>Richtimpulsgeber</span><span class="num"><a href="#p3-48">3/48</a>, 4/62, 5/19</span></li><li class="gap"></li><li><span>Signale</span><span class="num"><a href="#p1-3">1/3</a></span></li><li><span>Signaleingabe</span><span class="num"><a href="#p2-5">2/5</a></span></li><li><span>Signalleitungen</span><span class="num"><a href="#p7-9">7/9</a></span></li><li><span>Signalverstärker</span><span class="num"><a href="#p3-4">3/4</a>, 4/4, 5/4</span></li><li><span>Signalzeiten</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>SIMATIC-C1-Lehrbaukasten</span><span class="num"><a href="#p7-12">7/12</a></span></li><li><span>SIMATIC-Prüfstift</span><span class="num"><a href="#p7-13">7/13</a></span></li><li><span>Speicherglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p3-15">3/15</a>, 4/14, 5/11</span></li><li><span>Systemdaten</span><span class="num"><a href="#p1-2">1/2</a></span></li><li class="gap"></li><li><span>Schalten induktiver Verbraucher</span><span class="num"><a href="#p2-6">2/6</a></span></li><li><span>Schalten von Lampen</span><span class="num"><a href="#p2-7">2/7</a></span></li><li><span>Schaltmodell für SIMATIC-C1-Blöcke</span><span class="num"><a href="#p7-13">7/13</a></span></li><li><span>Schlitz-BERO</span><span class="num"><a href="#p8-1">8/1</a></span></li><li><span>Schieberegister</span><span class="num"><a href="#p3-27">3/27</a>, 4/35</span></li><li class="gap"></li><li><span>Störsicherer Steuerungsaufbau</span><span class="num"><a href="#p2-8">2/8</a></span></li><li><span>Störsicherheit</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>Stromversorgung</span><span class="num"><a href="#p2-11">2/11</a></span></li><li class="gap"></li><li><span>Taktgeber</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p3-14">3/14</a>, 4/13, 5/9</span></li><li class="gap"></li><li><span>UND-Glieder</span><span class="num"><a href="#p2-1">2/1</a></span></li><li><span>Universal-Baugruppe</span><span class="num"><a href="#p7-11">7/11</a></span></li><li><span>Überwachungs-Baugruppe</span><span class="num">6/1, 6/2</span></li><li><span>Überspannungsschutz</span><span class="num"><a href="#p1-4">1/4</a></span></li><li class="gap"></li><li><span>Verdrahtungshinweise</span><span class="num"><a href="#p7-9">7/9</a></span></li><li><span>Vergleicher</span><span class="num">4/40</span></li><li><span>Verknüpfungsglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-1">2/1</a>, <a href="#p3-2">3/2</a>, 4/2, 5/2</span></li><li><span>Vorzeichenumschaltung</span><span class="num">4/27</span></li><li class="gap"></li><li><span>Zahleneinsteller</span><span class="num">4/38</span></li><li><span>Zähler</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-4">2/4</a>, <a href="#p3-24">3/24</a>, 4/20</span></li><li><span>Zeitglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-2">2/2</a>, <a href="#p3-5">3/5</a>, 4/6, 5/5</span></li><li><span>Zulässige Leitungslängen</span><span class="num"><a href="#p2-10">2/10</a></span></li></ul>
+<ul class="sachv"><li><span>Ablaufglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p3-20">3/20</a>, 4/19, 5/13</span></li><li><span>Ablaufketten</span><span class="num"><a href="#p2-3">2/3</a></span></li><li><span>Ablaufsteuerung</span><span class="num"><a href="#p2-3">2/3</a></span></li><li><span>Abschirmung und Erdung</span><span class="num"><a href="#p2-11">2/11</a></span></li><li><span>Abziehwerkzeug</span><span class="num"><a href="#p7-7">7/7</a></span></li><li><span>Addierer</span><span class="num">4/42</span></li><li><span>Allgemeine Aufbauregeln</span><span class="num"><a href="#p2-9">2/9</a></span></li><li><span>Anschlussblock</span><span class="num"><a href="#p7-10">7/10</a></span></li><li><span>Anschlusszubehör</span><span class="num"><a href="#p7-8">7/8</a></span></li><li><span>Anwahlschaltung</span><span class="num">4/37</span></li><li><span>Anzeigebaugruppe</span><span class="num"><a href="#p7-11">7/11</a></span></li><li><span>Anzeigeblock</span><span class="num"><a href="#p7-3">7/3</a></span></li><li><span>Aufbaumaterial</span><span class="num"><a href="#p7-4">7/4</a></span></li><li><span>Ausgabeglieder</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p3-42">3/42</a>, 4/56, 5/18</span></li><li><span>Ausgabeversorgungs-Baugruppe</span><span class="num"><a href="#p6-1">6/1</a>, <a href="#p6-4">6/4</a></span></li><li class="gap"></li><li><span>Bauformen</span><span class="num"><a href="#p1-6">1/6</a></span></li><li><span>Baugruppen</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>Belastbarkeit</span><span class="num"><a href="#p1-3">1/3</a></span></li><li><span>BERO, Näherungsschalter</span><span class="num"><a href="#p8-1">8/1</a></span></li><li><span>Bezeichnungsschilder</span><span class="num"><a href="#p7-8">7/8</a></span></li><li><span>Blöcke</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-6">1/6</a>, <a href="#p3-1">3/1</a></span></li><li class="gap"></li><li><span>Code-Umsetzer</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p3-29">3/29</a>, 4/44</span></li><li class="gap"></li><li><span>Digital-Analog-Umsetzer</span><span class="num">4/61</span></li><li class="gap"></li><li><span>Eingabeglieder</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p3-30">3/30</a>, 4/46, 5/14</span></li><li><span>Erdung</span><span class="num"><a href="#p2-11">2/11</a></span></li><li><span>Erzwingen der Signalzustände „0“ oder „1“</span><span class="num"><a href="#p2-7">2/7</a></span></li><li class="gap"></li><li><span>Fehlersichere Baugruppen</span><span class="num"><a href="#p6-1">6/1</a></span></li><li><span>Flachbaugruppen</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-6">1/6</a>, 4/1</span></li><li><span>Frequenzauswertungs-Baugruppe</span><span class="num"><a href="#p6-1">6/1</a>, <a href="#p6-6">6/6</a></span></li><li class="gap"></li><li><span>Geräte für Stromversorgung</span><span class="num"><a href="#p7-10">7/10</a></span></li><li><span>Großblöcke</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-6">1/6</a>, <a href="#p3-1">3/1</a></span></li><li class="gap"></li><li><span>Hilfstaktgeber</span><span class="num">4/32</span></li><li><span>Hilfsschütze</span><span class="num">7/14</span></li><li class="gap"></li><li><span>Impulsabfrage</span><span class="num">4/28</span></li><li><span>Impulsauswertung</span><span class="num">4/24</span></li><li><span>Induktiver Näherungsschalter BERO</span><span class="num"><a href="#p8-1">8/1</a></span></li><li><span>Isolation</span><span class="num"><a href="#p1-4">1/4</a></span></li><li class="gap"></li><li><span>Kleinblöcke</span><span class="num"><a href="#p1-2">1/2</a>, <a href="#p1-7">1/7</a>, 5/1</span></li><li><span>Klimatische Bedingungen</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>Kurzschlussschutz</span><span class="num"><a href="#p1-3">1/3</a></span></li><li class="gap"></li><li><span>Leerblock</span><span class="num"><a href="#p7-3">7/3</a></span></li><li><span>Lehrbaukasten, C1</span><span class="num"><a href="#p7-12">7/12</a></span></li><li><span>Leistungsglieder</span><span class="num"><a href="#p2-6">2/6</a></span></li><li><span>Leitungen</span><span class="num"><a href="#p2-9">2/9</a></span></li><li><span>Leitungslängen</span><span class="num"><a href="#p2-10">2/10</a></span></li><li class="gap"></li><li><span>Matrix-Baugruppen</span><span class="num"><a href="#p2-1">2/1</a></span></li><li class="gap"></li><li><span>Netzgeräte</span><span class="num"><a href="#p1-5">1/5</a>, <a href="#p7-2">7/2</a>, <a href="#p7-10">7/10</a></span></li><li><span>Numerische Rechenwerke</span><span class="num"><a href="#p1-5">1/5</a></span></li><li class="gap"></li><li><span>ODER-Glieder</span><span class="num"><a href="#p2-1">2/1</a>, <a href="#p3-3">3/3</a>, 4/3, 5/2</span></li><li class="gap"></li><li><span>Parallelschalten</span><span class="num"><a href="#p1-3">1/3</a></span></li><li><span>Prüfsignalgeber</span><span class="num"><a href="#p7-2">7/2</a></span></li><li><span>Prüfstift</span><span class="num"><a href="#p7-13">7/13</a></span></li><li class="gap"></li><li><span>Register</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-4">2/4</a>, 4/33</span></li><li><span>Richtimpulsgeber</span><span class="num"><a href="#p3-48">3/48</a>, 4/62, 5/19</span></li><li class="gap"></li><li><span>Signale</span><span class="num"><a href="#p1-3">1/3</a></span></li><li><span>Signaleingabe</span><span class="num"><a href="#p2-5">2/5</a></span></li><li><span>Signalleitungen</span><span class="num"><a href="#p7-9">7/9</a></span></li><li><span>Signalverstärker</span><span class="num"><a href="#p3-4">3/4</a>, 4/4, 5/4</span></li><li><span>Signalzeiten</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>SIMATIC-C1-Lehrbaukasten</span><span class="num"><a href="#p7-12">7/12</a></span></li><li><span>SIMATIC-Prüfstift</span><span class="num"><a href="#p7-13">7/13</a></span></li><li><span>Speicherglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p3-15">3/15</a>, 4/14, 5/11</span></li><li><span>Systemdaten</span><span class="num"><a href="#p1-2">1/2</a></span></li><li class="gap"></li><li><span>Schalten induktiver Verbraucher</span><span class="num"><a href="#p2-6">2/6</a></span></li><li><span>Schalten von Lampen</span><span class="num"><a href="#p2-7">2/7</a></span></li><li><span>Schaltmodell für SIMATIC-C1-Blöcke</span><span class="num"><a href="#p7-13">7/13</a></span></li><li><span>Schlitz-BERO</span><span class="num"><a href="#p8-1">8/1</a></span></li><li><span>Schieberegister</span><span class="num"><a href="#p3-27">3/27</a>, 4/35</span></li><li class="gap"></li><li><span>Störsicherer Steuerungsaufbau</span><span class="num"><a href="#p2-8">2/8</a></span></li><li><span>Störsicherheit</span><span class="num"><a href="#p1-4">1/4</a></span></li><li><span>Stromversorgung</span><span class="num"><a href="#p2-11">2/11</a></span></li><li class="gap"></li><li><span>Taktgeber</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p3-14">3/14</a>, 4/13, 5/9</span></li><li class="gap"></li><li><span>UND-Glieder</span><span class="num"><a href="#p2-1">2/1</a></span></li><li><span>Universal-Baugruppe</span><span class="num"><a href="#p7-11">7/11</a></span></li><li><span>Überwachungs-Baugruppe</span><span class="num"><a href="#p6-1">6/1</a>, <a href="#p6-2">6/2</a></span></li><li><span>Überspannungsschutz</span><span class="num"><a href="#p1-4">1/4</a></span></li><li class="gap"></li><li><span>Verdrahtungshinweise</span><span class="num"><a href="#p7-9">7/9</a></span></li><li><span>Vergleicher</span><span class="num">4/40</span></li><li><span>Verknüpfungsglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-1">2/1</a>, <a href="#p3-2">3/2</a>, 4/2, 5/2</span></li><li><span>Vorzeichenumschaltung</span><span class="num">4/27</span></li><li class="gap"></li><li><span>Zahleneinsteller</span><span class="num">4/38</span></li><li><span>Zähler</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-4">2/4</a>, <a href="#p3-24">3/24</a>, 4/20</span></li><li><span>Zeitglieder</span><span class="num"><a href="#p1-4">1/4</a>, <a href="#p2-2">2/2</a>, <a href="#p3-5">3/5</a>, 4/6, 5/5</span></li><li><span>Zulässige Leitungslängen</span><span class="num"><a href="#p2-10">2/10</a></span></li></ul>
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">A/1</span></div>
 </article>
@@ -14360,6 +14523,189 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
   K.pruef=function(s){R(s,10,22,30,6);P(s,[[40,16],[60,14],[200,14],[220,18],[220,32],[200,36],[60,36],[40,34],[40,16]],'bx');R(s,150,20,24,10);for(var i=0;i<5;i++)P(s,[[153+i*4,20],[153+i*4,30]],'ln','stroke-width:.6');
     P(s,[[220,22],[250,22]],'ln','stroke-width:2.4');P(s,[[250,22],[390,22],[400,40],[390,70],[240,80]],'ln','stroke-width:2');P(s,[[392,30],[402,48],[390,84],[220,96]],'ln','stroke-width:2');
     [[80,70],[60,94]].forEach(function(q,k){var x=q[0],y=q[1];P(s,[[x,y],[x+40,y]],'ln','stroke-width:2');R(s,x+40,y-6,60,12);C(s,x+56,y,4);P(s,[[x+100,y],[x+(k?160:160),y]],'ln','stroke-width:2')});nr(s,406,104,'40757')};
+  // ---------- Kapitel 6: Sicherheitsgerichtete Steuerungen ----------
+  // Funktionsdiagramm: Zeilen [Beschriftung, Kürzel, Segmente [[t0,t1,'h'|'c'|'r']], Marker], Zeiten 0…100
+  function fdg(s,o){var x0=o.x0||150,W=o.w||300,X=function(t){return x0+t*W/100},y=14,rh=o.rh||28;
+    (o.vl||[]).forEach(function(t){P(s,[[X(t),8],[X(t),14+o.rows.length*rh]],'ds')});
+    o.rows.forEach(function(r,i){var yb=y+i*rh+18,yt=yb-12;T(s,4,yb-2,r[0],'start','m');if(r[1]){var lt=T(s,x0-6,yb-2,r[1].split('_')[0],'end','m');if(r[1].indexOf('_')>0){var ts=el('tspan',{dy:3,style:'font-size:.75em'},lt,r[1].split('_')[1]);el('tspan',{dy:-3},lt,'')}}
+      if(r[2]==='mark'){r[3].forEach(function(m){var mx=X(m[0]);if(m[1]){C(s,mx,yb-6,4,'dot')}else{C(s,mx,yb-6,4);P(s,[[mx-2.8,yb-8.8],[mx+2.8,yb-3.2]],'ln','stroke-width:.8');P(s,[[mx+2.8,yb-8.8],[mx-2.8,yb-3.2]],'ln','stroke-width:.8')}});return}
+      P(s,[[X(0),yt],[X(100),yt]],'ref');var pts=[[X(0),yb]],segs=r[2];
+      segs.forEach(function(g){var a=X(g[0]),b=X(g[1]);
+        if(g[2]==='c'){for(var t=g[0];t<g[1];t+=2.4){var p=X(t),q=X(Math.min(t+1.4,g[1]));pts.push([p,yb],[p,yt],[q,yt],[q,yb]);el('rect',{'class':'hi',x:p,y:yt,width:q-p,height:12},s)}pts.push([b,yb])}
+        else if(g[2]==='r'){pts.push([a,yb],[a+8,yt],[b,yt],[b,yb]);el('polygon',{'class':'hi',points:a+','+yb+' '+(a+8)+','+yt+' '+b+','+yt+' '+b+','+yb},s)}
+        else{pts.push([a,yb],[a,yt],[b,yt],[b,yb]);el('rect',{'class':'hi',x:a,y:yt,width:b-a,height:12},s)}});
+      pts.push([X(100),yb]);P(s,pts,'sig');if(r[3]!==false&&o.lv){T(s,X(100)+4,yt+4,'1','start','m');T(s,X(100)+4,yb+3,'0','start','m')}});
+    (o.dims||[]).forEach(function(d){var yy=14+d[2]*rh-2;if(X(d[1])-X(d[0])<30){P(s,[[X(d[0])-12,yy],[X(d[0]),yy]],'ln','stroke-width:.6');tri(s,X(d[0]),yy,'r');P(s,[[X(d[1]),yy],[X(d[1])+12,yy]],'ln','stroke-width:.6');tri(s,X(d[1]),yy,'l');P(s,[[X(d[0]),yy-5],[X(d[0]),yy+5]],'ln','stroke-width:.6');P(s,[[X(d[1]),yy-5],[X(d[1]),yy+5]],'ln','stroke-width:.6');T(s,X(d[1])+14,yy+3,d[3],'start','m');return}P(s,[[X(d[0]),yy],[X(d[1]),yy]],'ln','stroke-width:.6');tri(s,X(d[0]),yy,'l');tri(s,X(d[1]),yy,'r');el('rect',{x:(X(d[0])+X(d[1]))/2-14,y:yy-6,width:28,height:10,style:'fill:var(--card)'},s);T(s,(X(d[0])+X(d[1]))/2,yy+3,d[3],'middle','m')});
+    T(s,X(100),14+o.rows.length*rh+10,o.nr,'end','m')}
+  var TK=[[0,100,'c']];
+  K.f42317=function(s){fdg(s,{lv:1,nr:'42317',vl:[34,48,67,87],rows:[['Kontrollsignal (Eingang)','If',TK,false],['Signal 1','',[[0,14,'h'],[34,48,'h']]],['Signal 2','',[[0,14,'h'],[87,100,'h']]],['Kontrollsignal (Ausgang)','Qf',[[0,34,'c'],[48,87,'c']],false],['Prüfsignal','XP',[[67,100,'h']]],['Anzeige','','mark',[[2,0],[37,0],[52,0],[71,1],[90,0]]]]})};
+  K.f42318=function(s){fdg(s,{lv:1,nr:'42318',vl:[34,48,67,87],rows:[['Kontrollsignal (Eingang)','If',TK,false],['Signal 1','',[[0,14,'h'],[34,48,'h']]],['Signal 2','',[[14,87,'h']]],['Kontrollsignal (Ausgang)','Qf',[[0,34,'c'],[48,87,'c']],false],['Prüfsignal','XP',[[67,100,'h']]],['Anzeige','','mark',[[2,0],[37,0],[52,0],[71,1],[90,0]]]]})};
+  K.f42319=function(s){fdg(s,{lv:1,nr:'42319b',vl:[10,24,36,47,61,74,84,88],rows:[['Versorgungsspannung','U_P',[[0,100,'r']],false],['Taktgeber','Qf',TK,false],['Starttaste','T1',[[74,84,'h']]],['Startsignal','XS',[[5,10,'h'],[74,84,'h']]],['Kontrollfrequenz','If',[[0,24,'c'],[36,100,'c']],false],['Freigabe','F',[[1,47,'r'],[61,100,'h']]],['Laststrom','I_PL',[[10,26,'h'],[39,49,'h'],[62,76,'h'],[84,100,'h']],false],['Prüftaste','T2',[[88,95,'h']]],['Prüfsignal','XP',[[88,95,'h']]]],dims:[[24,26,6,'tA'],[47,49,6,'tA'],[74,76,6,'tA']]})};
+  K.f42316=function(s){fdg(s,{lv:1,x0:150,w:270,nr:'42316',vl:[27,41,51,70,77,82],rows:[['Startsignal','XS',[[4,18,'h'],[82,96,'h']]],['Kontrollsignal','Qf',TK,false],['Kontrollsignal (Eing.)','If1',[[0,27,'c'],[41,51,'c'],[77,100,'c']],false],['Kontrollsignal (Ausg.)','Qf2',[[0,70,'c'],[82,100,'c']],false]],dims:[[27,41,2,'< tÜ'],[51,77,2,'> tÜ'],[51,70,3,'tÜ']]})};
+  K.f42315=function(s){fdg(s,{lv:1,x0:150,w:270,nr:'42315',vl:[28,43,52,70,79,84],rows:[['Startsignal','XS',[[4,18,'h'],[84,97,'h']]],['Kontrollsignal','Qf',TK,false],['Kontrollsignal (Eing.)','If1',[[0,28,'c'],[43,52,'c'],[79,100,'c']],false],['Kontrollsignal (Ausg.)','Qf2',[[0,28,'c'],[43,52,'c'],[84,100,'c']],false]],dims:[[28,43,2,'< tW'],[52,79,2,'> tW'],[52,70,3,'tW']]})};
+  // Blockschaltbild 42322a
+  K.bb6=function(s){function bx(x,y,w,h,t){R(s,x,y,w,h);T(s,x+w/2,y+h/2+4,t)}
+    [[30,'Kanal 1'],[140,'Kanal 2']].forEach(function(c){var x=c[0];T(s,x+34,10,c[1],'middle','m');P(s,[[x+12,14],[x+56,14]],'ln','stroke-width:.6');[22,34,46].forEach(function(d){C(s,x+d,18,1.2,'dot')});
+      bx(x,22,68,62,'SV');P(s,[[x+34,84],[x+34,138]]);bx(x,138,68,48,'SV');P(s,[[x+34,186],[x+34,200]]);bx(x,200,68,58,'SA');P(s,[[x,229],[x-12,229]]);C(s,x-18,229,6);T(s,x-18,232,'P','middle','m');
+      P(s,[[x+34,258],[x+34,412]]);R(s,x+24,412,20,14);P(s,[[x+26,424],[x+42,414]],'ln','stroke-width:.8');P(s,[[x+34,426],[x+34,448]])});
+    P(s,[[64,112],[250,112]]);P(s,[[174,104],[250,104]]);P(s,[[64,288],[250,288]]);P(s,[[174,280],[250,280]]);D(s,64,112);D(s,174,104);D(s,64,288);D(s,174,280);
+    bx(250,22,68,62,'');T(s,284,44,'G');P(s,[[264,60],[270,60],[270,52],[278,52],[278,60],[286,60],[286,52],[294,52],[294,60],[300,60]],'bx');T(s,322,26,'AV','start','m');
+    P(s,[[284,84],[284,94]]);bx(250,94,68,60,'Ü');P(s,[[284,154],[284,258]]);bx(250,258,68,60,'Ü');P(s,[[284,318],[284,334]]);bx(250,334,68,60,'FA');P(s,[[284,394],[284,410]]);
+    R(s,250,410,68,60);P(s,[[250,470],[318,410]],'bx');P(s,[[262,428],[268,428],[268,420],[276,420],[276,428],[284,428],[284,420],[292,420],[292,428]],'bx');P(s,[[294,452],[306,452]],'ln','stroke-width:1.2');T(s,322,414,'AV','start','m');
+    P(s,[[20,448],[284,448]]);T(s,16,452,'M','end','m');D(s,64,448);D(s,174,448);P(s,[[300,470],[300,480]]);C(s,300,486,6);T(s,300,489,'P','middle','m');nr(s,244,480,'42322a');
+    [['SV','Signalverarbeitung'],['SA','Signalausgabe'],['Ü','Überwachungs-Baugruppe'],['FA','Frequenzauswertungs-Baugruppe'],['AV','Ausgabeversorgung']].forEach(function(l,i){T(s,344,404+i*14,l[0],'start','m');T(s,364,404+i*14,l[1],'start','m')})};
+  // Überwachungsglied (Schaltung 42309a und Betriebsarten 42310b/42311b)
+  function ug(s,x,pins,opt){var y=opt.y||60;var top=opt.top||48;
+    var a=x,b=x+22,q=x+50,c=x+72,i=x+92;
+    R(s,a-6,y,44,20);T(s,a+16,y+14,'=1');R(s,c-12,y,24,20);T(s,c,y+14,'1');
+    P(s,[[a,top],[a,y]]);P(s,[[b,top],[b,y]]);P(s,[[c,top],[c,y]]);P(s,[[q,top],[q,y+40],[c,y+40],[c,y+25.2]]);C(s,c,y+22.6,2.6);
+    P(s,[[a+16,y+20],[a+16,y+50],[x+62,y+50],[x+62,y+70]]);R(s,x+48,y+70,46,24);T(s,x+71,y+86,'1');P(s,[[x+56,y+66],[x+68,y+66]],'ln','stroke-width:1.4');
+    P(s,[[i,top],[i,y+70]]);P(s,[[i-4,y+60],[i+4,y+68]],'ln','stroke-width:1');P(s,[[i+4,y+60],[i-4,y+68]],'ln','stroke-width:1');
+    if(opt.xp){P(s,[[x+94,y+82],[opt.xp,y+82],[opt.xp,top]])}
+    if(opt.led){P(s,[[x+60,y+94],[x+60,y+106]]);C(s,x+60,y+112,6);P(s,[[x+55.8,y+107.8],[x+64.2,y+116.2]],'ln','stroke-width:.8');P(s,[[x+64.2,y+107.8],[x+55.8,y+116.2]],'ln','stroke-width:.8')}
+    P(s,[[x+82,y+94],[x+82,y+(opt.out||130)]]);P(s,[[x+78,y+100],[x+86,y+108]],'ln','stroke-width:1');P(s,[[x+86,y+100],[x+78,y+108]],'ln','stroke-width:1');
+    if(opt.ifb){P(s,[[x+82,y+(opt.out||130)],[x+82,y+140]]);}
+    pins.forEach(function(p){T(s,p[0]+2.5,top-2,p[1],'start','m')})}
+  K.u730=function(s){var k=.5,X=function(v){return v*k},Y=function(v){return (v-40)*k};
+    function L(pts,c){P(s,pts.map(function(p){return [X(p[0]),Y(p[1])]}),c)}
+    function Bx(x0,x1,y0,y1,t,c){R(s,X(x0),Y(y0),X(x1)-X(x0),Y(y1)-Y(y0),c||'gt');if(t)T(s,X((x0+x1)/2),Y((y0+y1)/2)+4,t)}
+    function cross(x,y){L([[x-8,y-8],[x+8,y+8]]);L([[x+8,y-8],[x-8,y+8]])}
+    function pin(x,a,b,n){Bx(x-19,x+19,62,122,'','bx');T(s,X(x),Y(84)+3,a,'middle');T(s,X(x),Y(110)+3,b,'middle');T(s,X(x)+2,Y(140)+1,n,'start','m')}
+    [['Eingänge',84],['Bel.',108],['Stift Nr.',132]].forEach(function(l){T(s,X(10),Y(l[1])+3,l[0],'start','lb')});
+    function unit(o,pins){var A=163+o,B=205+o,Q=253+o,Cc=297+o;
+      pin(A,'A','1S',pins[0]);pin(B,'B','1S',pins[1]);pin(Q,'Q','1S',pins[2]);pin(Cc,'C','1S',pins[3]);
+      Bx(130+o,230+o,285,330,'=1');Bx(282+o,322+o,285,330,'1');
+      L([[A,122],[A,285]]);L([[B,122],[B,285]]);L([[Cc,122],[Cc,285]]);
+      C(s,X(Cc),Y(334.5),2.3);L([[Q,122],[Q,350],[Cc,350],[Cc,339]]);
+      var gi=325+o;L([[180+o,330],[180+o,385],[gi,385],[gi,413]]);L([[gi-9,413],[gi+9,413]]);C(s,X(gi),Y(420),2.3);
+      Bx(290+o,390+o,430,475,'1');return gi}
+    unit(0,['5','3','2','1']);pin(345,'If','1F','4');L([[345,122],[345,430]]);cross(345,415);L([[345,475],[345,500]]);C(s,X(345),Y(510),5);T(s,X(345),Y(510)+3,'f','middle','m');
+    unit(292,['8','10','11','12']);pin(703,'XP','2)','6');
+    var g=582,h=682;C(s,X(652),Y(375),5);T(s,X(652),Y(375)+3,'f','middle','m');L([[652,385],[652,430]]);
+    L([[703,122],[703,452],[h,452]]);
+    L([[617,475],[617,500]]);C(s,X(617),Y(510),6);L([[617-7,503],[617+7,517]]);L([[617+7,503],[617-7,517]]);
+    L([[652,475],[652,650]]);cross(652,510);
+    T(s,X(655),Y(645),'9','start','m');Bx(633,671,650,710,'','bx');T(s,X(652),Y(672)+3,'1F','middle');T(s,X(652),Y(698)+3,'Qf','middle');
+    [['Stift Nr.',645],['Bel.',672],['Ausgang',698]].forEach(function(l){T(s,X(10),Y(l[1])+3,l[0],'start','lb')});
+    nr(s,X(690),Y(712),'42309a')};
+  function betr(s,bn,aeq){var k=.5,X=function(v){return v*k},Y=function(v){return v*k};
+    function L(pts,c){P(s,pts.map(function(p){return [X(p[0]),Y(p[1])]}),c)}
+    function Bx(x0,x1,y0,y1,t){R(s,X(x0),Y(y0),X(x1-x0),Y(y1-y0),'gt');if(t)T(s,X((x0+x1)/2),Y((y0+y1)/2)+4,t)}
+    function lab(x,a,n){T(s,X(x)+2,Y(116),a,'start');T(s,X(x)+2,Y(130),n,'start','m')}
+    var A=113,B=152,Q=205,Cc=258,I=312,S2=358,y1=95,y2=aeq?70:90;
+    T(s,X(20),Y(14),'Signal 1','start','m');T(s,X(300),Y(14),'If','middle','m');T(s,X(340),Y(14),'Signal 2','start','m');
+    L([[55,22],[55,140]],'ds');L([[S2,22],[S2,140]],'ds');D(s,X(55),Y(y1));D(s,X(S2),Y(y2));
+    L([[55,y1],[A,y1],[A,152]]);
+    if(aeq){L([[B,152],[B,y1+12],[Q,y1+12],[Q,222],[Cc,222],[Cc,207]]);L([[Cc,152],[Cc,y2],[S2,y2]])}
+    else{L([[B,152],[B,y2],[S2,y2]]);L([[Q,110],[Q,222],[Cc,222],[Cc,207]]);L([[Cc,110],[Cc,152]])}
+    C(s,X(Cc),Y(201.5),2.3);
+    lab(A,'A','8');lab(B,'B','10');lab(Q,'Q','11');lab(Cc,'C','12');
+    Bx(88,178,152,195,'=1');Bx(232,285,152,195,'1');
+    L([[I,22],[I,60]],'ds');L([[I,60],[I,295]]);L([[I-8,277],[I+8,293]]);L([[I+8,277],[I-8,293]]);
+    L([[128,195],[128,255],[268,255],[268,281]]);L([[259,281],[277,281]]);C(s,X(268),Y(287),2.3);
+    Bx(248,335,295,345,'1');L([[335,320],[352,320]]);T(s,X(339),Y(314),'6','start','m');T(s,X(356),Y(326),'XP','start','m');
+    L([[268,345],[268,368]]);C(s,X(268),Y(380),6);L([[268-8.5,371.5],[268+8.5,388.5]]);L([[268+8.5,371.5],[268-8.5,388.5]]);
+    L([[I,345],[I,382]]);L([[I,382],[I,398]],'ds');T(s,X(I)+3,Y(372),'9','start','m');T(s,X(I)+3,Y(412),'Qf','start','m');
+    T(s,X(128),Y(272),bn,'start','m')}
+  K.b42310=function(s){betr(s,'42310b',1)};K.b42311=function(s){betr(s,'42311b',0)};
+  // Ausgabeversorgung 42320b / Anwendungsbeispiel 42321b
+  function av(s,full){var k=.8,oy=full?290:250,X=function(v){return (v-110)*k},Y=function(v){return (v-oy)*k};
+    function L(pts,c){P(s,pts.map(function(p){return [X(p[0]),Y(p[1])]}),c)}
+    function Bx(x0,x1,y0,y1,c){R(s,X(x0),Y(y0),X(x1)-X(x0),Y(y1)-Y(y0),c||'gt')}
+    function tx(x,y,t,a,c){T(s,X(x),Y(y),t,a||'middle',c)}
+    function cross(x,y){L([[x-5,y-5],[x+5,y+5]]);L([[x+5,y-5],[x-5,y+5]])}
+    function circ(x,y,t){C(s,X(x),Y(y),7);T(s,X(x),Y(y)+2.5,t,'middle','m')}
+    function pulse(x,y){L([[x-16,y+6],[x-11,y+6],[x-11,y-6],[x-3,y-6],[x-3,y+6],[x+5,y+6],[x+5,y-6],[x+13,y-6],[x+13,y+6]],'bx')}
+    function sw(x,yp,t){tx(x,yp,'P','middle','m');L([[x,yp+4],[x,346]]);L([[x,346],[x-8,358]]);L([[x-14,352],[x-6,352]]);tx(x-16,355,t,'end','m');L([[x,360],[x,364]])}
+    // Eingänge
+    if(full){[['Eingänge',306],['Bel.',320],['Stift Nr.',334]].forEach(function(l){tx(118,l[1]+3,l[0],'start','lb')});
+      Bx(183,202,297,327,'bx');tx(192.5,309,'If','middle','m');tx(192.5,323,'1F','middle','m');Bx(237,257,297,327,'bx');tx(247,309,'F','middle','m');tx(247,323,'8S','middle','m')}
+    else{tx(112,265,'von der Über-','start','m');tx(112,276,'wachungsschleife','start','m');tx(195,309,'If','start','m');tx(250,309,'F','start','m')}
+    tx(195,336,'10','start','m');tx(250,336,'9','start','m');
+    L([[192,full?327:312],[192,380]]);cross(192,362);L([[213,364],[213,380]]);L([[207,372],[219,372]]);circ(213,357,'XS');
+    L([[247,full?327:312],[247,368]]);L([[240,368],[254,368]]);C(s,X(247),Y(372.5),2.2);
+    // Block 1
+    Bx(182,285,380,478);L([[182,478],[285,380]],'bx');Bx(182,225,380,397,'bx');tx(203.5,393,'1');tx(177,385,'1','end','m');pulse(213,413);L([[248,444],[262,444]],'ln');tx(213,474,'ML','middle','m');tx(247,474,'PL','middle','m');
+    L([[213,478],[213,548]]);L([[247,478],[247,493]]);Bx(242,252,493,518,'bx');tx(256,509,'4A','start','m');L([[247,518],[247,548]]);
+    // Block 2
+    Bx(298,385,380,478);L([[298,478],[385,380]],'bx');tx(293,385,'2','end','m');L([[315,420],[322,420],[336,398],[342,398]],'bx');L([[340,460],[348,460],[356,438],[364,438],[364,460],[370,460]],'bx');
+    L([[343,478],[343,492]]);Bx(328,370,492,512,'bx');tx(349,506,'≥1');sw(393,325,'T1');L([[393,364],[393,482],[362,482],[362,492]]);
+    L([[349,512],[349,548]]);D(s,X(349),Y(527));L([[349,527],[371,527]]);circ(378,527,'XS');
+    // Block 3
+    Bx(410,488,380,478);tx(405,385,'3','end','m');tx(449,425,'G');pulse(449,442);L([[447,478],[447,548]]);cross(447,492);
+    sw(508,325,'T2');L([[508,364],[508,548]]);
+    var out=[[213,'6','–','ML'],[247,'7','2,5A','PL'],[349,'8','4)','XS'],[447,'3','3F','Qf'],[508,'4','0,5A','XP']];
+    out.forEach(function(o){tx(o[0]+3,546,o[1],'start','m');if(full){Bx(o[0]-11,o[0]+11,553,583,'bx');tx(o[0],566,o[2],'middle','m');tx(o[0],580,o[3],'middle','m')}else{tx(o[0]+3,562,o[3],'start','m')}});
+    if(full){[['Stift Nr.',548],['Bel.',562],['Ausgänge',577]].forEach(function(l){tx(118,l[1]+3,l[0],'start','lb')});
+      ['1  Laststromversorgungsteil','2  Starteinrichtung','3  Taktgeber'].forEach(function(t,i){tx(532,436+i*13,t,'start','m')});nr(s,X(194),Y(530),'42320b')}
+    else{['zur Über-','wachungsschleife'].forEach(function(t,i){tx(450,575+i*11,t,'start','m')});nr(s,X(108),Y(500),'42321b')}}
+  K.av735=function(s){av(s,1)};K.aw735=function(s){av(s,0)};
+  // gemeinsame Zeichenhilfe in Vorlagen-Koordinaten
+  function KS(s,k,ox,oy){var o={X:function(v){return (v-ox)*k},Y:function(v){return (v-oy)*k}};
+    o.L=function(pts,c){P(s,pts.map(function(p){return [o.X(p[0]),o.Y(p[1])]}),c)};
+    o.B=function(x0,x1,y0,y1,c){R(s,o.X(x0),o.Y(y0),(x1-x0)*k,(y1-y0)*k,c||'gt')};
+    o.t=function(x,y,t,a,c){return T(s,o.X(x),o.Y(y),t,a||'middle',c)};
+    o.x=function(x,y){o.L([[x-7,y-7],[x+7,y+7]]);o.L([[x+7,y-7],[x-7,y+7]])};
+    o.mk=function(x,y){o.L([[x-8,y],[x+8,y]]);C(s,o.X(x),o.Y(y+5),2.2)};
+    o.d=function(x,y){D(s,o.X(x),o.Y(y))};return o}
+  function fa(s,g,pins){var L=g.L,B=g.B,t=g.t;
+    if(pins){[[40,'If2','1F','2'],[80,'Qf1','1F','12'],[140,'If1','1F','4'],[210,'XS','2)','1']].forEach(function(p){B(p[0]-19,p[0]+19,372,420,'bx');t(p[0],392,p[1],'middle','m');t(p[0],412,p[2],'middle','m');t(p[0]+4,436,p[3],'start','m')});L([[40,420],[40,425]]);L([[80,420],[80,425]])}
+    else{[[40,'If2','2'],[80,'Qf1','12'],[140,'If1','4'],[210,'XS','1']].forEach(function(p){t(p[0]+4,412,p[1],'start','m');t(p[0]+4,428,p[2],'start','m')})}
+    L([[140,pins?420:418],[140,510]]);g.x(140,490);
+    L([[210,pins?420:440],[210,496]]);g.mk(210,498);g.d(210,452);L([[210,452],[265,452],[265,680],[240,680]]);
+    B(100,240,510,590);t(95,522,'1','end','m');t(108,532,'If1','start','m');t(108,582,'Qf1','start','m');
+    L([[140,590],[140,605],[80,605],[80,pins?425:400]]);g.x(140,598);
+    L([[208,590],[208,635]]);B(100,240,635,705);t(95,647,'2','end','m');t(135,664,'0');t(225,664,'t');L([[135,686],[222,686]]);L([[135,678],[135,694]]);L([[210,694],[232,676]],'ln');
+    L([[130,705],[130,742]]);g.mk(130,744);
+    L([[40,pins?425:400],[40,760]]);g.x(40,735);
+    B(20,170,760,830);t(15,772,'3','end','m');t(30,782,'If2','start','m');t(95,822,'Qf2','middle','m');
+    L([[95,830],[95,868]]);g.x(95,846);t(99,862,'3','start','m')}
+  function ug2(s,g){var L=g.L,B=g.B,t=g.t;
+    [[40,'A','8'],[70,'B','10'],[120,'Q','11'],[155,'C','12'],[213,'If','4'],[250,'XP','6']].forEach(function(p){t(p[0]+4,86,p[1],'start','m');t(p[0]+4,100,p[2],'start','m')});
+    L([[40,76],[40,120]]);L([[70,76],[70,120]]);L([[155,76],[155,120]]);L([[120,76],[120,210],[167,210],[167,175]]);C(s,g.X(167),g.Y(170),2.2);
+    B(25,100,120,160);t(62,145,'=1');B(145,190,120,165);t(167,147,'1');
+    L([[62,160],[62,235],[175,235],[175,268]]);g.mk(175,270);
+    L([[213,76],[213,280]]);g.x(213,110);L([[250,76],[250,300],[230,300]]);
+    B(155,230,280,320);t(192,305,'1');L([[175,320],[175,337]]);C(s,g.X(175),g.Y(350),13*0.55);g.x(175,350);
+    L([[213,320],[213,395]]);g.x(213,345);t(217,362,'9','start','m');t(217,384,'Qf','start','m')}
+  K.fa740=function(s){var g=KS(s,.75,-110,340);
+    [['Eingänge',392],['Bel.',412],['Stift Nr.',436]].forEach(function(l){g.t(-105,l[1],l[0],'start','lb')});
+    fa(s,g,1);[['Stift Nr.',862],['Bel.',884],['Ausgänge',906]].forEach(function(l){g.t(-105,l[1],l[0],'start','lb')});
+    g.B(76,114,868,914,'bx');g.t(95,886,'3F','middle','m');g.t(95,906,'Qf2','middle','m');nr(s,g.X(185),g.Y(840),'42314a')};
+  function chain(s,bn,bypass){var g=KS(s,.6,-10,-20),L=g.L;
+    g.t(150,4,'Ausgabeversorgung','middle','m');L([[15,15],[320,15]],'ds');L([[15,55],[320,55]],'ds');L([[15,15],[15,55]],'ds');L([[320,15],[320,55]],'ds');
+    g.t(22,48,'6EC1 735-3B','start','m');g.t(217,32,'Qf','start','m');g.t(293,32,'XS','start','m');
+    L([[10,65],[310,65],[310,395],[10,395],[10,65]],'ds');g.t(18,388,'6EC1 730-3A','start','m');
+    L([[0,400],[300,400],[300,880],[0,880],[0,400]],'ds');g.t(200,874,'6EC1 740-3A','start','m');
+    L([[213,40],[213,76]]);
+    ug2(s,g);fa(s,g,0);
+    L([[213,395],[213,418],[140,418]]);
+    L([[290,40],[290,440],[210,440],[210,452]]);
+    if(bypass){g.d(213,60);L([[213,60],[-5,60],[-5,410],[40,410],[40,420]])}
+    else{L([[40,400],[40,392],[80,392],[80,400]])}
+    g.t(95,894,'Qf2','middle','m');g.t(318,900,bn,'end','m')}
+  K.c42312=function(s){chain(s,'42312c',1)};
+  K.c42313=function(s){chain(s,'42313c',0)};
+  // Maßbilder 42323, 42325, 42324
+  K.m730=function(s){var x=60,y=30;R(s,x+26,y,104,198);P(s,[[x+26,y+20],[x+130,y+20]],'bx');for(var i=0;i<14;i++)P(s,[[x+6,y+24+i*11],[x+26,y+24+i*11]],'ln','stroke-width:1.6');
+    hd(s,x+6,x+26,y-12,'10',1);hd(s,x+26,x+130,y-12,'50',1);vd(s,x-20,y+2,y+194,'96');vd(s,x-8,y+24,y+167,'13×5,08=66,04');vd(s,x+146,y,y+198,'99');hd(s,x+26,x+138,y+214,'66');
+    var X=x+190;R(s,X,y,22,198);R(s,X+2,y+2,8,10);R(s,X+12,y+2,8,10);R(s,X+2,y+186,8,10);R(s,X+12,y+186,8,10);for(i=0;i<14;i++)R(s,X+3,y+20+i*11,9,4);C(s,X+30,y+100,3);
+    P(s,[[X+34,y+98],[X+52,y+88]],'ln','stroke-width:.6');T(s,X+54,y+84,'Anzeige für','start','m');T(s,X+54,y+94,'Kontrollsignal','start','m');vd(s,X-12,y+12,y+186,'90');hd(s,X,X+22,y-12,'10,2',1);nr(s,X+30,y+198,'42323')};
+  K.m740=function(s){var x=30,y=30;P(s,[[x+10,y+40],[x+20,y+20],[x+160,y+20],[x+170,y+40],[x+170,y+200],[x+150,y+214],[x+120,y+214],[x+110,y+204],[x+70,y+204],[x+60,y+214],[x+20,y+214],[x+10,y+200],[x+10,y+40]],'bx');
+    R(s,x+80,y,20,20);R(s,x+30,y+30,12,8);R(s,x+138,y+30,12,8);P(s,[[x+90,y],[x+90,y+214]],'ds');vd(s,x-6,y+20,y+214,'100');hd(s,x+20,x+160,y+232,'60/62,5');hd(s,x+10,x+170,y+248,'76');vd(s,x+182,y+200,y+214,'7');
+    var X=x+220;R(s,X,y+20,90,194);R(s,X+56,y,18,20);R(s,X+4,y+24,82,20);for(var i=0;i<7;i++)R(s,X+8+i*11,y+28,8,12);R(s,X+10,y+170,10,44);R(s,X+40,y+188,30,8);
+    vd(s,X+104,y,y+214,'118');hd(s,X+10,X+80,y+232,'35');hd(s,X,X+90,y+248,'45');hd(s,X+10,X+20,y+156,'5,3',1);
+    var y2=y+290;P(s,[[x+10,y2],[x+180,y2],[x+180,y2+110],[x+10,y2+110],[x+10,y2]],'ds');R(s,x+24,y2+14,18,10);R(s,x+144,y2+84,18,10);vd(s,x-6,y2+19,y2+89,'35');hd(s,x+33,x+153,y2+124,'60');hd(s,x+33,x+158,y2+140,'62,5');
+    R(s,X,y2-10,90,160);[0,1,2,3].forEach(function(i){C(s,X+14+i*21,y2+14,6);T(s,X+14+i*21,y2+32,String(i+1),'middle','m');C(s,X+14+i*21,y2+130,6);T(s,X+14+i*21,y2+116,String(11+i),'middle','m')});C(s,X+60,y2+70,10);
+    hd(s,X+14,X+35,y2+164,'10,5');nr(s,X+104,y2+150,'42325')};
+  K.m735=function(s){var x=30,y=20;R(s,x,y,190,150);C(s,x+60,y+40,10);C(s,x+90,y+120,10);vd(s,x-12,y,y+150,'76');hd(s,x,x+190,y+168,'100');
+    var X=x+240;R(s,X,y,60,150);R(s,X+270,y,60,150);for(var i=0;i<4;i++){P(s,[[X+10+i*14,y],[X+10+i*14,y+150]],'bx');P(s,[[X+280+i*14,y],[X+280+i*14,y+150]],'bx')}
+    R(s,X+60,y,210,150);for(i=0;i<10;i++){C(s,X+76+i*20,y+16,5);C(s,X+76+i*20,y+134,5)}T(s,X+136,y+34,'3','middle','m');T(s,X+156,y+34,'4','middle','m');T(s,X+216,y+34,'6','middle','m');T(s,X+236,y+34,'7','middle','m');
+    T(s,X+96,y+122,'8','middle','m');T(s,X+116,y+122,'9','middle','m');T(s,X+136,y+122,'10','middle','m');T(s,X+216,y+122,'13','middle','m');T(s,X+236,y+122,'14','middle','m');
+    C(s,X+156,y+54,5);C(s,X+176,y+54,5);C(s,X+176,y+78,5);C(s,X+176,y+98,5);T(s,X+166,y+82,'T1','end','m');T(s,X+166,y+102,'T2','end','m');R(s,X+196,y+56,44,44);C(s,X+218,y+78,12);R(s,X+76,y+90,40,16);
+    hd(s,X,X+330,y+168,'173');hd(s,X+216,X+236,y+150,'10,5');
+    var y2=y+210;R(s,X+80,y2,170,150);[[X,X+80],[X+250,X+330]].forEach(function(r){for(var j=0;j<4;j++){P(s,[[r[0]+8+j*18,y2+10],[r[0]+8+j*18,y2+60]],'ln','stroke-width:3');P(s,[[r[0]+8+j*18,y2+96],[r[0]+8+j*18,y2+146]],'ln','stroke-width:3')}R(s,r[0],y2+60,80,36)});
+    [X+120,X+190,X+210].forEach(function(cx){R(s,cx-5,y2+24,10,70)});R(s,X+82,y2+128,166,14);for(i=0;i<12;i++)R(s,X+86+i*13.5,y2+130,9,10);hd(s,X+80,X+250,y2+170,'100');vd(s,X+262,y2-6,y2+4,'7');nr(s,X+344,y2+150,'42324')};
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
 
