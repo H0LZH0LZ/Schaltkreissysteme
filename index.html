@@ -523,6 +523,9 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav" href="#kap3-5"><span>Zähler</span></a>
   <a class="subnav sub2" href="#s324"><span>1 Vorwärts-Zähler, BCD</span></a>
   <a class="subnav sub2" href="#s325"><span>1 Vorwärts-Zähler 1 aus 10</span></a>
+  <a class="subnav sub2" href="#s326"><span>1 Vorwärts-Rückwärts-Zähler</span></a>
+  <a class="subnav" href="#kap3-6"><span>Schieberegister</span></a>
+  <a class="subnav sub2" href="#s327"><span>Schieberegister, 8 Bits</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -4709,7 +4712,7 @@ html.pv .sheet *{pointer-events:none}
 <section class="card doc sheets">
 <article class="sheet" id="p3-1" data-page="3/1">
 <div class="sh-head"><div class="sh-kap">Datenblätter</div><div class="sh-tit">Blöcke, Großblöcke</div></div>
-<div class="sh-body"><div class="sh-toc"><div class="sh-toc-h">Inhalt</div><table><thead><tr><th>Benennung</th><th>Seite</th></tr></thead><tbody><tr><td><a href="#kap3-1">Verknüpfungsglieder</a></td><td class="num"><a href="#kap3-1">3/2</a></td></tr><tr><td><a href="#kap3-2">Zeitglieder</a></td><td class="num"><a href="#kap3-2">3/5</a></td></tr><tr><td><a href="#kap3-3">Taktgeber</a></td><td class="num"><a href="#kap3-3">3/14</a></td></tr><tr><td><a href="#kap3-4">Speicherglieder</a></td><td class="num"><a href="#kap3-4">3/15</a></td></tr><tr><td><a href="#kap3-5">Zähler</a></td><td class="num"><a href="#kap3-5">3/24</a></td></tr><tr><td>Schieberegister</td><td class="num">3/27</td></tr><tr><td>Code-Umsetzer</td><td class="num">3/29</td></tr><tr><td>Eingabeglieder</td><td class="num">3/30</td></tr><tr><td>Ausgabeglieder</td><td class="num">3/42</td></tr><tr><td>Richtimpulsgeber</td><td class="num">3/48</td></tr><tr><td>Abmessungen</td><td class="num">3/49</td></tr></tbody></table></div><div class="sh-full">
+<div class="sh-body"><div class="sh-toc"><div class="sh-toc-h">Inhalt</div><table><thead><tr><th>Benennung</th><th>Seite</th></tr></thead><tbody><tr><td><a href="#kap3-1">Verknüpfungsglieder</a></td><td class="num"><a href="#kap3-1">3/2</a></td></tr><tr><td><a href="#kap3-2">Zeitglieder</a></td><td class="num"><a href="#kap3-2">3/5</a></td></tr><tr><td><a href="#kap3-3">Taktgeber</a></td><td class="num"><a href="#kap3-3">3/14</a></td></tr><tr><td><a href="#kap3-4">Speicherglieder</a></td><td class="num"><a href="#kap3-4">3/15</a></td></tr><tr><td><a href="#kap3-5">Zähler</a></td><td class="num"><a href="#kap3-5">3/24</a></td></tr><tr><td><a href="#kap3-6">Schieberegister</a></td><td class="num"><a href="#kap3-6">3/27</a></td></tr><tr><td>Code-Umsetzer</td><td class="num">3/29</td></tr><tr><td>Eingabeglieder</td><td class="num">3/30</td></tr><tr><td>Ausgabeglieder</td><td class="num">3/42</td></tr><tr><td>Richtimpulsgeber</td><td class="num">3/48</td></tr><tr><td>Abmessungen</td><td class="num">3/49</td></tr></tbody></table></div><div class="sh-full">
 
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/1</span></div>
@@ -9862,6 +9865,244 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/25</span></div>
 </article>
+<article class="sheet" id="p3-26" data-page="3/26">
+<div class="sh-head"><div class="sh-kap">Zähler, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 340<br>SIMATIC&nbsp;C2: 6EC2 340</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s326">1 Vorwärts-Rückwärts-Zähler, BCD/Dual, 1 Dekade/Tetrade · 6EC1&nbsp;340, 6EC2&nbsp;340</h3>
+<div class="src">SIMATIC&nbsp;C1, SIMATIC&nbsp;C2</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 340-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 340-2A</span> (Großblock)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC2 340-3A</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36607" width="470" viewBox="0 0 465 312" role="img" aria-label="Schaltung der Baugruppe 6EC1 340" style="max-width:470px;margin:0 auto"></svg></div>
+<figcaption>Bild 36607 · Schaltung der Baugruppe; Kreis am Ausgang: Negation</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="76.5 40.5 148 83" role="img" aria-label="Stromversorgung 6EC1 340" style="max-width:266px;margin:0 auto">
+  <text x="90" y="59.4" text-anchor="end" class="m">P</text>
+  <polyline class="ln" points="92.2,57.1 114.8,57.1"/>
+  <text x="90" y="74.2" text-anchor="end" class="m">P</text>
+  <polyline class="ln" points="92.2,72 114.8,72"/>
+  <text x="90" y="90.5" text-anchor="end" class="m">M</text>
+  <polyline class="ln" points="92.2,88.2 114.8,88.2"/>
+  <text x="90" y="105.8" text-anchor="end" class="m">M</text>
+  <polyline class="ln" points="92.2,103.5 114.8,103.5"/>
+  <text x="117.9" y="54.9" class="m">A13</text>
+  <text x="117.9" y="69.8" class="m">D13</text>
+  <text x="117.9" y="86" class="m">A14</text>
+  <text x="117.9" y="101.2" class="m">D14</text>
+  <polyline class="ln" points="114.8,57.1 139.5,57.1 139.5,72"/>
+  <polyline class="ln" points="114.8,72 155.2,72"/>
+  <circle class="dot" cx="139.5" cy="72" r="2.3"/>
+  <text x="158.4" y="74.2" class="m">+24V</text>
+  <polyline class="ln" points="114.8,88.2 139.5,88.2 139.5,103.5"/>
+  <polyline class="ln" points="114.8,103.5 155.2,103.5"/>
+  <circle class="dot" cx="139.5" cy="103.5" r="2.3"/>
+  <text x="158.4" y="105.8" class="m">0V</text>
+  <polyline class="dd" points="114.8,45 211.5,45"/>
+  <polyline class="dd" points="114.8,45 114.8,117.9 204.8,117.9"/>
+  <polyline class="dd" points="204.8,45 204.8,117.9"/>
+  <text class="m" transform="translate(215.1 108) rotate(-90)">37084a</text>
+</svg></div>
+<figcaption>Bild 37084a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Lösung beliebiger Zählaufgaben, für die zwei Zählrichtungen erforderlich sind.<br>Block mit einer Zähldekade/Tetrade.<br>Eingänge für Zählimpulse „Vorwärts“ und „Rückwärts“, statisches Setzen und Rücksetzen sowie Richtimpuls. Antivalente Ausgänge für die Abfrage des Zählerstandes.</p>
+<p>Ein Umschalten vom BCD-Code auf den Dual-Code ist durch eine Brücke von X nach P möglich. Synchrones Zählprinzip, dadurch ist die maximale Zählfrequenz<br>beim 6EC1 340 80 Hz sowie<br>beim 6EC2 340 10 kHz<br>unabhängig von der Anzahl der Dekaden/Tetraden.</p>
+<p><b>Stromaufnahme:</b> <span class="num">90 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Richtimpuls</td></tr>
+<tr><td class="k">IV</td><td>Vorwärts-Zählimpuls</td></tr>
+<tr><td class="k">IR</td><td>Rückwärts-Zählimpuls</td></tr>
+<tr><td class="k">ZV</td><td>Zählen-Vorwärts</td></tr>
+<tr><td class="k">ZR</td><td>Zählen-Rückwärts</td></tr>
+<tr><td class="k">R</td><td>Rücksetzen</td></tr>
+<tr><td class="k">S</td><td>Setzen</td></tr>
+<tr><td class="k">ZI</td><td>Eingangsdigitalwert</td></tr>
+<tr><td class="k">ÜV</td><td>Übertrag-Vorwärts</td></tr>
+<tr><td class="k">ÜR</td><td>Übertrag-Rückwärts</td></tr>
+<tr><td class="k">X</td><td>Hilfsanschluss für Code-Umschaltung</td></tr>
+<tr><td class="k">ZQ, <span class="ov">ZQ</span></td><td>Ausgangsdigitalwert</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Der Richtimpuls (Signal „1“) erzwingt beim Einschalten der Stromversorgung eine definierte Ausgangslage (ZQ hat Signal „0“; <span class="ov">ZQ</span> hat Signal „1“).</td></tr>
+<tr><td class="k">IV, IR, ZQ, <span class="ov">ZQ</span></td><td>Die Vorwärts- bzw. Rückwärts-Zählimpulse werden den entsprechenden Eingängen zugeführt. Der Zählerstand ZQ, <span class="ov">ZQ</span> verändert sich mit der Rückflanke „1“ → „0“ des Zählimpulses.</td></tr>
+<tr><td class="k">ÜV, ZV, ÜR, ZR</td><td>Die Signale ÜV bzw. ÜR sind für den nachfolgenden Block die Signale ZV bzw. ZR. Die Eingänge ZV, ZR der niederwertigsten Dekade/Tetrade sind mit P zu verbinden. ÜV hat Signal „1“ beim Zählerstand 9 (BCD) bzw. 15 (Dual).<br>ÜR hat Signal „1“ beim Zählerstand 0 (BCD und Dual).</td></tr>
+<tr><td class="k">S, ZI</td><td>Mit Signal „1“ am Setzeingang wird der Eingangsdigitalwert in den Zähler gesetzt. Ein vorheriges Rücksetzen des Zählers ist nicht erforderlich. Für die Dauer des Signals S darf sich ZI nicht verändern.</td></tr>
+<tr><td class="k">R</td><td>Mit Signal „1“ am Rücksetzeingang wird der Zähler zurückgesetzt (ZQ hat Signal „0“; <span class="ov">ZQ</span> hat Signal „1“).</td></tr>
+<tr><td class="k">X</td><td>Beim BCD-Code ist X unbeschaltet, beim Dual-Code ist X mit P beschaltet.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>4fache Einbaubreite</b> = 40,64 mm (Vierfachblock)</p>
+</div>
+<div class="drow rb">
+<div>
+<h4>Signalzeiten</h4>
+<div class="tw"><table><thead><tr><th colspan="2"></th><th class="num">6EC1 340</th><th class="num">6EC2 340</th></tr></thead><tbody>
+<tr class="cont"><td colspan="2"><b>Maximale Zählfrequenz</b></td><td class="num">80 Hz</td><td class="num">10 kHz</td></tr>
+<tr><td colspan="2"></td><td colspan="2" class="num numw">(Impuls-Pausen-Verhältnis 1:1)</td></tr>
+<tr class="cont"><td rowspan="3"><b>Signallaufzeiten</b></td><td>t<sub>P min</sub></td><td class="num">1,4 ms</td><td class="num">8,1 µs</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">3,5 ms</td><td class="num">20 µs</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">5,9 ms</td><td class="num">32 µs</td></tr>
+<tr><td colspan="2"><b>Mindestdauer der Signale</b></td><td class="num">6 ms</td><td class="num">40 µs</td></tr>
+</tbody></table></div>
+<h4>Anwendungsbeispiel</h4>
+<p>Vorwärts-Rückwärts-Zähler mit 2 Dekaden (BCD)</p>
+</div>
+<div>
+<h4>Funktionsdiagramm</h4>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch tz" data-tz="z326" role="img" aria-label="Funktionsdiagramm 6EC1 340"></svg></div>
+<figcaption>Bild 36674a · schattiert = Signal „1“</figcaption>
+</figure>
+<p>Vorbereitungszeit t<sub>V</sub> &gt; 0 ms, Haltezeit t<sub>H</sub> &gt; 0 ms<br>Die Vorbereitungs- und Haltezeit ist nur zu beachten, wenn ZV, ZR als Freigabeeingang benutzt wird.</p>
+</div>
+</div>
+</div>
+<div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36727" viewBox="0 0 612 292" role="img" aria-label="Anwendungsbeispiel: Vorwärts-Rückwärts-Zähler mit 2 Dekaden" style="max-width:820px;margin:0 auto"></svg></div>
+<figcaption>Bild 36727 · Vorwärts-Rückwärts-Zähler mit 2 Dekaden (BCD); Kreis am Ausgang: Negation</figcaption>
+</figure></div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/26</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-27" data-page="3/27">
+<div class="sh-head"><div class="sh-kap">Schieberegister, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 470<br>SIMATIC&nbsp;C2: 6EC2 470</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap3-6">Schieberegister</h3>
+<h3 class="mod" id="s327">Schieberegister, 8 Bits · 6EC1&nbsp;470, 6EC2&nbsp;470</h3>
+<div class="src">SIMATIC&nbsp;C1, SIMATIC&nbsp;C2</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 470-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 470-2A</span> (Großblock)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC2 470-3A</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36726" width="430" viewBox="0 0 387 312" role="img" aria-label="Schaltung der Baugruppe 6EC1 470" style="max-width:420px;margin:0 auto"></svg></div>
+<figcaption>Bild 36726a · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="76.5 40.5 148 83" role="img" aria-label="Stromversorgung 6EC1 470" style="max-width:266px;margin:0 auto">
+  <text x="90" y="59.4" text-anchor="end" class="m">P</text>
+  <polyline class="ln" points="92.2,57.1 114.8,57.1"/>
+  <text x="90" y="74.2" text-anchor="end" class="m">P</text>
+  <polyline class="ln" points="92.2,72 114.8,72"/>
+  <text x="90" y="90.5" text-anchor="end" class="m">M</text>
+  <polyline class="ln" points="92.2,88.2 114.8,88.2"/>
+  <text x="90" y="105.8" text-anchor="end" class="m">M</text>
+  <polyline class="ln" points="92.2,103.5 114.8,103.5"/>
+  <text x="117.9" y="54.9" class="m">A13</text>
+  <text x="117.9" y="69.8" class="m">B13</text>
+  <text x="117.9" y="86" class="m">A14</text>
+  <text x="117.9" y="101.2" class="m">B14</text>
+  <polyline class="ln" points="114.8,57.1 139.5,57.1 139.5,72"/>
+  <polyline class="ln" points="114.8,72 155.2,72"/>
+  <circle class="dot" cx="139.5" cy="72" r="2.3"/>
+  <text x="158.4" y="74.2" class="m">+24V</text>
+  <polyline class="ln" points="114.8,88.2 139.5,88.2 139.5,103.5"/>
+  <polyline class="ln" points="114.8,103.5 155.2,103.5"/>
+  <circle class="dot" cx="139.5" cy="103.5" r="2.3"/>
+  <text x="158.4" y="105.8" class="m">0V</text>
+  <polyline class="dd" points="114.8,45 211.5,45"/>
+  <polyline class="dd" points="114.8,45 114.8,117.9 204.8,117.9"/>
+  <polyline class="dd" points="204.8,45 204.8,117.9"/>
+  <text class="m" transform="translate(215.1 108) rotate(-90)">37084a</text>
+</svg></div>
+<figcaption>Bild 37084a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Schieberegister mit Serien- und Paralleleingängen.<br>Folgende Betriebsarten sind möglich:<br>Serieneingabe (SI) – Serienausgabe (ZQ; Ausgang H)<br>Serieneingabe (SI) – Parallelausgabe (ZQ)<br>Paralleleingabe (ZI) – Serienausgabe (ZQ; Ausgang H)<br>Paralleleingabe (ZI) – Parallelausgabe (ZQ).</p>
+<p><b>Stromaufnahme:</b> <span class="num">50 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Richtimpuls</td></tr>
+<tr><td class="k">R</td><td>Rücksetzen</td></tr>
+<tr><td class="k">S</td><td>Setzen</td></tr>
+<tr><td class="k">SR</td><td>Schieben „Rechts“</td></tr>
+<tr><td class="k">SI</td><td>Serieneingabe</td></tr>
+<tr><td class="k">ZI</td><td>Paralleleingabe</td></tr>
+<tr><td class="k">ZQ</td><td>Parallelausgabe</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Beim Einschalten der Stromversorgung muss das Schieberegister in eine definierte Ausgangslage gesetzt werden (Ausgänge ZQ = „0“).</td></tr>
+<tr><td class="k">SI, SR, ZQ</td><td>Das am Serieneingang SI anstehende Signal wird mit einem Impuls am Eingang SR in das Schieberegister übernommen. Die im Register gespeicherten Signale werden eine Zelle weiter nach rechts weitergeschoben. Das Signal am Eingang SI muss während der Gesamtdauer von Signal SR anstehen. Der Signalwechsel an den Ausgängen ZQ erfolgt mit dem Signalwechsel „1“ – „0“ am Eingang SR.</td></tr>
+<tr><td class="k">ZI, S, ZQ</td><td>Die an den Paralleleingängen ZI anstehende Information wird mit einem Impuls am Eingang S in das Register übernommen. Signale an den Eingängen ZI müssen während der Gesamtdauer von Signal S anstehen. Der Signalwechsel an den Ausgängen ZQ erfolgt mit dem Signalwechsel „1“ – „0“ am Eingang S.</td></tr>
+<tr><td class="k">R</td><td>Signal „1“ am Eingang R setzt das Schieberegister in die Ausgangslage zurück (Ausgänge ZQ = Signal „0“).</td></tr>
+<tr><td class="k">SR, S, R</td><td>Steht an den Eingängen SR, S, R gleichzeitig Signal „1“ an, so wird das Register gelöscht (Ausgänge ZQ = Signal „0“).</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)</p>
+</div>
+<div class="drow rb">
+<div>
+<h4>Signalzeiten</h4>
+<div class="tw"><table><thead><tr><th colspan="2"></th><th class="num">6EC1 470</th><th class="num">6EC2 470</th></tr></thead><tbody>
+<tr class="cont"><td colspan="2"><b>Maximale Schiebefrequenz</b></td><td class="num">80 Hz</td><td class="num">10 kHz</td></tr>
+<tr><td colspan="2"></td><td colspan="2" class="num numw">(Impuls-Pausen-Verhältnis 1:1)</td></tr>
+<tr><td colspan="4"><b>Signallaufzeiten</b> für</td></tr>
+<tr class="cont"><td rowspan="3">Eingang S, SR</td><td>t<sub>P min</sub></td><td class="num">0,3 ms</td><td class="num">2,1 µs</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">0,7 ms</td><td class="num">5 µs</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">1,2 ms</td><td class="num">7,9 µs</td></tr>
+<tr class="cont"><td rowspan="3">Eingang R, SI, ZI</td><td>t<sub>P min</sub></td><td class="num">1,4 ms</td><td class="num">8,1 µs</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">3,5 ms</td><td class="num">20 µs</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">5,9 ms</td><td class="num">32 µs</td></tr>
+<tr><td colspan="2"><b>Mindestdauer der Signale</b></td><td class="num">6 ms</td><td class="num">40 µs</td></tr>
+<tr class="cont"><td colspan="2">Maximale Frequenz der Eingangssignale S, SR</td><td class="num">80 Hz</td><td class="num">10 kHz</td></tr>
+<tr><td colspan="2"></td><td colspan="2" class="num numw">(Impuls-Pausen-Verhältnis 1:1)</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Funktionsdiagramm</h4>
+<h5>Schieben „Rechts“</h5>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch tz" data-tz="z327a" role="img" aria-label="Funktionsdiagramm Schieben Rechts 6EC1 470"></svg></div>
+<figcaption>Bild 36672a · schattiert = Signal „1“</figcaption>
+</figure>
+<h5>Setzen</h5>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch tz" data-tz="z327b" role="img" aria-label="Funktionsdiagramm Setzen 6EC1 470"></svg></div>
+<figcaption>Bild 36673a · schattiert = Signal „1“</figcaption>
+</figure>
+<p>Vorbereitungszeit Eingänge SI, ZI t<sub>V</sub> &gt; 0 ms<br>Haltezeit Eingänge SI, ZI t<sub>H</sub> &gt; 0 ms</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/27</span></div>
+</article>
 </section>
 </div>
 
@@ -10400,14 +10641,97 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
   }
 })();
 
-/* Funktionsdiagramme der Zähler (Zeiten 0…100 aus dem Original abgegriffen; gap = gestrichelt gezeichnete, verkürzte Abschnitte) */
+(function(){ // Vorwärts-Rückwärts-Zähler 6EC1 340 (Bilder 36607, 36727) und Schieberegister 6EC1 470 (Bild 36726a)
+  function f(v){return +(+v).toFixed(1)}
+  function mk(s,X,Y){var c={s:s,X:X,Y:Y};
+    c.P=function(pts,cl){return el('polyline',{'class':cl||'ln',points:pts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')},s)};
+    c.R=function(x0,y0,x1,y1,cl){return el('rect',{'class':cl,x:X(x0),y:Y(y0),width:f(X(x1)-X(x0)),height:f(Y(y1)-Y(y0))},s)};
+    c.T=function(x,y,t,a,cl){return el('text',{x:X(x),y:Y(y),'text-anchor':a||'middle','class':cl||''},s,t)};
+    c.D=function(x,y){el('circle',{'class':'dot',cx:X(x),cy:Y(y),r:2.2},s)};
+    c.B=function(x,y){el('circle',{'class':'bub',cx:X(x),cy:f(Y(y)+2.8),r:2.6},s)};
+    return c}
+  function inb(s,x,n,pin){el('rect',{'class':'bx',x:f(x-10),y:16,width:20,height:31},s);el('text',{x:x,y:28,'text-anchor':'middle'},s,n);
+    el('text',{x:x,y:42,'text-anchor':'middle'},s,'1');el('text',{x:f(x+2.5),y:56,'class':'m'},s,pin)}
+  function obox(s,x,y,a,b){el('rect',{'class':'bx',x:f(x-10),y:y,width:20,height:b?34:17},s);el('text',{x:x,y:y+13,'text-anchor':'middle'},s,a);if(b)el('text',{x:x,y:y+29,'text-anchor':'middle'},s,b)}
+  function labs(s,yo){[['Eingänge',28],['S-Bel.',42],['Stift Nr.',56],['Stift Nr.',yo+4],['S-Bel.',yo+18],['Ausgänge',yo+32]].forEach(function(l){el('text',{x:6,y:l[1],'class':'lb'},s,l[0])})}
+  function ovq(t,txt){el('tspan',{'text-decoration':'overline'},t,txt)}
+  // Vorwärts-Rückwärts-Zähler als Block (Lage in Bruchteilen von Breite/Höhe)
+  function vrz(c,x0,y0,x1,y1,ex){var w=x1-x0,h=y1-y0,X=function(a){return x0+w*a},Y=function(a){return y0+h*a};
+    c.R(x0,y0,x1,y1,'blk');c.R(x0,Y(.065),X(.117),Y(.4),'gt');c.R(x0,Y(.425),X(.117),Y(.775),'gt');c.P([[X(.117),y0],[X(.117),y1]],'bx');
+    c.T(X(.012),Y(.17),'ZV','start');c.T(X(.08),Y(.26),'&');c.T(X(.012),Y(.37),'IV','start');
+    c.T(X(.012),Y(.53),'ZR','start');c.T(X(.08),Y(.62),'&');c.T(X(.012),Y(.74),'IR','start');c.T(X(.012),Y(.92),'X','start');
+    c.P([[X(.117),y1],[x1,y0]],'bx');
+    [['RI',.149],['R',.24],['S',.33],['A',.483],['B',.574],['C',.664],['D',.755]].forEach(function(a){c.T(X(a[1]),Y(.12),a[0])});
+    c.T(X(.985),Y(.16),'ÜV','end');c.T(X(.985),Y(.64),'ÜR','end');
+    var px=X(.39),py=Y(.4),pw=w*.035,ph=h*.075;c.P([[px,py],[px+pw,py],[px+pw,py-ph],[px+2*pw,py-ph],[px+2*pw,py],[px+3*pw,py]],'bx');
+    c.T(X(.79),Y(.63),'IIII');c.P([[X(.765),Y(.69)],[X(.815),Y(.69)]],'bx');
+    [['A',.351],['B',.532],['C',.713],['D',.894]].forEach(function(a){c.T(X(a[1]),Y(.96),a[0]);c.P([[X(a[1]-.03),Y(.8)],[X(a[1]-.005),Y(.8)],[X(a[1]-.005),Y(.86)]],'bx')});
+    if(ex!=null){var t=c.T(X(.6),Y(.86),'10');el('tspan',{'font-size':7,dy:-4},t,ex)}
+    return {x:X,y:Y,outs:[.302,.394,.483,.574,.664,.755,.851,.943].map(X)}}
+  var s=$('#sch36607');
+  if(s){labs(s,270);var c=mk(s,function(x){return f(60+(x-120)*.5)},function(y){return f(110+(y-220)*.5)});
+    [[147,'X','A1',388],[190,'IR','D2',360],[233,'ZR','A12',318],[277,'IV','D1',290],[320,'ZV','A11',240]].forEach(function(a){inb(s,c.X(a[0]),a[1],a[2]);c.P([[a[0],94],[a[0],a[3]],[345,a[3]]])});
+    [[415,'RI','A4'],[458,'R','A3'],[500,'S','A2'],[572,'1','A9'],[615,'1','A10'],[657,'1','D9'],[700,'1','D10']].forEach(function(a,i){inb(s,c.X(a[0]),i>2?'':a[1],a[2]);c.P([[a[0],94],[a[0],220]])});
+    // ZI-Gruppe: eine Beschriftung über vier Kästen
+    el('text',{x:c.X(636),y:12,'text-anchor':'middle'},s,'ZI');el('polyline',{'class':'bx',points:c.X(560)+',16 '+c.X(560)+',8 '+c.X(712)+',8 '+c.X(712)+',16'},s);
+    var v=vrz(c,345,220,815,420);
+    var outs=[[487,'A5',0],[530,'A6',1],[572,'A7',0],[615,'A8',1],[657,'D5',0],[700,'D6',1],[745,'D7',0],[788,'D8',1]];
+    outs.forEach(function(o){if(o[2]){c.B(o[0],420);c.P([[o[0],431],[o[0],545]])}else c.P([[o[0],420],[o[0],545]]);el('text',{x:f(c.X(o[0])+2.5),y:269,'class':'m'},s,o[1]);obox(s,c.X(o[0]),272.5,'10')});
+    var t=el('text',{x:c.X(637),y:302,'text-anchor':'middle'},s,'ZQ, ');ovq(t,'ZQ');
+    c.P([[815,245],[885,245],[885,545]]);c.P([[815,348],[840,348],[840,545]]);
+    el('text',{x:f(c.X(840)+2.5),y:269,'class':'m'},s,'D12');obox(s,c.X(840),272.5,'10','ÜR');
+    el('text',{x:f(c.X(885)+2.5),y:269,'class':'m'},s,'D11');obox(s,c.X(885),272.5,'10','ÜV');
+    c.T(160,440,'36607','start','m');
+  }
+  s=$('#sch36727');
+  if(s){var k=.56,c=mk(s,function(x){return f(6+x*k)},function(y){return f(4+y*k)});
+    var ins=[[20,'X'],[50,'IR'],[85,'ZR'],[115,'IV'],[150,'ZV'],[220,'RI'],[253,'R'],[284,'S']];
+    ins.forEach(function(a){c.T(a[0],14,a[1])});
+    [[284,35,801,1],[253,47,770,1],[220,60,737,1],[115,75,635],[50,90,600],[20,100,570]].forEach(function(b){c.D(b[0],b[1]);c.P(b[3]?[[b[0],b[1]],[b[2],b[1]],[b[2],165]]:[[b[0],b[1]],[b[2],b[1]]])});
+    [0,517].forEach(function(o,i){var bx=168+o,v=vrz(c,bx,165,bx+352,400);
+      var Y=v.y;
+      if(!i){[[150,.125],[115,.33],[85,.5],[50,.72],[20,.9]].forEach(function(a){c.P([[a[0],20],[a[0],Y(a[1])],[bx,Y(a[1])]])});
+        [220,253,284].forEach(function(x){c.P([[x,20],[x,165]])})}
+      else{[[635,75,.33],[600,90,.72],[570,100,.9]].forEach(function(a){c.P([[a[0],a[1]],[a[0],Y(a[2])],[bx,Y(a[2])]])});
+        c.P([[520,Y(.125)],[bx,Y(.125)]]);c.P([[520,Y(.6)],[545,Y(.6)],[545,Y(.5)],[bx,Y(.5)]]);
+        c.P([[bx+352,Y(.125)],[bx+372,Y(.125)]]);c.P([[bx+352,Y(.6)],[bx+372,Y(.6)]])}
+      [.483,.574,.664,.755].forEach(function(a){c.P([[v.x(a),150],[v.x(a),165]])});
+      v.outs.forEach(function(x,j){if(j%2){c.B(x,400);c.P([[x,411],[x,470]])}else c.P([[x,400],[x,470]])});
+      c.P([[v.outs[0]-8,470],[v.outs[0]-8,478],[v.outs[7]+8,478],[v.outs[7]+8,470]],'bx');
+      var t=c.T((v.outs[0]+v.outs[7])/2,505,'ZQ(10');el('tspan',{'font-size':7,dy:-4},t,String(i));el('tspan',{dy:4},t,')');
+    });
+    c.T(20,420,'36727','start','m');
+  }
+  s=$('#sch36726');
+  if(s){labs(s,273);var c=mk(s,function(x){return f(75+(x-85)*.5)},function(y){return f(110+(y-215)*.5)});
+    var ins=[[85,'SI','A9'],[157,'RI','B12'],[200,'R','A12'],[243,'S','A10'],[285,'SR','A11']];
+    ins.forEach(function(a){inb(s,c.X(a[0]),a[1],a[2])});c.P([[85,89],[85,310],[100,310]]);[157,200,243,285].forEach(function(x){c.P([[x,89],[x,215]])});
+    var zi=[[350,'A1'],[393,'A2'],[435,'A3'],[478,'A4'],[520,'B1'],[563,'B2'],[606,'B3'],[650,'B4']];
+    zi.forEach(function(a){inb(s,c.X(a[0]),'',a[1]);c.P([[a[0],89],[a[0],215]])});
+    el('text',{x:c.X(500),y:12,'text-anchor':'middle'},s,'ZI');el('polyline',{'class':'bx',points:c.X(335)+',16 '+c.X(335)+',8 '+c.X(665)+',8 '+c.X(665)+',16'},s);
+    c.R(100,215,678,408,'blk');el('rect',{x:c.X(100),y:c.Y(215),width:16.5,height:16.5,style:'fill:var(--fg)'},s);
+    [['RI',157],['R',200],['A',350],['B',393],['C',435],['D',478],['E',520],['F',563],['G',606],['H',650]].forEach(function(a){c.T(a[1],235,a[0])});
+    [['C','S',243],['C','SR',285]].forEach(function(a){var t=c.T(a[2],235,a[0]);el('tspan',{'font-size':7,dy:3},t,a[1])});
+    c.T(106,316,'SI','start');c.P([[100,405],[640,222]],'bx');
+    function cell(x,y){c.P([[x,y-10],[x,y+10]]);c.P([[x+6,y-10],[x+6,y+10]]);c.P([[x+12,y],[x+18,y]],'bx');c.P([[x+22,y],[x+28,y]],'bx')}
+    cell(205,300);cell(535,328);
+    c.P([[320,315],[465,315]],'bx');el('polygon',{'class':'dot',points:[[c.X(478),c.Y(315)],[c.X(464),c.Y(310)],[c.X(464),c.Y(320)]].map(function(p){return p.join(',')}).join(' ')},s);
+    var outs=[['A',350,'A5'],['B',393,'A6'],['C',435,'A7'],['D',478,'A8'],['E',520,'B5'],['F',563,'B6'],['G',606,'B7'],['H',650,'B8']];
+    outs.forEach(function(o){c.T(o[1],400,o[0]);c.P([[o[1]-12,360],[o[1]+2,360],[o[1]+2,372]],'bx');c.P([[o[1],408],[o[1],545]]);
+      el('text',{x:f(c.X(o[1])+2.5),y:272,'class':'m'},s,o[2]);obox(s,c.X(o[1]),275,'10')});
+    c.T(500,605,'ZQ');c.T(105,432,'36726a','start','m');
+  }
+})();
+
+/* Funktionsdiagramme der Zähler und Schieberegister (Zeiten 0…100 aus dem Original abgegriffen;
+   gap = verkürzt gezeichnete Abschnitte (gestrichelt), any = beliebiger Zustand, z = Zählerstand-Zeilen, dim = Zeitmaße) */
 var TZ={
   z324:{nr:'43014',gap:[[27.2,38.6],[68.4,78.9]],
     rows:[{de:'Vorwärts-Zählimpuls',s:'IV',h:[[2.1,3.9],[12.6,14.9],[22.8,24.6],[41.8,43.5],[52.6,54.7],[63.2,64.9],[82.1,83.9]]},
           {de:'Zählen-Vorwärts',s:'ZV',h:[[9.6,100]]},
           {de:'Richtimpuls',s:'RI',h:[[97,100]]},
           {de:'Übertrag-Vorwärts',s:'ÜV',h:[[0,17.5],[47.4,57.5],[86.8,97]]}],
-    z:{b:[0,17.5,27.7,47.4,57.5,68.1,86.8,97],t:['9','0','1…8','9','0','1…8','9']},
+    z:[{de:'Zählerstand',b:[0,17.5,27.7,47.4,57.5,68.1,86.8,97],t:['9','0','1…8','9','0','1…8','9']}],
     dim:[{r:1,a:9.6,b:14.9,t:'V'},{r:3,a:14.9,b:17.5,t:'P'}]},
   z325:{nr:'36671a',gap:[[27.7,39],[66.7,79.1]],
     rows:[{de:'Vorwärts-Zählimpuls',s:'IV',h:[[1.6,4.5],[11.9,14.8],[21.6,24.6],[41.1,44.1],[51.7,54.6],[61.6,64.7],[81.1,84.2]]},
@@ -10417,16 +10741,44 @@ var TZ={
           {de:'',s:'1',h:[[27.1,34.9],[66.7,73.9]],dots:1},
           {de:'',s:'9',h:[[0,17.5],[46.2,56.5],[85.2,96.1]]},
           {de:'Übertrag-Vorwärts',s:'ÜV',h:[[0,17.5],[46.2,56.5],[85.2,96.1]]}],
-    z:{b:[0,17.5,27.1,46.2,56.5,66.7,85.2,96.1],t:['9','0','1…8','9','0','1…8','9']},
-    dim:[{r:1,a:9.2,b:14.8,t:'V'},{r:3,a:14.8,b:17.5,t:'P'}]}
+    z:[{de:'Zählerstand',b:[0,17.5,27.1,46.2,56.5,66.7,85.2,96.1],t:['9','0','1…8','9','0','1…8','9']}],
+    dim:[{r:1,a:9.2,b:14.8,t:'V'},{r:3,a:14.8,b:17.5,t:'P'}]},
+  z326:{nr:'36674a',gap:[],
+    rows:[{de:'Vorwärts-|Zählimpuls',s:'IV',h:[[0.3,5.5],[10.6,15.6],[20.4,25.8],[30.8,36]]},
+          {de:'Zählen-|Vorwärts',s:'ZV',h:[[8.7,38.2]]},
+          {de:'Rückwärts-|Zählimpuls',s:'IR',h:[[41.8,46.5],[51.4,57],[62.1,67.2],[72.4,77.5],[82.8,88]]},
+          {de:'Zählen-|Rückwärts',s:'ZR',h:[[49.9,79.6]]},
+          {de:'Setzen',s:'S',h:[[92.8,97.9]]},
+          {de:'Rücksetzen',s:'R',h:[[80.4,90.3]]},
+          {de:'Übertrag-|Vorwärts',s:'ÜV',h:[[17.9,28.3]]},
+          {de:'Übertrag-|Rückwärts',s:'ÜR',h:[[58.9,69.7]]}],
+    z:[{de:'Zählerstand BCD',b:[0,15.9,28.3,38.2,58.9,69.7,79.6,82.1,92.8,100],t:['8','9','0','1','0','9','8','0','ZI']},
+       {de:'Zählerstand Dual',b:[0,15.9,28.3,38.2,58.9,69.7,79.6,82.1,92.8,100],t:['14','15','0','1','0','15','14','0','ZI']}],
+    dim:[{r:1,a:8.7,b:15.6,t:'V'},{r:1,a:36,b:38.2,t:'H'},{r:3,a:49.9,b:57,t:'V'},{r:3,a:77.5,b:79.6,t:'H'},{r:8,a:15.6,b:17.9,t:'P'},{r:8,a:25.8,b:28.3,t:'P'}]},
+  z327a:{nr:'36672a',gap:[[50.9,63.6]],
+    rows:[{de:'Schieben',s:'SR',h:[[11.2,13.2],[19.9,22],[28.7,30.7],[37.7,39.7],[46.7,48.7],[66.6,68.4],[75.6,77.4],[84.3,86.2],[93.1,95.1]]},
+          {de:'Serieneingabe',s:'SI',h:[[16.9,26.2],[89.8,100]]},
+          {de:'Rücksetzen',s:'R',h:[[7.5,15]]},
+          {de:'Parallelausgabe',s:'ZQ(A)',h:[[24.3,33.2],[97,100]],any:[0,10.5]},
+          {de:'',s:'ZQ(B)',h:[[33.2,42.4]],any:[0,10.5],dots:1},
+          {de:'',s:'ZQ(G)',h:[[70.4,79.6]],any:[0,10.5]},
+          {de:'',s:'ZQ(H)',h:[[79.3,88.6]],any:[0,10.5]}],
+    dim:[{r:1,a:16.9,b:22,t:'V'},{r:2,a:22,b:26.2,t:'H'},{r:1,a:86.2,b:89.8,t:'H'},
+         {r:7,a:7.5,b:10.5,t:'P'},{r:7,a:22,b:24.3,t:'P'},{r:7,a:30.7,b:33.2,t:'P'},{r:7,a:39.7,b:42.4,t:'P'},{r:7,a:68.4,b:70.4,t:'P'},{r:7,a:77.4,b:79.6,t:'P'},{r:7,a:86.2,b:88.6,t:'P'},{r:7,a:95.1,b:97,t:'P'}]},
+  z327b:{nr:'36673a',gap:[],
+    rows:[{de:'Setzen',s:'S',h:[[23.7,28.1],[43.4,47.8],[63.4,67.8],[83.1,87.5]]},
+          {de:'Rücksetzen',s:'R',h:[[14.6,32.2]]},
+          {de:'Paralleleingabe',s:'ZI',h:[[0,57.6],[76.3,100]]},
+          {de:'Parallelausgabe',s:'ZQ',h:[[52.5,72.9],[92.5,100]],any:[0,18.6]}],
+    dim:[{r:1,a:63.4,b:76.3,t:'H'},{r:2,a:47.8,b:57.6,t:'H'},{r:3,a:57.6,b:67.8,t:'V'},{r:2,a:76.3,b:83.1,t:'V'},
+         {r:4,a:14.6,b:18.6,t:'P'},{r:4,a:47.8,b:52.5,t:'P'},{r:4,a:67.8,b:72.9,t:'P'},{r:4,a:87.5,b:92.5,t:'P'}]}
 };
 $$('svg.tz').forEach(function(s){
-  var d=TZ[s.dataset.tz],x0=160,x1=520,rh=32,top=12,n=d.rows.length,W=548,Hh=top+n*rh+30;
+  var d=TZ[s.dataset.tz],x0=170,x1=520,rh=32,top=12,n=d.rows.length,nz=(d.z||[]).length,W=548,Hh=top+n*rh+(nz?nz*16+14:16);
   s.setAttribute('viewBox','0 0 '+W+' '+Hh);
-  var X=function(t){return +(x0+(x1-x0)*t/100).toFixed(1)},edges={};
-  var ing=function(t){return d.gap.some(function(g){return t>g[0]&&t<g[1]})};
+  var X=function(t){return +(x0+(x1-x0)*t/100).toFixed(1)},edges={},yb=top+n*rh;
   d.rows.forEach(function(r){r.h.forEach(function(p){if(p[0]>0)edges[p[0]]=1;if(p[1]<100)edges[p[1]]=1})});
-  Object.keys(edges).forEach(function(t){el('line',{'class':'grid',x1:X(+t),y1:top,x2:X(+t),y2:Hh-24},s)});
+  Object.keys(edges).forEach(function(t){el('line',{'class':'grid',x1:X(+t),y1:top,x2:X(+t),y2:yb+(nz?4:6)},s)});
   d.rows.forEach(function(r,i){
     var yh=top+i*rh+6,yl=yh+16,g=el('g',{},s),pts=[];
     r.h.forEach(function(p){el('rect',{'class':'hi',x:X(p[0]),y:yh,width:+(X(p[1])-X(p[0])).toFixed(1),height:yl-yh},g)});
@@ -10435,25 +10787,25 @@ $$('svg.tz').forEach(function(s){
     r.h.forEach(function(p){if(p[0]>0)pts.push(X(p[0])+','+yl,X(p[0])+','+yh);if(p[1]<100)pts.push(X(p[1])+','+yh,X(p[1])+','+yl)});
     pts.push(X(100)+','+(r.h.length&&r.h[r.h.length-1][1]>=100?yh:yl));
     el('polyline',{'class':'sig',points:pts.join(' ')},g);
-    d.gap.forEach(function(q){var m=(q[0]+q[1])/2,hi=r.h.some(function(p){return m>p[0]&&m<p[1]}),y=hi?yh:yl;
-      el('rect',{x:X(q[0])+1,y:y-2,width:+(X(q[1])-X(q[0])-2).toFixed(1),height:4,style:'fill:var(--card)'},g);
-      el('line',{'class':'ds',x1:X(q[0])+1,y1:y,x2:X(q[1])-1,y2:y,style:'stroke-width:2'},g)});
-    if(r.de)el('text',{x:4,y:yl-2},g,r.de);
+    function dash(a,b,y){el('rect',{x:X(a)+1,y:y-2,width:+(X(b)-X(a)-2).toFixed(1),height:4,style:'fill:var(--card)'},g);
+      el('line',{'class':'ds',x1:X(a)+1,y1:y,x2:X(b)-1,y2:y,style:'stroke-width:2'},g)}
+    d.gap.forEach(function(q){var m=(q[0]+q[1])/2,hi=r.h.some(function(p){return m>p[0]&&m<p[1]});dash(q[0],q[1],hi?yh:yl)});
+    if(r.any){el('rect',{x:X(r.any[0]),y:yh-2,width:+(X(r.any[1])-X(r.any[0])-1).toFixed(1),height:yl-yh+4,style:'fill:var(--card)'},g);
+      dash(r.any[0],r.any[1],yh);dash(r.any[0],r.any[1],yl);el('text',{'class':'m',x:X(r.any[0])+3,y:yl-4},g,'Any')}
+    if(r.de){var lab=r.de.split('|');var t1=el('text',{x:4,y:yl-(lab.length>1?12:2)},g);lab.forEach(function(w,k){el('tspan',{x:4,dy:k?12:0},t1,w)})}
     el('text',{x:x0-8,y:yl-2,'text-anchor':'end'},g,r.s);
-    if(r.dots)el('text',{x:x0-12,y:yl+14,'text-anchor':'middle'},g,'⋮');
+    if(r.dots)el('text',{x:x0-22,y:yl+15,'text-anchor':'middle'},g,'⋮');
     el('text',{'class':'m',x:x1+5,y:yh+3},g,'1');el('text',{'class':'m',x:x1+5,y:yl+3},g,'0');
   });
-  // Zählerstand
-  var yz=top+n*rh+12;el('text',{x:4,y:yz+4},s,'Zählerstand');
-  d.z.t.forEach(function(t,i){var a=X(d.z.b[i]),b=X(d.z.b[i+1]),m=(a+b)/2;
-    el('line',{'class':'ref',x1:a,y1:yz-5,x2:a,y2:yz+5},s);el('line',{'class':'ref',x1:b,y1:yz-5,x2:b,y2:yz+5},s);
-    el('line',{'class':'ref',x1:a+2,y1:yz,x2:m-10,y2:yz},s);el('line',{'class':'ref',x1:m+10,y1:yz,x2:b-2,y2:yz},s);
-    el('text',{x:m,y:yz+4,'text-anchor':'middle','class':'m'},s,t)});
-  // Zeitmaße t_V, t_P
-  d.dim.forEach(function(q){var y=top+q.r*rh+2,a=X(q.a),b=X(q.b);
+  (d.z||[]).forEach(function(z,k){var yz=yb+12+k*16;el('text',{x:4,y:yz+4},s,z.de);
+    z.t.forEach(function(t,i){var a=X(z.b[i]),b=X(z.b[i+1]),m=(a+b)/2,hw=Math.min(10,(b-a)/2-1);
+      el('line',{'class':'ref',x1:a,y1:yz-5,x2:a,y2:yz+5},s);el('line',{'class':'ref',x1:b,y1:yz-5,x2:b,y2:yz+5},s);
+      if(m-hw>a+2){el('line',{'class':'ref',x1:a+2,y1:yz,x2:m-hw,y2:yz},s);el('line',{'class':'ref',x1:m+hw,y1:yz,x2:b-2,y2:yz},s)}
+      el('text',{x:m,y:yz+4,'text-anchor':'middle','class':'m'},s,t)})});
+  (d.dim||[]).forEach(function(q){var y=top+q.r*rh+2,a=X(q.a),b=X(q.b);
     el('line',{'class':'ln',x1:a,y1:y,x2:b,y2:y,style:'stroke-width:.8'},s);
     [a,b].forEach(function(x){el('line',{'class':'ln',x1:x,y1:y-3,x2:x,y2:y+3,style:'stroke-width:.8'},s)});
-    var t=el('text',{x:b+3,y:y+3,'class':'m'},s,'t');el('tspan',{'font-size':6,dy:2},t,q.t)});
+    var t=el('text',{x:b+2,y:y+3,'class':'m'},s,'t');el('tspan',{'font-size':6,dy:2},t,q.t)});
   el('text',{'class':'m',x:x1,y:top-3,'text-anchor':'end'},s,d.nr);
 });
 
