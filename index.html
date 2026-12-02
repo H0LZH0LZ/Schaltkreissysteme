@@ -520,6 +520,9 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s321"><span>2 Ablaufglieder</span></a>
   <a class="subnav sub2" href="#s322"><span>4 Ablaufglieder</span></a>
   <a class="subnav sub2" href="#s323"><span>2 Remanenzzusätze</span></a>
+  <a class="subnav" href="#kap3-5"><span>Zähler</span></a>
+  <a class="subnav sub2" href="#s324"><span>1 Vorwärts-Zähler, BCD</span></a>
+  <a class="subnav sub2" href="#s325"><span>1 Vorwärts-Zähler 1 aus 10</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -4706,7 +4709,7 @@ html.pv .sheet *{pointer-events:none}
 <section class="card doc sheets">
 <article class="sheet" id="p3-1" data-page="3/1">
 <div class="sh-head"><div class="sh-kap">Datenblätter</div><div class="sh-tit">Blöcke, Großblöcke</div></div>
-<div class="sh-body"><div class="sh-toc"><div class="sh-toc-h">Inhalt</div><table><thead><tr><th>Benennung</th><th>Seite</th></tr></thead><tbody><tr><td><a href="#kap3-1">Verknüpfungsglieder</a></td><td class="num"><a href="#kap3-1">3/2</a></td></tr><tr><td><a href="#kap3-2">Zeitglieder</a></td><td class="num"><a href="#kap3-2">3/5</a></td></tr><tr><td><a href="#kap3-3">Taktgeber</a></td><td class="num"><a href="#kap3-3">3/14</a></td></tr><tr><td><a href="#kap3-4">Speicherglieder</a></td><td class="num"><a href="#kap3-4">3/15</a></td></tr><tr><td>Zähler</td><td class="num">3/24</td></tr><tr><td>Schieberegister</td><td class="num">3/27</td></tr><tr><td>Code-Umsetzer</td><td class="num">3/29</td></tr><tr><td>Eingabeglieder</td><td class="num">3/30</td></tr><tr><td>Ausgabeglieder</td><td class="num">3/42</td></tr><tr><td>Richtimpulsgeber</td><td class="num">3/48</td></tr><tr><td>Abmessungen</td><td class="num">3/49</td></tr></tbody></table></div><div class="sh-full">
+<div class="sh-body"><div class="sh-toc"><div class="sh-toc-h">Inhalt</div><table><thead><tr><th>Benennung</th><th>Seite</th></tr></thead><tbody><tr><td><a href="#kap3-1">Verknüpfungsglieder</a></td><td class="num"><a href="#kap3-1">3/2</a></td></tr><tr><td><a href="#kap3-2">Zeitglieder</a></td><td class="num"><a href="#kap3-2">3/5</a></td></tr><tr><td><a href="#kap3-3">Taktgeber</a></td><td class="num"><a href="#kap3-3">3/14</a></td></tr><tr><td><a href="#kap3-4">Speicherglieder</a></td><td class="num"><a href="#kap3-4">3/15</a></td></tr><tr><td><a href="#kap3-5">Zähler</a></td><td class="num"><a href="#kap3-5">3/24</a></td></tr><tr><td>Schieberegister</td><td class="num">3/27</td></tr><tr><td>Code-Umsetzer</td><td class="num">3/29</td></tr><tr><td>Eingabeglieder</td><td class="num">3/30</td></tr><tr><td>Ausgabeglieder</td><td class="num">3/42</td></tr><tr><td>Richtimpulsgeber</td><td class="num">3/48</td></tr><tr><td>Abmessungen</td><td class="num">3/49</td></tr></tbody></table></div><div class="sh-full">
 
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/1</span></div>
@@ -9658,6 +9661,207 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/23</span></div>
 </article>
+<article class="sheet" id="p3-24" data-page="3/24">
+<div class="sh-head"><div class="sh-kap">Zähler, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 301</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap3-5">Zähler</h3>
+<h3 class="mod" id="s324">1 Vorwärts-Zähler, BCD, 2 Dekaden · 6EC1&nbsp;301</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 301-3A</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch40747" width="480" viewBox="0 8 510 282" role="img" aria-label="Schaltung der Baugruppe 6EC1 301" style="max-width:480px;margin:0 auto"></svg></div>
+<figcaption>Bild 40747 · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 301" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption>Bild 37089a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Lösung beliebiger Zählaufgaben, wenn nur eine Zählrichtung erforderlich, z. B. Mengenerfassung, Stückzählen.<br>Block mit 2 Zähldekaden. Eingänge für Zählimpuls, Richtimpuls und „Zählen-Vorwärts“.<br>Synchrones Zählprinzip, dadurch ist die maximale Zählfrequenz von 80 Hz unabhängig von der Anzahl der Dekaden.</p>
+<p><b>Stromaufnahme:</b> <span class="num">50 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Richtimpuls</td></tr>
+<tr><td class="k">IV</td><td>Vorwärtszählimpuls</td></tr>
+<tr><td class="k">ZV</td><td>Zählen-Vorwärts</td></tr>
+<tr><td class="k">ÜV</td><td>Übertrag-Vorwärts</td></tr>
+<tr><td class="k">ZQ</td><td>Ausgangsdigitalwert</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Der Richtimpuls (Signal „1“) erzwingt beim Einschalten der Stromversorgung eine definierte Ausgangslage (ZQ hat Signal „0“).<br>Durch Schalten eines ODER-Gliedes vor dem Richtimpulseingang kann ein zusätzlicher Rücksetzeingang gebildet werden. Mit diesem Rücksetzeingang kann der Zähler jederzeit zurückgesetzt werden.</td></tr>
+<tr><td class="k">IV, ZQ</td><td>Der Vorwärts-Zählimpuls wird parallel allen Dekaden eines Zählers zugeführt. Der Zählerstand ZQ erhöht sich um den Wert 1 mit der Rückflanke „1“ → „0“ des Zählimpulses.</td></tr>
+<tr><td class="k">ÜV, ZV</td><td>Das Signal ÜV ist für die nachfolgenden Dekaden das Signal ZV. ÜV hat Signal „1“ beim Zählerstand 99 und gleichzeitigem Signal „1“ von ZV.<br>Der Zählereingang ZV der niederwertigsten Dekade ist fest mit Potential P zu verbinden, siehe Anwendungsbeispiel.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Doppelblock)</p>
+</div>
+<div class="drow rb">
+<div>
+<h4>Signalzeiten</h4>
+<div class="tw"><table><tbody>
+<tr><td colspan="2"><b>Maximale Zählfrequenz</b></td><td class="num numw">80 Hz (Impuls-Pausen-Verhältnis 1:1)</td></tr>
+<tr class="cont"><td rowspan="3"><b>Signallaufzeiten</b></td><td>t<sub>P min</sub></td><td class="num">1,4 ms</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">3 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">5,9 ms</td></tr>
+<tr><td colspan="2"><b>Mindestdauer der Signale</b></td><td class="num">6 ms</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Funktionsdiagramm</h4>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch tz" data-tz="z324" role="img" aria-label="Funktionsdiagramm 6EC1 301"></svg></div>
+<figcaption>Bild 43014 · schattiert = Signal „1“</figcaption>
+</figure>
+<p>Vorbereitungszeit t<sub>V</sub> &gt; 0 ms (zu beachten, wenn ZV als Freigabeeingang benutzt wird).</p>
+</div>
+</div>
+</div>
+<h4>Anwendungsbeispiel</h4>
+<p>Bildung von Rücksetzeingang und Zählerabfrage bei 9371.</p>
+<div class="figrow" style="grid-template-columns:minmax(0,1fr)"><figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch40748" viewBox="0 0 615 300" role="img" aria-label="Anwendungsbeispiel: Rücksetzeingang und Zählerabfrage bei 9371" style="max-width:860px;margin:0 auto"></svg></div>
+<figcaption>Bild 40748b · Bildung von Rücksetzeingang und Zählerabfrage bei 9371</figcaption>
+</figure></div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/24</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-25" data-page="3/25">
+<div class="sh-head"><div class="sh-kap">Zähler, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 310</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s325">1 Vorwärts-Zähler 1 aus 10, 1 Dekade · 6EC1&nbsp;310</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 310-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 310-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36606" width="540" viewBox="0 8 500 296" role="img" aria-label="Schaltung der Baugruppe 6EC1 310" style="max-width:540px;margin:0 auto"></svg></div>
+<figcaption>Bild 36606a · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="76.5 40.5 148 83" role="img" aria-label="Stromversorgung 6EC1 310" style="max-width:266px;margin:0 auto">
+  <text x="90" y="59.4" text-anchor="end" class="m">P</text>
+  <polyline class="ln" points="92.2,57.1 114.8,57.1"/>
+  <text x="90" y="74.2" text-anchor="end" class="m">P</text>
+  <polyline class="ln" points="92.2,72 114.8,72"/>
+  <text x="90" y="90.5" text-anchor="end" class="m">M</text>
+  <polyline class="ln" points="92.2,88.2 114.8,88.2"/>
+  <text x="90" y="105.8" text-anchor="end" class="m">M</text>
+  <polyline class="ln" points="92.2,103.5 114.8,103.5"/>
+  <text x="117.9" y="54.9" class="m">A13</text>
+  <text x="117.9" y="69.8" class="m">B13*</text>
+  <text x="117.9" y="86" class="m">A14</text>
+  <text x="117.9" y="101.2" class="m">B14*</text>
+  <polyline class="ln" points="114.8,57.1 139.5,57.1 139.5,72"/>
+  <polyline class="ln" points="114.8,72 155.2,72"/>
+  <circle class="dot" cx="139.5" cy="72" r="2.3"/>
+  <text x="158.4" y="74.2" class="m">+24V</text>
+  <polyline class="ln" points="114.8,88.2 139.5,88.2 139.5,103.5"/>
+  <polyline class="ln" points="114.8,103.5 155.2,103.5"/>
+  <circle class="dot" cx="139.5" cy="103.5" r="2.3"/>
+  <text x="158.4" y="105.8" class="m">0V</text>
+  <polyline class="dd" points="114.8,45 211.5,45"/>
+  <polyline class="dd" points="114.8,45 114.8,117.9 204.8,117.9"/>
+  <polyline class="dd" points="204.8,45 204.8,117.9"/>
+  <text class="m" transform="translate(215.1 108) rotate(-90)">37084a</text>
+</svg></div>
+<figcaption>Bild 37084a · Stromversorgung</figcaption>
+</figure>
+</div>
+<p>* Bei Blöcken (nicht Großblöcken) ändern sich die Anschlussbezeichnungen B1 bis B14 in D1 bis D14.</p>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Lösung beliebiger Zählaufgaben, wenn nur eine Zählrichtung erforderlich, z. B. Mengenerfassung, Stückzählen.<br>Block mit einer Zähldekade. Eingänge für Zählimpulse, Richtimpulse und Rücksetzen. Dezimaldecodierte Ausgänge für einfache Abfrage des Zählerstandes.<br>Synchrones Zählprinzip, dadurch ist die maximale Zählfrequenz von 80 Hz unabhängig von der Anzahl der Dekaden.</p>
+<p><b>Stromaufnahme:</b> <span class="num">50 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Richtimpuls</td></tr>
+<tr><td class="k">R</td><td>Rücksetzen</td></tr>
+<tr><td class="k">IV</td><td>Vorwärts-Zählimpuls</td></tr>
+<tr><td class="k">ZV</td><td>Zählen-Vorwärts</td></tr>
+<tr><td class="k">ÜV</td><td>Übertrag-Vorwärts</td></tr>
+<tr><td class="k">ZQ</td><td>Ausgangsdigitalwert</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">RI</td><td>Der Richtimpuls (Signal „1“) erzwingt beim Einschalten der Stromversorgung eine definierte Ausgangslage (ZQ; Ausgang 0 = „1“, ZQ; Ausgänge 1 … 9 = „0“).</td></tr>
+<tr><td class="k">R</td><td>Mit Signal „1“ wird der Zähler zurückgesetzt (ZQ; Ausgang 0 = „1“; ZQ; Ausgänge 1 … 9 = „0“).</td></tr>
+<tr><td class="k">IV, ZQ</td><td>Mit jedem Zählimpuls IV erhöht sich der Zählerstand um den Wert 1. Der Signalwechsel an den Ausgängen für den Ausgangsdigitalwert ZQ erfolgt mit der Rückflanke „1“ → „0“ des Zählimpulses.</td></tr>
+<tr><td class="k">ÜV, ZV</td><td>Das Signal ÜV ist für die nachfolgende Dekade das Signal ZV. ÜV hat Signal „1“ beim Zählerstand 9 und gleichzeitigem Signal „1“ von ZV. Der Zählereingang ZV der niedrigsten Dekade ist mit Potential P zu verbinden.<br>Eingang ZV der niederwertigsten Dekade lässt sich auch als Freigabeeingang verwenden. Mit Signal „1“ am Eingang ZV wird der Zähler freigegeben. Das Freigabesignal muss spätestens gleichzeitig mit dem Zählimpuls angelegt werden.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)<br><b>4fache Einbaubreite</b> = 40,64 mm (Vierfachblock bei Großblock)</p>
+</div>
+<div class="drow rb">
+<div>
+<h4>Signalzeiten</h4>
+<div class="tw"><table><tbody>
+<tr><td colspan="2"><b>Maximale Zählfrequenz</b></td><td class="num numw">80 Hz (Impuls-Pausen-Verhältnis 1:1)</td></tr>
+<tr class="cont"><td rowspan="3"><b>Signallaufzeiten</b></td><td>t<sub>P min</sub></td><td class="num">1,4 ms</td></tr>
+<tr class="cont"><td>t<sub>P typ</sub></td><td class="num">3 ms</td></tr>
+<tr><td>t<sub>P max</sub></td><td class="num">5,9 ms</td></tr>
+<tr><td colspan="2"><b>Mindestdauer der Signale</b></td><td class="num">6 ms</td></tr>
+</tbody></table></div>
+<h4>Funktionsdiagramm</h4>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch tz" data-tz="z325" role="img" aria-label="Funktionsdiagramm 6EC1 310"></svg></div>
+<figcaption>Bild 36671a · schattiert = Signal „1“</figcaption>
+</figure>
+<p>Vorbereitungszeit t<sub>V</sub> &gt; 0 ms (zu beachten, wenn ZV als Freigabeeingang benutzt wird).</p>
+</div>
+<div>
+<h4>Anwendungsbeispiel</h4>
+<p>Vorwärts-Zähler mit 2 Dekaden</p>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch36693" viewBox="0 0 612 230" role="img" aria-label="Anwendungsbeispiel: Vorwärts-Zähler mit 2 Dekaden" style="max-width:700px;margin:0 auto"></svg></div>
+<figcaption>Bild 36693a · Vorwärts-Zähler mit 2 Dekaden</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/25</span></div>
+</article>
 </section>
 </div>
 
@@ -10069,6 +10273,189 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     Tt(1100,640,'36032','end','m');
   }
 })();
+
+(function(){ // Zähler 6EC1 301 / 6EC1 310: Schaltungen (40747, 36606a) und Anwendungsbeispiele (40748b, 36693a)
+  function f(v){return +(+v).toFixed(1)}
+  function mk(s,k,ox,oy){ // Zeichenhilfen mit Maßstab k und Verschiebung (Koordinaten aus dem Scan)
+    var X=function(x){return f(ox+x*k)},Y=function(y){return f(oy+y*k)},c={s:s,X:X,Y:Y,k:k};
+    c.P=function(pts,cl){return el('polyline',{'class':cl||'ln',points:pts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')},s)};
+    c.R=function(x0,y0,x1,y1,cl){return el('rect',{'class':cl,x:X(x0),y:Y(y0),width:f((x1-x0)*k),height:f((y1-y0)*k)},s)};
+    c.T=function(x,y,t,a,cl){return el('text',{x:X(x),y:Y(y),'text-anchor':a||'middle','class':cl||''},s,t)};
+    c.D=function(x,y){el('circle',{'class':'dot',cx:X(x),cy:Y(y),r:2.2},s)};
+    c.B=function(x,y){el('circle',{'class':'bub',cx:X(x),cy:Y(y),r:2.6},s)};
+    c.E=function(x,y,b,e,cl){var t=c.T(x,y,b,'middle',cl);el('tspan',{'font-size':7,dy:-4},t,e);return t}; // 10 hoch e
+    c.ov=function(x,y,t){c.T(x,y,t);el('line',{'class':'ln',x1:X(x)-4.5,y1:Y(y)-10.5,x2:X(x)+4.5,y2:Y(y)-10.5,style:'stroke-width:1'},s)};
+    return c}
+  // Steuerteil: Richtimpuls, ggf. Rücksetzen, UND-Glied ZV & IV
+  function ctl(c,x0,y0,x1,y1,g,r){c.R(x0,y0,x1,y1,'blk');var gx1=x0+(x1-x0)*.5;
+    c.R(x0,g[0],gx1+ (x1-x0)*.1,g[1],'gt');var m=(g[0]+g[1])/2,d=(g[1]-g[0])/3;
+    c.T(x0+(x1-x0)*.06,g[0]+d*.9,'ZV','start');c.T(x0+(x1-x0)*.32,m+d*.35,'&','middle');c.T(x0+(x1-x0)*.06,g[1]-d*.15,'IV','start');
+    r.forEach(function(a){c.T(x0+(x1-x0)*.06,a[0],a[1],'start')})}
+  // Zähldekade: Rechteck mit Diagonale, Taktsymbol, Zählpfeil, Wertigkeit, Ausgänge
+  function dek(c,x0,y0,x1,y1,ex,outs,dez,dx0){var w=x1-x0,h=y1-y0,k=c.k;
+    c.R(x0,y0,x1,y1,'blk');c.P([[dx0==null?x0:dx0,y1],[x1,y0]],'bx');
+    var px=x0+w*.18,py=y0+h*.36,pw=w*.04,ph=h*.08;
+    c.P([[px,py],[px+pw,py],[px+pw,py-ph],[px+2*pw,py-ph],[px+2*pw,py],[px+3*pw,py]],'bx');
+    var cx=x1-w*.3,cy=y0+h*(dez?.6:.55);c.T(cx,cy,'IIII');c.P([[cx-7/k,cy+4/k],[cx+6/k,cy+4/k]],'bx');
+    el('polygon',{'class':'dot',points:[[c.X(cx+8/k),c.Y(cy+4/k)],[c.X(cx+4/k),c.Y(cy+2.3/k)],[c.X(cx+4/k),c.Y(cy+5.7/k)]].map(function(p){return p.join(',')}).join(' ')},c.s);
+    if(dez){c.T(cx,cy-21/k,'(10)','middle','m');c.T(cx,cy-12/k,'1','middle','m')}
+    var ly=y1-4/k;
+    if(!dez){var a=outs[0][0]-8/k,b=outs[outs.length-1][0]+8/k,ty=y1-15/k;c.P([[a,ty+3/k],[a,ty],[b,ty],[b,ty+3/k]],'bx');c.E((a+b)/2,ty-2/k,'10',ex)}
+    else c.E(x0+w*.5,y1-24/k,'10',ex);
+    outs.forEach(function(o){c.T(o[0],ly,o[1]);if(dez)c.P([[o[0]+2/k,y1-20/k],[o[0]+7/k,y1-20/k],[o[0]+7/k,y1-15/k]],'bx')});
+  }
+  function obox(c,x,y,a,b,w){c.s.appendChild(el('rect',{'class':'bx',x:f(c.X(x)-w/2),y:f(c.Y(y)),width:w,height:b?34:17}));c.T(x,y+13/c.k,a);if(b)c.T(x,y+29/c.k,b)}
+  function inb(c,x,n,pin,yl){el('rect',{'class':'bx',x:f(c.X(x)-10),y:16,width:20,height:31},c.s);el('text',{x:c.X(x),y:28,'text-anchor':'middle'},c.s,n);
+    el('text',{x:c.X(x),y:42,'text-anchor':'middle'},c.s,'1');el('text',{x:f(c.X(x)+2.5),y:56,'class':'m'},c.s,pin);
+    el('polyline',{'class':'ln',points:c.X(x)+',47 '+c.X(x)+','+c.Y(yl)},c.s)}
+  function labs(s,yo){[['Eingänge',28],['S-Bel.',42],['Stift Nr.',56],['Stift Nr.',yo+4],['S-Bel.',yo+18],['Ausgänge',yo+32]].forEach(function(l){el('text',{x:6,y:l[1],'class':'lb'},s,l[0])})}
+  var s=$('#sch40747');
+  if(s){labs(s,248);var c=mk(s,.5,0,5);// Scan-Pixel (300 dpi) ab Ausschnitt 440/560
+    inb(c,145,'IV','1',328);inb(c,190,'ZV','2',290);inb(c,262,'RI','4',210);
+    c.P([[145,328],[218,328]]);c.P([[190,290],[218,290]]);
+    ctl(c,218,210,305,405,[265,355],[[235,'RI']]);
+    dek(c,305,210,628,405,'0',[[403,'A'],[447,'B'],[490,'C'],[533,'D']]);
+    dek(c,628,210,950,405,'1',[[722,'A'],[768,'B'],[812,'C'],[856,'D']]);
+    c.T(944,312,'ÜV','end');c.P([[950,308],[985,308],[985,490]]);
+    [[403,'5'],[447,'6'],[490,'7'],[533,'8'],[722,'9'],[768,'10'],[812,'11'],[856,'12'],[985,'3']].forEach(function(o){c.P([[o[0],405],[o[0],490]]);c.T(o[0]+5,484,o[1],'start','m');obox(c,o[0],490,'10',o[0]===985?'ÜV':'',20)});
+    c.T(468,555,'ZQ');c.T(789,555,'ZQ');c.T(222,430,'40747','start','m');
+  }
+  s=$('#sch40748');
+  if(s){var c=mk(s,.36,4,8);
+    c.T(15,14,'IV');c.T(120,14,'RI');c.T(155,14,'R');
+    c.P([[25,20],[25,300],[95,300]]);c.D(25,58);c.P([[25,58],[900,58],[900,298],[930,298]]);
+    c.P([[120,20],[120,83]]);c.P([[155,20],[155,83]]);c.R(103,83,173,118,'gt');c.T(138,108,'≥1');
+    c.P([[138,118],[138,187]]);c.D(138,152);c.P([[138,152],[972,152],[972,187]]);
+    c.T(46,268,'P','end');c.P([[50,262],[95,262]]);
+    [[0,1],[835,0]].forEach(function(a){var o=a[0];
+      ctl(c,95+o,187,183+o,380,[236,334],[[214,'RI']]);
+      dek(c,183+o,187,503+o,380,'0',[[278+o,'A'],[320+o,'B'],[363+o,'C'],[408+o,'D']]);
+      dek(c,503+o,187,823+o,380,'1',[[600+o,'A'],[643+o,'B'],[685+o,'C'],[730+o,'D']]);
+      c.T(817+o,272,'ÜV','end');
+    });
+    c.P([[823,265],[930,265]]);c.P([[1658,265],[1683,265]]);
+    // Abfrage 1·10⁰
+    c.R(303,437,373,472,'gt');c.T(338,462,'≥1');c.R(373,437,443,472,'gt');c.T(408,462,'≥1');
+    c.P([[320,380],[320,437]]);c.P([[363,380],[363,437]]);c.P([[408,380],[408,437]]);
+    c.B(340,479);c.B(410,479);
+    c.R(278,565,405,610,'gt');c.T(341.5,595,'&');
+    c.P([[278,380],[278,530],[298,530],[298,565]]);c.P([[340,486],[340,565]]);c.P([[410,486],[410,530],[383,530],[383,565]]);
+    c.P([[343,610],[343,707],[850,707],[850,728]]);c.E(440,628,'1·10','0');
+    // 7·10¹
+    c.R(580,565,708,608,'gt');c.T(644,594,'&');[600,643,685].forEach(function(x){c.P([[x,380],[x,565]])});c.P([[730,380],[730,402]]);
+    c.P([[645,608],[645,640],[893,640],[893,728]]);c.E(748,628,'7·10','1');
+    // 3·10², 9·10³
+    var o=1010;c.R(155+o,437,220+o,472,'gt');c.T(187.5+o,462,'≥1');c.P([[188+o,380],[188+o,437]]);c.B(188+o,479);
+    c.R(85+o,520,212+o,565,'gt');c.T(148.5+o,550,'&');c.P([[105+o,380],[105+o,520]]);c.P([[148+o,380],[148+o,520]]);c.P([[188+o,486],[188+o,520]]);c.P([[235+o,380],[235+o,402]]);
+    c.E(250+o,580,'3·10','2');c.P([[148+o,565],[148+o,603],[385+o,603],[385+o,628]]);
+    [468,510].forEach(function(x){c.P([[x+o,380],[x+o,402]])});
+    c.R(365+o,628,492+o,670,'gt');c.T(428.5+o,656,'&');c.P([[425+o,380],[425+o,628]]);c.P([[553+o,380],[553+o,458],[470+o,458],[470+o,628]]);
+    c.E(510+o,575,'9·10','3');var t=c.E(1510,690,'3·10','2');t.setAttribute('text-anchor','start');el('tspan',{dy:4},t,' + 9·10');el('tspan',{'font-size':7,dy:-4},t,'3');
+    c.P([[425+o,670],[425+o,703],[940,703],[940,728]]);
+    c.R(830,728,960,772,'gt');c.T(895,758,'&');c.P([[893,772],[893,800]]);
+    t=c.T(968,790,'1·10','start');[['0',' + 7·10'],['1',' + 3·10'],['2',' + 9·10'],['3',' = 9371']].forEach(function(p){el('tspan',{'font-size':7,dy:-4},t,p[0]);el('tspan',{dy:4},t,p[1])});
+    c.T(97,405,'40748b','start','m');
+  }
+  s=$('#sch36606');
+  if(s){labs(s,262);var c;
+    c=(function(){var kx=.62/1.1,X=function(x){return f(70+(x/1.1-71)*.62)},Y=function(y){return f(110+(y/1.1-238)*.5)},o={s:s,X:X,Y:Y,k:kx};
+      o.P=function(pts,cl){return el('polyline',{'class':cl||'ln',points:pts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')},s)};
+      o.R=function(x0,y0,x1,y1,cl){return el('rect',{'class':cl,x:X(x0),y:Y(y0),width:f(X(x1)-X(x0)),height:f(Y(y1)-Y(y0))},s)};
+      o.T=function(x,y,t,a,cl){return el('text',{x:X(x),y:Y(y),'text-anchor':a||'middle','class':cl||''},s,t)};
+      o.D=function(x,y){el('circle',{'class':'dot',cx:X(x),cy:Y(y),r:2.2},s)};
+      o.E=function(x,y,b,e,cl){var t=o.T(x,y,b,'middle',cl);el('tspan',{'font-size':7,dy:-4},t,e);return t};return o})();
+    [[78,'IV','A1',398],[125,'ZV','A11',360],[172,'R','A4',320],[220,'RI','A3',282]].forEach(function(a){inb(c,a[0],a[1],a[2],a[3]);c.P([[a[0],a[3]],[250,a[3]]])});
+    c.R(250,262,755,475,'blk');c.R(250,345,292,420,'gt');
+    c.T(254,290,'RI','start');c.T(254,328,'R','start');c.T(254,365,'ZV','start');c.T(271,388,'&');c.T(254,414,'IV','start');
+    c.P([[250,475],[755,262]],'bx');c.P([[365,343],[380,343],[380,322],[408,322],[408,343],[423,343]],'bx');
+    c.T(640,385,'IIII');c.P([[628,394],[650,394]],'bx');c.T(640,338,'(10)','middle','m');c.T(640,357,'1','middle','m');
+    c.E(545,415,'10','0');c.T(742,372,'ÜV','end');
+    var xs=[290,335,383,432,478,525,572,622,668,715],pins=['B10','B1','B2','B3','B4','B5','B6','B7','B8','B9'];
+    xs.forEach(function(x,i){c.T(x,468,String(i));c.P([[x+4,430],[x+14,430],[x+14,440]],'bx');c.P([[x,475],[x,600]]);
+      c.T(x+5,594,pins[i],'start','m');var r=el('rect',{'class':'bx',x:f(c.X(x)-10),y:c.Y(600),width:20,height:17},s);c.T(x,600+13*2,'10')});
+    c.P([[755,370],[790,370],[790,600]]);c.T(795,594,'B11*','start','m');el('rect',{'class':'bx',x:f(c.X(790)-10),y:c.Y(600),width:20,height:34},s);c.T(790,626,'10');c.T(790,655,'ÜV');
+    c.T(502,662,'ZQ');c.T(245,445,'36606a','end','m');
+  }
+  s=$('#sch36693');
+  if(s){var c=mk(s,.5,6,4);
+    c.T(62,14,'IV');c.T(128,14,'R');c.T(162,14,'RI');
+    c.P([[162,20],[162,135],[185,135]]);c.D(162,50);c.P([[162,50],[1200,50]]);
+    c.P([[128,20],[128,160],[185,160]]);c.D(128,68);c.P([[128,68],[1200,68]]);
+    c.P([[62,20],[62,265],[185,265]]);c.D(62,82);c.P([[62,82],[1200,82]]);
+    c.T(-2,229,'P','start');c.P([[10,225],[185,225]]);
+    [[0,10],[535,6]].forEach(function(a,i){var o=a[0],n=a[1];
+      if(i){c.D(625,82);c.P([[625,82],[625,265],[720,265]]);c.D(660,68);c.P([[660,68],[660,160],[720,160]]);c.D(695,50);c.P([[695,50],[695,135],[720,135]])}
+      var x0=185+o,x1=i?1150:675;
+      c.R(x0,120,x0+37,330,'blk');c.T(x0+4,140,'RI','start');c.T(x0+4,165,'R','start');
+      c.R(x0,205,x0+37,285,'gt');c.T(x0+4,229,'ZV','start');c.T(x0+18.5,252,'&');c.T(x0+4,281,'IV','start');
+      c.R(x0+37,120,x1,330,'blk');c.P([[x0,330],[i?x1:x1,i?120+(330-120)*(1-(x1-x0)/(675-185)):120]],'bx');
+      var px=x0+95,py=180;c.P([[px,py],[px+10,py],[px+10,py-14],[px+28,py-14],[px+28,py],[px+38,py]],'bx');
+      if(!i){c.T(590,262,'IIII');c.P([[576,270],[602,270]],'bx');c.T(590,222,'(10)','middle','m');c.T(590,238,'1','middle','m');c.T(670,240,'ÜV','end');c.E(400,290,'10','0')}
+      else c.E(900+0,290,'10','1');
+      var xs=[];for(var j=0;j<n;j++)xs.push(x0+30+j*34.5);
+      xs.forEach(function(x,j){c.T(x,326,String(j));c.P([[x+4,302],[x+12,302],[x+12,310]],'bx');c.P([[x,330],[x,405]])});
+      c.P([[xs[0]-10,405],[xs[0]-10,412],[xs[n-1]+10,412],[xs[n-1]+10,405]],'bx');var tt=c.E((xs[0]+xs[n-1])/2,438,'ZQ(10',i?'1':'0');el('tspan',{dy:4},tt,')');
+    });
+    c.P([[675,235],[720,235]]);c.T(95,300,'36693a','start','m');
+  }
+})();
+
+/* Funktionsdiagramme der Zähler (Zeiten 0…100 aus dem Original abgegriffen; gap = gestrichelt gezeichnete, verkürzte Abschnitte) */
+var TZ={
+  z324:{nr:'43014',gap:[[27.2,38.6],[68.4,78.9]],
+    rows:[{de:'Vorwärts-Zählimpuls',s:'IV',h:[[2.1,3.9],[12.6,14.9],[22.8,24.6],[41.8,43.5],[52.6,54.7],[63.2,64.9],[82.1,83.9]]},
+          {de:'Zählen-Vorwärts',s:'ZV',h:[[9.6,100]]},
+          {de:'Richtimpuls',s:'RI',h:[[97,100]]},
+          {de:'Übertrag-Vorwärts',s:'ÜV',h:[[0,17.5],[47.4,57.5],[86.8,97]]}],
+    z:{b:[0,17.5,27.7,47.4,57.5,68.1,86.8,97],t:['9','0','1…8','9','0','1…8','9']},
+    dim:[{r:1,a:9.6,b:14.9,t:'V'},{r:3,a:14.9,b:17.5,t:'P'}]},
+  z325:{nr:'36671a',gap:[[27.7,39],[66.7,79.1]],
+    rows:[{de:'Vorwärts-Zählimpuls',s:'IV',h:[[1.6,4.5],[11.9,14.8],[21.6,24.6],[41.1,44.1],[51.7,54.6],[61.6,64.7],[81.1,84.2]]},
+          {de:'Zählen-Vorwärts',s:'ZV',h:[[9.2,100]]},
+          {de:'Rücksetzen',s:'R',h:[[96.1,100]]},
+          {de:'Zählerstand',s:'ZQ(10⁰) 0',h:[[17.5,27.1],[56.5,66.7],[96.1,100]]},
+          {de:'',s:'1',h:[[27.1,34.9],[66.7,73.9]],dots:1},
+          {de:'',s:'9',h:[[0,17.5],[46.2,56.5],[85.2,96.1]]},
+          {de:'Übertrag-Vorwärts',s:'ÜV',h:[[0,17.5],[46.2,56.5],[85.2,96.1]]}],
+    z:{b:[0,17.5,27.1,46.2,56.5,66.7,85.2,96.1],t:['9','0','1…8','9','0','1…8','9']},
+    dim:[{r:1,a:9.2,b:14.8,t:'V'},{r:3,a:14.8,b:17.5,t:'P'}]}
+};
+$$('svg.tz').forEach(function(s){
+  var d=TZ[s.dataset.tz],x0=160,x1=520,rh=32,top=12,n=d.rows.length,W=548,Hh=top+n*rh+30;
+  s.setAttribute('viewBox','0 0 '+W+' '+Hh);
+  var X=function(t){return +(x0+(x1-x0)*t/100).toFixed(1)},edges={};
+  var ing=function(t){return d.gap.some(function(g){return t>g[0]&&t<g[1]})};
+  d.rows.forEach(function(r){r.h.forEach(function(p){if(p[0]>0)edges[p[0]]=1;if(p[1]<100)edges[p[1]]=1})});
+  Object.keys(edges).forEach(function(t){el('line',{'class':'grid',x1:X(+t),y1:top,x2:X(+t),y2:Hh-24},s)});
+  d.rows.forEach(function(r,i){
+    var yh=top+i*rh+6,yl=yh+16,g=el('g',{},s),pts=[];
+    r.h.forEach(function(p){el('rect',{'class':'hi',x:X(p[0]),y:yh,width:+(X(p[1])-X(p[0])).toFixed(1),height:yl-yh},g)});
+    el('line',{'class':'ref',x1:x0,y1:yh,x2:x1,y2:yh},g);
+    var st=r.h.length&&r.h[0][0]===0;pts.push(X(0)+','+(st?yh:yl));
+    r.h.forEach(function(p){if(p[0]>0)pts.push(X(p[0])+','+yl,X(p[0])+','+yh);if(p[1]<100)pts.push(X(p[1])+','+yh,X(p[1])+','+yl)});
+    pts.push(X(100)+','+(r.h.length&&r.h[r.h.length-1][1]>=100?yh:yl));
+    el('polyline',{'class':'sig',points:pts.join(' ')},g);
+    d.gap.forEach(function(q){var m=(q[0]+q[1])/2,hi=r.h.some(function(p){return m>p[0]&&m<p[1]}),y=hi?yh:yl;
+      el('rect',{x:X(q[0])+1,y:y-2,width:+(X(q[1])-X(q[0])-2).toFixed(1),height:4,style:'fill:var(--card)'},g);
+      el('line',{'class':'ds',x1:X(q[0])+1,y1:y,x2:X(q[1])-1,y2:y,style:'stroke-width:2'},g)});
+    if(r.de)el('text',{x:4,y:yl-2},g,r.de);
+    el('text',{x:x0-8,y:yl-2,'text-anchor':'end'},g,r.s);
+    if(r.dots)el('text',{x:x0-12,y:yl+14,'text-anchor':'middle'},g,'⋮');
+    el('text',{'class':'m',x:x1+5,y:yh+3},g,'1');el('text',{'class':'m',x:x1+5,y:yl+3},g,'0');
+  });
+  // Zählerstand
+  var yz=top+n*rh+12;el('text',{x:4,y:yz+4},s,'Zählerstand');
+  d.z.t.forEach(function(t,i){var a=X(d.z.b[i]),b=X(d.z.b[i+1]),m=(a+b)/2;
+    el('line',{'class':'ref',x1:a,y1:yz-5,x2:a,y2:yz+5},s);el('line',{'class':'ref',x1:b,y1:yz-5,x2:b,y2:yz+5},s);
+    el('line',{'class':'ref',x1:a+2,y1:yz,x2:m-10,y2:yz},s);el('line',{'class':'ref',x1:m+10,y1:yz,x2:b-2,y2:yz},s);
+    el('text',{x:m,y:yz+4,'text-anchor':'middle','class':'m'},s,t)});
+  // Zeitmaße t_V, t_P
+  d.dim.forEach(function(q){var y=top+q.r*rh+2,a=X(q.a),b=X(q.b);
+    el('line',{'class':'ln',x1:a,y1:y,x2:b,y2:y,style:'stroke-width:.8'},s);
+    [a,b].forEach(function(x){el('line',{'class':'ln',x1:x,y1:y-3,x2:x,y2:y+3,style:'stroke-width:.8'},s)});
+    var t=el('text',{x:b+3,y:y+3,'class':'m'},s,'t');el('tspan',{'font-size':6,dy:2},t,q.t)});
+  el('text',{'class':'m',x:x1,y:top-3,'text-anchor':'end'},s,d.nr);
+});
 
 /* ---------- Inhalte: Funktionsdiagramme (Zeiten 0…100 aus dem Original abgegriffen) ---------- */
 var TD={
