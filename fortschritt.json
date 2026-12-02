@@ -44,7 +44,7 @@
         46
       ],
       "status": "begonnen",
-      "hinweis": "PDF 21–40 (3/1–3/39) sind fertig; weiter mit PDF 41 (3/40–3/41).",
+      "hinweis": "PDF 21–41 (3/1–3/41) sind fertig; weiter mit PDF 42 (3/42–3/43).",
       "erledigt_pdf": [
         21,
         22,
@@ -65,9 +65,10 @@
         37,
         38,
         39,
-        40
+        40,
+        41
       ],
-      "naechste_pdf_seite": 41
+      "naechste_pdf_seite": 42
     },
     {
       "runde": 1,
@@ -574,6 +575,16 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Anwendungsbeispiele 6EC1 621 als Tabelle mit Generatoren dva (Schaltungen 36735a … 36734a) und dvd (Diagramme 32492a … 32497b); Grenzwertglied 6EC1 622 (40745, 37089a, Hysterese 41001/41000)"
+    },
+    {
+      "pdf": 41,
+      "katalog": [
+        "3/40",
+        "3/41"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Anpassverstärker 6EC1 630/631 (36698a, 36697b, 37085, Funktionsdiagramme 36684, 36692), Anwendungsbeispiele 36699d, 41743, Zusatzwiderstände 6EC1 632 (41744b); Generatoren im Block „Kapitel 3 ab Seite 3/40“ (svg.k3s, data-k)"
     }
   ],
   "naechste_pdf_seite": 40,

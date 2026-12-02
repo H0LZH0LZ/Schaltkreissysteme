@@ -540,6 +540,8 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s335"><span>Grenzwertglied</span></a>
   <a class="subnav sub2" href="#s336"><span>Differenzverstärker</span></a>
   <a class="subnav sub2" href="#s339"><span>Grenzwertglied für Eingangsstrom 1&nbsp;A~</span></a>
+  <a class="subnav sub2" href="#s340"><span>Anpassverstärker</span></a>
+  <a class="subnav sub2" href="#s341b"><span>Zusatzwiderstände für Anpassverstärker</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -11083,6 +11085,183 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/39</span></div>
 </article>
+<article class="sheet" id="p3-40" data-page="3/40">
+<div class="sh-head"><div class="sh-kap">Eingabeglieder, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 630<br>SIMATIC&nbsp;C1: 6EC1 631</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s340">1 Anpassverstärker 2 kHz · 6EC1&nbsp;630<br>1 Anpassverstärker 10 kHz · 6EC1&nbsp;631</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 630-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 631-3B</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow" style="grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,.7fr)">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="a630" viewBox="0 0 316 292" role="img" aria-label="Schaltung der Baugruppe 6EC1 630" style="max-width:340px"></svg></div>
+<figcaption>Bild 36698a · 6EC1 630</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="a631" viewBox="66 0 250 292" role="img" aria-label="Schaltung der Baugruppe 6EC1 631" style="max-width:270px"></svg></div>
+<figcaption>Bild 36697b · 6EC1 631</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 630, 6EC1 631" style="max-width:220px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r2">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Der Anpassverstärker liefert für den angeschlossenen Hallgenerator den erforderlichen Steuerstrom und setzt die anstehende Hallspannung in ein systemgerechtes Signal um.<br>Der Anpassverstärker ist geeignet für den Anschluss von Hallgeneratoren mit einem Innenwiderstand von 20 Ω … 50 Ω.<br>Die Schaltung hat Zweipunktverhalten.<br>Der Anpassverstärker 6EC1 631-3B ist zusätzlich noch für den Anschluss eines Winkelschrittgebers geeignet. Dabei muss die Ansprechspannung des Anpassverstärkers durch Beschaltung erhöht werden (siehe Anwendungsbeispiel).</p>
+<div class="tw"><table><tbody>
+<tr class="cont"><td rowspan="2"><b>Stromaufnahme</b></td><td>6EC1 630</td><td class="num">30 mA</td></tr>
+<tr><td>6EC1 631</td><td class="num">40 mA</td></tr>
+</tbody></table></div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">Y1, Y2</td><td>Eingänge</td></tr>
+<tr><td class="k">X1, X2</td><td>Hilfsanschlüsse für Steuerstrom</td></tr>
+<tr><td class="k">X3</td><td>Hilfsanschluss für Ansprechspannung</td></tr>
+<tr><td class="k">P, XP, M, XM</td><td>Hilfsanschlüsse zur Erhöhung des Steuerstromes</td></tr>
+<tr><td class="k">Q, <span class="ov">Q</span><sup>1)</sup></td><td>Ausgänge</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">Y1, Y2, Q, <span class="ov">Q</span></td><td>Die Hallspannung wird an die Eingänge Y1 und Y2 angeschlossen. Wird der Eingang Y1 positiv gegenüber dem Eingang Y2, so erscheint am Ausgang Q Signal „1“ und am Ausgang <span class="ov">Q</span> Signal „0“; wird hingegen der Eingang Y1 negativ gegenüber dem Eingang Y2, so erscheint am Ausgang <span class="ov">Q</span> Signal „1“ und am Ausgang Q Signal „0“. Die Signale an den Ausgängen Q und <span class="ov">Q</span> sind immer antivalent.</td></tr>
+<tr><td class="k">X1, X2, XM, XP</td><td>Der Anpassverstärker liefert an den Hilfsanschlüssen X1, X2 oder XM, XP einen Steuerstrom von etwa 25 mA und ermöglicht den Anschluss eines Hallgenerators mit einem Innenwiderstand von 20 Ω … 50 Ω. Die Stromflussrichtung geht von X2 nach X1 bzw. von XP nach XM.</td></tr>
+<tr><td class="k">P, XP, M, XM</td><td>Der Steuerstrom kann durch zwei gleiche Zusatzwiderstände von je 560 Ω/0,5 W zwischen den Anschlüssen P und XP und M und XM auf 48 mA erhöht werden (Zusatzwiderstände 6EC1 632).</td></tr>
+<tr><td class="k">Y1, Y2, P</td><td>Die Nullkomponente des Hallgenerators kann je nach Richtung mit einem Zusatzwiderstand zwischen Y1 und P oder Y2 und P abgeglichen werden. Der Widerstand ist so lange zu verändern, bis bei sinusförmiger Ansteuerung das Tastverhältnis am Ausgang Q 1:1 ist.</td></tr>
+<tr><td class="k">X3, Y1</td><td>Mit einer Brücke von X3 nach Y1 erhöht sich die Ansprechspannung auf etwa ±20 mV.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p>Spannungsbereich U<sub>P</sub> = 20 V … 30 V</p>
+</div>
+<div class="drow rb" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">
+<div>
+<h4>Technische Daten</h4>
+<div class="tw"><table><thead><tr><th>Anpassverstärker Bestell-Nr.</th><th class="num">6EC1 630</th><th class="num">6EC1 631</th></tr></thead><tbody>
+<tr><td>Steuerstrom</td><td class="num">25 mA</td><td class="num">25 mA</td></tr>
+<tr><td>Innenwiderstand der Steuerstromquelle</td><td class="num">910 Ω</td><td class="num">910 Ω</td></tr>
+<tr><td>Ansprechspannung</td><td class="num">+5 mV ±1 mV</td><td class="num">+5 mV ±1 mV</td></tr>
+<tr><td>Rückkippspannung</td><td class="num">−5 mV ±1 mV</td><td class="num">−5 mV ±1 mV</td></tr>
+<tr><td>Schaltfrequenz</td><td class="num">2 kHz</td><td class="num">≦10 kHz</td></tr>
+<tr class="cont"><td rowspan="3">Ausgang</td><td class="num">50 mA P-schaltend</td><td class="num">50 mA P-schaltend</td></tr>
+<tr class="cont"><td class="num">10 mA M-schaltend</td><td class="num">—</td></tr>
+<tr><td class="num numw">dauernd kurzschlussfest</td><td class="num numw">dauernd kurzschlussfest</td></tr>
+<tr><td colspan="3"><b>Länge der Leitung</b></td></tr>
+<tr class="cont"><td>Eingang</td><td colspan="2" class="num numw">10 m paarweise verdrillt und geschirmt</td></tr>
+<tr><td>Ausgang</td><td class="num">300 m</td><td class="num numw">abhängig von der zu übertragenden Frequenz; siehe Tabelle</td></tr>
+</tbody></table></div>
+<h5>Grenzfrequenz für Anpassverstärker 6EC1 631</h5>
+<div class="tw"><table><tbody>
+<tr><td><b>Grenzfrequenz kHz</b></td><td class="num">10</td><td class="num">5</td><td class="num">3,5</td><td class="num">2,5</td><td class="num">2</td></tr>
+<tr><td><b>Leitungslänge m</b></td><td class="num">≦100</td><td class="num">≦150</td><td class="num">≦200</td><td class="num">≦250</td><td class="num">≦300</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Funktionsdiagramm</h4>
+<div><div><h5>für 6EC1 630</h5>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="f630" viewBox="0 0 300 206" role="img" aria-label="Funktionsdiagramm 6EC1 630" style="max-width:380px"></svg></div>
+<figcaption>Bild 36684 · schattiert = Signal „1“</figcaption>
+</figure></div>
+<div><h5>für 6EC1 631</h5>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="f631" viewBox="0 0 300 176" role="img" aria-label="Funktionsdiagramm 6EC1 631" style="max-width:380px"></svg></div>
+<figcaption>Bild 36692 · schattiert = Signal „1“</figcaption>
+</figure></div></div>
+</div>
+</div>
+</div>
+<p class="note"><sup>1)</sup> Die Hallgeneratoranpassung Bestell-Nr. 6EC1 631 hat nur den Ausgang Q, siehe Schaltung.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/40</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-41" data-page="3/41">
+<div class="sh-head"><div class="sh-kap">Eingabeglieder, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 630<br>SIMATIC&nbsp;C1: 6EC1 631<br>SIMATIC&nbsp;C1: 6EC1 632</div></div>
+<div class="sh-body"><div class="sh-full">
+<h4 class="sub" id="s341">Anwendungsbeispiele</h4>
+<div class="figrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div><p>Es ist ein Hallgenerator mit einem Innenwiderstand von 50 Ω anzuschließen. Der Steuerstrom soll 25 mA betragen. Die Hallspannung ist unsymmetrisch. Am Eingang Y1 ist die Hallspannung in unbetätigtem Zustand um 5 mV positiver als am Eingang Y2. Der Ausgang Q führt dauernd Signal „1“.</p>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="b36699" viewBox="10 10 290 262" role="img" aria-label="Anwendungsbeispiel Hallgenerator mit Abgleich" style="max-width:380px"></svg></div>
+<figcaption>Bild 36699d</figcaption>
+</figure></div>
+<div><p>Anschluss eines Winkelschrittgebers 6KB6 10</p>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="b41743" viewBox="0 10 290 272" role="img" aria-label="Anwendungsbeispiel Winkelschrittgeber" style="max-width:380px"></svg></div>
+<figcaption>Bild 41743</figcaption>
+</figure></div>
+</div>
+<h3 class="mod" id="s341b">Zusatzwiderstände für Anpassverstärker · 6EC1&nbsp;632</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 632-3B</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="z632" viewBox="0 0 250 260" role="img" aria-label="Schaltung der Baugruppe 6EC1 632" style="max-width:300px"></svg></div>
+<figcaption>Bild 41744b · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 632" style="max-width:260px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Mit Hilfe der Widerstände 1 und 2, siehe Schaltung der Baugruppe, lässt sich der Steuerstrom der an die Anpassverstärker 6EC1 630 und 6EC1 631 angeschlossenen Hallgeneratoren vergrößern.<br>Mit den Widerständen 3 und 4 kann die Ansprechspannung des Anpassverstärkers 6EC1 631 erhöht werden, siehe Anwendungsbeispiele für Anpassverstärker 6EC1 630 und 6EC1 631.</p>
+<h5>Einstellen der Ansprech- und Rückkippspannung</h5>
+<div class="tw"><table><thead><tr><th>Ansprech-/Rückkippspannung</th><th class="num">Brücke von 6EC1 631, Stift Nr.</th><th class="num">nach 6EC1 632, Stift Nr.</th></tr></thead><tbody>
+<tr><td class="num">+5 mV/−5 mV</td><td class="num">—</td><td class="num">—</td></tr>
+<tr class="cont"><td class="num" rowspan="2">+10 mV/−10 mV</td><td class="num">10</td><td class="num">10</td></tr>
+<tr><td class="num">9</td><td class="num">8</td></tr>
+<tr class="cont"><td class="num" rowspan="2">+15 mV/−15 mV</td><td class="num">10</td><td class="num">10</td></tr>
+<tr><td class="num">9</td><td class="num">9</td></tr>
+<tr><td class="num">+20 mV/−20 mV</td><td class="num numw">9 nach 10</td><td class="num">—</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">XP, XM</td><td>Hilfsanschlüsse zur Erhöhung des Steuerstromes</td></tr>
+<tr><td class="k">X1, X2, X3</td><td>Hilfsanschlüsse zur Erhöhung der Ansprechspannung</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">XP, XM</td><td>Die Anschlüsse XP und XM der Baugruppe werden mit den gleichen Anschlüssen XP, XM des Anpassungsverstärkers verbunden. Der Steuerstrom des an den Anpassverstärkern angeschlossenen Hallgenerators erhöht sich damit auf etwa 48 mA.</td></tr>
+<tr><td class="k">X1, X2, X3</td><td>Mit den Widerständen, die wahlweise oder gemeinsam zwischen die Anschlüsse Y1 und X3 des Anpassverstärkers 6EC1 631 geschaltet werden, kann dessen Ansprechspannung erhöht werden.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/41</span></div>
+</article>
 </section>
 </div>
 
@@ -12256,6 +12435,122 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     T(s,0,0,nr,'start','m').setAttribute('transform','translate(252 50) rotate(-90)')}
   s=$('#sch41001');if(s)hy(s,100,180,50,'41001');
   s=$('#sch41000');if(s)hy(s,172,180,5,'41000');
+})();
+
+(function(){ // Kapitel 3 ab Seite 3/40: Anpassverstärker, Zusatzwiderstände u. a. (Zeichnungen als Generatoren)
+  function f(v){return +(+v).toFixed(1)}
+  function P(s,pts,cl,st){var e=el('polyline',{'class':cl||'ln',points:pts.map(function(p){return f(p[0])+','+f(p[1])}).join(' ')},s);if(st)e.setAttribute('style',st);return e}
+  function T(s,x,y,t,a,cl){return el('text',{x:f(x),y:f(y),'text-anchor':a||'middle','class':cl||''},s,t)}
+  function Ts(s,x,y,b,sub,a,cl){var t=T(s,x,y,b,a,cl);el('tspan',{'font-size':7.5,dy:2.5},t,sub);return t}
+  function Tov(s,x,y,t,a,cl){var e=T(s,x,y,t,a,cl);var w=t.length*6.4,x0=a==='start'?x:a==='end'?x-w:x-w/2;P(s,[[x0+.5,y-9.5],[x0+w-.5,y-9.5]],'ln','stroke-width:1');return e}
+  function D(s,x,y){el('circle',{'class':'dot',cx:f(x),cy:f(y),r:2.2},s)}
+  function tri(s,x,y,d){var p=d==='u'?[[x,y],[x-2.5,y+6],[x+2.5,y+6]]:d==='d'?[[x,y],[x-2.5,y-6],[x+2.5,y-6]]:d==='r'?[[x,y],[x-6,y-2.5],[x-6,y+2.5]]:[[x,y],[x+6,y-2.5],[x+6,y+2.5]];
+    el('polygon',{'class':'dot',points:p.map(function(q){return q.map(f).join(',')}).join(' ')},s)}
+  function rV(s,x,y0,y1,w,h){w=w||6;h=h||16;var m=(y0+y1)/2;P(s,[[x,y0],[x,m-h/2]]);el('rect',{'class':'bx',x:f(x-w/2),y:f(m-h/2),width:w,height:h},s);P(s,[[x,m+h/2],[x,y1]])}
+  function rH(s,y,x0,x1,w){w=w||16;var m=(x0+x1)/2;P(s,[[x0,y],[m-w/2,y]]);el('rect',{'class':'bx',x:f(m-w/2),y:f(y-3),width:w,height:6},s);P(s,[[m+w/2,y],[x1,y]])}
+  function step(s,x,y){P(s,[[x,y],[x+6,y],[x+6,y-12],[x+12,y-12]],'bx')}
+  function labs(s,yo){[['Eingänge',28],['S-Bel.',42],['Stift Nr.',56],['Stift Nr.',yo+4],['S-Bel.',yo+18],['Ausgänge',yo+32]].forEach(function(l){T(s,6,l[1],l[0],'start','lb')})}
+  function box(s,x,t,pin,t2){el('rect',{'class':'bx',x:x-10,y:16,width:20,height:31},s);T(s,x,28,t);T(s,x,42,t2||'–');T(s,x+2.5,56,String(pin),'start','m')}
+  function box2(s,x1,x2,t,p1,p2){el('rect',{'class':'bx',x:x1-10,y:16,width:x2-x1+20,height:31},s);T(s,(x1+x2)/2,28,t);T(s,x1,42,'–');T(s,x2,42,'–');P(s,[[(x1+x2)/2,32],[(x1+x2)/2,47]],'bx');
+    T(s,x1+2.5,56,String(p1),'start','m');T(s,x2+2.5,56,String(p2),'start','m')}
+  function obox(s,x,y,t1,t2,pin,neg){el('rect',{'class':'bx',x:x-10,y:y,width:20,height:34},s);T(s,x,y+13,t1);if(neg)Tov(s,x,y+29,t2);else T(s,x,y+29,t2);if(pin!=null)T(s,x+2.5,y-3,String(pin),'start','m')}
+  // Kippglied (Schwellwertschalter): Kasten mit Diagonale, „+“/„−“ oben, Strich links, Sprung rechts unten
+  function kblk(s,x,y,w,h,xp,xm){el('rect',{'class':'blk',x:x,y:y,width:w,height:h},s);P(s,[[x,y+h],[x+w,y]],'bx');
+    T(s,xp,y+12,'+','middle','m');T(s,xm,y+12,'−','middle','m');P(s,[[x+12,y+30],[x+26,y+30]],'ln','stroke-width:1.4');step(s,x+w-34,y+h-22)}
+  var K={};
+  // Anpassverstärker 6EC1 630 / 6EC1 631 (36698a, 36697b)
+  function anp(s,v630){var bx=218,by=118,bw=90,bh=92,y1a=248,y1b=228,y2a=276,y2b=296;
+    if(v630)labs(s,250);
+    var pins=v630?[['M',80,12],['XM',104,11],['X1',128,10],['X2',152,5],['XP',176,4],['P',200,3]]:[['M',80,12],['XM',104,11],['X2',128,5],['XP',152,4],['P',176,3],['X3',200,10]];
+    pins.forEach(function(p){box(s,p[1],p[0],p[2])});
+    box2(s,y1b,y1a,'Y1',9,8);box2(s,y2a,y2b,'Y2',7,6);
+    P(s,[[y1b,47],[y1b,66],[y1a,66]]);D(s,y1a,66);P(s,[[y1a,47],[y1a,by]]);
+    P(s,[[y2b,47],[y2b,66],[y2a,66]]);D(s,y2a,66);P(s,[[y2a,47],[y2a,by]]);
+    var ins;
+    if(v630){P(s,[[104,47],[104,68],[128,68]]);D(s,128,68);P(s,[[176,47],[176,68],[152,68]]);D(s,152,68);
+      ins=[[200,by+16],[152,by+34],[128,by+52],[80,by+72]]}
+    else{P(s,[[128,47],[128,68],[152,68]]);D(s,152,68);
+      ins=[[200,by+14],[176,by+28],[152,by+42],[104,by+56],[80,by+72]]}
+    ins.forEach(function(q){P(s,[[q[0],47],[q[0],q[1]],[bx,q[1]]])});
+    kblk(s,bx,by,bw,bh,y1a,y2a);
+    if(v630){el('circle',{'class':'bub',cx:240,cy:by+bh+2.6,r:2.6},s);P(s,[[240,by+bh+5.2],[240,250]]);obox(s,240,250,'60','Q',1,1);P(s,[[268,by+bh],[268,250]]);obox(s,268,250,'60','Q',2);T(s,84,by+bh+4,'36698a','start','m')}
+    else{P(s,[[258,by+bh],[258,250]]);obox(s,258,250,'60','Q',2);T(s,84,by+bh+4,'36697b','start','m')}
+  }
+  K.a630=function(s){anp(s,1)};K.a631=function(s){anp(s,0)};
+  // Funktionsdiagramme 36684 (mit Q und Q̄), 36692 (nur Q); Punkte aus dem Scan (Ausschnitt-Koordinaten)
+  function fd(s,inv,nr){var X=function(x){return 58+(x-100)*.42},Y=function(y){return 8+(y-40)*.42};
+    var lv=[['+mV',45],['U_K',103],['Y1, Y2 0 V',166],['U_R',228],['−mV',268]];
+    P(s,[[X(100),Y(42)],[X(100),Y(270)]],'ln','stroke-width:1');tri(s,X(100),Y(38),'u');tri(s,X(100),Y(274),'d');
+    lv.forEach(function(l){var y=Y(l[1]);if(l[0].indexOf('_')>0){var a=l[0].split('_');Ts(s,X(94),y+4,a[0],a[1],'end')}else T(s,X(94),y+4,l[0],'end');if(l[1]>60&&l[1]<260)P(s,[[X(100),y],[X(668),y]],'ref')});
+    el('path',{'class':'ln',d:'M'+[[100,166],[125,166]].map(function(p){return X(p[0])+' '+Y(p[1])}).join(' L ')+' C '+X(150)+' '+Y(166)+', '+X(170)+' '+Y(72)+', '+X(200)+' '+Y(72)+' C '+X(235)+' '+Y(72)+', '+X(255)+' '+Y(248)+', '+X(300)+' '+Y(248)+
+      ' C '+X(345)+' '+Y(248)+', '+X(375)+' '+Y(130)+', '+X(400)+' '+Y(130)+' C '+X(425)+' '+Y(130)+', '+X(440)+' '+Y(240)+', '+X(460)+' '+Y(240)+' C '+X(490)+' '+Y(240)+', '+X(515)+' '+Y(68)+', '+X(545)+' '+Y(68)+
+      ' C '+X(575)+' '+Y(68)+', '+X(585)+' '+Y(190)+', '+X(625)+' '+Y(190)+' C '+X(645)+' '+Y(190)+', '+X(655)+' '+Y(182)+', '+X(668)+' '+Y(172)},s);
+    var eg=[175,287,535],cr=[160,271,520];
+    cr.forEach(function(c,i){P(s,[[X(c),Y(i===1?228:103)],[X(c),Y(330)]],'ref');P(s,[[X(eg[i]),Y(300)],[X(eg[i]),Y(330)]],'ref');
+      var y=Y(320);P(s,[[X(c)-12,y],[X(c)-6,y]],'ln','stroke-width:.8');tri(s,X(c),y,'r');tri(s,X(eg[i]),y,'l');P(s,[[X(eg[i])+6,y],[X(eg[i])+12,y]],'ln','stroke-width:.8');
+      Ts(s,X(c)+3,Y(304),'t',i===1?'V':'P','start')});
+    function row(y1,y0,lab,neg){var hi=neg?[[100,175],[287,535]]:[[175,287],[535,668]];
+      hi.forEach(function(h){el('rect',{'class':'hi',x:X(h[0]),y:Y(y1),width:X(h[1])-X(h[0]),height:Y(y0)-Y(y1)},s)});
+      P(s,[[X(100),Y(y1)],[X(668),Y(y1)]],'ref');
+      var pts=[[X(100),Y(neg?y1:y0)]];eg.forEach(function(e,i){var a=(i%2===0)!==!!neg;pts.push([X(e),Y(a?y0:y1)],[X(e),Y(a?y1:y0)])});pts.push([X(668),Y(neg?y0:y1)]);P(s,pts,'sig');
+      if(neg)Tov(s,X(94),Y(y0)+4,lab,'end');else T(s,X(94),Y(y0)+4,lab,'end');T(s,X(672),Y(y1)+4,'1','start','m');T(s,X(672),Y(y0)+4,'0','start','m')}
+    row(340,368,'Q');if(inv)row(410,437,'Q',1);
+    T(s,X(668),Y(inv?455:385),nr,'end','m')}
+  K.f630=function(s){fd(s,1,'36684')};K.f631=function(s){fd(s,0,'36692')};
+  // Anwendungsbeispiele 36699d, 41743 (Koordinaten aus dem Scan × 0,5)
+  function sc(s){var k=.5;return{P:function(p,c,st){return P(s,p.map(function(q){return[q[0]*k,q[1]*k]}),c,st)},T:function(x,y,t,a,c){return T(s,x*k,y*k,t,a,c)},Ts:function(x,y,b,u,a){return Ts(s,x*k,y*k,b,u,a)},
+    D:function(x,y){D(s,x*k,y*k)},rH:function(y,x0,x1){rH(s,y*k,x0*k,x1*k,22)},rV:function(x,y0,y1){rV(s,x*k,y0*k,y1*k,6,22)},
+    R:function(x,y,w,h,c){el('rect',{'class':c||'bx',x:f(x*k),y:f(y*k),width:f(w*k),height:f(h*k)},s)}}}
+  function hall(c,bx,by,bw,bh,ex){c.R(bx,by,bw,bh,'ds');c.R(ex-10,by+42,20,38);c.P([[ex-7,by+52],[ex+7,by+70]],'ln','stroke-width:1');c.P([[ex+7,by+52],[ex-7,by+70]],'ln','stroke-width:1')}
+  function zw(c,x0,y0,y1,w){ // Zusatzwiderstände 6EC1 632 als gestrichelter Kasten: 8, 9 über R3, R4 nach 10; P–R2–4; M–R1–11
+    c.R(x0,y0,w,y1-y0,'ds');}
+  function amp(c,x,y,w,h){c.R(x,y,w,h,'blk');c.P([[x,y+h],[x+w,y]],'bx');c.T(x+65,y+28,'+');c.T(x+125,y+28,'−');c.P([[x+40,y+60],[x+75,y+60]],'ln','stroke-width:1.4');c.P([[x+105,y+150],[x+130,y+150],[x+130,y+120],[x+155,y+120]],'bx')}
+  K.b36699=function(s){var c=sc(s),ax=375,ay=285;
+    zw(c,38,283,475,155);
+    // 8, 9 und R4, R3 nach 10
+    c.P([[88,262],[88,298],[110,298]]);c.rH(298,110,150);c.P([[150,298],[162,298],[162,322]]);c.T(94,272,'9','start');
+    c.P([[57,195],[57,322],[110,322]]);c.rH(322,110,150);c.P([[150,322],[162,322]]);c.D(162,312);c.P([[162,312],[ax,312]]);c.T(62,272,'8','start');
+    c.T(100,293,'4','end');c.T(100,340,'3','end');c.T(205,306,'10','start');
+    c.T(78,372,'P','end');c.P([[82,365],[110,365]]);c.rH(365,110,150);c.P([[150,365],[210,365]]);c.T(100,385,'2','end');c.T(205,358,'4','start');
+    c.T(78,427,'M','end');c.P([[82,420],[110,420]]);c.rH(420,110,150);c.P([[150,420],[210,420]]);c.T(100,440,'1','end');c.T(205,413,'11','start');
+    // Y1-Leitung mit Abgleichwiderstand
+    c.P([[57,195],[410,195],[410,232],[440,232]]);c.D(298,195);c.T(416,218,'9','start');
+    c.rV(298,195,348);c.P([[285,280],[312,240]],'ln','stroke-width:1');tri(s,312*.5,240*.5,'u');c.Ts(312,250,'R','Abgl.','start');c.P([[298,348],[ax,348]]);
+    // Hallgenerator
+    hall(c,378,30,190,122,472);c.T(386,50,'1','start');c.T(386,118,'2','start');c.T(448,148,'3','start');c.T(508,148,'4','start');
+    c.P([[255,55],[472,55],[472,72]]);c.P([[255,55],[255,420],[ax,420]]);
+    c.P([[278,123],[472,123],[472,110]]);c.P([[278,123],[278,368],[ax,368]]);c.D(349,368);c.P([[349,368],[349,385],[ax,385]]);
+    c.P([[462,92],[440,92],[440,ay]]);c.D(440,232);c.T(448,218,'8','start');
+    c.P([[482,92],[500,92],[500,ay]]);c.D(500,232);c.T(508,218,'7','start');c.P([[530,200],[530,232],[500,232]]);c.T(536,218,'6','start');
+    // Verstärker
+    amp(c,ax,ay,190,190);[['10',312],['3',348],['4',368],['5',385],['11',420],['12',445]].forEach(function(q){c.T(345,q[1]-4,q[0],'start')});c.P([[330,445],[ax,445]]);
+    c.P([[470,ay+190],[470,530]]);c.T(476,530,'2','start');c.T(40,500,'36699d','start','m')};
+  K.b41743=function(s){var c=sc(s),ax=360,ay=295;
+    zw(c,22,293,490,153);
+    c.P([[68,272],[68,308],[90,308]]);c.rH(308,90,130);c.P([[130,308],[148,308],[148,335]]);c.T(74,282,'9','start');
+    c.P([[40,272],[40,335],[90,335]]);c.rH(335,90,130);c.P([[130,335],[148,335]]);c.D(148,322);c.P([[148,322],[176,322]]);c.T(46,282,'8','start');
+    c.T(80,303,'4','end');c.T(80,350,'3','end');c.T(180,326,'10','start');
+    c.T(60,385,'P','end');c.P([[64,378],[90,378]]);c.rH(378,90,130);c.P([[130,378],[ax,378]]);c.T(80,398,'2','end');c.T(185,372,'4','start');
+    c.T(60,439,'M','end');c.P([[64,432],[90,432]]);c.rH(432,90,130);c.P([[130,432],[ax,432]]);c.T(80,452,'1','end');c.T(185,426,'11','start');
+    hall(c,362,38,191,122,457);c.T(370,58,'1','start');c.T(370,126,'2','start');c.T(436,152,'3','start');c.T(492,152,'4','start');
+    c.P([[240,60],[457,60],[457,80]]);c.P([[240,60],[240,432]]);c.D(240,432);
+    c.P([[260,128],[457,128],[457,118]]);c.P([[260,128],[260,378]]);c.D(260,378);c.D(333,378);c.P([[333,378],[333,398],[ax,398]]);
+    c.P([[447,98],[428,98],[428,ay]]);c.D(428,242);c.T(436,222,'8','start');
+    c.P([[467,98],[485,98],[485,ay]]);c.D(485,242);c.T(493,222,'7','start');c.P([[520,205],[520,242],[485,242]]);c.T(526,222,'6','start');
+    c.P([[395,205],[395,242],[428,242]]);c.T(401,222,'9','start');c.P([[395,205],[283,205],[283,325],[ax,325]]);
+    amp(c,ax,ay,193,195);[['10',325],['3',352],['4',378],['5',398],['11',432],['12',458]].forEach(function(q){c.T(316,q[1]-4,q[0],'start')});
+    c.P([[310,352],[ax,352]],'ds');c.P([[310,458],[ax,458]]);c.P([[455,ay+195],[455,545]]);c.T(461,545,'2','start');c.T(20,510,'41743','start','m')};
+  // Zusatzwiderstände 6EC1 632 (41744b)
+  K.z632=function(s){labs(s,206);box(s,166,'X1',8);box(s,204,'X2',9);
+    T(s,86,92,'M');T(s,128,92,'P');
+    [[86,'1','560 Ω',96],[128,'2','560 Ω',96],[166,'3','22 kΩ',47],[204,'4','10 kΩ',47]].forEach(function(r){P(s,[[r[0],r[3]],[r[0],108]]);rV(s,r[0],108,150,7,22);T(s,r[0]-6,122,r[1],'end');T(s,r[0]+5,146,r[2],'start','m')});
+    P(s,[[86,150],[86,206]]);D(s,86,190);P(s,[[86,190],[103,190],[103,206]]);P(s,[[128,150],[128,206]]);
+    P(s,[[166,150],[166,172],[204,172],[204,150]]);D(s,185,172);P(s,[[185,172],[185,206]]);
+    el('rect',{'class':'bx',x:76,y:210,width:34,height:34},s);T(s,93,223,'–');T(s,93,239,'XM');T(s,88.5,207,'11','start','m');T(s,105.5,207,'12','start','m');
+    el('rect',{'class':'bx',x:118,y:210,width:20,height:34},s);T(s,128,223,'–');T(s,128,239,'XP');T(s,130.5,207,'4','start','m');
+    obox(s,185,210,'–','X3',10);
+    T(s,0,0,'41744b','start','m').setAttribute('transform','translate(68 190) rotate(-90)')};
+  $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
 
 /* Funktionsdiagramme der Zähler und Schieberegister (Zeiten 0…100 aus dem Original abgegriffen;
