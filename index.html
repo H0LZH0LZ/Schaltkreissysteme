@@ -545,6 +545,8 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s341b"><span>Zusatzwiderstände für Anpassverstärker</span></a>
   <a class="subnav sub2" href="#s342"><span>Leistungsglied</span></a>
   <a class="subnav sub2" href="#s343"><span>Leistungsglied mit RS-Speicher</span></a>
+  <a class="subnav sub2" href="#s344"><span>Leistungsglied 2 A, nicht kurzschlussfest</span></a>
+  <a class="subnav sub2" href="#s345"><span>Ausgaberelais</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -11470,6 +11472,164 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/43</span></div>
 </article>
+<article class="sheet" id="p3-44" data-page="3/44">
+<div class="sh-head"><div class="sh-kap">Ausgabeglieder, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 656</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s344">1 Leistungsglied 2 A (nicht kurzschlussfest) · 6EC1&nbsp;656</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 656-3A</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="l656" viewBox="0 0 160 292" role="img" aria-label="Schaltung der Baugruppe 6EC1 656" style="max-width:190px"></svg></div>
+<figcaption>Bild 40754 · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:260px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Leistungsglied mit ODER-Eingängen. Der Block wird eingesetzt, wenn ohmsche und induktive Verbraucher angesteuert werden müssen. Die beim Abschalten von Induktivitäten auftretenden Überspannungen werden auf max. −15 V begrenzt. Der Ausgang des Leistungsgliedes ist <u>nicht kurzschlussfest</u>. Lampen können deshalb nur dann angesteuert werden, wenn der Lampenkaltstrom 2 A nicht überschreitet.</p>
+<p><b>Stromaufnahme:</b> <span class="num">15 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">A, B</td><td>ODER-Eingänge</td></tr>
+<tr><td class="k">Q</td><td>Ausgänge</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">A, B, Q</td><td>Ein zwischen Ausgang Q und Potential M angeschlossener Verbraucher wird eingeschaltet, wenn einer der ODER-Eingänge A oder B Signal „1“ hat.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)<br>Die Leistungsglieder dürfen nur im Spannungsbereich von 20 V … 30 V betrieben werden.</p>
+</div>
+<div class="drow rb">
+<div>
+<h4>Technische Daten</h4>
+<div class="tw"><table><tbody>
+<tr><td><b>Zulässige Versorgungsspannung U<sub>P</sub></b></td><td></td><td class="num">+20 V … +30 V</td></tr>
+<tr><td><b>Nennspannung U<sub>PNenn</sub></b></td><td></td><td class="num">+24 V</td></tr>
+<tr class="cont"><td rowspan="3"><b>Signalschwelle Eingänge</b></td><td>min</td><td class="num">3,3 V</td></tr>
+<tr class="cont"><td>typ</td><td class="num">6,5 V</td></tr>
+<tr><td>max</td><td class="num">9,0 V</td></tr>
+<tr><td><b>Eingangsstrom</b></td><td>max</td><td class="num">0,95 mA</td></tr>
+<tr class="cont"><td><b>Nennausgangsstrom</b> I<sub>N</sub> bei U<sub>PNenn</sub></td><td></td><td class="num">2 A</td></tr>
+<tr><td>Mindestlaststrom</td><td></td><td class="num">5 mA</td></tr>
+<tr><td><b>Spannung am Ausgang Q</b> bei Signal „1“</td><td>max</td><td class="num">U<sub>P</sub> − 1,5 V</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/44</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-45" data-page="3/45">
+<div class="sh-head"><div class="sh-kap">Ausgabeglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 660</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s345">1 Ausgaberelais · 6EC1&nbsp;660</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 660-3A</span> (Block)</span>
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 660-2A</span> (Großblock)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="r660" viewBox="0 0 230 292" role="img" aria-label="Schaltung der Baugruppe 6EC1 660" style="max-width:260px"></svg></div>
+<figcaption>Bild 32270b · Schaltung der Baugruppe; *) Ausgangsbelastung siehe Relaisdaten</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:260px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Der Block wird eingesetzt, wenn binäre Signale potentialfrei ausgegeben werden sollen, z. B. zur Kopplung elektronischer Steuerungen bei räumlich ausgedehnten Anlagen.<br>Relaisausgabeglied mit ODER-Eingängen. Mit dem Umschaltkontakt können ohmsche und induktive Verbraucher mit Spannungen bis zu 250 V≃ geschaltet werden.<br>Beim Schalten induktiver Verbraucher sind entsprechende Löschglieder vorzusehen.</p>
+<p><b>Stromversorgung:</b> <span class="num">30 mA</span><sup>1)</sup></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">A, B</td><td>ODER-Eingänge</td></tr>
+<tr><td class="k">X</td><td>Spannungsanschluss für Umschaltkontakt</td></tr>
+<tr><td class="k">Q, <span class="ov">Q</span></td><td>Ausgänge</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">A, B, Q, <span class="ov">Q</span></td><td>Das Relais spricht an, wenn einer der beiden ODER-Eingänge Signal „1“ hat.</td></tr>
+<tr><td class="k">X</td><td>Der Spannungsanschluss X wird je nach Verwendung mit P, M oder einem anderen Potential verbunden.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock).<br>Temperaturbereich von 0 °C bis +55 °C.<br>Spannungsbereich U<sub>P</sub> = +20 V … +30 V.<br>Der Block ist nicht vergossen.</p>
+</div>
+<div class="drow rb">
+<div>
+<h4>Technische Daten</h4>
+<div class="tw"><table><tbody>
+<tr class="cont"><td rowspan="3"><b>Signalschwelle Eingänge</b></td><td>min</td><td class="num">3,3 V</td></tr>
+<tr class="cont"><td>typ</td><td class="num">6,5 V</td></tr>
+<tr><td>max</td><td class="num">9,0 V</td></tr>
+<tr><td><b>Eingangsstrom</b></td><td>max</td><td class="num">0,95 mA</td></tr>
+</tbody></table></div>
+<h5>Relaisdaten</h5>
+<div class="tw"><table><tbody>
+<tr><td><b>Maximale Schaltspannung</b></td><td class="num">250 V~</td></tr>
+<tr><td><b>Maximaler Dauerstrom I<sub>th2</sub></b></td><td class="num">5 A<sup>2)</sup></td></tr>
+<tr class="cont"><td rowspan="2"><b>Maximale Schaltfrequenz</b></td><td class="num numw">40 Hz (ohmsche Last)</td></tr>
+<tr><td class="num numw">2 Hz (induktive Last)</td></tr>
+<tr class="cont"><td><b>Schaltvermögen</b> nach DC 11</td><td class="num">30 V/0,6 A</td></tr>
+<tr><td>nach AC 11</td><td class="num">230 V/1,5 A</td></tr>
+<tr><td colspan="2"><b>Lebensdauer</b></td></tr>
+<tr class="cont"><td>Schaltspiele bei DC 11</td><td class="num">2 · 10<sup>5</sup></td></tr>
+<tr><td>Schaltspiele bei AC 11</td><td class="num">2 · 10<sup>6</sup></td></tr>
+<tr><td><b>Maximale Ansprech- und Abfallzeit</b></td><td class="num">10 ms</td></tr>
+<tr><td><b>Prüfspannung</b></td><td class="num numw">2,5 kV<sub>eff</sub> (zwischen Relaiskontakt und der übrigen Schaltung)</td></tr>
+<tr><td><b>Kurzschlussschutz</b></td><td class="num">max. 6,3 A mT</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Anschlüsse</h4>
+<p>Stift Nr. 1, 2, 4, 5, 7 und 8<br>Flachstecker 2,4 mm × 0,8 mm und 1 mm × 1 mm.</p>
+</div>
+</div>
+</div>
+<p class="note"><sup>1)</sup> Stromaufnahme bei erregtem Relais und U<sub>P</sub> = +24 V; bei nicht erregtem Relais 0 mA; ohne Ausgangsbelastung.<br><sup>2)</sup> Bei Strömen &gt;2,5 A ist der Relaiskontakt über zwei parallele Anschlüsse anzuschließen.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/45</span></div>
+</article>
 </section>
 </div>
 
@@ -12785,6 +12945,17 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     P(s,[[6,110],[150,110]],'dd');P(s,[[6,180],[150,180]],'dd');[a,b].forEach(function(x){el('circle',{'class':'bub',cx:x,cy:110,r:2.4},s);el('circle',{'class':'bub',cx:x,cy:180,r:2.4},s);rV(s,x,112.4,177.6,10,34);Ts(s,x+8,150,'R','Ltg/2','start','m')});
     P(s,[[a,182.4],[a,212],[56,212]]);P(s,[[b,182.4],[b,212],[74,212]]);el('rect',{'class':'bx',x:56,y:208,width:18,height:8},s);Ts(s,52,230,'R','Last','start','m');
     P(s,[[170,116],[170,174]],'ln','stroke-width:.8');tri(s,170,110,'u');tri(s,170,180,'d');T(s,176,140,'Steuer-','start','m');T(s,176,151,'entfernung','start','m');T(s,224,196,'31958','end','m')};
+  K.l656=function(s){lab3(s,0,'S-Bel.');lunit(s,80,11,12,[6,7],'2A');T(s,0,0,'40754','start','m').setAttribute('transform','translate(142 92) rotate(-90)')};
+  K.r660=function(s){lab3(s);box(s,92,'A',11,'1');box(s,118,'B',12,'1');P(s,[[92,47],[92,90]]);P(s,[[118,47],[118,90]]);
+    el('rect',{'class':'blk',x:80,y:90,width:50,height:24},s);T(s,105,106,'≥1');
+    P(s,[[100,114],[100,148]]);el('rect',{'class':'bx',x:92,y:148,width:20,height:12},s);P(s,[[100,160],[100,180]]);
+    P(s,[[112,154],[150,154]],'ds');
+    var xr=150,yt=124;P(s,[[200,226],[200,yt],[xr,yt],[xr,138]]);P(s,[[xr,138],[156,172]]);P(s,[[151,176],[161,176]]);
+    P(s,[[156,176],[156,226]]);P(s,[[120,168],[120,226]]);
+    [[120,'1','2','Q',0,110,130],[156,'7','8','Q',1,146,166],[200,'4','5','X',2,190,210]].forEach(function(o){D(s,o[0],226);P(s,[[o[5],226],[o[6],226]]);P(s,[[o[5],226],[o[5],250]]);P(s,[[o[6],226],[o[6],250]]);
+      T(s,o[5]+2.5,246,o[1],'start','m');T(s,o[6]+2.5,246,o[2],'start','m');
+      wbox(s,o[5]-6,o[6]+6,250,o[4]===2?'–':'*)',o[3],o[4]===1)});
+    T(s,0,0,'32270b','start','m').setAttribute('transform','translate(76 220) rotate(-90)')};
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
 

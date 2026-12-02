@@ -44,7 +44,7 @@
         46
       ],
       "status": "begonnen",
-      "hinweis": "PDF 21–42 (3/1–3/43) sind fertig; weiter mit PDF 43 (3/44–3/45).",
+      "hinweis": "PDF 21–43 (3/1–3/45) sind fertig; weiter mit PDF 44 (3/46–3/47).",
       "erledigt_pdf": [
         21,
         22,
@@ -67,9 +67,10 @@
         39,
         40,
         41,
-        42
+        42,
+        43
       ],
-      "naechste_pdf_seite": 43
+      "naechste_pdf_seite": 44
     },
     {
       "runde": 1,
@@ -596,6 +597,16 @@
       "datei": "index.html",
       "runde": 1,
       "notiz": "Leistungsglieder 6EC1 651/652/655 (32252, 31815.2a, 31958), 6EC1 653/654 mit RS-Speicher (32309c)"
+    },
+    {
+      "pdf": 43,
+      "katalog": [
+        "3/44",
+        "3/45"
+      ],
+      "datei": "index.html",
+      "runde": 1,
+      "notiz": "Leistungsglied 6EC1 656 (40754), Ausgaberelais 6EC1 660 (32270b); AC 11 220 V als 230 V"
     }
   ],
   "naechste_pdf_seite": 40,
