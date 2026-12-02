@@ -97,6 +97,7 @@ section.card,.intro{background:var(--card);border:1px solid var(--line);border-r
 .tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);
   border-radius:var(--rad);cursor:pointer;font-weight:600;font-size:14px}
 .tbtn:hover{background:var(--hov)}
+#allBtn{color:var(--acc)}#allBtn svg{width:18px;height:18px;transition:transform .2s}#allBtn[data-st="0"] svg{transform:rotate(180deg)}
 .tbtn svg{width:16px;height:16px;stroke:var(--acc);fill:none;stroke-width:2}
 .grp{margin-bottom:12px}
 .grp>h2{margin:0;font-weight:700;font-size:18px;min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;
@@ -586,7 +587,7 @@ html.pv .sheet *{pointer-events:none}
 <main><div class="wrap">
 
 <div class="tools"><button class="tbtn" id="allBtn" type="button">
-  <svg viewBox="0 0 24 24"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M7 18l5-5 5 5"/></svg>
   <span class="lbl"></span></button></div>
 
 <!-- ============ Projekt (Projektblatt) ============ -->
