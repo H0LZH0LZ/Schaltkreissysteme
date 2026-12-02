@@ -547,6 +547,8 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s343"><span>Leistungsglied mit RS-Speicher</span></a>
   <a class="subnav sub2" href="#s344"><span>Leistungsglied 2 A, nicht kurzschlussfest</span></a>
   <a class="subnav sub2" href="#s345"><span>Ausgaberelais</span></a>
+  <a class="subnav sub2" href="#s346"><span>Ausgaberelais mit Leuchtdiode</span></a>
+  <a class="subnav sub2" href="#s347"><span>Leistungsglied 2 A, 230 V~</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -11630,6 +11632,191 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/45</span></div>
 </article>
+<article class="sheet" id="p3-46" data-page="3/46">
+<div class="sh-head"><div class="sh-kap">Ausgabeglieder, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 661</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s346">1 Ausgaberelais · 6EC1&nbsp;661</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 661-3A</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="r661" viewBox="0 0 200 292" role="img" aria-label="Schaltung der Baugruppe 6EC1 661" style="max-width:230px"></svg></div>
+<figcaption>Bild 42307a · Schaltung der Baugruppe; *) Ausgangsbelastung siehe Relaisdaten</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:260px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Der Block wird eingesetzt, wenn binäre Signale potentialfrei ausgegeben werden sollen, z. B. zur Kopplung elektronischer Steuerungen bei räumlich ausgedehnten Anlagen.<br>Relaisausgabeglied mit ODER-Eingängen. Bei Ansteuerung leuchtet eine eingebaute Leuchtdiode.<br>Mit dem Relaiskontakt können ohmsche und induktive Verbraucher mit Spannungen bis zu 250 V≃ geschaltet werden.<br>Durch Umlöten einer Drahtbrücke auf der Leiterplatte erhält der Kontakt Öffnerfunktion.</p>
+<p><b>Stromaufnahme:</b> <span class="num">35 mA</span><sup>1)</sup></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">A, B</td><td>ODER-Eingänge</td></tr>
+<tr><td class="k">X</td><td>Spannungsanschluss für Relaiskontakt</td></tr>
+<tr><td class="k">Q</td><td>Ausgang</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">A, B, Q</td><td>Das Relais spricht an, wenn einer der beiden ODER-Eingänge Signal „1“ hat.</td></tr>
+<tr><td class="k">X</td><td>Der Spannungsanschluss X wird je nach Verwendung mit P, M oder einem anderen Potential verbunden.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock).<br>Temperaturbereich von 0 °C bis +55 °C.<br>Spannungsbereich U<sub>P</sub> = +20 V … +30 V.<br>Der Block ist nicht vergossen.<br>Beim Schalten induktiver Lasten sind Löschglieder vorzusehen.</p>
+</div>
+<div class="drow rb" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.55fr)">
+<div>
+<h4>Technische Daten</h4>
+<div class="tw"><table><tbody>
+<tr class="cont"><td rowspan="3">Signalschwelle Eingänge</td><td>min</td><td class="num">4,8 V</td></tr>
+<tr class="cont"><td>typ</td><td class="num">7 V</td></tr>
+<tr><td>max</td><td class="num">15 V</td></tr>
+<tr><td>Eingangsstrom</td><td></td><td class="num">etwa 1,5 mA</td></tr>
+<tr><td>Eingangsleitung</td><td>max</td><td class="num">300 m</td></tr>
+</tbody></table></div>
+<h5>Relaisdaten</h5>
+<div class="tw"><table><tbody>
+<tr><td><b>Maximale Schaltspannung</b></td><td class="num">250 V≃</td></tr>
+<tr><td><b>Maximaler Dauerstrom I<sub>th2</sub></b></td><td class="num">5 A</td></tr>
+<tr><td colspan="2"><b>Maximale Schaltfrequenz</b></td></tr>
+<tr class="cont"><td>bei ohmscher Last</td><td class="num">40 Hz</td></tr>
+<tr><td>bei induktiver Last</td><td class="num">2 Hz</td></tr>
+<tr class="cont"><td rowspan="2"><b>Schaltvermögen</b> nach DC 11</td><td class="num">30 V/0,6 A</td></tr>
+<tr><td class="num">30 V/0,6 A</td></tr>
+<tr><td>nach AC 11</td><td class="num">230 V/1,5 A</td></tr>
+<tr><td colspan="2"><b>Lebensdauer</b></td></tr>
+<tr class="cont"><td>Schaltspiele bei DC 11</td><td class="num">2 · 10<sup>5</sup></td></tr>
+<tr><td>Schaltspiele bei AC 11</td><td class="num">2 · 10<sup>6</sup></td></tr>
+<tr><td><b>Maximale Ansprech- und Abfallzeit</b></td><td class="num">10 ms</td></tr>
+<tr><td><b>Prüfspannung</b></td><td class="num numw">2,5 kV<sub>eff</sub> (zwischen Relaiskontakt und der übrigen Schaltung)</td></tr>
+<tr><td>Kontaktwerkstoff</td><td class="num numw">Silber-Nickel</td></tr>
+<tr><td><b>Kurzschlussschutz</b></td><td class="num">max. 6,3 A mT</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Anschlüsse</h4>
+<div class="tw"><table><tbody>
+<tr class="cont"><td rowspan="2">Eingänge A, B</td><td>1 × 2,4 mm × 0,8 mm</td></tr>
+<tr><td>+ 1 × 1 mm × 1 mm</td></tr>
+<tr class="cont"><td rowspan="3">Eingang X, Ausgang Q</td><td>Schraubanschluss</td></tr>
+<tr class="cont"><td>bis 2,5 mm²</td></tr>
+<tr><td>+ 1 × 6,3 mm × 0,8 mm</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Frontansicht</h4>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="fr661" viewBox="0 0 120 280" role="img" aria-label="Frontansicht 6EC1 661" style="max-width:130px"></svg></div>
+<figcaption>Bild 42308</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p class="note"><sup>1)</sup> Stromaufnahme bei erregtem Relais und U<sub>P</sub> = +24 V; bei nicht erregtem Relais 0 mA; ohne Ausgangsbelastung.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/46</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-47" data-page="3/47">
+<div class="sh-head"><div class="sh-kap">Ausgabeglieder, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 755</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s347">1 Leistungsglied 2 A, 230 V~ · 6EC1&nbsp;755</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 755-3AA</span></span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="t755" viewBox="0 0 200 292" role="img" aria-label="Schaltung der Baugruppe 6EC1 755" style="max-width:170px"></svg></div>
+<figcaption>Bild 36725a · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung" style="max-width:260px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text><polyline class="ln" points="18,25 96,25"/><text x="61" y="21" class="m">13</text><text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text><polyline class="ln" points="18,45 96,45"/><text x="61" y="41" class="m">14</text><text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37085</text>
+</svg></div>
+<figcaption>Bild 37085 · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r2">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Mit dem Leistungsglied können Motoren, Ventile, Spulen, Lampen usw. direkt angesteuert werden. Es ist je Phase ein Ausgabeglied vorzusehen.<br>Der Laststrom muss mindestens die Höhe des Haltestromes des Triacs betragen. Diese Leistungsglieder können nicht in Gleichstromkreisen und nicht für Wendeschaltungen eingesetzt werden.<br>Eine Reihen- oder Parallelschaltung der Leistungsglieder ist nicht zulässig. Eine Kurzschlusssicherung und ein Überspannungsschutz sind eingebaut.<br>Der Einbau muss senkrecht an senkrechter Wand erfolgen.<br>Die Steuerleitung an Stift Nr. 12 muss so kurz wie möglich gehalten und getrennt von den Starkstromleitungen verlegt werden.</p>
+<p><b>Stromaufnahme</b> (bei 24 V–): <span class="num">3 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">A</td><td>Eingang</td></tr>
+<tr><td class="k">Y</td><td>Anschlüsse für Last und Netz</td></tr>
+</tbody></table></div>
+<h4>Wirkungsweise</h4>
+<p>Ein an Y angeschlossener Verbraucher wird eingeschaltet, wenn Eingang A Signal „1“ hat.</p>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>2fache Einbaubreite</b> = 20,32 mm (Zweifachblock)</p>
+</div>
+<div class="drow rb" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div>
+<h4>Technische Daten</h4>
+<div class="tw"><table><tbody>
+<tr class="cont"><td><b>Nennspannung</b></td><td class="num">230 V~</td></tr>
+<tr class="cont"><td>zulässiger Bereich</td><td class="num">0,4 bis 1,1 U<sub>C</sub></td></tr>
+<tr><td><b>Spitzensperrspannung</b></td><td class="num">600 V</td></tr>
+<tr class="cont"><td><b>Nennstrom</b> (bei +40 °C)</td><td class="num">2 A</td></tr>
+<tr><td><b>Haltestrom</b> dynamisch und statisch</td><td class="num">25 mA</td></tr>
+<tr class="cont"><td><b>Versorgungsspannung</b></td><td class="num">+24 V–</td></tr>
+<tr><td>zulässiger Bereich</td><td class="num">+20 V– bis +30 V–</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>&nbsp;</h4>
+<div class="tw"><table><tbody>
+<tr><td colspan="2"><b>Signale</b> (Steuerspannung U<sub>S</sub>)</td></tr>
+<tr class="cont"><td>Signalbereich „1“</td><td class="num">+15 V bis +30 V–</td></tr>
+<tr class="cont"><td>Signalbereich „0“</td><td class="num">0 V bis +5 V–</td></tr>
+<tr><td>Eingangsstrom</td><td class="num">≦1,3 mA</td></tr>
+<tr><td><b>Grenzlastintegral</b></td><td class="num">30 A²s</td></tr>
+<tr class="cont"><td>Kurzschlusssicherung eingebaut</td><td class="num">6,3 A superflink</td></tr>
+<tr><td>Überspannungsschutz eingebaut</td><td></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+<h4 class="sub">Belastungsdiagramm</h4>
+<figure class="fig" data-prio="3"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="bl755" viewBox="0 0 700 340" role="img" aria-label="Belastungsdiagramm 6EC1 755" style="max-width:860px;margin:0 auto"></svg></div>
+<figcaption>Bild 35804 · Belastungsdiagramm; I<sub>D</sub> Dauerstrom, f<sub>ü</sub> Überlastfaktor, t<sub>ü</sub> Überlastzeit, t<sub>sp</sub> = 3600/k [s] Spieldauer, k Schaltspiele je Stunde</figcaption>
+</figure>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/47</span></div>
+</article>
 </section>
 </div>
 
@@ -12956,6 +13143,58 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
       T(s,o[5]+2.5,246,o[1],'start','m');T(s,o[6]+2.5,246,o[2],'start','m');
       wbox(s,o[5]-6,o[6]+6,250,o[4]===2?'–':'*)',o[3],o[4]===1)});
     T(s,0,0,'32270b','start','m').setAttribute('transform','translate(76 220) rotate(-90)')};
+  K.r661=function(s){lab3(s);box(s,92,'A',11,'2');box(s,118,'B',12,'2');box(s,170,'X',2);P(s,[[92,47],[92,90]]);P(s,[[118,47],[118,90]]);
+    el('rect',{'class':'blk',x:80,y:90,width:50,height:24},s);T(s,105,106,'≥1');
+    P(s,[[100,114],[100,190]]);D(s,100,138);P(s,[[100,138],[76,138]]);el('polygon',{'class':'gt',points:'76,138 88,132 88,144'},s);P(s,[[74,132],[74,144]]);P(s,[[64,138],[74,138]]);
+    P(s,[[70,128],[62,120]],'ln','stroke-width:.8');tri(s,62,120,'l');P(s,[[76,126],[68,118]],'ln','stroke-width:.8');
+    el('rect',{'class':'bx',x:92,y:160,width:16,height:12},s);P(s,[[94,171],[106,161]],'ln','stroke-width:.8');P(s,[[108,166],[148,166]],'ds');
+    P(s,[[170,47],[170,138]]);el('circle',{'class':'bub',cx:142,cy:138,r:2.4},s);P(s,[[144.4,138],[178,138]],'ds');D(s,160,138);D(s,178,138);P(s,[[160,138],[170,138]]);
+    P(s,[[144,140.4],[144,152],[152,152]]);P(s,[[178,138],[178,152]]);P(s,[[148,152],[160,152]]);P(s,[[154,152],[164,196]]);P(s,[[164,196],[164,250]]);
+    T(s,166.5,246,'6','start','m');wbox(s,154,174,250,'*)','Q');T(s,0,0,'42307a','start','m').setAttribute('transform','translate(184 280) rotate(-90)')};
+  K.fr661=function(s){el('rect',{'class':'bx',x:20,y:10,width:60,height:256},s);P(s,[[20,36],[80,36]],'bx');P(s,[[20,240],[80,240]],'bx');
+    [[34,22],[66,22]].forEach(function(c){el('circle',{'class':'bub',cx:c[0],cy:c[1],r:5},s)});[[26,246],[56,246]].forEach(function(c){el('rect',{'class':'bx',x:c[0],y:c[1],width:18,height:14},s);el('rect',{'class':'bx',x:c[0]+5,y:c[1]+3,width:8,height:8},s)});
+    P(s,[[52,48],[30,48],[30,140],[52,140]],'ln','stroke-width:2');[70,120].forEach(function(y){el('rect',{'class':'bx',x:38,y:y,width:28,height:26},s);el('circle',{'class':'bub',cx:52,cy:y+13,r:8},s);P(s,[[47,y+18],[57,y+8]],'ln','stroke-width:1')});
+    ['10','11','12','13','14'].forEach(function(n,i){var y=164+i*13;T(s,34,y-2,n,'middle','m');el('rect',{'class':'bx',x:26,y:y,width:16,height:4},s)});
+    el('circle',{'class':'bub',cx:62,cy:184,r:5},s);P(s,[[58.5,180.5],[65.5,187.5]],'ln','stroke-width:.8');P(s,[[58.5,187.5],[65.5,180.5]],'ln','stroke-width:.8');P(s,[[67,182],[86,172]],'ln','stroke-width:.6');T(s,88,168,'Leucht-','start','m');T(s,88,178,'diode','start','m');
+    el('rect',{'class':'bx',x:28,y:228,width:5,height:10},s);el('rect',{'class':'bx',x:38,y:228,width:5,height:10},s);
+    T(s,0,0,'42308','start','m').setAttribute('transform','translate(92 264) rotate(-90)')};
+  K.t755=function(s){T(s,6,28,'Eingänge','start','lb');T(s,6,42,'S-Bel.','start','lb');T(s,6,100,'Stift Nr.','start','lb');T(s,6,178,'Stift Nr.','start','lb');T(s,6,250,'Bel.','start','lb');T(s,6,264,'Ausgänge','start','lb');
+    el('rect',{'class':'bx',x:96,y:16,width:20,height:31},s);T(s,106,28,'A');T(s,106,42,'1');el('rect',{'class':'bx',x:142,y:16,width:20,height:24},s);T(s,152,30,'Y');
+    P(s,[[106,47],[106,108]]);P(s,[[152,40],[152,108]]);T(s,108.5,104,'12','start','m');T(s,154.5,104,'2','start','m');
+    el('rect',{'class':'blk',x:84,y:108,width:96,height:70},s);P(s,[[100,136],[106,136],[106,128],[112,128]],'bx');
+    // Triac
+    var tx=150,ty=124;P(s,[[tx-10,ty],[tx+10,ty]]);el('polygon',{'class':'gt',points:(tx-8)+','+ty+' '+tx+','+(ty+10)+' '+(tx-16)+','+(ty+10)},s);el('polygon',{'class':'gt',points:(tx+8)+','+(ty+10)+' '+tx+','+ty+' '+(tx+16)+','+ty},s);P(s,[[tx-10,ty+10],[tx+10,ty+10]]);P(s,[[tx,ty-6],[tx,ty]]);P(s,[[tx,ty+10],[tx,ty+16]]);P(s,[[tx-4,ty+10],[tx-10,ty+16]],'ln','stroke-width:.8');
+    T(s,132,160,'24 V– / 230 V~','middle','m');T(s,140,171,'2 A','middle','m');
+    P(s,[[152,178],[152,232]]);T(s,154.5,192,'6','start','m');el('rect',{'class':'bx',x:142,y:232,width:20,height:36},s);T(s,152,262,'Y');
+    T(s,84,190,'36725a','start','m')};
+  K.bl755=function(s){var y0=300,yk=11.5,L0=40,L1=310,R0=330,R1=640;
+    function Y(i){return y0-i*yk}function XL(fu){return L1-(fu/28)*(L1-L0)}function XR(lg){return R0+(lg-1)/4*(R1-R0)}
+    // Raster
+    for(var i=0;i<=24;i+=2){P(s,[[L0,Y(i)],[L1,Y(i)]],'grid');P(s,[[R0,Y(i)],[R1,Y(i)]],'grid');T(s,R1+6,Y(i)+3,String(i),'start','m')}
+    for(var f=0;f<=28;f+=2){P(s,[[XL(f),Y(0)],[XL(f),Y(24)]],'grid');T(s,XL(f),y0+14,String(f),'middle','m')}
+    for(var d=1;d<5;d++)[1,2,4,6,8].forEach(function(m){var x=XR(d+Math.log10(m));P(s,[[x,Y(0)],[x,Y(24)]],'grid');T(s,x,y0+14,m===1?'10'+'¹²³⁴'[d-1]:String(m),'middle','m')});
+    T(s,XR(5),y0+14,'10⁵','middle','m');
+    P(s,[[L0,Y(0)],[L1,Y(0)]],'ln','stroke-width:1');P(s,[[R0,Y(0)],[R1,Y(0)],[R1,Y(24)]],'ln','stroke-width:1');tri(s,R1,Y(24)-6,'u');
+    T(s,R1+20,Y(23)+2,'[A]','start','m');Ts(s,R1+20,Y(21.5),'I','eff','start','m');
+    // schraffierter Bereich unter dem Dauerstrom
+    el('rect',{'class':'hi',x:XL(6),y:Y(2),width:L1-XL(6),height:Y(0)-Y(2)},s);el('rect',{'class':'hi',x:R0,y:Y(2),width:R1-R0,height:Y(0)-Y(2)},s);
+    P(s,[[L0,Y(2)],[R1,Y(2)]],'ds');T(s,XR(2.4),Y(1)+3,'max. Dauerlaststrom 2 A','middle','m');
+    // Kurven links (I_D = 0,5 / 1 / 1,5 / 2 A)
+    [[27,4.1,'I_D = 0,5 A'],[14,2,'1 A'],[6.1,1.4,'1,5 A'],[1,1,'2 A']].forEach(function(c){P(s,[[XL(c[0]),Y(23.3)],[XL(c[1]),Y(2)]]);if(c[2].indexOf('_D')>0){var t=T(s,XL(c[0])+5,Y(22.3),'I','start','m');el('tspan',{'font-size':6,dy:2},t,'D');el('tspan',{dy:-2},t,' = 0,5 A')}else T(s,XL(c[0])+6,Y(22.3),c[2],'start','m')});
+    // Kurven rechts (t_ü)
+    var lv=[[23.3,2.96,4.55,'t_ü = 0,1 s'],[21.2,2.69,4.25,'0,2 s'],[19.5,2.36,3.87,'0,5 s'],[19.0,2.07,3.54,'1 s'],[18.5,1.69,3.23,'2 s'],[18.2,1.29,2.86,'5 s']];
+    lv.forEach(function(c){P(s,[[L0,Y(c[0])],[L1,Y(c[0])]],'ds');P(s,[[R0,Y(c[0])],[XR(c[1]),Y(c[0])],[XR(c[2]),Y(2)]]);
+      var q=[.5,.58,.66,.62,.55,.5][lv.indexOf(c)],xm=XR(c[1]+(c[2]-c[1])*q),ym=Y(c[0]-(c[0]-2)*q);el('rect',{x:xm+2,y:ym-9,width:c[3].length*4.6,height:11,style:'fill:var(--card)'},s);T(s,xm+3,ym,c[3].replace('_ü','ü'),'start','m')});
+    // Beispiel (gestrichelt): f_ü = 6, I = 9,1 A
+    P(s,[[XL(6),Y(0)],[XL(6),Y(9.1)],[L1,Y(9.1)]],'ds');P(s,[[R0,Y(9.1)],[XR(4.0),Y(9.1)]],'ds');P(s,[[XR(2.18),Y(9.1)],[XR(2.18),Y(0)]],'ds');P(s,[[XR(4.0),Y(9.1)],[XR(4.0),Y(0)]],'ds');
+    // Skizze Spielzyklus
+    var bx=70,by=Y(7);P(s,[[bx,by+30],[bx+15,by+30],[bx+15,by],[bx+30,by],[bx+30,by+30],[bx+90,by+30],[bx+90,by],[bx+105,by],[bx+105,by+30],[bx+125,by+30]]);P(s,[[bx,by+42],[bx+125,by+42]],'ln','stroke-width:.8');
+    el('rect',{'class':'hi',x:bx+15,y:by,width:15,height:42},s);el('rect',{'class':'hi',x:bx+90,y:by,width:15,height:42},s);el('rect',{'class':'hi',x:bx,y:by+30,width:125,height:12},s);
+    P(s,[[bx+15,by-22],[bx+90,by-22]],'ln','stroke-width:.8');tri(s,bx+15,by-22,'l');tri(s,bx+90,by-22,'r');T(s,bx+52,by-26,'t','middle','m').appendChild(el('tspan',{'font-size':6,dy:2},null,'sp'));
+    P(s,[[bx+15,by-10],[bx+30,by-10]],'ln','stroke-width:.8');tri(s,bx+15,by-10,'r');tri(s,bx+30,by-10,'l');T(s,bx+36,by-8,'tü','start','m');
+    Ts(s,bx+132,by+20,'fü · I','D','start','m');Ts(s,bx+132,by+40,'I','D','start','m');
+    Ts(s,bx+20,by+64,'t','sp','start','m');T(s,bx+34,by+64,'= 3600/k [s]','start','m');
+    T(s,L0,y0+32,'◀ fü Überlastfaktor','start','m');T(s,R1,y0+32,'Schaltspiele je Stunde k ▶','end','m');T(s,R1+40,Y(24.5),'35804','end','m')};
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
 
