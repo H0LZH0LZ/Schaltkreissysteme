@@ -71,8 +71,8 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   das in Safari anders wirkt). Menü-Links springen aus dem Raster immer in die Lesegröße. Vor dem Push zusätzlich mit
   Playwright-WebKit (Safari) prüfen.
 - **Projektblatt** (`#start` → `article.sheet.plain.proj#projekt`) ist das erste Blatt: Titelfoto mit Titel und Kurzbeschreibung,
-  „Inhalt und Stand“ (`#stand`, Kacheln je Kapitel „fertig“/„folgt“ – beim Kapitelabschluss die Kachel von `todo` auf fertig umstellen),
-  „Links & Dokumente“ (`#links`), „Bedienung“, „Zur Digitalisierung“ (`#about`) – einspaltig untereinander. Keine separaten Abschnitte dafür.
+  „Links & Dokumente“ (`#links`), „Bedienung“, „Zur Digitalisierung“ (`#about`, mit Fortschrittsbalken: zählt die Blätter automatisch, Gesamtzahl 187 Katalogseiten in `data-total`) – einspaltig untereinander. Keine separaten Abschnitte dafür.
+  Druckknopf in der Kopfzeile (`#printBtn`): druckt alle Blätter je eine Seite (`@page` 960 × 1358 px, „Als PDF speichern“).
   Blätter ohne Kopf-/Fußzeile (Projektblatt, Umschlag, Titelblatt): `article.sheet.plain`.
 - **Datenblatt-Raster (Pflicht für jedes Datenblatt, wie im Original-Katalog):** nach Überschrift, „SIMATIC C1 …“ und
   Bestell-Nummern folgt
