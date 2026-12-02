@@ -317,6 +317,8 @@ html:not(.a4) .sh-cols .barow{grid-template-columns:minmax(0,1fr)}
 html:not(.a4) .sh-cols .bahead{display:none}
 .sh-cols .colbr{break-before:column;margin-top:0 !important}
 .figrow.fsmall{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:0 20px}
+.awb td{vertical-align:top}.awb td:first-child{width:27%}.awb td:last-child{width:22%}.awb svg.sch{display:block;width:100%;height:auto}
+.awb td:nth-child(2) svg.sch{max-width:440px}.awb td:last-child svg.sch{max-width:170px}
 .figrow.fsmall figcaption,.sh-cols figure.fsm figcaption{max-width:220px}
 .sheet .note,.sheet .warn{padding:5px 8px;margin:0 0 7px}.sheet .warn p{margin:0 0 3px}
 .sheet .src{display:none}
@@ -537,6 +539,7 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav sub2" href="#s334"><span>2 NAMUR-Verstärker</span></a>
   <a class="subnav sub2" href="#s335"><span>2 Grenzwertglieder</span></a>
   <a class="subnav sub2" href="#s336"><span>1 Differenzverstärker</span></a>
+  <a class="subnav sub2" href="#s339"><span>Grenzwertglied für Eingangsstrom 1&nbsp;A~</span></a>
   <a href="#kap4"><span data-l="de">4 Datenblätter Flachbaugruppen</span></a>
   <a href="#kap5"><span data-l="de">5 Datenblätter Kleinblöcke</span></a>
   <a href="#kap6"><span data-l="de">6 Sicherheitsgerichtete SIMATIC-Steuerungen</span></a>
@@ -10977,6 +10980,108 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/37</span></div>
 </article>
+<article class="sheet" id="p3-38" data-page="3/38">
+<div class="sh-head"><div class="sh-kap">Eingabeglieder, Blöcke, Großblöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 621</div></div>
+<div class="sh-body"><div class="sh-full">
+<h4 class="sub" id="s338">Anwendungsbeispiele</h4>
+<div class="tw"><table class="awb"><thead><tr><th>Beispiel</th><th>Schaltung</th><th>Diagramm</th></tr></thead><tbody>
+<tr><td><b>Vorzeichen-Auswertung</b><br>Bei positiver Messspannung U hat Ausgang Q1 Signal „1“</td><td><svg class="sch dva" data-dv="1" viewBox="0 0 440 178" role="img" aria-label="Schaltung Vorzeichen-Auswertung, positive Messspannung"></svg></td><td><svg class="sch dvd" data-dd="1" viewBox="0 0 156 82" role="img" aria-label="Diagramm 32492a"></svg></td></tr>
+<tr><td>Bei negativer Messspannung U hat Ausgang Q1 Signal „1“</td><td><svg class="sch dva" data-dv="2" viewBox="0 0 440 178" role="img" aria-label="Schaltung Vorzeichen-Auswertung, negative Messspannung"></svg></td><td><svg class="sch dvd" data-dd="2" viewBox="0 0 156 82" role="img" aria-label="Diagramm 32494a"></svg></td></tr>
+<tr><td><b>Grenzwerterfassung</b><br>Wenn die Messspannung U positiver als die Vergleichsspannung U<sub>V</sub> wird, hat Ausgang Q1 Signal „1“</td><td><svg class="sch dva" data-dv="3" viewBox="0 0 440 178" role="img" aria-label="Schaltung Grenzwerterfassung, positive Vergleichsspannung"></svg></td><td><svg class="sch dvd" data-dd="3" viewBox="0 0 156 104" role="img" aria-label="Diagramm 32493a"></svg></td></tr>
+<tr><td>Wenn die Messspannung U negativer als die Vergleichsspannung U<sub>V</sub> wird, hat Ausgang Q1 Signal „1“</td><td><svg class="sch dva" data-dv="4" viewBox="0 0 440 178" role="img" aria-label="Schaltung Grenzwerterfassung, negative Vergleichsspannung"></svg></td><td><svg class="sch dvd" data-dd="4" viewBox="0 0 156 104" role="img" aria-label="Diagramm 32495a"></svg></td></tr>
+<tr><td><b>Grenzwerterfassung mit Betragsbildung</b><br>Durch die Wahl der Vergleichsspannungen U<sub>V1</sub> und U<sub>V2</sub> kann das Ansprechen oder Abfallen bei |U| &gt; |U<sub>V</sub>| festgelegt werden.</td><td><svg class="sch dva" data-dv="5" viewBox="0 0 440 178" role="img" aria-label="Schaltung Grenzwerterfassung mit Betragsbildung"></svg></td><td><svg class="sch dvd" data-dd="5" viewBox="0 0 156 96" role="img" aria-label="Diagramm 32496a"></svg></td></tr>
+<tr><td><b>Soll-Ist-Vergleich</b><br>Die Schaltung eignet sich bei gleichen Vorzeichen für U<sub>Ist</sub> und U<sub>Soll</sub>. Beide Ausgänge Q1, Q2 haben Signal „1“ bei |U<sub>Ist</sub> − U<sub>Soll</sub>| &lt; |U<sub>V</sub>|</td><td><svg class="sch dva" data-dv="6" viewBox="0 0 440 178" role="img" aria-label="Schaltung Soll-Ist-Vergleich"></svg></td><td><svg class="sch dvd" data-dd="6" viewBox="0 0 156 122" role="img" aria-label="Diagramm 32497b"></svg></td></tr>
+</tbody></table></div>
+<p class="note">Bilder 36735a, 36739a, 36738a, 36737a, 36736a, 36734a (Schaltungen) · Bilder 32492a, 32494a, 32493a, 32495a, 32496a, 32497b (Diagramme)</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">3/38</span><span class="sh-src">Siemens ST 11 · 1981</span></div>
+</article>
+<article class="sheet" id="p3-39" data-page="3/39">
+<div class="sh-head"><div class="sh-kap">Eingabeglieder, Blöcke</div><div class="sh-tit">SIMATIC&nbsp;C1: 6EC1 622</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="s339">Grenzwertglied für Eingangsstrom 1&nbsp;A~ · 6EC1&nbsp;622</h3>
+<div class="src">SIMATIC&nbsp;C1</div>
+<div class="ord">
+  <span>Bestell-Nr.</span><span><span class="num">6EC1 622-3A</span> (Block)</span>
+</div>
+<div class="dbl">
+<div class="dsch">
+<h4>Schaltung der Baugruppe</h4>
+<div class="figrow">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch40745" width="300" viewBox="0 0 300 292" role="img" aria-label="Schaltung der Baugruppe 6EC1 622" style="max-width:300px"></svg></div>
+<figcaption>Bild 40745 · Schaltung der Baugruppe</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" viewBox="0 0 200 80" role="img" aria-label="Stromversorgung 6EC1 622" style="max-width:360px;margin:0 auto">
+  <rect class="dd" x="50" y="10" width="124" height="54"/>
+  <text x="8" y="29">P</text>
+  <polyline class="ln" points="18,25 96,25"/>
+  <text x="61" y="21" class="m">13</text>
+  <text x="100" y="29">+24 V</text>
+  <text x="6" y="49">M</text>
+  <polyline class="ln" points="18,45 96,45"/>
+  <text x="61" y="41" class="m">14</text>
+  <text x="100" y="49">0 V</text>
+  <text class="m" transform="translate(188 58) rotate(-90)">37089a</text>
+</svg></div>
+<figcaption>Bild 37089a · Stromversorgung</figcaption>
+</figure>
+</div>
+</div>
+<div class="drow r3">
+<div>
+<h4>Kurzbeschreibung</h4>
+<p>Das Grenzwertglied wird verwendet zum Überwachen von vorgegebenen Grenzströmen zwischen 0,3 A~ und 1,2 A~. Der Ansprechstrom kann über ein Potentiometer eingestellt werden.<br>Die Baugruppe darf nicht direkt an das Netz angeschlossen werden; es ist immer ein 1-A-Wandler vorzuschalten.</p>
+<p><b>Stromaufnahme:</b> <span class="num">30 mA</span></p>
+</div>
+<div>
+<h4>Ein- und Ausgänge</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td class="k">Y1, Y2</td><td>Anschlüsse für Messstrom</td></tr>
+<tr><td class="k">XH</td><td>Hilfsanschluss für Hysterese</td></tr>
+<tr><td class="k">Q, <span class="ov">Q</span></td><td>Ausgang</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Wirkungsweise</h4>
+<div class="tw"><table><thead><tr><th>Anschluss</th><th>Wirkungsweise</th></tr></thead><tbody>
+<tr><td class="k">Y1, Y2, Q, <span class="ov">Q</span></td><td>Der Messwandler wird an die Anschlüsse Y1 und Y2 angeschlossen. Überschreitet der Messstrom I<sub>E</sub> den eingestellten Wert I<sub>K</sub>, hat der Ausgang Q Signal „1“.</td></tr>
+<tr><td class="k">XH</td><td>Durch Anschluss des Hilfsanschlusses XH an Potential M wird die Hysterese auf etwa 5 % verkleinert.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warn dwide"><span class="wt">Zu beachten</span>
+<p><b>5fache Einbaubreite</b> = 50,80 mm</p>
+</div>
+<div class="drow rb">
+<div>
+<h4>Technische Daten</h4>
+<div class="tw"><table><tbody>
+<tr><td>Eingangswiderstand R<sub>I</sub></td><td class="num">5 Ω</td></tr>
+<tr><td>Ansprechverzögerung t<sub>ein</sub></td><td class="num">&lt; 30 ms</td></tr>
+<tr><td>Abfallverzögerung t<sub>aus</sub></td><td class="num numw">&lt; 500 ms (bei 50 % Hysterese)</td></tr>
+<tr><td>Wiederholgenauigkeit</td><td class="num">≈ 3 %</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4>Hysterese</h4>
+<div class="figrow fsmall">
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch41001" width="260" viewBox="0 0 260 130" role="img" aria-label="Hysterese, XH unbeschaltet" style="max-width:260px"></svg></div>
+<figcaption>Bild 41001 · XH unbeschaltet</figcaption>
+</figure>
+<figure class="fig"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch" id="sch41000" width="260" viewBox="0 0 260 130" role="img" aria-label="Hysterese, XH mit M beschaltet" style="max-width:260px"></svg></div>
+<figcaption>Bild 41000 · XH mit M beschaltet</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">3/39</span></div>
+</article>
 </section>
 </div>
 
@@ -12047,6 +12152,109 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
   }
   s=$('#sch36712');if(s)kv(s,{ax:'Y2',ref:'Y3',nr:'36712a'});
   s=$('#sch36713');if(s)kv(s,{ax:'Y3',ref:'Y2',inv:1,nr:'36713a'});
+})();
+
+(function(){ // Anwendungsbeispiele Differenzverstärker 6EC1 621 (3/38) und Grenzwertglied 6EC1 622 (3/39)
+  function f(v){return +(+v).toFixed(1)}
+  function P(s,pts,cl,st){var e=el('polyline',{'class':cl||'ln',points:pts.map(function(p){return f(p[0])+','+f(p[1])}).join(' ')},s);if(st)e.setAttribute('style',st);return e}
+  function T(s,x,y,t,a,cl){return el('text',{x:f(x),y:f(y),'text-anchor':a||'middle','class':cl||''},s,t)}
+  function Ts(s,x,y,b,sub,a,cl){var t=T(s,x,y,b,a,cl);el('tspan',{'font-size':7.5,dy:2.5},t,sub);return t}
+  function D(s,x,y){el('circle',{'class':'dot',cx:f(x),cy:f(y),r:2.2},s)}
+  function tri(s,x,y,d){var p=d==='u'?[[x,y],[x-2.5,y+6],[x+2.5,y+6]]:d==='d'?[[x,y],[x-2.5,y-6],[x+2.5,y-6]]:d==='r'?[[x,y],[x-6,y-2.5],[x-6,y+2.5]]:[[x,y],[x+6,y-2.5],[x+6,y+2.5]];
+    el('polygon',{'class':'dot',points:p.map(function(q){return q.map(f).join(',')}).join(' ')},s)}
+  function rV(s,x,y0,y1){var m=(y0+y1)/2;P(s,[[x,y0],[x,m-8]]);el('rect',{'class':'bx',x:f(x-3),y:f(m-8),width:6,height:16},s);P(s,[[x,m+8],[x,y1]])}
+  function rH(s,y,x0,x1){var m=(x0+x1)/2;P(s,[[x0,y],[m-8,y]]);el('rect',{'class':'bx',x:f(m-8),y:f(y-3),width:16,height:6},s);P(s,[[m+8,y],[x1,y]])}
+  function cV(s,x,y0,y1){var m=(y0+y1)/2;P(s,[[x,y0],[x,m-2]]);P(s,[[x-6,m-2],[x+6,m-2]]);P(s,[[x-6,m+2],[x+6,m+2]]);P(s,[[x,m+2],[x,y1]])}
+  function cH(s,y,x0,x1){var m=(x0+x1)/2;P(s,[[x0,y],[m-2,y]]);P(s,[[m-2,y-6],[m-2,y+6]]);P(s,[[m+2,y-6],[m+2,y+6]]);P(s,[[m+2,y],[x1,y]])}
+  function step(s,x,y){P(s,[[x,y],[x+6,y],[x+6,y-12],[x+12,y-12]],'bx')}
+  function mTop(s,x,y0,y1){P(s,[[x,y0],[x,y1]]);P(s,[[x-4,y0],[x+4,y0]]);T(s,x,y0-4,'M')}
+  // Kippverstärker: Kasten mit Diagonale, Y2 links, Y3 rechts, XH rechts, Q unten
+  function kipp(s,x,y,q,xs){var w=62,h=72;el('rect',{'class':'blk',x:x,y:y,width:w,height:h},s);P(s,[[x,y+h],[x+w,y]],'bx');
+    T(s,x+10,y+13,'+','middle','m');T(s,x+w-12,y+13,'−','middle','m');P(s,[[x+8,y+28],[x+18,y+28]],'ln','stroke-width:1.2');step(s,x+w-28,y+h-12);P(s,[[x+w-30,y+h-10],[x+w-22,y+h-10]],'ln','stroke-width:1');
+    T(s,x+8,y-4,'Y2','start');T(s,x+w-8,y-4,'Y3','start');if(xs){P(s,[[x+w,y+34],[x+w+16,y+34]]);T(s,x+w+3,y+30,'XH','start')}else{P(s,[[x+w,y+34],[x+w+16,y+34]]);T(s,x+w+18,y+38,'XH','start')}
+    P(s,[[x+28,y+h],[x+28,y+h+16]]);T(s,x+32,y+h+16,q,'start')}
+  // Vergleichsspannung: Widerstand X1–X2, Potentiometer X2–M, Abgriff X3 (Pfeil)
+  function vref(s,sx,u,n){var y=24;T(s,sx-3,y+4,u,'end');T(s,sx+6,y-6,'X'+n[0],'start');rH(s,y,sx,sx+40);D(s,sx+44,y);P(s,[[sx+40,y],[sx+44,y]]);P(s,[[sx+44,y],[sx+44,10]]);T(s,sx+47,14,'X'+n[1],'start');
+    rH(s,y,sx+44,sx+84);P(s,[[sx+84,y-5],[sx+84,y+5]]);T(s,sx+88,y+4,'M','start');var wx=sx+68;tri(s,wx,y+3,'u');T(s,wx-4,y+18,'X'+n[2],'end');return wx}
+  var X={xc:27,a1:50,a2:72,b1:93,b2:116,mn:133,op0:150,op1:196,out:223,yl:240,k1:256,k2:342},Yk=80,Y1=60,Yr=48;
+  function dva(s,o){var x=X;
+    // Eingänge
+    [['XC',x.xc],['A1',x.a1],['A2',x.a2],['B1',x.b1],['B2',x.b2]].forEach(function(p){P(s,[[p[1],48],[p[1],58]]);T(s,p[1]+3,58,p[0],'start')});
+    P(s,[[x.a1,44],[x.a1,48]]);P(s,[[x.a2,44],[x.a2,48]]);P(s,[[x.a1,44],[x.a2,44]]);P(s,[[(x.a1+x.a2)/2,44],[(x.a1+x.a2)/2,40]]);
+    if(o.ui)Ts(s,(x.a1+x.a2)/2,36,'U','Ist');else T(s,(x.a1+x.a2)/2,36,'U');
+    if(o.b==='M')mTop(s,x.b1,36,48);else if(o.b==='S')Ts(s,x.b1,36,'U','Soll');
+    rV(s,x.a1,58,104);rV(s,x.a2,58,104);rV(s,x.b1,58,104);rV(s,x.b2,58,104);
+    P(s,[[x.xc,58],[x.xc,108]]);P(s,[[x.a1,104],[x.a1,108]]);P(s,[[x.xc,108],[x.a2,108]]);D(s,x.xc,108);D(s,x.a1,108);D(s,x.a2,108);
+    cV(s,x.xc,108,146);D(s,x.xc,146);P(s,[[x.xc,146],[x.xc,160]]);P(s,[[x.xc-4,160],[x.xc+4,160]]);T(s,x.xc,172,'M');
+    rV(s,x.a2,108,146);rH(s,146,x.xc,x.a2);D(s,x.a2,146);P(s,[[x.a2,146],[x.op0-2,146]]);D(s,x.mn,146);
+    P(s,[[x.b1,104],[x.b1,124],[x.mn,124]]);P(s,[[x.b2,104],[x.b2,124]]);D(s,x.b2,124);D(s,x.mn,124);
+    // Rückführung und Operationsverstärker
+    P(s,[[x.mn,74],[x.mn,124]]);cV(s,x.mn,124,146);D(s,x.mn,92);
+    rH(s,74,x.mn,175);cH(s,74,175,x.out);rH(s,92,x.mn,x.out);P(s,[[x.out,74],[x.out,135]]);D(s,x.out,92);
+    el('path',{'class':'blk',d:'M150 106 Q 142 135 150 164 L 196 135 Z'},s);P(s,[[x.mn,124],[146,124]]);T(s,156,128,'−','middle','m');T(s,156,152,'+','middle','m');
+    P(s,[[x.op1,135],[x.out,135]]);D(s,x.out,135);T(s,x.out+6,150,'Y1','start');
+    // Kippverstärker
+    var p1=x.k1+8,m1=x.k1+54,p2=x.k2+8,m2=x.k2+54;kipp(s,x.k1,Yk,'Q1',o.k2);if(o.k2)kipp(s,x.k2,Yk,'Q2');
+    var y1=o.y1==='Y3'?m1:p1;P(s,[[x.out,135],[x.yl,135],[x.yl,Y1],[o.k2?m2:y1,Y1],[o.k2?m2:y1,Yk]]);if(o.k2){P(s,[[p1,Y1],[p1,Yk]]);D(s,p1,Y1)}
+    if(!o.k2)mTop(s,o.y1==='Y3'?p1:m1,46,Yk);
+    if(o.r1){var w1=vref(s,150,o.r1,['1','2','3']);
+      if(o.k2)P(s,[[w1,30],[w1,Yr],[m1,Yr],[m1,Yk]]);else{P(s,[[w1,30],[w1,42],[x.b1,42],[x.b1,48]]);Ts(s,x.b1-3,38,'U','V','end')}}
+    if(o.r2){var w2=vref(s,p2-68,o.r2,['4','5','6']);P(s,[[w2,30],[w2,Yk]]);Ts(s,w2+4,Yr-4,'U','V2','start')}
+    T(s,0,0,o.nr,'start','m').setAttribute('transform','translate(10 160) rotate(-90)');
+  }
+  var DV={1:{nr:'36735a',b:'M',y1:'Y2'},2:{nr:'36739a',b:'M',y1:'Y3'},3:{nr:'36738a',y1:'Y2',r1:'±6V'},4:{nr:'36737a',y1:'Y3',r1:'±6V'},
+    5:{nr:'36736a',b:'M',k2:1,r1:'+6V',r2:'−6V'},6:{nr:'36734a',b:'S',ui:1,k2:1,r1:'−6V',r2:'+6V'}};
+  $$('svg.dva').forEach(function(s){dva(s,DV[s.dataset.dv])});
+  // Kippdiagramme (Ausgang Q über der Eingangsspannung)
+  function dvd(s,o){var x0=o.z||75,y1=22,y0=50,ya=60;
+    P(s,[[x0,6],[x0,ya]],'ln','stroke-width:1');if(o.q)T(s,x0+3,14,'Q','start');
+    P(s,[[8,y1],[138,y1]],'ref');P(s,[[8,y0],[138,y0]],'ref');T(s,141,y1+4,'1','start','m');T(s,141,y0+4,'0','start','m');
+    P(s,[[10,ya],[140,ya]],'ln','stroke-width:1');tri(s,6,ya,'l');tri(s,144,ya,'r');
+    T(s,12,ya+12,'−U','start');T(s,x0,ya+12,'0');if(o.ist)Ts(s,148,ya+12,'+U','Ist','end');else T(s,144,ya+12,'+U','end');
+    (o.top||[]).forEach(function(a){P(s,[[a[0],y1],[a[1],y1]],'sig')});(o.bot||[]).forEach(function(a){P(s,[[a[0],y0],[a[1],y0]],'sig')});
+    (o.ed||[]).forEach(function(e){P(s,[[e[0],y0],[e[0],y1]],'sig');tri(s,e[0],e[1]==='u'?y1+1:y0-1,e[1]==='u'?'u':'d')});
+    (o.uh||[]).forEach(function(h){var m=(h[0]+h[1])/2,ym=(y1+y0)/2;tri(s,h[0],ym,'r');P(s,[[h[0]-9,ym],[h[0]-5,ym]],'ln','stroke-width:.8');tri(s,h[1],ym,'l');P(s,[[h[1]+5,ym],[h[1]+9,ym]],'ln','stroke-width:.8');
+      var lx=h[2]==='l'?h[0]-11:h[2]==='r'?h[1]+11:m;Ts(s,lx,ym+4,'U','H',h[2]==='l'?'end':h[2]==='r'?'start':'middle')});
+    (o.qs||[]).forEach(function(q){T(s,q[0],16,q[1])});
+    (o.dim||[]).forEach(function(d){P(s,[[d[0],ya],[d[0],d[2]+3]],'ref');P(s,[[d[1],ya],[d[1],d[2]+3]],'ref');tri(s,d[0],d[2],'r');P(s,[[d[0]-8,d[2]],[d[0]-5,d[2]]],'ln','stroke-width:.8');tri(s,d[1],d[2],'l');P(s,[[d[1]+5,d[2]],[d[1]+8,d[2]]],'ln','stroke-width:.8');
+      Ts(s,d[4]!=null?d[4]:(d[0]+d[1])/2,d[2]+(d[5]||11),'U',d[3])});
+    if(o.rng){var r=o.rng;P(s,[[r[0]+5,r[2]],[r[1]-5,r[2]]],'ln','stroke-width:1');tri(s,r[0],r[2],'l');tri(s,r[1],r[2],'r');D(s,r[3],r[2]);P(s,[[r[3],ya],[r[3],r[2]]],'ref')}
+    if(o.mid)P(s,[[o.mid,4],[o.mid,o.mid2||ya]],'dd');
+    T(s,2,9,o.nr,'start','m')}
+  var DD={1:{nr:'32492a',q:1,top:[[55,138]],bot:[[10,75]],ed:[[55,'d'],[75,'u']],uh:[[55,75]]},
+    2:{nr:'32494a',q:1,top:[[10,95]],bot:[[75,138]],ed:[[75,'u'],[95,'d']],uh:[[75,95]]},
+    3:{nr:'32493a',q:1,top:[[85,138]],bot:[[10,105]],ed:[[85,'d'],[105,'u']],uh:[[85,105]],dim:[[75,105,80,'V',90]],rng:[62,140,98,105]},
+    4:{nr:'32495a',q:1,top:[[10,105]],bot:[[85,138]],ed:[[85,'u'],[105,'d']],uh:[[85,105]],dim:[[75,85,80,'V',96]],rng:[46,124,98,85]},
+    5:{nr:'32496a',top:[[10,55],[95,138]],bot:[[35,115]],ed:[[35,'u'],[55,'d'],[95,'d'],[115,'u']],uh:[[35,55],[95,115]],qs:[[45,'Q2'],[105,'Q1']],dim:[[35,75,80,'V2',55],[75,115,80,'V1',95]]},
+    6:{nr:'32497b',z:50,ist:1,top:[[35,125]],bot:[[10,50],[110,138]],ed:[[35,'d'],[50,'u'],[110,'u'],[125,'d']],uh:[[35,50,'l'],[110,125,'r']],qs:[[42,'Q1'],[118,'Q2']],
+      dim:[[50,80,76,'V1',65],[80,110,76,'V2',95],[50,80,96,'Soll',65]],rng:[40,120,116,80],mid:80,mid2:112}};
+  $$('svg.dvd').forEach(function(s){dvd(s,DD[s.dataset.dd])});
+  // 6EC1 622: Schaltung der Baugruppe 40745
+  var s=$('#sch40745');
+  if(s){[['Eingänge',28],['S-Bel.',42],['Stift Nr.',56],['Stift Nr.',246],['S-Bel.',260],['Ausgänge',274]].forEach(function(l){T(s,6,l[1],l[0],'start','lb')});
+    function box(x,t,pin){el('rect',{'class':'bx',x:x-10,y:16,width:20,height:31},s);T(s,x,28,t);T(s,x,42,'–');T(s,x+2.5,58,pin,'start','m')}
+    function obox(x,t,pin,neg){el('rect',{'class':'bx',x:x-10,y:250,width:20,height:34},s);T(s,x,263,'10');T(s,x,279,t);if(neg)P(s,[[x-4,268.5],[x+4,268.5]],'ln','stroke-width:1');T(s,x+2.5,246,pin,'start','m')}
+    var bx=100,by=110,w=96,h=96;box(116,'Y1','2');box(140,'Y2','6');box(226,'XH','12');
+    P(s,[[116,47],[116,by]]);P(s,[[140,47],[140,by]]);P(s,[[226,47],[226,by+60],[bx+w,by+60]]);
+    el('rect',{'class':'blk',x:bx,y:by,width:w,height:h},s);P(s,[[bx,by+h],[bx+w,by]],'bx');
+    P(s,[[bx+10,by+42],[bx+18,by+42],[bx+24,by+24],[bx+32,by+24]],'ln','stroke-width:1.2');T(s,bx+42,by+40,'I~','middle');
+    step(s,bx+w-38,by+h-18);
+    el('circle',{'class':'bub',cx:128,cy:by+h+2.6,r:2.6},s);P(s,[[128,by+h+5.2],[128,250]]);obox(128,'Q','11',1);
+    P(s,[[152,by+h],[152,250]]);obox(152,'Q','10');
+    T(s,0,0,'40745','start','m').setAttribute('transform','translate('+(bx+w+12)+' '+(by+h)+') rotate(-90)');
+  }
+  // 6EC1 622: Hysterese (41001: XH unbeschaltet ≈ 50 %, 41000: XH mit M ≈ 5 %)
+  function hy(s,xR,xK,pct,nr){var x0=24,y1=46,y0=104;
+    P(s,[[x0,22],[x0,y0],[236,y0]],'ln','stroke-width:1');tri(s,x0,18,'u');
+    P(s,[[x0,y1],[xR,y1]],'ds');el('rect',{'class':'hi',x:xR,y:y1,width:xK-xR,height:y0-y1},s);
+    P(s,[[xR,y1],[236,y1]],'sig');P(s,[[xR,y1],[xR,y0]],'sig');P(s,[[xK,y1],[xK,y0]],'sig');P(s,[[x0,y0],[xK,y0]],'sig');
+    tri(s,xR,y0-20,'d');tri(s,xK,y0-26,'u');
+    P(s,[[xR,y1],[xR,26]],'ref');P(s,[[xK,y1],[xK,26]],'ref');if(xK-xR>40){tri(s,xR,30,'l');tri(s,xK,30,'r');P(s,[[xR+6,30],[xK-6,30]],'ln','stroke-width:.8');T(s,(xR+xK)/2,26,'≈'+pct+' %')}else{tri(s,xR,30,'r');tri(s,xK,30,'l');P(s,[[xR-14,30],[xR-6,30]],'ln','stroke-width:.8');P(s,[[xK+6,30],[xK+14,30]],'ln','stroke-width:.8');T(s,(xR+xK)/2,22,'≈'+pct+' %')}
+    T(s,xK+6,40,'Signal „1“','start','m');T(s,xK+6,94,'Signal „0“','start','m');
+    T(s,x0,120,'0');Ts(s,xR-(xK-xR<40?6:0),120,'I','R');Ts(s,xK+(xK-xR<40?6:0),120,'I','K');Ts(s,232,120,'I','E');
+    T(s,0,0,nr,'start','m').setAttribute('transform','translate(252 50) rotate(-90)')}
+  s=$('#sch41001');if(s)hy(s,100,180,50,'41001');
+  s=$('#sch41000');if(s)hy(s,172,180,5,'41000');
 })();
 
 /* Funktionsdiagramme der Zähler und Schieberegister (Zeiten 0…100 aus dem Original abgegriffen;
