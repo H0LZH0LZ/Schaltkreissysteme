@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Schaltkreissysteme SIMATIC</title>
 <script>
+// Eigene Speicher-Namen: alle Projektseiten auf h0lzh0lz.github.io teilen sich einen localStorage.
+// Mit Präfix beeinflussen sich die Seiten (z. B. Hell/Dunkel, Menü) nicht gegenseitig.
+var KEY='schaltkreissysteme.';
 // Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen
 (function(){
   var d=document.documentElement;
   try{
-    var t=localStorage.getItem('theme')||'auto';
+    var t=localStorage.getItem(KEY+'theme')||'auto';
     if(t!=='auto'){d.setAttribute('data-theme',t);d.style.colorScheme=t;}
   }catch(e){}
   d.lang='de'; // nur Deutsch
-  try{if(localStorage.getItem('navoff')==='1')d.classList.add('navoff');}catch(e){}
-  try{if(+localStorage.getItem('zlevel')>0)d.classList.add('pv');}catch(e){}
+  try{if(localStorage.getItem(KEY+'navoff')==='1')d.classList.add('navoff');}catch(e){}
+  try{if(+localStorage.getItem(KEY+'zlevel')>0)d.classList.add('pv');}catch(e){}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15043,7 +15046,7 @@ function navSync(){
   btn.setAttribute('aria-label',L()==='de'?(o?'Menü schließen':'Menü öffnen'):(o?'Close menu':'Open menu'));
 }
 function navSet(o){
-  if(wide.matches){H.classList.toggle('navoff',!o);store('navoff',o?'0':'1')}
+  if(wide.matches){H.classList.toggle('navoff',!o);store(KEY+'navoff',o?'0':'1')}
   else H.classList.toggle('navopen',o);
   navSync();
 }
@@ -15113,9 +15116,9 @@ D.addEventListener('click',function(){setTimeout(spy,350)});
 
 /* ---------- Sprache und Darstellung ---------- */
 var selL=$('#selLang'),selT=$('#selTheme');
-function themeNow(){try{return localStorage.getItem('theme')||'auto'}catch(e){return 'auto'}}
+function themeNow(){try{return localStorage.getItem(KEY+'theme')||'auto'}catch(e){return 'auto'}}
 function langApply(l,save){l='de';
-  H.lang=l;if(save)store('lang',l);selL.value=l;
+  H.lang=l;if(save)store(KEY+'lang',l);selL.value=l;
   $$('option[data-de]').forEach(function(o){o.textContent=o.dataset[l]});
   $$('[data-de][aria-label]').forEach(function(b){b.setAttribute('aria-label',b.dataset[l])});
   $$('[data-de][title]').forEach(function(b){b.title=b.dataset[l]});
@@ -15124,7 +15127,7 @@ function langApply(l,save){l='de';
 }
 selL.addEventListener('change',function(){langApply(selL.value,true)});
 selT.value=themeNow();
-selT.addEventListener('change',function(){var t=selT.value;store('theme',t);
+selT.addEventListener('change',function(){var t=selT.value;store(KEY+'theme',t);
   if(t==='auto'){H.removeAttribute('data-theme');H.style.colorScheme=''}else{H.setAttribute('data-theme',t);H.style.colorScheme=t}});
 
 /* ---------- Inhalte: Schaltung 6EC1 230 (zwei gleiche Speicherglieder) ---------- */
@@ -17977,7 +17980,7 @@ function fitSheets(){var a4=isA4();sheetSpans();
    zl < 0: nicht mehr verwendet (höchstens 100 %)
    zl = 0: Lesegröße (Blatt in Inhaltsbreite)
    zl = 1: eine ganze Seite im Bild, zl = n: n Seiten nebeneinander (Raster) */
-var zl=0;try{zl=Math.max(0,Math.min(12,+localStorage.getItem('zlevel')||0))}catch(e){}
+var zl=0;try{zl=Math.max(0,Math.min(12,+localStorage.getItem(KEY+'zlevel')||0))}catch(e){}
 function isA4(){return H.classList.contains('pv')||innerWidth>=700}
 function a4Sync(){H.classList.toggle('a4',isA4())}
 H.classList.toggle('pv',zl>0);a4Sync();
@@ -18002,13 +18005,13 @@ function anchorSheet(y){var best=null,bd=1e9;$$('.sheet').forEach(function(sh){i
   var d=(y>=r.top&&y<=r.bottom)?0:Math.min(Math.abs(r.top-y),Math.abs(r.bottom-y));if(d<bd){bd=d;best=sh}});return best}
 function setZoom(n,sh,y){n=Math.max(0,Math.min(12,n));if(n===zl)return;
   sh=sh||anchorSheet(y!=null?y:innerHeight/2);var off=sh?(sh.getBoundingClientRect().top-(y!=null?y:0)):0;
-  zl=n;try{localStorage.setItem('zlevel',zl)}catch(e){}fitSheets();sheetZoom();
+  zl=n;try{localStorage.setItem(KEY+'zlevel',zl)}catch(e){}fitSheets();sheetZoom();
   if(sh)requestAnimationFrame(function(){if(zl<=0&&y==null){sh.scrollIntoView({block:'start'})}else{var r=sh.getBoundingClientRect();scrollBy(0,r.top-(y!=null?Math.max(0,y-60):80))}spy()})}
 function zoomOut(sh,y){setZoom(zl+1,sh,y)}function zoomIn(sh,y){setZoom(zl-1,sh,y)}
 if($('#pzIn')){$('#pzIn').onclick=function(){zoomIn()};$('#pzOut').onclick=function(){zoomOut()};$('#pzFit').onclick=function(){setZoom(0)}}
 /* Menü-Links: aus dem Seitenraster immer in die Lesegröße an die gewählte Stelle */
 $$('#nav a[href^="#"]').forEach(function(l){l.addEventListener('click',function(e){if(zl<=0)return;var t=D.getElementById(l.getAttribute('href').slice(1));if(!t)return;
-  e.preventDefault();zl=0;try{localStorage.setItem('zlevel',0)}catch(x){}fitSheets();sheetZoom();
+  e.preventDefault();zl=0;try{localStorage.setItem(KEY+'zlevel',0)}catch(x){}fitSheets();sheetZoom();
   requestAnimationFrame(function(){t.scrollIntoView({block:'start'});try{history.replaceState(null,'',l.getAttribute('href'))}catch(x){}spy()})},true)});
 /* Klick auf ein verkleinertes Blatt: zurück zur Lesegröße an dieser Seite (Links im Projektblatt bleiben anklickbar) */
 $$('.sheet').forEach(function(sh){sh.addEventListener('click',function(e){if(zl>0&&!e.target.closest('a[href^="http"]')){e.preventDefault();setZoom(0,sh)}})});

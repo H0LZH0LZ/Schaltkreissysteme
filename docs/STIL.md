@@ -24,11 +24,12 @@ Akzentfarbe hell / dunkel: [z. B. Grün #0a7d44 / #30d158 oder Grau #5f6368 / #a
 - Monospace (ui-monospace, Menlo, Consolas) nur für Code und Messwerte. Ziffern: lining-nums.
 
 # Kopf-Skript (im <head>, vor dem ersten Zeichnen, alles in try/catch)
-- Darstellung aus localStorage 'theme' (auto | light | dark), Standard auto. Gesetzt über html[data-theme] und style.colorScheme.
+- Darstellung aus localStorage '<präfix>.theme' (auto | light | dark), Standard auto. Gesetzt über html[data-theme] und style.colorScheme.
   Bei auto kein data-theme setzen.
 - Sprache: URL-Parameter ?lang=de|en hat Vorrang und wird nicht gespeichert.
-  Sonst localStorage 'lang', sonst navigator.language, Standard de. Gesetzt über html[lang].
-- Breiter Bildschirm: Menü-Zustand aus localStorage 'navoff', gesetzt als Klasse html.navoff.
+  Sonst localStorage '<präfix>.lang', sonst navigator.language, Standard de. Gesetzt über html[lang].
+- Breiter Bildschirm: Menü-Zustand aus localStorage '<präfix>.navoff', gesetzt als Klasse html.navoff.
+- Speicher-Namen immer mit Projekt-Präfix (z. B. `schaltkreissysteme.theme`, `logicatlas.theme`): alle Seiten auf h0lzh0lz.github.io teilen sich einen localStorage – ohne Präfix schaltet eine Seite die andere mit um.
 
 # Grundgerüst
 1. Fortschrittsbalken #prog: fixiert ganz oben (top: safe-area), 3 px, --acc, transform:scaleX(0…1), transform-origin links,
