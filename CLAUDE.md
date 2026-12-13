@@ -14,7 +14,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
 - Originaltext wörtlich übernehmen, aber in **heutiger Rechtschreibung** (dass, Erdschluss, Kurzschluss, muss, lässt, Prozess).
 - Netzspannung heutig angeben: überall (Text, Tabellen, Überschriften, Grafiken) **230 V** statt 220 V (z. B. „230 V~“, „230-V-Signale“).
   Bestellnummern wie 6EC2 220-0B bleiben unverändert.
-- „SIMATIC&nbsp;C1“ usw. mit geschütztem Leerzeichen (`&nbsp;`), damit der Name nie umbricht (auch in Tabellen) – nur im HTML-Text, nicht in `<title>` oder JS-Zeichenketten. Seitentitel (Tab): „Schaltkreissysteme SIMATIC“. Versions-Badge in der Kopfleiste: „v0.1“, bis der Katalog vollständig ist.
+- „SIMATIC&nbsp;C1“ usw. mit geschütztem Leerzeichen (`&nbsp;`), damit der Name nie umbricht (auch in Tabellen) – nur im HTML-Text, nicht in `<title>` oder JS-Zeichenketten. Seitentitel (Tab): „Schaltkreissysteme SIMATIC“. Keine Versionsnummer (Katalog vollständig, es folgen keine weiteren Versionen).
 - Negationen mit Überstrich (`<span class="ov">Q</span>`, im SVG Linie über dem Buchstaben). Nie weglassen.
 - Bildnummern der Vorlage (z. B. 32139a) als Bildunterschrift übernehmen.
 - Kein „Ausprobieren“ (keine Schalter-Tests oder Simulationen) – nirgends erstellen.
