@@ -349,7 +349,9 @@ ul.sachv li.gap{height:.7em}ul.sachv a{color:inherit}ul.sachv a:hover{color:var(
 .sheet .note,.sheet .warn{padding:5px 8px;margin:0 0 7px}.sheet .warn p{margin:0 0 3px}
 .sheet .src{display:none}
 html.a4 .sheet{width:960px;max-width:none;height:1358px;min-height:0;flex:none;overflow:hidden}
-html.a4 .sheet.quer{width:1358px;height:960px}.sheet.quer{max-width:1358px}
+.sheet.dreh>.drin{display:contents}
+html.a4 .sheet.dreh{position:relative;padding:0}
+html.a4 .sheet.dreh>.drin{display:flex;flex-direction:column;position:absolute;left:0;top:0;width:1358px;height:960px;padding:30px 38px 18px;box-sizing:border-box;transform:translateY(1358px) rotate(-90deg);transform-origin:0 0}
 html.a4 .sh-body{overflow:hidden}
 html:not(.a4) .sheet{padding:16px 14px 12px}
 html:not(.a4) .sh-cols{column-count:1}
@@ -461,7 +463,6 @@ html:not(.a4) .pj-tit{font-size:26px}
 .pj-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.pj-bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:5px}
 /* Drucken / PDF: jede Katalogseite ein Blatt im A4-Verhältnis */
 @page{size:960px 1358px;margin:0}
-@page quer{size:1358px 960px;margin:0}
 @media print{
  html,body{background:#fff !important}
  header,#menuBtn,#shade,nav,.zoombar,.tools,.grp>h2,footer,#zv,.foot{display:none !important}
@@ -471,9 +472,6 @@ html:not(.a4) .pj-tit{font-size:26px}
  html body .shw{width:auto !important;padding:0 !important;height:auto !important;overflow:visible !important;margin:0 !important;break-after:page}
  .shw:last-child{break-after:auto}
  html body .sheet{transform:none !important;width:960px !important;height:1356px !important;overflow:hidden !important;margin:0 !important;box-shadow:none !important;border:0 !important;break-inside:avoid}
- html body .sheet.quer{width:1358px !important;height:958px !important}
- html body .shw:has(>.sheet.quer){page:quer;width:1358px !important}
- html,html body,html body main,html body .wrap,html body .grp,html body .grp>section.sheets{overflow:visible !important}
  .zb{display:none !important}
 }
 /* Einklappen gilt auch für Blatt-Abschnitte (im Raster bleiben alle offen) */
@@ -1487,7 +1485,7 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">1/7</span></div>
 </article>
-<article class="sheet extra quer" id="p1-e" data-page="Ergänzung">
+<article class="sheet extra dreh" id="p1-e" data-page="Ergänzung"><div class="drin">
 <div class="sh-head"><div class="sh-kap">Systembeschreibung</div><div class="sh-tit">Ergänzung<br>Grundschaltungen der SIMATIC-Systeme</div></div>
 <div class="sh-body"><div class="sh-full">
 <h3 class="mod" id="kap1-7">Grundschaltungen der SIMATIC-Systeme</h3>
@@ -1508,7 +1506,7 @@ html.pv .sheet *{pointer-events:none}
 <p>Merkmale der Systeme SIMATIC&nbsp;C1, C2 und C3 siehe Seite <a href="#p1-2">1/2</a>.</p>
 </div></div>
 <div class="sh-foot"><span class="sh-pn">Ergänzung</span><span class="sh-src">nicht im Katalog ST 11</span></div>
-</article>
+</div></article>
 
 </section>
 </div>
@@ -17871,11 +17869,13 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     (function(){var o=1050,X=function(x){return o+(x-800)*.62},Y=function(y){return Y0+(y-240)*(YB-Y0)/465},p=function(x,y){return [X(x),Y(y)]};
       rail(X(820),X(1010),Y(240),'P');rail(X(820),X(1010),Y(705),'M');
       [850,930,985].forEach(function(x){Rs(p(x,240),p(x,360));Dt(X(x),Y(240))});
-      L([p(850,360),p(850,425)]);L([[X(838),Y(428)],[X(862),Y(428)]],'ln','stroke-width:2.2');
-      L([[X(858),Y(428)],[X(868),Y(460)],[X(905),Y(460)]]);
-      L([[X(842),Y(428)],[X(830),Y(456)],[X(812),Y(462)]]);L([[X(838),Y(428)],[X(824),Y(486)],[X(812),Y(490)]]);
-      Tm(X(812)-3,Y(462));Tm(X(812)-3,Y(490));Tx(X(812)-9,Y(462)+2,'A','end');Tx(X(812)-9,Y(490)+6,'B','end');
-      Tr(X(907),Y(460),p(930,436),p(930,484));L([p(930,436),p(930,395)]);L([p(930,360),p(930,395)]);Dt(X(930),Y(395));L([p(930,484),p(930,530)]);Dt(X(930),Y(530));Rs(p(930,530),p(930,705));Dt(X(930),Y(705));
+      L([p(850,360),p(850,430)]);L([p(834,430),p(866,430)],'ln','stroke-width:2.2');
+      function ar(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,x=a[0]+dx*.42,y=a[1]+dy*.42;E('polygon',{'class':'dot',points:[[x+ux*5,y+uy*5],[x-uy*3,y+ux*3],[x+uy*3,y-ux*3]].map(function(q){return f(q[0])+','+f(q[1])}).join(' ')})}
+      L([p(862,430),p(872,459),p(907,459)]);
+      L([p(839,430),p(829,468),p(812,468)]);ar(p(839,430),p(829,468));
+      L([p(846,430),p(830,492),p(812,492)]);ar(p(846,430),p(830,492));
+      Tm(X(812)-3,Y(468));Tm(X(812)-3,Y(492));Tx(X(812)-9,Y(468)+4,'A','end');Tx(X(812)-9,Y(492)+4,'B','end');
+      Tr(X(907),Y(459),p(930,436),p(930,484));L([p(930,436),p(930,395)]);L([p(930,360),p(930,395)]);Dt(X(930),Y(395));L([p(930,484),p(930,530)]);Dt(X(930),Y(530));Rs(p(930,530),p(930,705));Dt(X(930),Y(705));
       L([p(930,395),p(960,395)]);Tr(X(960),Y(395),p(985,372),p(985,418));L([p(985,372),p(985,360)]);Di(p(985,418),p(985,482));Dt(X(985),Y(482));L([p(985,482),p(1012,482)]);Tm(X(1012)+3,Y(482));Tx(X(1012)+10,Y(482)+4,'Q','start');
       L([p(930,530),p(960,530)]);Tr(X(960),Y(530),p(985,507),p(985,553));L([p(985,507),p(985,482)]);L([p(985,553),p(985,705)]);Dt(X(985),Y(705))})();
     [[100,'SIMATIC G'],[340,'SIMATIC N/NB und H'],[765,'SIMATIC C1 und C2'],[1135,'SIMATIC C3']].forEach(function(c){Tx(c[0],296,c[1],'middle').style.fontWeight='600'})};
@@ -18103,14 +18103,13 @@ $$('.sheet').forEach(function(sh){if(sh.parentNode.classList.contains('shw'))ret
 function scaleSheet(sh,z,width){var w=sh.parentNode;sh.style.width=width?width+'px':'';
   if(z===1&&!width){sh.style.transform='';w.style.width='';w.style.height='';return}
   sh.style.transform='scale('+z+')';w.style.width=(sh.offsetWidth*z)+'px';w.style.height=(sh.offsetHeight*z)+'px'}
-function shBW(sh){return sh.classList.contains('quer')?1358:960}
 function sheetZoom(){H.classList.toggle('pv',zl>0);a4Sync();var a4=isA4(),pv=zl>0,uz=zl<0?1+(-zl)*.25:1;
   $$('.grp>section.sheets').forEach(function(sec){if(sec.offsetParent===null)return;var w=sec.clientWidth||$('main .wrap').clientWidth;
     if(pv){var gap=w<500?10:16,cols=zl,tw=(w-gap*(cols-1))/cols-1;
       if(cols===1){var vh=innerHeight-$('header').getBoundingClientRect().bottom-70;tw=Math.min(tw,vh*960/1358)}
       sec.style.setProperty('--pvgap',gap+'px');sec.style.justifyContent=cols===1?'center':'flex-start';
-      $$('.sheet',sec).forEach(function(sh){scaleSheet(sh,tw/shBW(sh))})}
-    else if(a4){sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){scaleSheet(sh,Math.min(1,(w-4)/(shBW(sh)+2))*uz)})}
+      $$('.sheet',sec).forEach(function(sh){scaleSheet(sh,tw/960)})}
+    else if(a4){var z=Math.min(1,(w-4)/962)*uz;sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){scaleSheet(sh,z)})}
     else{sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){if(uz===1)scaleSheet(sh,1);else scaleSheet(sh,uz,Math.floor(w/uz))})}});
   var v=$('#pzVal');if(v)v.textContent=zl>0?(zl===1?'1 Seite':zl+' Seiten'):Math.round(uz*100)+' %';var pi=$('#pzIn');if(pi)pi.disabled=zl<=0;
   var ab=$('#allBtn'),pj=$('#projekt');if(ab){var r=pj&&!D.documentElement.classList.contains('pv')?pj.getBoundingClientRect():null;ab.style.right=r&&r.width?Math.max(0,ab.parentNode.getBoundingClientRect().right-r.right)+'px':'0px'}}
