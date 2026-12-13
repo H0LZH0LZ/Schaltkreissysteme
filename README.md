@@ -4,6 +4,12 @@
 
 Digitaler Nachbau des Siemens-Katalogs ST 11 (1981): Text und Tabellen als HTML, Schaltungen und Diagramme als Vektorgrafiken (SVG), Seite für Seite im Layout des Originals (A4), hell und dunkel, alle Abbildungen zoombar.
 
-Stand: Pilot mit der Doppelseite 3/18–3/19. Herkunft der Original-PDFs: `quelle/QUELLEN.md`. Fortschritt in `fortschritt.json`, Arbeitsweise in `CLAUDE.md`.
+Stand: **vollständig** – alle 187 Katalogseiten (Deckblatt und Kapitel 1–9) sind digitalisiert. Dazu kommt eine gekennzeichnete Ergänzung nach Seite 1/7: Bild 1.7 „Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme“ aus dem Buch „Elektronische Bausteinsysteme SIMATIC“ von Rolf Hahn, neu gezeichnet.
+
+- Zoom von der Lesegröße bis zum Seitenraster, jede Abbildung einzeln vergrößerbar
+- Druckknopf je Kapitel (je Katalogseite ein Blatt, auch als PDF)
+- Unleserliche Stellen sind mit [?] markiert, offene Punkte stehen in `fortschritt.json` unter `offen`
+
+Herkunft der Original-PDFs: `quelle/QUELLEN.md`. Arbeitsweise und Gestaltungsregeln: `CLAUDE.md` und `docs/STIL.md`.
 
 © Christian Holz

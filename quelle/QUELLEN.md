@@ -56,3 +56,9 @@ Auf der Webseite verlinkt sind nur der Katalog ST 11 und die Betriebsanleitung. 
 Schaltpläne (Register 4 und 5) stehen nur hier im Repo.
 
 Rechte an den Originalen: Siemens AG.
+
+## Ergänzung – Bild 1.7 (nicht im Repo)
+
+„Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme“, Bild 1.7 aus dem Buch
+„Elektronische Bausteinsysteme SIMATIC“ von Rolf Hahn (Siemens AG; auf Seite U2 des Katalogs ST 11 empfohlen).
+Vorlage war ein Foto der Buchseite; auf der Webseite neu gezeichnet als Ergänzungsblatt nach 1/7.

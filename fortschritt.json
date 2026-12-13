@@ -1,4 +1,5 @@
 {
+  "stand": "vollständig: 187 von 187 Katalogseiten (Deckblatt, Kapitel 1–9); dazu Ergänzungsblatt nach 1/7 (Bild 1.7 aus R. Hahn, „Elektronische Bausteinsysteme SIMATIC“). Keine geplante Aufgabe mehr.",
   "quelle": "quelle/ST11_Katalog_1981.pdf",
   "hinweis": "PDF-Seiten sind meist A3-Doppelseiten (zwei Katalogseiten). PDF-Seiten 7–20 haben keine OCR-Textebene; dort alles aus dem Bild lesen.",
   "kapitel": {
@@ -22,7 +23,7 @@
         6
       ],
       "status": "fertig",
-      "hinweis": "Titelseite und Katalogübersicht stehen im Einstieg bzw. Abschnitt „Katalogübersicht“ von index.html."
+      "hinweis": "Umschlag, U2 (Katalogübersicht), Titelblatt und Seite 2 stehen im Abschnitt „Deckblatt“ (#vorspann) von index.html."
     },
     {
       "runde": 1,
@@ -906,5 +907,14 @@
     "Kapitel 4: Diagramme und Kennlinien teilweise aus Kapitel 3 übernommen (gleiche Bildnummern) statt neu gezeichnet.",
     "4/61: Bildnummer der Stromversorgung im Scan unleserlich (36562?, Suffix fehlt).",
     "4/56, 4/57, 4/60, 4/61: sehr volle Seiten – Schaltungen kleiner als im Original, Zoom-Knopf nutzen."
+  ],
+  "ergaenzungen": [
+    {
+      "nach": "1/7",
+      "id": "p1-e",
+      "titel": "Grundschaltungen der SIMATIC-Systeme",
+      "quelle": "Bild 1.7 aus „Elektronische Bausteinsysteme SIMATIC“, Rolf Hahn (Siemens AG); Foto vom Nutzer, nicht im Repo",
+      "hinweis": "zählt nicht zum Fortschritt; Inhalt auf dem A4-Blatt um 90° gedreht (Klasse dreh)"
+    }
   ]
 }

@@ -3,7 +3,10 @@
 Ziel: Den Siemens-Katalog ST 11 (1981) vollständig als Webseite nachbauen – **nur Deutsch** (keine englische Fassung,
 keine `data-l="en"`-Elemente, keine Sprachauswahl) und **Seite für Seite im Layout des Originals** (A4-Blätter).
 Text und Tabellen als HTML, Schaltungen, Diagramme, Kennlinien und Maßbilder als neu gezeichnete SVGs.
-Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scans werden **nicht** veröffentlicht.
+Fotos bleiben Rasterbilder (zugeschnitten, als WebP in `bilder/`, nur das Titelfoto als JPEG). Original-Scans werden **nicht** veröffentlicht.
+
+**Stand: vollständig** (187 von 187 Katalogseiten, Deckblatt und Kapitel 1–9). Die nächtliche geplante Aufgabe ist beendet und gelöscht;
+Änderungen erfolgen nur noch auf Anfrage. Der Ablauf unten gilt sinngemäß für Korrekturen.
 
 ## Verbindliche Vorgaben
 - Gestaltung und Technik: `docs/STIL.md` (Stil-Prompt). Akzentfarbe `#009999` (hell und dunkel), Schrift auf Akzentflächen (`--accfg`) weiß.
@@ -27,7 +30,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
 - `index.html` – **die ganze Webseite auf einer Seite** (wie die Stilvorbilder in `docs/STIL.md`), keine eigenen Kapitelseiten.
   Abschnitte (`.grp`, aufklappbar, h2) in dieser Reihenfolge: „Projekt“ (`#start` mit dem Projektblatt), „Deckblatt“ (`#vorspann`: Blätter Umschlag, U2 mit Katalogübersicht,
   Titelblatt mit anklickbarem Register 1–9, Seite 2), dann die Kapitel „1 Systembeschreibung“ … „9 …“
-  (`#kap1` … `#kap9`). Noch nicht digitalisierte Kapitel enthalten nur den Hinweis „Folgt“.
+  (`#kap1` … `#kap9`).
   Im Kapitel: Einträge des Katalog-Inhalts bzw. Produktgruppen als `h3.mod` (Anker `#kapN-M`), darunter `h4.sub`, dann `h5`.
   Datenblätter (Kap. 3–5) als `h3.mod` wie 3/18 (Anker `#sKKSS`).
 - **Seitenansicht (Pflicht):** Die `<section>` eines Kapitels hat die Klasse `card doc sheets`. Jede Katalogseite ist ein
@@ -148,7 +151,7 @@ automatisch, wenn die Tabelle zu wenig Platz hätte.
 erst den Rasterdruck des 1-Bit-Scans glätten und doppelt auflösen (`python3 tools/entrastern.py seite.png x y b h roh.png --ki EDSR_x4.pb` – KI-Hochrechnung, Modell und Voraussetzungen im Skriptkopf; ohne `--ki` einfache Glättung), Ausschnitt aus dem nativen Seitenbild von `pdfimages -png`), dann `python3 tools/freistellen.py roh.png ziel.png`; im `<img>` `width`/`height` = halbe Pixelgröße (scharf auf Retina), danach als WebP mit Alpha speichern (`bilder/sKK-SS_n.webp`, Qualität 82).
 Die Einträge „Grafiken Kapitel N“ in `plan` werden zusammen mit dem Kapitel auf `"fertig"` gesetzt.
 
-## Ablauf je Lauf (geplante Aufgabe, werktags nachts)
+## Ablauf je Kapitel (so wurde digitalisiert; gilt sinngemäß für Korrekturen)
 Arbeitseinheit ist **ein ganzes Kapitel** (Text, Tabellen und Grafiken).
 1. `fortschritt.json` lesen, den ersten Eintrag in `plan` mit `"status"` ungleich `"fertig"` nehmen
    (bei `"begonnen"` ab `naechste_pdf_seite` weitermachen).
@@ -157,7 +160,7 @@ Arbeitseinheit ist **ein ganzes Kapitel** (Text, Tabellen und Grafiken).
    `pdfimages -png -f n -l n`), vor allem für kleine Beschriftungen und Bildnummern.
    In `index.html` nur den Abschnitt des gerade bearbeiteten Kapitels (`#kapN`) und seine Menü-Einträge lesen und ändern.
 3. Je Katalogseite ein `article.sheet` anlegen (Kopf-/Fußzeile, `sh-cols` oder `sh-full`), Inhalt nur auf Deutsch im Stil
-   von Kapitel 3 einbauen, Menü-Einträge ergänzen (ohne Seitenzahl/Bestellnummer), Inhaltsverzeichnis auf der ersten Kapitelseite mit Seitenzahlen, Grafiken als SVG, „Folgt“-Hinweis des Kapitels entfernen.
+   von Kapitel 3 einbauen, Menü-Einträge ergänzen (ohne Seitenzahl/Bestellnummer), Inhaltsverzeichnis auf der ersten Kapitelseite mit Seitenzahlen, Grafiken als SVG.
    **Layout gegen das Original prüfen (Pflicht, je Katalogseite):** `python3 tools/layoutpruefung.py pN-M quelle/<PDF> <PDF-Seite> [links|rechts]`
    (ST11-PDF: meist A3-Doppelseiten, gerade Katalogseite links, ungerade rechts)
    meldet Überlauf, zu kleine Bilder, geteilte Absätze und Überschriften am Spaltenende und legt in `/tmp/vergleich_pN-M.png`
