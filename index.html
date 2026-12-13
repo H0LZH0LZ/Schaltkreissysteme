@@ -349,6 +349,7 @@ ul.sachv li.gap{height:.7em}ul.sachv a{color:inherit}ul.sachv a:hover{color:var(
 .sheet .note,.sheet .warn{padding:5px 8px;margin:0 0 7px}.sheet .warn p{margin:0 0 3px}
 .sheet .src{display:none}
 html.a4 .sheet{width:960px;max-width:none;height:1358px;min-height:0;flex:none;overflow:hidden}
+html.a4 .sheet.quer{width:1358px;height:960px}.sheet.quer{max-width:1358px}
 html.a4 .sh-body{overflow:hidden}
 html:not(.a4) .sheet{padding:16px 14px 12px}
 html:not(.a4) .sh-cols{column-count:1}
@@ -460,6 +461,7 @@ html:not(.a4) .pj-tit{font-size:26px}
 .pj-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.pj-bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:5px}
 /* Drucken / PDF: jede Katalogseite ein Blatt im A4-Verhältnis */
 @page{size:960px 1358px;margin:0}
+@page quer{size:1358px 960px;margin:0}
 @media print{
  html,body{background:#fff !important}
  header,#menuBtn,#shade,nav,.zoombar,.tools,.grp>h2,footer,#zv,.foot{display:none !important}
@@ -469,6 +471,9 @@ html:not(.a4) .pj-tit{font-size:26px}
  html body .shw{width:auto !important;padding:0 !important;height:auto !important;overflow:visible !important;margin:0 !important;break-after:page}
  .shw:last-child{break-after:auto}
  html body .sheet{transform:none !important;width:960px !important;height:1356px !important;overflow:hidden !important;margin:0 !important;box-shadow:none !important;border:0 !important;break-inside:avoid}
+ html body .sheet.quer{width:1358px !important;height:958px !important}
+ html body .shw:has(>.sheet.quer){page:quer;width:1358px !important}
+ html,html body,html body main,html body .wrap,html body .grp,html body .grp>section.sheets{overflow:visible !important}
  .zb{display:none !important}
 }
 /* Einklappen gilt auch für Blatt-Abschnitte (im Raster bleiben alle offen) */
@@ -1482,19 +1487,15 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">1/7</span></div>
 </article>
-<article class="sheet extra" id="p1-e" data-page="Ergänzung">
+<article class="sheet extra quer" id="p1-e" data-page="Ergänzung">
 <div class="sh-head"><div class="sh-kap">Systembeschreibung</div><div class="sh-tit">Ergänzung<br>Grundschaltungen der SIMATIC-Systeme</div></div>
 <div class="sh-body"><div class="sh-full">
 <h3 class="mod" id="kap1-7">Grundschaltungen der SIMATIC-Systeme</h3>
 <div class="warn"><span class="wt">Ergänzung</span><p>Diese Seite ist nicht Teil des Katalogs ST 11. Sie zeigt Bild 1.7 „Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme“ aus einem Siemens-Fachbuch<span class="unklar">[?]</span>, neu gezeichnet.</p></div>
 <p>Die SIMATIC-Systeme unterscheiden sich vor allem in der Schaltungstechnik ihrer Grundschaltungen: vom System SIMATIC&nbsp;G mit Germanium-Transistoren in Widerstands-Transistor-Logik über die Dioden-Transistor-Logik der Systeme SIMATIC&nbsp;N/NB und SIMATIC&nbsp;H bis zu den integrierten Schaltungen der Systeme SIMATIC&nbsp;C1, SIMATIC&nbsp;C2 (stör- und zerstörsichere Logik, SZL) und SIMATIC&nbsp;C3 (Transistor-Transistor-Logik, TTL).</p>
 <figure class="fig" style="width:100%"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><svg class="sch k3s" data-k="b17" viewBox="0 12 478 296" role="img" aria-label="Grundschaltungen der SIMATIC-Systeme G sowie N/NB und H" style="max-width:640px"></svg></div>
-<figcaption>Bild 1.7 · Entwicklung der Schaltungstechnik (Grundschaltungen) der SIMATIC-Systeme</figcaption>
-</figure>
-<figure class="fig" style="width:100%"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><svg class="sch k3s" data-k="b17" viewBox="482 12 726 296" role="img" aria-label="Grundschaltungen der SIMATIC-Systeme C1 und C2 sowie C3" style="max-width:920px"></svg></div>
-<figcaption>Bild 1.7 (Fortsetzung) · SZL vereinfacht dargestellt</figcaption>
+<div class="pic"><svg class="sch k3s" data-k="b17" viewBox="0 12 1208 296" role="img" aria-label="Grundschaltungen der SIMATIC-Systeme G, N/NB und H, C1 und C2, C3" style="max-width:1280px"></svg></div>
+<figcaption>Bild 1.7 · Entwicklung der Schaltungstechnik (Grundschaltungen) der SIMATIC-Systeme; SZL vereinfacht dargestellt</figcaption>
 </figure>
 <h4 class="sub">Daten der SIMATIC-Systeme</h4>
 <div class="tw"><table class="tight"><thead><tr><th></th><th>SIMATIC&nbsp;G</th><th>SIMATIC&nbsp;N/NB</th><th>SIMATIC&nbsp;H</th><th>SIMATIC&nbsp;C1</th><th>SIMATIC&nbsp;C2</th><th>SIMATIC&nbsp;C3</th></tr></thead><tbody>
@@ -18102,13 +18103,14 @@ $$('.sheet').forEach(function(sh){if(sh.parentNode.classList.contains('shw'))ret
 function scaleSheet(sh,z,width){var w=sh.parentNode;sh.style.width=width?width+'px':'';
   if(z===1&&!width){sh.style.transform='';w.style.width='';w.style.height='';return}
   sh.style.transform='scale('+z+')';w.style.width=(sh.offsetWidth*z)+'px';w.style.height=(sh.offsetHeight*z)+'px'}
+function shBW(sh){return sh.classList.contains('quer')?1358:960}
 function sheetZoom(){H.classList.toggle('pv',zl>0);a4Sync();var a4=isA4(),pv=zl>0,uz=zl<0?1+(-zl)*.25:1;
   $$('.grp>section.sheets').forEach(function(sec){if(sec.offsetParent===null)return;var w=sec.clientWidth||$('main .wrap').clientWidth;
     if(pv){var gap=w<500?10:16,cols=zl,tw=(w-gap*(cols-1))/cols-1;
       if(cols===1){var vh=innerHeight-$('header').getBoundingClientRect().bottom-70;tw=Math.min(tw,vh*960/1358)}
       sec.style.setProperty('--pvgap',gap+'px');sec.style.justifyContent=cols===1?'center':'flex-start';
-      $$('.sheet',sec).forEach(function(sh){scaleSheet(sh,tw/960)})}
-    else if(a4){var z=Math.min(1,(w-4)/962)*uz;sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){scaleSheet(sh,z)})}
+      $$('.sheet',sec).forEach(function(sh){scaleSheet(sh,tw/shBW(sh))})}
+    else if(a4){sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){scaleSheet(sh,Math.min(1,(w-4)/(shBW(sh)+2))*uz)})}
     else{sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){if(uz===1)scaleSheet(sh,1);else scaleSheet(sh,uz,Math.floor(w/uz))})}});
   var v=$('#pzVal');if(v)v.textContent=zl>0?(zl===1?'1 Seite':zl+' Seiten'):Math.round(uz*100)+' %';var pi=$('#pzIn');if(pi)pi.disabled=zl<=0;
   var ab=$('#allBtn'),pj=$('#projekt');if(ab){var r=pj&&!D.documentElement.classList.contains('pv')?pj.getBoundingClientRect():null;ab.style.right=r&&r.width?Math.max(0,ab.parentNode.getBoundingClientRect().right-r.right)+'px':'0px'}}
