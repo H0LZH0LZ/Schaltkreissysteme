@@ -72,8 +72,10 @@ Fotos bleiben Rasterbilder (zugeschnitten, als JPEG in `bilder/`). Original-Scan
   Playwright-WebKit (Safari) prüfen.
 - **Projektblatt** (`#start` → `article.sheet.plain.proj#projekt`) ist das erste Blatt: Titelfoto mit Titel und Kurzbeschreibung,
   „Links & Dokumente“ (`#links`), „Bedienung“, „Zur Digitalisierung“ (`#about`, mit Fortschrittsbalken: zählt die Blätter automatisch, Gesamtzahl 187 Katalogseiten in `data-total`) – einspaltig untereinander. Keine separaten Abschnitte dafür.
-  Druckknopf in der Kopfzeile (`#printBtn`): druckt alle Blätter je eine Seite (`@page` 960 × 1358 px, „Als PDF speichern“).
+  Kein Druckknopf in der Kopfzeile; beim Drucken über den Browser (Strg/⌘+P) erscheinen alle Blätter je eine Seite (`@page` 960 × 1358 px).
   Blätter ohne Kopf-/Fußzeile (Projektblatt, Umschlag, Titelblatt): `article.sheet.plain`.
+  Ergänzungen, die nicht im Katalog stehen (z. B. Bild 1.7 „Grundschaltungen der SIMATIC-Systeme“ nach 1/7): `article.sheet.extra`
+  mit Hinweis „Ergänzung“ auf dem Blatt; sie zählen nicht zum Fortschritt.
 - **Datenblatt-Raster (Pflicht für jedes Datenblatt, wie im Original-Katalog):** nach Überschrift, „SIMATIC C1 …“ und
   Bestell-Nummern folgt
   ```html
