@@ -96,11 +96,11 @@ section.card,.intro{background:var(--card);border:1px solid var(--line);border-r
 .intro{border-top:4px solid var(--acc);padding:20px;margin-bottom:16px}
 .intro .lead{font-weight:600;font-size:18px;margin:14px 0 6px}
 .intro p{color:var(--mute);margin:0}
-.tools{position:relative;height:0;margin:0;z-index:2}.tools #allBtn{position:absolute;right:40px;top:10px;width:32px;height:32px;min-height:0;padding:0;justify-content:center;background:var(--card2)}.tools #allBtn .lbl{display:none}
+
 .tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);
   border-radius:var(--rad);cursor:pointer;font-weight:600;font-size:14px}
 .tbtn:hover{background:var(--hov)}
-#allBtn{color:var(--acc)}#allBtn svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#allBtn[data-st="0"] svg{transform:rotate(180deg)}
+
 .tbtn svg{width:16px;height:16px;stroke:var(--acc);fill:none;stroke-width:2}
 .grp{margin-bottom:12px}
 .grp>h2{margin:0;font-weight:700;font-size:18px;min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;
@@ -110,9 +110,11 @@ section.card,.intro{background:var(--card);border:1px solid var(--line);border-r
 .grp>h2:hover::before{background:var(--hov)}
 .grp>h2::after{content:"";position:absolute;right:6px;top:calc(50% - 10px);width:20px;height:20px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s;transform:rotate(180deg)}
 .grp.closed>h2::after{transform:none}
-.grp>h2>.prbtn{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
-.grp>h2>.prbtn:hover{background:var(--hov);color:var(--fg)}.grp>h2>.prbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.grp>h2:has(>.prbtn){padding-right:84px}.grp.closed>h2>.prbtn{display:none}
+.grp>h2>.prbtn,.grp>h2>.hbtn{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--acc);cursor:pointer}
+.grp>h2>.prbtn:hover,.grp>h2>.hbtn:hover{background:var(--hov)}.grp>h2>.prbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hbtn .lbl{display:none}.hbtn .dch{display:block;width:20px;height:20px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4l7 7 7-7M5 13l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4l7 7 7-7M5 13l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s;transform:rotate(180deg)}#allBtn[data-st="0"] .dch{transform:none}
+.grp>h2:has(>.prbtn),.grp>h2:has(>.hbtn){padding-right:84px}.grp.closed>h2>.prbtn{display:none}
+@media(max-width:600px){.grp>h2{font-size:20px}}
 
 .grp.closed>section{display:none}
 .grp>section{padding:4px 18px 18px}
@@ -801,13 +803,10 @@ html.pv .sheet *{pointer-events:none}
 
 <main><div class="wrap">
 
-<div class="tools"><button class="tbtn" id="allBtn" type="button">
-  <svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M7 18l5-5 5 5"/></svg>
-  <span class="lbl"></span></button></div>
 
 <!-- ============ Projekt (Projektblatt) ============ -->
 <div class="grp" id="start">
-<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Projekt</span></h2>
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Projekt</span><button class="hbtn" id="allBtn" type="button"><i class="dch"></i><span class="lbl"></span></button></h2>
 <section class="card doc sheets">
 <article class="sheet plain proj" id="projekt" data-page="Projekt">
 <div class="sh-body"><div class="sh-full">
@@ -15104,7 +15103,7 @@ function allSync(){
   allBtn.dataset.st=anyOpen?'1':'0';allBtn.title=$('.lbl',allBtn).textContent;allBtn.setAttribute('aria-label',allBtn.title);
 }
 grps.forEach(function(g){var h=$('h2',g);
-  function t(e){if(e&&e.target&&e.target.closest&&e.target.closest('.prbtn'))return;grpSet(g,g.classList.contains('closed'));allSync();setTimeout(spy,350)}
+  function t(e){if(e&&e.target&&e.target.closest&&e.target.closest('.prbtn,.hbtn'))return;grpSet(g,g.classList.contains('closed'));allSync();setTimeout(spy,350)}
   if(g.id!=='start'&&$('section.sheets',g)){var pb=D.createElement('button');pb.type='button';pb.className='prbtn';pb.title='Kapitel drucken';pb.setAttribute('aria-label','Kapitel drucken');
     pb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>';
     pb.addEventListener('click',function(e){e.stopPropagation();H.classList.add('printone');g.classList.add('prsel');setTimeout(function(){print()},60)});
@@ -15112,7 +15111,8 @@ grps.forEach(function(g){var h=$('h2',g);
   h.addEventListener('click',t);
   h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
 });
-allBtn.addEventListener('click',function(){var o=allBtn.dataset.st!=='1';grps.forEach(function(g){grpSet(g,o)});allSync();setTimeout(spy,350)});
+allBtn.addEventListener('keydown',function(e){e.stopPropagation()});
+allBtn.addEventListener('click',function(e){e.stopPropagation();var o=allBtn.dataset.st!=='1';grps.forEach(function(g){grpSet(g,o)});allSync();setTimeout(spy,350)});
 /* Fortschritt der Digitalisierung (Katalogseiten) */
 (function(){var pg=$('.pj-prog');if(!pg)return;var tot=+pg.dataset.total,done=$$('.sheet').filter(function(x){return x.id!=='projekt'&&!x.classList.contains('extra')}).length,pc=Math.round(done/tot*100);
   $('.pj-pc',pg).textContent=pc+' %';$('.pj-pn',pg).textContent=done+' von '+tot+' Katalogseiten digitalisiert';$('.pj-bar i',pg).style.width=pc+'%'})();
@@ -18128,7 +18128,7 @@ function sheetZoom(){H.classList.toggle('pv',zl>0);a4Sync();var a4=isA4(),pv=zl>
     else if(a4){var z=Math.min(1,(w-4)/962)*uz;sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){scaleSheet(sh,z)})}
     else{sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){if(uz===1)scaleSheet(sh,1);else scaleSheet(sh,uz,Math.floor(w/uz))})}});
   var v=$('#pzVal');if(v)v.textContent=zl>0?(zl===1?'1 Seite':zl+' Seiten'):Math.round(uz*100)+' %';var pi=$('#pzIn');if(pi)pi.disabled=zl<=0;
-  var ab=$('#allBtn'),pj=$('#projekt');if(ab){var r=pj&&!D.documentElement.classList.contains('pv')?pj.getBoundingClientRect():null;ab.style.right='40px'}}
+}
 /* Stufe wechseln und dabei die Seite im Blick behalten */
 function anchorSheet(y){var best=null,bd=1e9;$$('.sheet').forEach(function(sh){if(sh.offsetParent===null)return;var r=sh.getBoundingClientRect();
   var d=(y>=r.top&&y<=r.bottom)?0:Math.min(Math.abs(r.top-y),Math.abs(r.bottom-y));if(d<bd){bd=d;best=sh}});return best}
