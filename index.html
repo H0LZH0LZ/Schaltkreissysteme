@@ -110,6 +110,10 @@ section.card,.intro{background:var(--card);border:1px solid var(--line);border-r
 .grp>h2:hover::before{background:var(--hov)}
 .grp>h2::after{content:"";position:absolute;right:6px;top:calc(50% - 10px);width:20px;height:20px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s;transform:rotate(180deg)}
 .grp.closed>h2::after{transform:none}
+.grp>h2>.prbtn{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
+.grp>h2>.prbtn:hover{background:var(--hov);color:var(--fg)}.grp>h2>.prbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.grp>h2:has(>.prbtn){padding-right:84px}.grp.closed>h2>.prbtn{display:none}
+
 .grp.closed>section{display:none}
 .grp>section{padding:4px 18px 18px}
 
@@ -480,6 +484,7 @@ html:not(.a4) .pj-tit{font-size:26px}
  .shw:last-child{break-after:auto}
  html body .sheet{transform:none !important;width:960px !important;height:1356px !important;overflow:hidden !important;margin:0 !important;box-shadow:none !important;border:0 !important;break-inside:avoid}
  .zb{display:none !important}
+ html.printone body .grp:not(.prsel){display:none !important}
 }
 /* Einklappen gilt auch für Blatt-Abschnitte (im Raster bleiben alle offen) */
 .grp.closed>section.sheets{display:none}
@@ -15096,7 +15101,11 @@ function allSync(){
   allBtn.dataset.st=anyOpen?'1':'0';allBtn.title=$('.lbl',allBtn).textContent;allBtn.setAttribute('aria-label',allBtn.title);
 }
 grps.forEach(function(g){var h=$('h2',g);
-  function t(){grpSet(g,g.classList.contains('closed'));allSync();setTimeout(spy,350)}
+  function t(e){if(e&&e.target&&e.target.closest&&e.target.closest('.prbtn'))return;grpSet(g,g.classList.contains('closed'));allSync();setTimeout(spy,350)}
+  if(g.id!=='start'&&$('section.sheets',g)){var pb=D.createElement('button');pb.type='button';pb.className='prbtn';pb.title='Kapitel drucken';pb.setAttribute('aria-label','Kapitel drucken');
+    pb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>';
+    pb.addEventListener('click',function(e){e.stopPropagation();H.classList.add('printone');g.classList.add('prsel');setTimeout(function(){print()},60)});
+    pb.addEventListener('keydown',function(e){e.stopPropagation()});h.appendChild(pb)}
   h.addEventListener('click',t);
   h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
 });
@@ -15108,7 +15117,7 @@ allBtn.addEventListener('click',function(){var o=allBtn.dataset.st!=='1';grps.fo
 (function(){var keep=null,zkeep=0;
   function before(){keep=grps.map(function(g){return g.classList.contains('closed')});zkeep=zl;zl=0;grps.forEach(function(g){g.classList.remove('closed')});H.classList.remove('pv');H.classList.add('a4','printing');$$('img[loading]').forEach(function(i){i.loading='eager'});fitSheets()}
   function after(){H.classList.remove('printing');if(keep)grps.forEach(function(g,i){g.classList.toggle('closed',keep[i])});zl=zkeep;fitSheets();sheetZoom()}
-  addEventListener('beforeprint',before);addEventListener('afterprint',after);
+  addEventListener('beforeprint',before);addEventListener('afterprint',function(){after();H.classList.remove('printone');$$('.grp.prsel').forEach(function(g){g.classList.remove('prsel')})});
 })();
 
 function openFor(hash){
