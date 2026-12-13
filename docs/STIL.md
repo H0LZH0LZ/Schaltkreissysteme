@@ -41,7 +41,7 @@ Akzentfarbe hell / dunkel: [z. B. Grün #0a7d44 / #30d158 oder Grau #5f6368 / #a
    - Oben die Auswahlfelder „Sprache / Language“ (Deutsch, English) und „Darstellung / Appearance“
      (Automatisch/Hell/Dunkel bzw. Automatic/Light/Dark). Die Optionstexte wechseln mit der Sprache.
    - Darunter die Überschrift „Abschnitte / Sections“ (13 px, Großbuchstaben, --mute, Trennlinie darüber).
-   - Ein Link pro Kapitel (min. 44 px, Radius --rad).
+   - Ein Link pro Kapitel (min. 44 px, Radius --rad), ohne Kapitelnummer (die steht nur in der Überschrift).
    - Unterkapitel als .subnav: min. 34 px, Einzug 28 px, 14 px, --mute.
    - Unter 1100 px: Schublade von links (min(78vw, 280px)) mit Abdunklung #shade und Knopf ✕.
      Schließt per Esc, per Klick daneben und bei Linkwahl.
