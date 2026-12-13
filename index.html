@@ -349,6 +349,11 @@ ul.sachv li.gap{height:.7em}ul.sachv a{color:inherit}ul.sachv a:hover{color:var(
 .sheet .note,.sheet .warn{padding:5px 8px;margin:0 0 7px}.sheet .warn p{margin:0 0 3px}
 .sheet .src{display:none}
 html.a4 .sheet{width:960px;max-width:none;height:1358px;min-height:0;flex:none;overflow:hidden}
+.b17d{display:grid;grid-template-columns:16.97% 22.35% 46.36% 14.32%;font-size:11px;line-height:1.35}
+.b17d>div{border-left:.8px solid var(--fg);padding:2px 10px 4px 16px}.b17d>div:first-child{border-left:0;padding-left:34px}
+.b17d b{display:block;margin-bottom:6px}.b17d p{margin:0 0 7px}
+.b17d .b2{display:grid;grid-template-columns:62% 38%}.b17d .b2>p{margin-bottom:7px}
+html:not(.a4) .b17d{grid-template-columns:1fr 1fr}html:not(.a4) .b17d>div{border-left:0;padding:6px 8px 0 0}html:not(.a4) .b17d>div:first-child{padding-left:0}
 .sheet.dreh>.drin{display:contents}
 html.a4 .sheet.dreh{position:relative;padding:0}
 html.a4 .sheet.dreh>.drin{display:flex;flex-direction:column;position:absolute;left:0;top:0;width:1358px;height:960px;padding:30px 38px 18px;box-sizing:border-box;transform:translateY(1358px) rotate(-90deg);transform-origin:0 0}
@@ -1492,17 +1497,14 @@ html.pv .sheet *{pointer-events:none}
 <div class="warn"><span class="wt">Ergänzung</span><p>Diese Seite ist nicht Teil des Katalogs ST 11. Sie zeigt Bild 1.7 „Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme“ aus einem Siemens-Fachbuch<span class="unklar">[?]</span>, neu gezeichnet.</p></div>
 <p>Die SIMATIC-Systeme unterscheiden sich vor allem in der Schaltungstechnik ihrer Grundschaltungen: vom System SIMATIC&nbsp;G mit Germanium-Transistoren in Widerstands-Transistor-Logik über die Dioden-Transistor-Logik der Systeme SIMATIC&nbsp;N/NB und SIMATIC&nbsp;H bis zu den integrierten Schaltungen der Systeme SIMATIC&nbsp;C1, SIMATIC&nbsp;C2 (stör- und zerstörsichere Logik, SZL) und SIMATIC&nbsp;C3 (Transistor-Transistor-Logik, TTL).</p>
 <figure class="fig" style="width:100%"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><svg class="sch k3s" data-k="b17" viewBox="0 12 1208 296" role="img" aria-label="Grundschaltungen der SIMATIC-Systeme G, N/NB und H, C1 und C2, C3" style="max-width:1280px"></svg></div>
-<figcaption>Bild 1.7 · Entwicklung der Schaltungstechnik (Grundschaltungen) der SIMATIC-Systeme; SZL vereinfacht dargestellt</figcaption>
+<div class="pic"><svg class="sch k3s" data-k="b17" viewBox="0 12 1208 278" role="img" aria-label="Grundschaltungen der SIMATIC-Systeme G, N/NB und H, C1 und C2, C3" style="max-width:1280px"></svg><div class="b17d">
+<div><b>SIMATIC&nbsp;G</b><p>Widerstands-Transistor-Logik (RTL)</p><p>&lt; 10 kHz<br>±20 bis ±30 V<br>−20 bis +50 °C</p><p>Germanium-PNP-Flächentransistoren</p></div>
+<div><div class="b2"><b>SIMATIC&nbsp;N/NB und</b><b>H</b></div><p>Dioden-Transistor-Logik (DTL)</p><div class="b2"><p>&lt; 10 kHz<br>±11,4 bis ±30 V<br>−20 bis +65 °C</p><p>&lt; 700 kHz<br>±11,4 bis ±12,6 V<br>0 bis +60 °C</p></div><p>Silizium-NPN-Planartransistoren</p></div>
+<div><div class="b2"><b>SIMATIC&nbsp;C1 und</b><b>C2</b></div><p>Stör- und zerstörsichere Logik (SZL)<br>(vereinfacht dargestellt)</p><div class="b2"><p>&lt; 80 Hz<br>+14,25 bis +30 V<br>0 bis +70 °C</p><p>&lt; 10 kHz</p></div><p>Bipolare integrierte Halbleiterschaltung</p></div>
+<div><b>SIMATIC&nbsp;C3</b><p>Transistor-Transistor-Logik (TTL)</p><p>&lt; 2,5 MHz (taktsynchron)<br>+4,75 bis +5,25 V<br>0 bis +70 °C</p><p>Bipolare integrierte Halbleiterschaltung</p></div>
+</div></div>
+<figcaption>Bild 1.7 · Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme</figcaption>
 </figure>
-<h4 class="sub">Daten der SIMATIC-Systeme</h4>
-<div class="tw"><table class="tight"><thead><tr><th></th><th>SIMATIC&nbsp;G</th><th>SIMATIC&nbsp;N/NB</th><th>SIMATIC&nbsp;H</th><th>SIMATIC&nbsp;C1</th><th>SIMATIC&nbsp;C2</th><th>SIMATIC&nbsp;C3</th></tr></thead><tbody>
-<tr><td>Schaltungstechnik</td><td>Widerstands-Transistor-Logik (RTL)</td><td colspan="2">Dioden-Transistor-Logik (DTL)</td><td colspan="2">Stör- und zerstörsichere Logik (SZL)</td><td>Transistor-Transistor-Logik (TTL)</td></tr>
-<tr><td>Schaltfrequenz</td><td class="num">&lt; 10 kHz</td><td class="num">&lt; 10 kHz</td><td class="num">&lt; 700 kHz</td><td class="num">&lt; 80 Hz</td><td class="num">&lt; 10 kHz</td><td class="num numw">&lt; 2,5 MHz (taktsynchron)</td></tr>
-<tr><td>Versorgungsspannung</td><td class="num">±20 bis ±30 V</td><td class="num">±11,4 bis ±30 V</td><td class="num">±11,4 bis ±12,6 V</td><td class="num" colspan="2">+14,25 bis +30 V</td><td class="num">+4,75 bis +5,25 V</td></tr>
-<tr><td>Umgebungstemperatur</td><td class="num">−20 bis +50 °C</td><td class="num">−20 bis +65 °C</td><td class="num">0 bis +60 °C</td><td class="num" colspan="2">0 bis +70 °C</td><td class="num">0 bis +70 °C</td></tr>
-<tr><td>Halbleiter</td><td>Germanium-PNP-Flächentransistoren</td><td colspan="2">Silizium-NPN-Planartransistoren</td><td colspan="3">Bipolare integrierte Halbleiterschaltungen</td></tr>
-</tbody></table></div>
 <p>Merkmale der Systeme SIMATIC&nbsp;C1, C2 und C3 siehe Seite <a href="#p1-2">1/2</a>.</p>
 </div></div>
 <div class="sh-foot"><span class="sh-pn">Ergänzung</span><span class="sh-src">nicht im Katalog ST 11</span></div>
@@ -17817,7 +17819,7 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
       var ux=e[0]-e0[0],uy=e[1]-e0[1],l=Math.hypot(ux,uy);ux/=l;uy/=l;var t=o.pnp?l*.35:l*.75,ax=e0[0]+ux*t,ay=e0[1]+uy*t,sg=o.pnp?-1:1,px=-uy,py=ux;
       E('polygon',{'class':'dot',points:[[ax+ux*5*sg,ay+uy*5*sg],[ax+px*3,ay+py*3],[ax-px*3,ay-py*3]].map(function(q){return f(q[0])+','+f(q[1])}).join(' ')});
       if(o.circ)E('circle',{'class':'bub',cx:f(bx+(o.d||1)*7),cy:f(by),r:16})}
-    function sep(x){L([[x,18],[x,300]],'ln','stroke-width:.8')}
+    function sep(x){L([[x,18],[x,290]],'ln','stroke-width:.8')}
     var Y0=30,YM=240,YB=268;
     // ---- SIMATIC G: RTL mit Germanium-PNP-Transistor
     (function(){var o=0;rail(o+40,o+180,Y0,'N');rail(o+40,o+180,YM,'M');rail(o+40,o+180,YB,'P');
@@ -17878,7 +17880,7 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
       Tr(X(907),Y(459),p(930,436),p(930,484));L([p(930,436),p(930,395)]);L([p(930,360),p(930,395)]);Dt(X(930),Y(395));L([p(930,484),p(930,530)]);Dt(X(930),Y(530));Rs(p(930,530),p(930,705));Dt(X(930),Y(705));
       L([p(930,395),p(960,395)]);Tr(X(960),Y(395),p(985,372),p(985,418));L([p(985,372),p(985,360)]);Di(p(985,418),p(985,482));Dt(X(985),Y(482));L([p(985,482),p(1012,482)]);Tm(X(1012)+3,Y(482));Tx(X(1012)+10,Y(482)+4,'Q','start');
       L([p(930,530),p(960,530)]);Tr(X(960),Y(530),p(985,507),p(985,553));L([p(985,507),p(985,482)]);L([p(985,553),p(985,705)]);Dt(X(985),Y(705))})();
-    [[100,'SIMATIC G'],[340,'SIMATIC N/NB und H'],[765,'SIMATIC C1 und C2'],[1135,'SIMATIC C3']].forEach(function(c){Tx(c[0],296,c[1],'middle').style.fontWeight='600'})};
+  };
   // ---------- Ende Ergänzung
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
