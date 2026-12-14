@@ -365,6 +365,9 @@ html:not(.a4) .b17d{grid-template-columns:1fr 1fr}html:not(.a4) .b17d>div{border
 .tdc{width:100%;border-collapse:collapse;table-layout:fixed}.tdc th,.tdc td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left;hyphens:manual;-webkit-hyphens:manual}
 .tdc tbody th{font-weight:400;color:var(--mute)}.tdc thead th{font-weight:400}.tdc .sc{font-variant:small-caps;font-weight:700;letter-spacing:.02em}.tdc .an{color:var(--mute)}
 .tdc tr.drw td{padding:8px 0;background:transparent}.tdc tr.drw svg{display:block;width:100%;height:auto}
+.tmk{fill:rgba(255,225,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tmk{fill:rgba(255,214,0,.35)}}
+[data-theme="dark"] .tmk{fill:rgba(255,214,0,.35)}
 mark.tm{color:inherit;padding:0 3px;background:linear-gradient(transparent 38%,rgba(255,225,0,.6) 38%,rgba(255,225,0,.6) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) mark.tm{background:linear-gradient(transparent 38%,rgba(255,214,0,.35) 38%,rgba(255,214,0,.35) 92%,transparent 92%)}}
 [data-theme="dark"] mark.tm{background:linear-gradient(transparent 38%,rgba(255,214,0,.35) 38%,rgba(255,214,0,.35) 92%,transparent 92%)}
@@ -889,8 +892,8 @@ html.pv .sheet *{pointer-events:none}
 <div class="pic"><svg class="sch k3s" data-k="b17" viewBox="0 12 1208 278" role="img" aria-label="Grundschaltungen der SIMATIC-Systeme G, N/NB und H, C1 und C2, C3" style="max-width:1280px"></svg><div class="b17d">
 <div><b>SIMATIC&nbsp;G</b><p>Widerstands-Transistor-Logik (RTL)</p><p>&lt; 10 kHz<br>±20 bis ±30 V<br>−20 bis +50 °C</p><p>Germanium-PNP-Flächentransistoren</p></div>
 <div><b>SIMATIC&nbsp;N/NB und&nbsp;H</b><p>Dioden-Transistor-Logik (DTL)</p><div class="b2"><p><i>N/NB</i><br>&lt; 10 kHz<br>±11,4 bis ±30 V<br>−20 bis +65 °C</p><p><i>H</i><br>&lt; 700 kHz<br>±11,4 bis ±12,6 V<br>0 bis +60 °C</p></div><p>Silizium-NPN-Planartransistoren</p></div>
-<div><b>SIMATIC&nbsp;C1 und&nbsp;C2</b><p>Stör- und zerstörsichere Logik (SZL)<br>(vereinfacht dargestellt)</p><div class="b2"><p><i>C1</i><br>&lt; 80 Hz<br>+14,25 bis +30 V<br>0 bis +70 °C</p><p><i>C2</i><br>&lt; 10 kHz</p></div><p>Bipolare integrierte Halbleiterschaltung</p></div>
-<div><b>SIMATIC&nbsp;C3</b><p>Transistor-Transistor-Logik (TTL)</p><p>&lt; 2,5 MHz (taktsynchron)<br>+4,75 bis +5,25 V<br>0 bis +70 °C</p><p>Bipolare integrierte Halbleiterschaltung</p></div>
+<div><b><mark class="tm">SIMATIC&nbsp;C1 und&nbsp;C2</mark></b><p>Stör- und zerstörsichere Logik (SZL)<br>(vereinfacht dargestellt)</p><div class="b2"><p><i>C1</i><br>&lt; 80 Hz<br>+14,25 bis +30 V<br>0 bis +70 °C</p><p><i>C2</i><br>&lt; 10 kHz</p></div><p>Bipolare integrierte Halbleiterschaltung</p></div>
+<div><b><mark class="tm">SIMATIC&nbsp;C3</mark></b><p>Transistor-Transistor-Logik (TTL)</p><p>&lt; 2,5 MHz (taktsynchron)<br>+4,75 bis +5,25 V<br>0 bis +70 °C</p><p>Bipolare integrierte Halbleiterschaltung</p></div>
 </div></div>
 <figcaption>Bild E2 · Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme</figcaption>
 </figure>
@@ -17943,7 +17946,7 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     var C=[[533,585,510,700,762,'G',640,494],[648,700,448,860,945,'N+H+NB',776,452],[775,840,427,998,1045,'C3+C2+C1',918,414],[801,875,342,1000,1080,'S3',948,331],[912,990,300,1240,1305,'S5',1063,291],[1150,1238,262,1318,1345,'S7',1310,254]];
     C.forEach(function(c){var d='M'+c[0]+','+Y0+' L'+c[1]+','+(c[2]+40)+' Q'+(c[1]+9)+','+c[2]+' '+(c[1]+45)+','+c[2]+' L'+c[3]+','+c[2];
       E('path',{'class':'ln',d:d,style:'fill:none;stroke-width:2.6'});E('line',{'class':'ln',x1:c[3]+8,y1:c[2],x2:c[4],y2:c[2],style:'stroke-width:2.2;stroke-dasharray:14 9'});
-      E('circle',{'class':'dot',cx:c[0],cy:Y0,r:4});Tx(c[6],c[2]-11,c[5],'middle','font-style:italic')});
+      E('circle',{'class':'dot',cx:c[0],cy:Y0,r:4});var lt=Tx(c[6],c[2]-11,c[5],'middle','font-style:italic');if(c[5]==='C3+C2+C1'){var bb=lt.getBBox(),mk=E('rect',{'class':'tmk',x:bb.x-4,y:bb.y+bb.height*.3,width:bb.width+8,height:bb.height*.45});s.insertBefore(mk,lt)}});
     E('path',{'class':'ln',d:'M998,702 L1068,362 Q1080,302 1125,302',style:'fill:none;stroke-width:2.2;stroke-dasharray:14 9'});E('circle',{'class':'dot',cx:998,cy:Y0,r:4});Tx(1175,290,'S5-U-Linie','middle','font-style:italic');
     E('circle',{cx:714,cy:549,r:8,style:'fill:var(--acc)'});(function(){var ax=693,ay=398,bx=714,by=549,dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,tx=bx-ux*11,ty=by-uy*11,px=-uy,py=ux;
       E('line',{'class':'ln',x1:ax,y1:ay,x2:tx-ux*10,y2:ty-uy*10});E('polygon',{'class':'dot',points:[[tx,ty],[tx-ux*13+px*4.5,ty-uy*13+py*4.5],[tx-ux*13-px*4.5,ty-uy*13-py*4.5]].map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')})})();
