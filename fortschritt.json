@@ -915,7 +915,8 @@
       "anker": "kap1-7",
       "titel": "Generationen der SIMATIC-Systeme",
       "quelle": "Bild 4, „SIMATIC – Erfolg mit System. Vom Transistor zur Totally Integrated Automation“, Rolf Hahn (ISBN 3-89578-115-0)",
-      "hinweis": "SVG, Blatt gedreht"
+      "hinweis": "SVG, Blatt gedreht",
+      "bild": "E1"
     },
     {
       "nach": "1/7",
@@ -923,7 +924,8 @@
       "anker": "kap1-8",
       "titel": "Entwicklung zur Totally Integrated Automation",
       "quelle": "Bild 9, „SIMATIC – Erfolg mit System. Vom Transistor zur Totally Integrated Automation“, Rolf Hahn (ISBN 3-89578-115-0)",
-      "hinweis": "HTML-Tabelle, Blatt gedreht"
+      "hinweis": "HTML-Tabelle, Blatt gedreht",
+      "bild": "E2"
     },
     {
       "nach": "1/7",
@@ -931,7 +933,8 @@
       "anker": "kap1-9",
       "titel": "Grundschaltungen der SIMATIC-Systeme",
       "quelle": "Bild 1.7, „Elektronische Bausteinsysteme SIMATIC“, Rolf Hahn",
-      "hinweis": "SVG, Blatt gedreht"
+      "hinweis": "SVG, Blatt gedreht",
+      "bild": "E3"
     },
     {
       "nach": "1/7",
@@ -939,7 +942,8 @@
       "anker": "kap1-10",
       "titel": "Technische Daten der Schaltkreissysteme SIMATIC C",
       "quelle": "Bild 44 (S. 79), „SIMATIC – Erfolg mit System. Vom Transistor zur Totally Integrated Automation“, Rolf Hahn (ISBN 3-89578-115-0)",
-      "hinweis": "HTML-Tabelle mit Prinzipbildern"
+      "hinweis": "HTML-Tabelle mit Prinzipbildern",
+      "bild": "E4"
     }
   ]
 }
