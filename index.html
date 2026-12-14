@@ -362,10 +362,6 @@ html.a4 .sheet{width:960px;max-width:none;height:1358px;min-height:0;flex:none;o
 .b17d b{display:block;margin-bottom:6px}.b17d p{margin:0 0 7px}
 .b17d .b2{display:grid;grid-template-columns:62% 38%}.b17d .b2>p{margin-bottom:7px}
 html:not(.a4) .b17d{grid-template-columns:1fr 1fr}html:not(.a4) .b17d>div{border-left:0;padding:6px 8px 0 0}html:not(.a4) .b17d>div:first-child{padding-left:0}
-.gen9{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}.gen9 th,.gen9 td{border:1px solid var(--line);padding:8px 8px;hyphens:manual;-webkit-hyphens:manual;vertical-align:top;text-align:left;line-height:1.5}
-.gen9 thead th{text-align:center;font-weight:600}.gen9 tbody th{width:14%;font-weight:700}.gen9 col{width:auto}
-.gen9 tr.grp9 td{font-weight:600;background:var(--card2);text-align:center}.gen9 tfoot td,.gen9 tfoot th{font-weight:400}.gen9 tr.vs td{text-align:center;color:var(--mute)}
-.gen9 .pb{display:inline-block;padding:0 5px;margin:1px 1px;border:1px solid var(--line);border-radius:2px;background:var(--card2);white-space:nowrap;font-weight:600}
 .tdc{width:100%;border-collapse:collapse;table-layout:fixed}.tdc th,.tdc td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left;hyphens:manual;-webkit-hyphens:manual}
 .tdc tbody th{font-weight:400;color:var(--mute)}.tdc thead th{font-weight:400}.tdc .sc{font-variant:small-caps;font-weight:700;letter-spacing:.02em}.tdc .an{color:var(--mute)}
 .tdc tr.drw td{padding:8px 0;background:transparent}.tdc tr.drw svg{display:block;width:100%;height:auto;max-height:270px}
@@ -478,9 +474,6 @@ html:not(.a4) .pj-tit{font-size:26px}
 @media (max-width:699px){html:not(.a4) .pj-hero{grid-template-columns:96px minmax(0,1fr);gap:14px}html:not(.a4) .pj-cover{width:96px;height:96px}
  html:not(.a4) .proj .tiles{grid-template-columns:1fr !important}html:not(.a4) .pj-hero .pj-lead{grid-column:1/-1}}
 
-.pj-prog{margin:4px 0 14px}.pj-pt{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
-.pj-pc{font-size:28px;color:var(--acc);font-weight:700}.pj-pn{font-size:13px;color:var(--mute)}
-.pj-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.pj-bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:5px}
 /* Drucken / PDF: jede Katalogseite ein Blatt im A4-Verhältnis */
 @page{size:960px 1358px;margin:0}
 @media print{
@@ -551,6 +544,10 @@ html.pv .sheet *{pointer-events:none}
   <a href="#projekt"><span data-l="de">Projekt</span></a>
   <a href="#links"><span data-l="de">Links &amp; Dokumente</span></a>
   <a href="#about"><span data-l="de">Zur Digitalisierung</span></a>
+  <a href="#ergaenzungen"><span data-l="de">Ergänzungen</span></a>
+  <a class="subnav" href="#erg-1"><span data-l="de">Generationen der SIMATIC-Systeme</span></a>
+  <a class="subnav" href="#erg-2"><span data-l="de">Grundschaltungen der SIMATIC-Systeme</span></a>
+  <a class="subnav" href="#erg-3"><span data-l="de">Technische Daten SIMATIC&nbsp;C</span></a>
   <a href="#vorspann"><span data-l="de">Deckblatt</span></a>
   <a href="#kap1"><span data-l="de">Systembeschreibung</span></a>
   <a class="subnav" href="#kap1-1"><span data-l="de">Integrierte Bausteinsysteme SIMATIC</span></a>
@@ -559,10 +556,6 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav" href="#kap1-4"><span data-l="de">Baugruppen</span></a>
   <a class="subnav" href="#kap1-5"><span data-l="de">Kompatible Baugruppen aus anderen SIMATIC-Systemen</span></a>
   <a class="subnav" href="#kap1-6"><span data-l="de">Bauformen</span></a>
-  <a class="subnav" href="#kap1-7"><span data-l="de">Ergänzung E1: Generationen der SIMATIC-Systeme</span></a>
-  <a class="subnav" href="#kap1-8"><span data-l="de">Ergänzung E2: Entwicklung zur Totally Integrated Automation</span></a>
-  <a class="subnav" href="#kap1-9"><span data-l="de">Ergänzung E3: Grundschaltungen der SIMATIC-Systeme</span></a>
-  <a class="subnav" href="#kap1-10"><span data-l="de">Ergänzung E4: Technische Daten SIMATIC&nbsp;C</span></a>
   <a href="#kap2"><span data-l="de">Projektierungshinweise</span></a>
   <a class="subnav" href="#kap2-1"><span data-l="de">Verknüpfungsglieder</span></a>
   <a class="subnav" href="#kap2-2"><span data-l="de">Zeitglieder</span></a>
@@ -846,14 +839,14 @@ html.pv .sheet *{pointer-events:none}
 <li>Der Druckknopf in der Überschrift eines Kapitels druckt nur dieses Kapitel, je Katalogseite ein Blatt – oder speichert es als PDF. Der Doppelpfeil oben klappt alle Abschnitte ein oder aus.</li>
 </ul>
 <h3 class="mod" id="about">Zur Digitalisierung</h3>
-<div class="pj-prog" data-total="187"><div class="pj-pt"><b class="pj-pc">0 %</b><span class="pj-pn"></span></div><div class="pj-bar"><i></i></div></div>
+<p>Vorlage ist der Siemens-Katalog ST 11 · 1981 (Nachdruck mit Änd. 2.84): Deckblatt und neun Kapitel mit zusammen 187 Seiten, alle vollständig nachgebaut. Original-Scans werden hier nicht gezeigt; das Original-PDF gibt es bei Siemens (siehe Links).</p>
 <h4>Vorgehen</h4>
 <div class="steps">
 <div class="step"><div>Text aus dem Scan übernommen und Zeile für Zeile gegen das Original geprüft. Die Rechtschreibung ist an die heutigen Regeln angepasst (z. B. „dass“ statt „daß“, „Erdschluss“ statt „Erdschluß“), Netzspannung 230 V statt 220 V, der Wortlaut bleibt unverändert.</div></div>
 <div class="step"><div>Tabellen als echte HTML-Tabellen, Werte mit Einheit unverändert.</div></div>
 <div class="step"><div>Schaltungen und Funktionsdiagramme als SVG neu gezeichnet. Stiftnummern, Belastungswerte und Bildnummern stammen aus der Vorlage.</div></div>
 <div class="step"><div>Produktfotos aus dem Scan entrastert, zugeschnitten und freigestellt. Unleserliche Stellen sind mit <span class="unklar">[?]</span> markiert; einige sehr umfangreiche Schaltungen sind vereinfacht dargestellt und so bezeichnet.</div></div>
-<div class="step"><div>Als <a href="#p1-e1">Ergänzungen</a> (nicht im Katalog) nach Seite 1/7 vier Bilder von Rolf Hahn, neu gezeichnet: Generationen der SIMATIC-Systeme, Entwicklung zur Totally Integrated Automation und Technische Daten der Systeme C1–C3 aus „SIMATIC – Erfolg mit System“ sowie die Grundschaltungen (Bild 1.7) aus „Elektronische Bausteinsysteme SIMATIC“.</div></div>
+<div class="step"><div>Drei <a href="#ergaenzungen">Ergänzungen</a> aus Büchern von Rolf Hahn ordnen die Systeme C1 und C2 ein: Generationen der SIMATIC-Systeme, Grundschaltungen und technische Daten der Systeme C1–C3. Sie sind kein Teil des Katalogs, stehen deshalb in einem eigenen Abschnitt vor dem Deckblatt und sind als „Ergänzung“ gekennzeichnet.</div></div>
 </div>
 <h4>Schreibweisen</h4>
 <p>Negierte Signale stehen wie im Original mit Überstrich, z. B. <span class="ov">Q</span>. „S-Bel.“ ist die Signalbelastung: Eingänge belasten mit 1, Ausgänge sind mit 9 bzw. 10 belastbar.</p>
@@ -865,6 +858,55 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">© Christian Holz</span><span class="sh-src">Rechte am Original: Siemens AG</span></div>
 </article>
+</section>
+</div>
+
+<!-- ============ Ergänzungen (nicht im Katalog) ============ -->
+<div class="grp" id="ergaenzungen">
+<h2 class="coll" tabindex="0" role="button" aria-expanded="true"><span data-l="de">Ergänzungen</span></h2>
+<section class="card doc sheets">
+<article class="sheet extra dreh" id="e1" data-page="E1"><div class="drin">
+<div class="sh-head"><div class="sh-kap">Ergänzungen</div><div class="sh-tit">Ergänzung E1<br>Generationen der SIMATIC-Systeme</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="erg-1">Generationen der SIMATIC-Systeme</h3>
+<div class="warn"><span class="wt">Ergänzung E1</span><p>Diese Seite ist nicht Teil des Katalogs ST 11. Vorlage ist Bild 4 „Lieferbeginn und Funktionalität der sechs SIMATIC-Generationen“ aus dem Buch „SIMATIC – Erfolg mit System. Vom Transistor zur Totally Integrated Automation“ von Rolf Hahn (Siemens/Publicis, ISBN 3-89578-115-0), neu gezeichnet.</p></div>
+<p>Die Systeme SIMATIC&nbsp;C1, C2 und C3 bilden die 3. Generation mit Lieferbeginn 1971–73 und sind die letzten Systeme für verbindungsprogrammierte Steuerungen (VPS). Mit SIMATIC&nbsp;S3 (4. Generation) beginnen die speicherprogrammierbaren Steuerungen (SPS).</p>
+<figure class="fig" style="width:100%"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="b4" viewBox="200 165 1170 645" role="img" aria-label="Lieferbeginn und Funktionalität der SIMATIC-Generationen G bis S7" style="max-width:1170px"></svg></div>
+<figcaption>Bild E1 · Lieferbeginn und Funktionalität der sechs SIMATIC-Generationen</figcaption>
+</figure>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">Ergänzung E1</span><span class="sh-src">nicht im Katalog ST 11</span></div>
+</div></article>
+<article class="sheet extra dreh" id="e2" data-page="E2"><div class="drin">
+<div class="sh-head"><div class="sh-kap">Ergänzungen</div><div class="sh-tit">Ergänzung E2<br>Grundschaltungen der SIMATIC-Systeme</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="erg-2">Grundschaltungen der SIMATIC-Systeme</h3>
+<div class="warn"><span class="wt">Ergänzung E2</span><p>Diese Seite ist nicht Teil des Katalogs ST 11. Vorlage ist Bild 1.7 „Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme“ aus dem Buch „Elektronische Bausteinsysteme SIMATIC“ von Rolf Hahn (Siemens AG), neu gezeichnet.</p></div>
+<p>Die SIMATIC-Systeme unterscheiden sich vor allem in der Schaltungstechnik ihrer Grundschaltungen: vom System SIMATIC&nbsp;G mit Germanium-Transistoren in Widerstands-Transistor-Logik über die Dioden-Transistor-Logik der Systeme SIMATIC&nbsp;N/NB und SIMATIC&nbsp;H bis zu den integrierten Schaltungen der Systeme SIMATIC&nbsp;C1, SIMATIC&nbsp;C2 (stör- und zerstörsichere Logik, SZL) und SIMATIC&nbsp;C3 (Transistor-Transistor-Logik, TTL).</p>
+<figure class="fig" style="width:100%"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+<div class="pic"><svg class="sch k3s" data-k="b17" viewBox="0 12 1208 278" role="img" aria-label="Grundschaltungen der SIMATIC-Systeme G, N/NB und H, C1 und C2, C3" style="max-width:1280px"></svg><div class="b17d">
+<div><b>SIMATIC&nbsp;G</b><p>Widerstands-Transistor-Logik (RTL)</p><p>&lt; 10 kHz<br>±20 bis ±30 V<br>−20 bis +50 °C</p><p>Germanium-PNP-Flächentransistoren</p></div>
+<div><div class="b2"><b>SIMATIC&nbsp;N/NB und</b><b>H</b></div><p>Dioden-Transistor-Logik (DTL)</p><div class="b2"><p>&lt; 10 kHz<br>±11,4 bis ±30 V<br>−20 bis +65 °C</p><p>&lt; 700 kHz<br>±11,4 bis ±12,6 V<br>0 bis +60 °C</p></div><p>Silizium-NPN-Planartransistoren</p></div>
+<div><div class="b2"><b>SIMATIC&nbsp;C1 und</b><b>C2</b></div><p>Stör- und zerstörsichere Logik (SZL)<br>(vereinfacht dargestellt)</p><div class="b2"><p>&lt; 80 Hz<br>+14,25 bis +30 V<br>0 bis +70 °C</p><p>&lt; 10 kHz</p></div><p>Bipolare integrierte Halbleiterschaltung</p></div>
+<div><b>SIMATIC&nbsp;C3</b><p>Transistor-Transistor-Logik (TTL)</p><p>&lt; 2,5 MHz (taktsynchron)<br>+4,75 bis +5,25 V<br>0 bis +70 °C</p><p>Bipolare integrierte Halbleiterschaltung</p></div>
+</div></div>
+<figcaption>Bild E2 · Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme</figcaption>
+</figure>
+<p>Merkmale der Systeme SIMATIC&nbsp;C1, C2 und C3 siehe Seite <a href="#p1-2">1/2</a>.</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">Ergänzung E2</span><span class="sh-src">nicht im Katalog ST 11</span></div>
+</div></article>
+<article class="sheet extra dreh" id="e3" data-page="E3"><div class="drin">
+<div class="sh-head"><div class="sh-kap">Ergänzungen</div><div class="sh-tit">Ergänzung E3<br>Technische Daten der Schaltkreissysteme SIMATIC&nbsp;C</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="erg-3">Technische Daten der Schaltkreissysteme SIMATIC&nbsp;C</h3>
+<div class="warn"><span class="wt">Ergänzung E3</span><p>Diese Seite ist nicht Teil des Katalogs ST 11. Vorlage ist Bild 44 „Technische Daten der Schaltkreissysteme Simatic C“ aus dem Buch „SIMATIC – Erfolg mit System. Vom Transistor zur Totally Integrated Automation“ von Rolf Hahn (Siemens/Publicis, ISBN 3-89578-115-0), als Tabelle mit neu gezeichneten Prinzipbildern.</p></div>
+<div class="tw"><table class="tdc"><colgroup><col style="width:22%"><col style="width:31%"><col style="width:23%"><col style="width:24%"></colgroup><thead><tr><th>Schaltkreissysteme<br><span class="an">Anwendung</span></th><th><span class="sc">SIMATIC</span>&nbsp;C1<br><span class="an">Starkstromnahe binäre Steuerungen geringer Verarbeitungstiefe</span></th><th><span class="sc">SIMATIC</span>&nbsp;C2<br><span class="an">Mittelschnelle digitale Steuerungen, Kombination mit C1</span></th><th><span class="sc">SIMATIC</span>&nbsp;C3<br><span class="an">Prozessrechnernahe Steuerungen großer Verarbeitungstiefe</span></th></tr></thead><tbody><tr class="drw"><td colspan="4"><svg class="sch k3s" data-k="b44" viewBox="40 0 1000 370" role="img" aria-label="Aufbau der Schaltkreissysteme SIMATIC C1, C2 und C3 (Prinzip)"></svg></td></tr><tr><th>Schaltungstechnik</th><td>SZL (stör- und zerstörsichere Logik)</td><td>SZL</td><td>TTL (Transistor-Transistor-Logik)</td></tr><tr><th>Versorgungsspannung</th><td>14,25 bis 30 V</td><td>14,25 bis 30 V</td><td>extern 20 bis 30 V, intern 4,75 bis 5,25 V</td></tr><tr><th>Signalsprache</th><td>Positive Logik: P ≙ „1“, M ≙ „0“</td><td>Positive Logik: P ≙ „1“, M ≙ „0“</td><td>Positive Logik: P ≙ „1“, M ≙ „0“</td></tr><tr><th>Aktives Potential</th><td>Intern und extern: P (≙ H: High level)</td><td>Intern und extern: P (≙ H: High level)</td><td>Extern: P (≙ H: High level), intern: M (≙ L: Low level)</td></tr><tr><th>Verknüpfungsglieder</th><td>UND/ODER/NOR</td><td>UND/ODER/NOR</td><td>UND/ODER/NAND</td></tr><tr><th>Maximaler Eingangsstrom</th><td>0,85 mA</td><td>0,85 mA</td><td>1,6 mA</td></tr><tr><th>Ausgangsfächer</th><td>10</td><td>10</td><td>10</td></tr><tr><th>Verzögerungszeit für Verknüpfungsglieder</th><td>1,8 µs</td><td>1,8 µs</td><td>10 ns</td></tr><tr><th>Verzögerungszeit für Speicherglieder</th><td>3,5 ms</td><td>25 µs</td><td>10 ns</td></tr><tr><th>Höchste Schaltfrequenz</th><td>80 Hz</td><td>10 kHz</td><td>2,5 MHz</td></tr><tr><th>Freizügig im Schrank verlegbare Leitung (Länge)</th><td>Praktisch unbegrenzt</td><td>6 m</td><td>1,5 m</td></tr><tr><th>Bauformen</th><td>Flachbaugruppen, Blöcke, Kleinblöcke</td><td>Flachbaugruppen</td><td>Flachbaugruppen</td></tr><tr><th>Eingabeglieder</th><td>Ab Leitungslängen &gt; 100 m</td><td>Entstörfilter</td><td>Entstörfilter und Signalanpassung</td></tr></tbody></table></div>
+<p class="note">Bild E3 · Technische Daten der Schaltkreissysteme SIMATIC&nbsp;C</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">Ergänzung E3</span><span class="sh-src">nicht im Katalog ST 11</span></div>
+</div></article>
 </section>
 </div>
 
@@ -1509,59 +1551,6 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-src">Siemens ST 11 · 1981</span><span class="sh-pn">1/7</span></div>
 </article>
-<article class="sheet extra dreh" id="p1-e1" data-page="E1"><div class="drin">
-<div class="sh-head"><div class="sh-kap">Systembeschreibung</div><div class="sh-tit">Ergänzung E1<br>Generationen der SIMATIC-Systeme</div></div>
-<div class="sh-body"><div class="sh-full">
-<h3 class="mod" id="kap1-7">Generationen der SIMATIC-Systeme</h3>
-<div class="warn"><span class="wt">Ergänzung E1</span><p>Diese Seite ist nicht Teil des Katalogs ST 11. Vorlage ist Bild 4 „Lieferbeginn und Funktionalität der sechs SIMATIC-Generationen“ aus dem Buch „SIMATIC – Erfolg mit System. Vom Transistor zur Totally Integrated Automation“ von Rolf Hahn (Siemens/Publicis, ISBN 3-89578-115-0), neu gezeichnet.</p></div>
-<p>Die Systeme SIMATIC&nbsp;C1, C2 und C3 bilden die 3. Generation mit Lieferbeginn 1971–73 und sind die letzten Systeme für verbindungsprogrammierte Steuerungen (VPS). Mit SIMATIC&nbsp;S3 (4. Generation) beginnen die speicherprogrammierbaren Steuerungen (SPS).</p>
-<figure class="fig" style="width:100%"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><svg class="sch k3s" data-k="b4" viewBox="200 165 1170 645" role="img" aria-label="Lieferbeginn und Funktionalität der SIMATIC-Generationen G bis S7" style="max-width:1170px"></svg></div>
-<figcaption>Bild E1 · Lieferbeginn und Funktionalität der sechs SIMATIC-Generationen</figcaption>
-</figure>
-</div></div>
-<div class="sh-foot"><span class="sh-pn">Ergänzung E1</span><span class="sh-src">nicht im Katalog ST 11</span></div>
-</div></article>
-<article class="sheet extra dreh" id="p1-e2" data-page="E2"><div class="drin">
-<div class="sh-head"><div class="sh-kap">Systembeschreibung</div><div class="sh-tit">Ergänzung E2<br>Entwicklung zur Totally Integrated Automation</div></div>
-<div class="sh-body"><div class="sh-full">
-<h3 class="mod" id="kap1-8">Entwicklung zur Totally Integrated Automation</h3>
-<div class="warn"><span class="wt">Ergänzung E2</span><p>Diese Seite ist nicht Teil des Katalogs ST 11. Vorlage ist Bild 9 „Die Entwicklung zur Totally Integrated Automation“ aus dem Buch „SIMATIC – Erfolg mit System. Vom Transistor zur Totally Integrated Automation“ von Rolf Hahn (Siemens/Publicis, ISBN 3-89578-115-0), als Tabelle nachgebaut.</p></div>
-<p>Die Schaltkreissysteme SIMATIC&nbsp;C1, C2 und C3 stehen in der 3. Generation (ab 1971) und sind die letzten Systeme für verbindungsprogrammierte Steuerungen (VPS); ab der 4. Generation werden sie durch die speicherprogrammierbaren Steuerungen SIMATIC&nbsp;S3, S5 und S7 abgelöst.</p>
-<div class="tw"><table class="gen9"><thead><tr><th></th><th colspan="6">Generationen</th></tr><tr><th></th><th>1.</th><th>2.</th><th>3.</th><th>4.</th><th>5.</th><th>6.</th></tr></thead><tbody><tr class="grp9"><td colspan="7">Dedizierte Systeme</td></tr><tr><th>Regler und Prozessleit&shy;systeme</th><td>Einzelregler <span class="pb">Teleperm</span> <span class="pb">Telepneu</span></td><td>Teleperm <span class="pb">B</span> <span class="pb">M880</span></td><td>Teleperm <span class="pb">20</span> <span class="pb">200</span> DDC-Regelsystem</td><td>Teleperm <span class="pb">C</span> <span class="pb">30</span> <span class="pb">300</span> <span class="pb">SIMAT</span> <span class="pb">SIMAT C</span></td><td>Teleperm <span class="pb">D</span> <span class="pb">M</span> <span class="pb">ME</span> <span class="pb">XB</span></td><td>Ablösung durch SIMATIC&nbsp;<span class="pb">PCS7</span></td></tr><tr><th>Überwachungs&shy;systeme</th><td>Erste Meldefunktionen mit SIMATIC&nbsp;<span class="pb">G</span></td><td>Meldesystem <span class="pb">MS1</span> Messwertverarbeitungssystem <span class="pb">MV</span></td><td><span class="pb">MS2</span> <span class="pb">MS3</span> Meldedrucker <span class="pb">MD 502/2/3/31</span></td><td>Beginn der Ablösung durch SIMATIC&nbsp;<span class="pb">S3</span></td><td>Ablösung durch SIMATIC&nbsp;<span class="pb">S5</span></td><td>Integration in SIMATIC&nbsp;<span class="pb">S7</span></td></tr><tr><th>Steuerungs&shy;systeme</th><td>Funktionsgruppen-Automatik mit SIMATIC&nbsp;<span class="pb">G</span></td><td><span class="pb">M</span> <span class="pb">L</span> <span class="pb">P-Energie</span> <span class="pb">P-Industrie</span></td><td><span class="pb">M2</span> <span class="pb">S21</span> <span class="pb">S1</span> <span class="pb">S2</span></td><td>Beginn der Ablösung durch SIMATIC&nbsp;<span class="pb">S3</span></td><td>Ablösung durch SIMATIC&nbsp;<span class="pb">S5</span></td><td>Integration in SIMATIC&nbsp;<span class="pb">S7</span></td></tr><tr class="grp9"><td colspan="7">Basissysteme</td></tr><tr><th>Automatisierungs&shy;systeme</th><td>Unbesetzt wg. fehlender SPS-Idee und -Technologie</td><td>Mai 1967: 1. Entwurf einer SPS!</td><td>Erste Lieferungen von SPS <span class="pb">S30</span></td><td>S3: <span class="pb">S32</span> <span class="pb">S31</span></td><td>S5: <span class="pb">S5-150</span> <span class="pb">S5-95</span></td><td>S7: <span class="pb">S7-400</span> <span class="pb">S7-200</span></td></tr><tr><th>Schaltkreis&shy;systeme</th><td><span class="pb">Farb-SIMATIC</span> <span class="pb">G</span></td><td><span class="pb">N</span> <span class="pb">H</span></td><td><span class="pb">C3</span> <span class="pb">C1</span> <span class="pb">C2</span></td><td>Beginn der Ablösung durch SIMATIC&nbsp;<span class="pb">S3</span></td><td>Ablösung durch SIMATIC&nbsp;<span class="pb">S5</span></td><td>Integration in SIMATIC&nbsp;<span class="pb">S7</span></td></tr></tbody><tfoot><tr><th>Startjahr der Generationen</th><td class="num">1958</td><td class="num">1964</td><td class="num">1971</td><td class="num">1975</td><td class="num">1979</td><td class="num">1995</td></tr><tr class="vs"><th></th><td colspan="3">Systeme für VPS →</td><td colspan="3">Systeme für SPS →</td></tr></tfoot></table></div>
-<p class="note">Bild E2 · Die Entwicklung zur Totally Integrated Automation</p>
-</div></div>
-<div class="sh-foot"><span class="sh-pn">Ergänzung E2</span><span class="sh-src">nicht im Katalog ST 11</span></div>
-</div></article>
-<article class="sheet extra dreh" id="p1-e3" data-page="E3"><div class="drin">
-<div class="sh-head"><div class="sh-kap">Systembeschreibung</div><div class="sh-tit">Ergänzung E3<br>Grundschaltungen der SIMATIC-Systeme</div></div>
-<div class="sh-body"><div class="sh-full">
-<h3 class="mod" id="kap1-9">Grundschaltungen der SIMATIC-Systeme</h3>
-<div class="warn"><span class="wt">Ergänzung E3</span><p>Diese Seite ist nicht Teil des Katalogs ST 11. Vorlage ist Bild 1.7 „Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme“ aus dem Buch „Elektronische Bausteinsysteme SIMATIC“ von Rolf Hahn (Siemens AG), neu gezeichnet.</p></div>
-<p>Die SIMATIC-Systeme unterscheiden sich vor allem in der Schaltungstechnik ihrer Grundschaltungen: vom System SIMATIC&nbsp;G mit Germanium-Transistoren in Widerstands-Transistor-Logik über die Dioden-Transistor-Logik der Systeme SIMATIC&nbsp;N/NB und SIMATIC&nbsp;H bis zu den integrierten Schaltungen der Systeme SIMATIC&nbsp;C1, SIMATIC&nbsp;C2 (stör- und zerstörsichere Logik, SZL) und SIMATIC&nbsp;C3 (Transistor-Transistor-Logik, TTL).</p>
-<figure class="fig" style="width:100%"><button class="zb" type="button" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-<div class="pic"><svg class="sch k3s" data-k="b17" viewBox="0 12 1208 278" role="img" aria-label="Grundschaltungen der SIMATIC-Systeme G, N/NB und H, C1 und C2, C3" style="max-width:1280px"></svg><div class="b17d">
-<div><b>SIMATIC&nbsp;G</b><p>Widerstands-Transistor-Logik (RTL)</p><p>&lt; 10 kHz<br>±20 bis ±30 V<br>−20 bis +50 °C</p><p>Germanium-PNP-Flächentransistoren</p></div>
-<div><div class="b2"><b>SIMATIC&nbsp;N/NB und</b><b>H</b></div><p>Dioden-Transistor-Logik (DTL)</p><div class="b2"><p>&lt; 10 kHz<br>±11,4 bis ±30 V<br>−20 bis +65 °C</p><p>&lt; 700 kHz<br>±11,4 bis ±12,6 V<br>0 bis +60 °C</p></div><p>Silizium-NPN-Planartransistoren</p></div>
-<div><div class="b2"><b>SIMATIC&nbsp;C1 und</b><b>C2</b></div><p>Stör- und zerstörsichere Logik (SZL)<br>(vereinfacht dargestellt)</p><div class="b2"><p>&lt; 80 Hz<br>+14,25 bis +30 V<br>0 bis +70 °C</p><p>&lt; 10 kHz</p></div><p>Bipolare integrierte Halbleiterschaltung</p></div>
-<div><b>SIMATIC&nbsp;C3</b><p>Transistor-Transistor-Logik (TTL)</p><p>&lt; 2,5 MHz (taktsynchron)<br>+4,75 bis +5,25 V<br>0 bis +70 °C</p><p>Bipolare integrierte Halbleiterschaltung</p></div>
-</div></div>
-<figcaption>Bild E3 · Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme</figcaption>
-</figure>
-<p>Merkmale der Systeme SIMATIC&nbsp;C1, C2 und C3 siehe Seite <a href="#p1-2">1/2</a>.</p>
-</div></div>
-<div class="sh-foot"><span class="sh-pn">Ergänzung E3</span><span class="sh-src">nicht im Katalog ST 11</span></div>
-</div></article>
-<article class="sheet extra dreh" id="p1-e4" data-page="E4"><div class="drin">
-<div class="sh-head"><div class="sh-kap">Systembeschreibung</div><div class="sh-tit">Ergänzung E4<br>Technische Daten der Schaltkreissysteme SIMATIC&nbsp;C</div></div>
-<div class="sh-body"><div class="sh-full">
-<h3 class="mod" id="kap1-10">Technische Daten der Schaltkreissysteme SIMATIC&nbsp;C</h3>
-<div class="warn"><span class="wt">Ergänzung E4</span><p>Diese Seite ist nicht Teil des Katalogs ST 11. Vorlage ist Bild 44 „Technische Daten der Schaltkreissysteme Simatic C“ aus dem Buch „SIMATIC – Erfolg mit System. Vom Transistor zur Totally Integrated Automation“ von Rolf Hahn (Siemens/Publicis, ISBN 3-89578-115-0), als Tabelle mit neu gezeichneten Prinzipbildern.</p></div>
-<div class="tw"><table class="tdc"><colgroup><col style="width:22%"><col style="width:31%"><col style="width:23%"><col style="width:24%"></colgroup><thead><tr><th>Schaltkreissysteme<br><span class="an">Anwendung</span></th><th><span class="sc">SIMATIC</span>&nbsp;C1<br><span class="an">Starkstromnahe binäre Steuerungen geringer Verarbeitungstiefe</span></th><th><span class="sc">SIMATIC</span>&nbsp;C2<br><span class="an">Mittelschnelle digitale Steuerungen, Kombination mit C1</span></th><th><span class="sc">SIMATIC</span>&nbsp;C3<br><span class="an">Prozessrechnernahe Steuerungen großer Verarbeitungstiefe</span></th></tr></thead><tbody><tr class="drw"><td colspan="4"><svg class="sch k3s" data-k="b44" viewBox="40 0 1000 370" role="img" aria-label="Aufbau der Schaltkreissysteme SIMATIC C1, C2 und C3 (Prinzip)"></svg></td></tr><tr><th>Schaltungstechnik</th><td>SZL (stör- und zerstörsichere Logik)</td><td>SZL</td><td>TTL (Transistor-Transistor-Logik)</td></tr><tr><th>Versorgungsspannung</th><td>14,25 bis 30 V</td><td>14,25 bis 30 V</td><td>extern 20 bis 30 V, intern 4,75 bis 5,25 V</td></tr><tr><th>Signalsprache</th><td>Positive Logik: P ≙ „1“, M ≙ „0“</td><td>Positive Logik: P ≙ „1“, M ≙ „0“</td><td>Positive Logik: P ≙ „1“, M ≙ „0“</td></tr><tr><th>Aktives Potential</th><td>Intern und extern: P (≙ H: High level)</td><td>Intern und extern: P (≙ H: High level)</td><td>Extern: P (≙ H: High level), intern: M (≙ L: Low level)</td></tr><tr><th>Verknüpfungsglieder</th><td>UND/ODER/NOR</td><td>UND/ODER/NOR</td><td>UND/ODER/NAND</td></tr><tr><th>Maximaler Eingangsstrom</th><td>0,85 mA</td><td>0,85 mA</td><td>1,6 mA</td></tr><tr><th>Ausgangsfächer</th><td>10</td><td>10</td><td>10</td></tr><tr><th>Verzögerungszeit für Verknüpfungsglieder</th><td>1,8 µs</td><td>1,8 µs</td><td>10 ns</td></tr><tr><th>Verzögerungszeit für Speicherglieder</th><td>3,5 ms</td><td>25 µs</td><td>10 ns</td></tr><tr><th>Höchste Schaltfrequenz</th><td>80 Hz</td><td>10 kHz</td><td>2,5 MHz</td></tr><tr><th>Freizügig im Schrank verlegbare Leitung (Länge)</th><td>Praktisch unbegrenzt</td><td>6 m</td><td>1,5 m</td></tr><tr><th>Bauformen</th><td>Flachbaugruppen, Blöcke, Kleinblöcke</td><td>Flachbaugruppen</td><td>Flachbaugruppen</td></tr><tr><th>Eingabeglieder</th><td>Ab Leitungslängen &gt; 100 m</td><td>Entstörfilter</td><td>Entstörfilter und Signalanpassung</td></tr></tbody></table></div>
-<p class="note">Bild E4 · Technische Daten der Schaltkreissysteme SIMATIC&nbsp;C</p>
-</div></div>
-<div class="sh-foot"><span class="sh-pn">Ergänzung E4</span><span class="sh-src">nicht im Katalog ST 11</span></div>
-</div></article>
 
 </section>
 </div>
@@ -15158,8 +15147,6 @@ grps.forEach(function(g){var h=$('h2',g);
 allBtn.addEventListener('keydown',function(e){e.stopPropagation()});
 allBtn.addEventListener('click',function(e){e.stopPropagation();var o=allBtn.dataset.st!=='1';grps.forEach(function(g){grpSet(g,o)});allSync();setTimeout(spy,350)});
 /* Fortschritt der Digitalisierung (Katalogseiten) */
-(function(){var pg=$('.pj-prog');if(!pg)return;var tot=+pg.dataset.total,done=$$('.sheet').filter(function(x){return x.id!=='projekt'&&!x.classList.contains('extra')}).length,pc=Math.round(done/tot*100);
-  $('.pj-pc',pg).textContent=pc+' %';$('.pj-pn',pg).textContent=done+' von '+tot+' Katalogseiten digitalisiert';$('.pj-bar i',pg).style.width=pc+'%'})();
 /* Drucken: alle Abschnitte offen, Blätter in A4 ohne Zoom */
 (function(){var keep=null,zkeep=0;
   function before(){keep=grps.map(function(g){return g.classList.contains('closed')});zkeep=zl;zl=0;grps.forEach(function(g){g.classList.remove('closed')});H.classList.remove('pv');H.classList.add('a4','printing');$$('img[loading]').forEach(function(i){i.loading='eager'});fitSheets()}

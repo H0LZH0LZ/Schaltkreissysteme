@@ -28,7 +28,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als WebP in `bilder/`, nur das Titelf
 
 ## Dateien
 - `index.html` – **die ganze Webseite auf einer Seite** (wie die Stilvorbilder in `docs/STIL.md`), keine eigenen Kapitelseiten.
-  Abschnitte (`.grp`, aufklappbar, h2) in dieser Reihenfolge: „Projekt“ (`#start` mit dem Projektblatt), „Deckblatt“ (`#vorspann`: Blätter Umschlag, U2 mit Katalogübersicht,
+  Abschnitte (`.grp`, aufklappbar, h2) in dieser Reihenfolge: „Projekt“ (`#start` mit dem Projektblatt), „Ergänzungen“ (`#ergaenzungen`, nicht im Katalog), „Deckblatt“ (`#vorspann`: Blätter Umschlag, U2 mit Katalogübersicht,
   Titelblatt mit anklickbarem Register 1–9, Seite 2), dann die Kapitel „1 Systembeschreibung“ … „9 …“
   (`#kap1` … `#kap9`).
   Im Kapitel: Einträge des Katalog-Inhalts bzw. Produktgruppen als `h3.mod` (Anker `#kapN-M`), darunter `h4.sub`, dann `h5`.
@@ -74,13 +74,13 @@ Fotos bleiben Rasterbilder (zugeschnitten, als WebP in `bilder/`, nur das Titelf
   das in Safari anders wirkt). Menü-Links springen aus dem Raster immer in die Lesegröße. Vor dem Push zusätzlich mit
   Playwright-WebKit (Safari) prüfen.
 - **Projektblatt** (`#start` → `article.sheet.plain.proj#projekt`) ist das erste Blatt: Titelfoto mit Titel und Kurzbeschreibung,
-  „Links & Dokumente“ (`#links`), „Bedienung“, „Zur Digitalisierung“ (`#about`, mit Fortschrittsbalken: zählt die Blätter automatisch, Gesamtzahl 187 Katalogseiten in `data-total`) – einspaltig untereinander. Keine separaten Abschnitte dafür.
-  Kein Druckknopf in der Kopfzeile, sondern je Abschnitt mit Blättern (Deckblatt, Kapitel 1–9) ein Druckknopf `.prbtn` in der
+  „Links & Dokumente“ (`#links`), „Bedienung“, „Zur Digitalisierung“ (`#about`: Vorlage, Vorgehen, Schreibweisen; kein Fortschrittsbalken mehr) – einspaltig untereinander. Keine separaten Abschnitte dafür.
+  Kein Druckknopf in der Kopfzeile, sondern je Abschnitt mit Blättern (Ergänzungen, Deckblatt, Kapitel 1–9) ein Druckknopf `.prbtn` in der
   Überschrift (wie im Logikatlas, links neben dem Pfeil): druckt nur dieses Kapitel (`html.printone`, `.grp.prsel`).
   Über den Browser (Strg/⌘+P) erscheinen alle Blätter, je eine Seite (`@page` 960 × 1358 px).
   Blätter ohne Kopf-/Fußzeile (Projektblatt, Umschlag, Titelblatt): `article.sheet.plain`.
-  Ergänzungen, die nicht im Katalog stehen (vier Blätter nach 1/7, `#p1-e1` … `#p1-e4`, Quellen in `quelle/QUELLEN.md`): `article.sheet.extra`
-  mit Hinweis „Ergänzung En“ auf dem Blatt, eigene Bildnummern „Bild E1“ … „Bild E4“ (Nummer der Buchvorlage nur im Hinweis); sie zählen nicht zum Fortschritt. Alle vier sind Querformat-Inhalte: Klasse `dreh`
+  Ergänzungen, die nicht im Katalog stehen, im eigenen Abschnitt „Ergänzungen“ zwischen Projekt und Deckblatt (Blätter `#e1` … `#e3`, Anker `#erg-1` … `#erg-3`, Quellen in `quelle/QUELLEN.md`): `article.sheet.extra`
+  mit Hinweis „Ergänzung En“ auf dem Blatt, eigene Bildnummern „Bild E1“ … „Bild E3“ (Nummer der Buchvorlage nur im Hinweis). Alle sind Querformat-Inhalte: Klasse `dreh`
   mit innerem `<div class="drin">` (Kopf, Körper, Fuß) – auf dem A4-Blatt um 90° gedreht (1358 × 960 px, wie im Buch), auf dem Handy ungedreht.
 - **Datenblatt-Raster (Pflicht für jedes Datenblatt, wie im Original-Katalog):** nach Überschrift, „SIMATIC C1 …“ und
   Bestell-Nummern folgt
@@ -105,7 +105,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als WebP in `bilder/`, nur das Titelf
   Fehlt ein Teil, entfällt seine Spalte. Weiterführende Abschnitte des Datenblatts (`h4.sub`, z. B. „Einstellen der Laufzeit“)
   stehen nach dem Raster im normalen Textfluss. Die Spaltenzahl richtet das CSS nach der Breite des Inhalts
   (Container-Abfrage): ab 820 px drei Spalten, ab 600 px zwei (Wirkungsweise darunter), sonst untereinander.
-- **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Deckblatt, dann je Kapitel
+- **Seitenmenü** in derselben Reihenfolge: Projekt, Links & Dokumente, Zur Digitalisierung, Ergänzungen (mit Unterpunkten), Deckblatt, dann je Kapitel
   ein Hauptpunkt („Systembeschreibung“, **ohne Kapitelnummer** – die steht nur in der Überschrift) mit Unterpunkten (`.subnav`) = Einträge des Katalog-Inhalts. Bei Datenblatt-Kapiteln
   darunter je Datenblatt ein Punkt `<a class="subnav sub2" href="#s309"><span>Zeitglied 10 ms … 250 s</span></a>`
   (Einzahl, **ohne Anzahl der Glieder** je Baustein – also „ODER-Glied mit 3 Eingängen“ statt „3 ODER-Glieder mit je 3 Eingängen“;

@@ -63,9 +63,8 @@ Rechte an den Originalen: Siemens AG.
 „Elektronische Bausteinsysteme SIMATIC“ von Rolf Hahn (Siemens AG; auf Seite U2 des Katalogs ST 11 empfohlen).
 Vorlage war ein Foto der Buchseite; auf der Webseite neu gezeichnet als Ergänzungsblatt nach 1/7.
 
-## Ergänzungen – Bilder 4, 9 und 44 (nicht im Repo)
+## Ergänzungen – Bilder 4 und 44 (nicht im Repo)
 
 Rolf Hahn: „SIMATIC – Erfolg mit System. Vom Transistor zur Totally Integrated Automation“, Siemens/Publicis,
 ISBN 3-89578-115-0 (217 Seiten; Nachweis: Deutsche Nationalbibliothek). Vorlage waren Fotos der Buchseiten:
-Bild 4 „Lieferbeginn und Funktionalität der sechs Simatic-Generationen“, Bild 9 „Die Entwicklung zur Totally Integrated
-Automation“, Bild 44 „Technische Daten der Schaltkreissysteme Simatic C“ (S. 79). Auf der Webseite neu gezeichnet bzw. als Tabelle.
+Bild 4 „Lieferbeginn und Funktionalität der sechs Simatic-Generationen“ und Bild 44 „Technische Daten der Schaltkreissysteme Simatic C“ (S. 79). Auf der Webseite als Bild E1 bzw. E3 neu gezeichnet; Bild E2 ist Bild 1.7 aus dem älteren Buch (siehe oben).
