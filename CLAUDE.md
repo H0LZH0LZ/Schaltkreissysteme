@@ -79,7 +79,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als WebP in `bilder/`, nur das Titelf
   Überschrift (wie im Logikatlas, links neben dem Pfeil): druckt nur dieses Kapitel (`html.printone`, `.grp.prsel`).
   Über den Browser (Strg/⌘+P) erscheinen alle Blätter, je eine Seite (`@page` 960 × 1358 px).
   Blätter ohne Kopf-/Fußzeile (Projektblatt, Umschlag, Titelblatt): `article.sheet.plain`.
-  Ergänzungen, die nicht im Katalog stehen (z. B. Bild 1.7 „Grundschaltungen der SIMATIC-Systeme“ nach 1/7): `article.sheet.extra`
+  Ergänzungen, die nicht im Katalog stehen (vier Blätter nach 1/7, `#p1-e1` … `#p1-e4`, Quellen in `quelle/QUELLEN.md`): `article.sheet.extra`
   mit Hinweis „Ergänzung“ auf dem Blatt; sie zählen nicht zum Fortschritt. Querformat-Inhalte: Klasse `dreh`
   mit innerem `<div class="drin">` (Kopf, Körper, Fuß) – auf dem A4-Blatt um 90° gedreht (1358 × 960 px, wie im Buch), auf dem Handy ungedreht.
 - **Datenblatt-Raster (Pflicht für jedes Datenblatt, wie im Original-Katalog):** nach Überschrift, „SIMATIC C1 …“ und

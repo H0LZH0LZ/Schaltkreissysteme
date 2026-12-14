@@ -4,7 +4,7 @@
 
 Digitaler Nachbau des Siemens-Katalogs ST 11 (1981): Text und Tabellen als HTML, Schaltungen und Diagramme als Vektorgrafiken (SVG), Seite für Seite im Layout des Originals (A4), hell und dunkel, alle Abbildungen zoombar.
 
-Stand: **vollständig** – alle 187 Katalogseiten (Deckblatt und Kapitel 1–9) sind digitalisiert. Dazu kommt eine gekennzeichnete Ergänzung nach Seite 1/7: Bild 1.7 „Entwicklung der Schaltungstechnik (Grundschaltungen) und Daten der SIMATIC-Systeme“ aus dem Buch „Elektronische Bausteinsysteme SIMATIC“ von Rolf Hahn, neu gezeichnet.
+Stand: **vollständig** – alle 187 Katalogseiten (Deckblatt und Kapitel 1–9) sind digitalisiert. Dazu kommen vier gekennzeichnete Ergänzungen nach Seite 1/7, neu gezeichnet: Generationen der SIMATIC-Systeme, Entwicklung zur Totally Integrated Automation und Technische Daten der Systeme C1–C3 aus „SIMATIC – Erfolg mit System“ von Rolf Hahn sowie die Grundschaltungen (Bild 1.7) aus „Elektronische Bausteinsysteme SIMATIC“ von Rolf Hahn.
 
 - Zoom von der Lesegröße bis zum Seitenraster, jede Abbildung einzeln vergrößerbar
 - Druckknopf je Kapitel (je Katalogseite ein Blatt, auch als PDF)
