@@ -492,11 +492,11 @@ html:not(.a4) .pj-tit{font-size:26px}
 .grp.closed>section.sheets{display:none}
 html.pv .grp.closed>section.sheets{display:none}
 /* Projektblatt: mehr Luft zwischen Überschriften und Inhalten */
-.proj h3.mod{margin:22px 0 10px}
+.proj h3.mod{margin:34px 0 12px}
 .proj .pj-grid>div>h3.mod:first-child{margin-top:4px}
 .proj .tiles{margin-bottom:6px}
 .proj .steps{margin-bottom:4px}
-.proj h4{margin:14px 0 6px}
+.proj h4{margin:22px 0 8px}
 
 /* Rahmen um jedes Blatt: nimmt die skalierte Größe ein, das Blatt wird darin per transform skaliert */
 .shw{position:relative;flex:none;max-width:100%}
@@ -840,6 +840,7 @@ html.pv .sheet *{pointer-events:none}
 </ul>
 <h3 class="mod" id="about">Zur Digitalisierung</h3>
 <p>Vorlage ist der Siemens-Katalog ST 11 · 1981 (Nachdruck mit Änd. 2.84): Deckblatt und neun Kapitel mit zusammen 187 Seiten, alle vollständig nachgebaut. Original-Scans werden hier nicht gezeigt; das Original-PDF gibt es bei Siemens (siehe Links).</p>
+<p>Jede Katalogseite ist ein Blatt im A4-Format mit Kopf- und Fußzeile wie im Original; die Schrift ist auf allen Seiten gleich groß. Ist eine Seite sehr voll, werden nur die Abbildungen kleiner dargestellt.</p>
 <h4>Vorgehen</h4>
 <div class="steps">
 <div class="step"><div>Text aus dem Scan übernommen und Zeile für Zeile gegen das Original geprüft. Die Rechtschreibung ist an die heutigen Regeln angepasst (z. B. „dass“ statt „daß“, „Erdschluss“ statt „Erdschluß“), Netzspannung 230 V statt 220 V, der Wortlaut bleibt unverändert.</div></div>
@@ -848,11 +849,9 @@ html.pv .sheet *{pointer-events:none}
 <div class="step"><div>Produktfotos aus dem Scan entrastert, zugeschnitten und freigestellt. Unleserliche Stellen sind mit <span class="unklar">[?]</span> markiert; einige sehr umfangreiche Schaltungen sind vereinfacht dargestellt und so bezeichnet.</div></div>
 <div class="step"><div>Drei <a href="#ergaenzungen">Ergänzungen</a> aus Büchern von Rolf Hahn ordnen die Systeme C1 und C2 ein: Generationen der SIMATIC-Systeme, Grundschaltungen und technische Daten der Systeme C1–C3. Sie sind kein Teil des Katalogs, stehen deshalb in einem eigenen Abschnitt vor dem Deckblatt und sind als „Ergänzung“ gekennzeichnet.</div></div>
 </div>
-<h4>Schreibweisen</h4>
+<h3 class="mod" id="schreibweisen">Schreibweisen</h3>
 <p>Negierte Signale stehen wie im Original mit Überstrich, z. B. <span class="ov">Q</span>. „S-Bel.“ ist die Signalbelastung: Eingänge belasten mit 1, Ausgänge sind mit 9 bzw. 10 belastbar.</p>
 
-
-<p>Jede Katalogseite ist ein Blatt im A4-Format mit Kopf- und Fußzeile wie im Original; die Schrift ist auf allen Seiten gleich groß. Ist eine Seite sehr voll, werden nur die Abbildungen kleiner dargestellt.</p>
 </div>
 </div>
 </div></div>
@@ -18217,10 +18216,13 @@ function sheetZoom(){H.classList.toggle('pv',zl>0);a4Sync();var a4=isA4(),pv=zl>
   $$('.grp>section.sheets').forEach(function(sec){if(sec.offsetParent===null)return;var w=sec.clientWidth||$('main .wrap').clientWidth;
     if(pv){var gap=w<500?10:16,cols=zl,tw=(w-gap*(cols-1))/cols-1;
       if(cols===1){var vh=innerHeight-$('header').getBoundingClientRect().bottom-70;tw=Math.min(tw,vh*960/1358)}
-      sec.style.setProperty('--pvgap',gap+'px');sec.style.justifyContent=cols===1?'center':'flex-start';
+      sec.style.setProperty('--pvgap',gap+'px');sec.style.justifyContent=cols===1?'center':'flex-start';sec.style.flexDirection=cols===1?'column':'';sec.style.alignItems=cols===1?'center':'';
       $$('.sheet',sec).forEach(function(sh){scaleSheet(sh,tw/960)})}
-    else if(a4){var z=Math.min(1,(w-4)/962)*uz;sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){scaleSheet(sh,z)})}
-    else{sec.style.justifyContent='';$$('.sheet',sec).forEach(function(sh){if(uz===1)scaleSheet(sh,1);else scaleSheet(sh,uz,Math.floor(w/uz))})}});
+    else if(a4){var z=Math.min(1,(w-4)/962)*uz;sec.style.justifyContent='';sec.style.flexDirection='';sec.style.alignItems='';$$('.sheet',sec).forEach(function(sh){scaleSheet(sh,z)})}
+    else{sec.style.justifyContent='';sec.style.flexDirection='';sec.style.alignItems='';$$('.sheet',sec).forEach(function(sh){if(uz===1)scaleSheet(sh,1);else scaleSheet(sh,uz,Math.floor(w/uz))})}});
+  $$('.grp').forEach(function(g){var h=$('h2',g),sec=$('section.sheets',g);if(!h)return;h.style.maxWidth='';h.style.marginLeft='';h.style.marginRight='';
+    if(!sec||sec.offsetParent===null)return;var r=sec.getBoundingClientRect(),l=1e9,rr=-1e9;$$('.shw',sec).forEach(function(x){var b=x.getBoundingClientRect();if(b.width){l=Math.min(l,b.left);rr=Math.max(rr,b.right)}});
+    if(rr>l&&(rr-l)<r.width-8){h.style.maxWidth=(rr-l)+'px';h.style.marginLeft=(l-r.left)+'px';h.style.marginRight='0'}});
   var v=$('#pzVal');if(v)v.textContent=zl>0?(zl===1?'1 Seite':zl+' Seiten'):Math.round(uz*100)+' %';var pi=$('#pzIn');if(pi)pi.disabled=zl<=0;
 }
 /* Stufe wechseln und dabei die Seite im Blick behalten */
