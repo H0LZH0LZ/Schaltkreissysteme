@@ -907,7 +907,7 @@
     "Kapitel 4: Diagramme und Kennlinien teilweise aus Kapitel 3 übernommen (gleiche Bildnummern) statt neu gezeichnet.",
     "4/61: Bildnummer der Stromversorgung im Scan unleserlich (36562?, Suffix fehlt).",
     "4/56, 4/57, 4/60, 4/61: sehr volle Seiten – Schaltungen kleiner als im Original, Zoom-Knopf nutzen.",
-    "Ergänzungen Bild 4 und Bild 9 (nach 1/7): Buchtitel der Quelle noch unbekannt ([?] auf den Blättern)."
+    "Ergänzungen Bild 4, Bild 9 und Bild 44 (nach 1/7): Buchtitel der Quelle noch unbekannt ([?] auf den Blättern)."
   ],
   "ergaenzungen": [
     {
@@ -928,6 +928,12 @@
       "id": "p1-e3",
       "titel": "Entwicklung zur Totally Integrated Automation",
       "quelle": "Bild 9 „Die Entwicklung zur Totally Integrated Automation“, Fachbuch [?] (als HTML-Tabelle)"
+    },
+    {
+      "nach": "1/7",
+      "id": "p1-e4",
+      "titel": "Technische Daten der Schaltkreissysteme SIMATIC C",
+      "quelle": "Bild 44, Fachbuch [?] (Tabelle mit neu gezeichneten Prinzipbildern)"
     }
   ]
 }
