@@ -74,7 +74,7 @@ Fotos bleiben Rasterbilder (zugeschnitten, als WebP in `bilder/`, nur das Titelf
   das in Safari anders wirkt). Menü-Links springen aus dem Raster immer in die Lesegröße. Vor dem Push zusätzlich mit
   Playwright-WebKit (Safari) prüfen.
 - **Projektblatt** (`#start` → `article.sheet.plain.proj#projekt`) ist das erste Blatt: Titelfoto mit Titel und Kurzbeschreibung,
-  „Links & Dokumente“ (`#links`), „Bedienung“, „Zur Digitalisierung“ (`#about`: Vorlage, Vorgehen, Schreibweisen; kein Fortschrittsbalken mehr) – einspaltig untereinander. Keine separaten Abschnitte dafür.
+  „Links & Dokumente“ (`#links`), „Bedienung“, „Zur Digitalisierung“ (`#about`: Vorlage und Vorgehen; kein Fortschrittsbalken, kein Abschnitt Schreibweisen) – einspaltig untereinander. Keine separaten Abschnitte dafür.
   Kein Druckknopf in der Kopfzeile, sondern je Abschnitt mit Blättern (Ergänzungen, Deckblatt, Kapitel 1–9) ein Druckknopf `.prbtn` in der
   Überschrift (wie im Logikatlas, links neben dem Pfeil): druckt nur dieses Kapitel (`html.printone`, `.grp.prsel`).
   Über den Browser (Strg/⌘+P) erscheinen alle Blätter, je eine Seite (`@page` 960 × 1358 px).
