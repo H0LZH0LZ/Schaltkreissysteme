@@ -17866,12 +17866,18 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
       var ux=e[0]-e0[0],uy=e[1]-e0[1],l=Math.hypot(ux,uy);ux/=l;uy/=l;var t=o.pnp?l*.35:l*.75,ax=e0[0]+ux*t,ay=e0[1]+uy*t,sg=o.pnp?-1:1,px=-uy,py=ux;
       E('polygon',{'class':'dot',points:[[ax+ux*5*sg,ay+uy*5*sg],[ax+px*3,ay+py*3],[ax-px*3,ay-py*3]].map(function(q){return f(q[0])+','+f(q[1])}).join(' ')});
       if(o.circ)E('circle',{'class':'bub',cx:f(bx+(o.d||1)*7),cy:f(by),r:16})}
+    // Transistor mit Kreis wie im Buch: Anschlussleitungen bei lx senkrecht, enden am Kreis; Rückgabe: x des Basisstrichs
+    function TrC(lx,by,yc,ye,pnp){var r=14,cx=lx-r*.68,bx=cx-r*.42,ey=r*.73,h=r*.55;
+      E('circle',{'class':'bub',cx:f(cx),cy:f(by),r:r});L([[bx,by-h],[bx,by+h]],'ln','stroke-width:2.2');
+      L([[bx,by-r*.3],[lx,by-ey]]);L([[bx,by+r*.3],[lx,by+ey]]);L([[lx,by-ey],[lx,yc]]);L([[lx,by+ey],[lx,ye]]);
+      var e0=[bx,by+r*.3],ux=lx-bx,uy=ey-r*.3,l=Math.hypot(ux,uy);ux/=l;uy/=l;var t=pnp?l*.3:l*.7,ax=e0[0]+ux*t,ay=e0[1]+uy*t,sg=pnp?-1:1,px=-uy,py=ux;
+      E('polygon',{'class':'dot',points:[[ax+ux*5*sg,ay+uy*5*sg],[ax+px*3,ay+py*3],[ax-px*3,ay-py*3]].map(function(q){return f(q[0])+','+f(q[1])}).join(' ')});
+      L([[cx-r,by],[bx,by]]);return cx-r}
     function sep(x){L([[x,18],[x,290]],'ln','stroke-width:.8')}
     var Y0=30,YM=240,YB=268;
     // ---- SIMATIC G: RTL mit Germanium-PNP-Transistor
     (function(){var o=0;rail(o+40,o+180,Y0,'N');rail(o+40,o+180,YM,'M');rail(o+40,o+180,YB,'P');
-      var bx=o+108,by=128;Tr(bx,by,[o+120,108],[o+120,148],{pnp:1,circ:1});
-      L([[o+120,108],[o+120,96]]);Dt(o+120,96);L([[o+120,96],[o+150,96]]);Tm(o+153,96);Tx(o+160,100,'Q','start');Rs([o+120,96],[o+120,Y0]);Dt(o+120,Y0);
+      var bx=TrC(o+120,128,96,148,1);Dt(o+120,96);L([[o+120,96],[o+150,96]]);Tm(o+153,96);Tx(o+160,100,'Q','start');Rs([o+120,96],[o+120,Y0]);Dt(o+120,Y0);
       L([[o+120,148],[o+120,YM]]);Dt(o+120,YM);
       Tm(o+27,110);Tx(o+21,114,'A','end');Tm(o+27,128);Tx(o+21,132,'B','end');
       Rs([o+30,110],[o+72,110]);L([[o+72,110],[o+82,110],[o+82,128]]);Rs([o+30,128],[o+72,128]);L([[o+72,128],[bx,128]]);Dt(o+82,128);
@@ -17881,8 +17887,8 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
     (function(){var o=215;rail(o+40,o+240,Y0,'P');rail(o+40,o+240,YM,'M');rail(o+40,o+240,YB,'N');
       Tm(o+27,110);Tx(o+21,114,'A','end');Tm(o+27,128);Tx(o+21,132,'B','end');
       Di([o+72,110],[o+30,110]);Di([o+72,128],[o+30,128]);L([[o+72,110],[o+72,128]]);Dt(o+72,110);Dt(o+72,128);Rs([o+72,110],[o+72,Y0]);Dt(o+72,Y0);
-      Rs([o+72,128],[o+128,128]);Dt(o+140,128);L([[o+128,128],[o+160,128]]);
-      Tr(o+160,128,[o+172,108],[o+172,148],{circ:1});
+      Rs([o+72,128],[o+128,128]);Dt(o+140,128);
+      var bn=TrC(o+172,128,108,148);L([[o+128,128],[bn,128]]);
       L([[o+140,128],[o+140,96],[o+151,96]]);L([[o+151,90],[o+151,102]],'ln','stroke-width:1.6');L([[o+156,90],[o+156,102]],'ln','stroke-width:1.6');L([[o+156,96],[o+172,96]]);
       L([[o+172,108],[o+172,96]]);Dt(o+172,96);L([[o+172,96],[o+200,96]]);Tm(o+203,96);Tx(o+210,100,'Q','start');Rs([o+172,96],[o+172,Y0]);Dt(o+172,Y0);
       L([[o+172,148],[o+172,YM]]);Dt(o+172,YM);Rs([o+140,128],[o+140,200]);L([[o+140,200],[o+140,YB]]);Dt(o+140,YB)})();
