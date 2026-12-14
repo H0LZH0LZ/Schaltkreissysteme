@@ -366,6 +366,9 @@ html:not(.a4) .b17d{grid-template-columns:1fr 1fr}html:not(.a4) .b17d>div{border
 .gen9 thead th{text-align:center;font-weight:600}.gen9 tbody th{width:14%;font-weight:700}.gen9 col{width:auto}
 .gen9 tr.grp9 td{font-weight:600;background:var(--card2);text-align:center}.gen9 tfoot td,.gen9 tfoot th{font-weight:400}.gen9 tr.vs td{text-align:center;color:var(--mute)}
 .gen9 .pb{display:inline-block;padding:0 5px;margin:1px 1px;border:1px solid var(--line);border-radius:2px;background:var(--card2);white-space:nowrap;font-weight:600}
+.tdc{width:100%;border-collapse:collapse;table-layout:fixed}.tdc th,.tdc td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.tdc tbody th{font-weight:400;color:var(--mute)}.tdc thead th{font-weight:400}.tdc .sc{font-variant:small-caps;font-weight:700;letter-spacing:.02em}.tdc .an{color:var(--mute)}
+.tdc tr.drw td{padding:8px 0;background:transparent}.tdc tr.drw svg{display:block;width:100%;height:auto}
 .sheet.dreh>.drin{display:contents}
 html.a4 .sheet.dreh{position:relative;padding:0}
 html.a4 .sheet.dreh>.drin{display:flex;flex-direction:column;position:absolute;left:0;top:0;width:1358px;height:960px;padding:30px 38px 18px;box-sizing:border-box;transform:translateY(1358px) rotate(-90deg);transform-origin:0 0}
@@ -559,6 +562,7 @@ html.pv .sheet *{pointer-events:none}
   <a class="subnav" href="#kap1-7"><span data-l="de">Ergänzung: Grundschaltungen der SIMATIC-Systeme</span></a>
   <a class="subnav" href="#kap1-8"><span data-l="de">Ergänzung: Generationen der SIMATIC-Systeme</span></a>
   <a class="subnav" href="#kap1-9"><span data-l="de">Ergänzung: Entwicklung zur Totally Integrated Automation</span></a>
+  <a class="subnav" href="#kap1-10"><span data-l="de">Ergänzung: Technische Daten SIMATIC&nbsp;C</span></a>
   <a href="#kap2"><span data-l="de">Projektierungshinweise</span></a>
   <a class="subnav" href="#kap2-1"><span data-l="de">Verknüpfungsglieder</span></a>
   <a class="subnav" href="#kap2-2"><span data-l="de">Zeitglieder</span></a>
@@ -1548,6 +1552,16 @@ html.pv .sheet *{pointer-events:none}
 </div></div>
 <div class="sh-foot"><span class="sh-pn">Ergänzung</span><span class="sh-src">nicht im Katalog ST 11</span></div>
 </div></article>
+<article class="sheet extra" id="p1-e4" data-page="Ergänzung">
+<div class="sh-head"><div class="sh-kap">Systembeschreibung</div><div class="sh-tit">Ergänzung<br>Technische Daten der Schaltkreissysteme SIMATIC&nbsp;C</div></div>
+<div class="sh-body"><div class="sh-full">
+<h3 class="mod" id="kap1-10">Technische Daten der Schaltkreissysteme SIMATIC&nbsp;C</h3>
+<div class="warn"><span class="wt">Ergänzung</span><p>Diese Seite ist nicht Teil des Katalogs ST 11. Sie zeigt Bild 44 „Technische Daten der Schaltkreissysteme Simatic C“ aus einem Fachbuch<span class="unklar">[?]</span>, als Tabelle mit neu gezeichneten Prinzipbildern.</p></div>
+<div class="tw"><table class="tdc"><colgroup><col style="width:22%"><col style="width:31%"><col style="width:23%"><col style="width:24%"></colgroup><thead><tr><th>Schaltkreissysteme<br><span class="an">Anwendung</span></th><th><span class="sc">SIMATIC</span>&nbsp;C1<br><span class="an">Starkstromnahe binäre Steuerungen geringer Verarbeitungstiefe</span></th><th><span class="sc">SIMATIC</span>&nbsp;C2<br><span class="an">Mittelschnelle digitale Steuerungen, Kombination mit C1</span></th><th><span class="sc">SIMATIC</span>&nbsp;C3<br><span class="an">Prozessrechnernahe Steuerungen großer Verarbeitungstiefe</span></th></tr></thead><tbody><tr class="drw"><td colspan="4"><svg class="sch k3s" data-k="b44" viewBox="40 0 1000 370" role="img" aria-label="Aufbau der Schaltkreissysteme SIMATIC C1, C2 und C3 (Prinzip)"></svg></td></tr><tr><th>Schaltungstechnik</th><td>SZL (stör- und zerstörsichere Logik)</td><td>SZL</td><td>TTL (Transistor-Transistor-Logik)</td></tr><tr><th>Versorgungsspannung</th><td>14,25 bis 30 V</td><td>14,25 bis 30 V</td><td>extern 20 bis 30 V, intern 4,75 bis 5,25 V</td></tr><tr><th>Signalsprache</th><td>Positive Logik: P ≙ „1“, M ≙ „0“</td><td>Positive Logik: P ≙ „1“, M ≙ „0“</td><td>Positive Logik: P ≙ „1“, M ≙ „0“</td></tr><tr><th>Aktives Potential</th><td>Intern und extern: P (≙ H: High level)</td><td>Intern und extern: P (≙ H: High level)</td><td>Extern: P (≙ H: High level), intern: M (≙ L: Low level)</td></tr><tr><th>Verknüpfungsglieder</th><td>UND/ODER/NOR</td><td>UND/ODER/NOR</td><td>UND/ODER/NAND</td></tr><tr><th>Maximaler Eingangsstrom</th><td>0,85 mA</td><td>0,85 mA</td><td>1,6 mA</td></tr><tr><th>Ausgangsfächer</th><td>10</td><td>10</td><td>10</td></tr><tr><th>Verzögerungszeit für Verknüpfungsglieder</th><td>1,8 µs</td><td>1,8 µs</td><td>10 ns</td></tr><tr><th>Verzögerungszeit für Speicherglieder</th><td>3,5 ms</td><td>25 µs</td><td>10 ns</td></tr><tr><th>Höchste Schaltfrequenz</th><td>80 Hz</td><td>10 kHz</td><td>2,5 MHz</td></tr><tr><th>Freizügig im Schrank verlegbare Leitung (Länge)</th><td>Praktisch unbegrenzt</td><td>6 m</td><td>1,5 m</td></tr><tr><th>Bauformen</th><td>Flachbaugruppen, Blöcke, Kleinblöcke</td><td>Flachbaugruppen</td><td>Flachbaugruppen</td></tr><tr><th>Eingabeglieder</th><td>Ab Leitungslängen &gt; 100 m</td><td>Entstörfilter</td><td>Entstörfilter und Signalanpassung</td></tr></tbody></table></div>
+<p class="note">Bild 44 · Technische Daten der Schaltkreissysteme SIMATIC&nbsp;C</p>
+</div></div>
+<div class="sh-foot"><span class="sh-pn">Ergänzung</span><span class="sh-src">nicht im Katalog ST 11</span></div>
+</article>
 
 </section>
 </div>
@@ -17943,12 +17957,52 @@ function ovText(par,x,y,t,cls){ // Text mit Überstrich
       E('path',{'class':'ln',d:d,style:'fill:none;stroke-width:2.6'});E('line',{'class':'ln',x1:c[3]+8,y1:c[2],x2:c[4],y2:c[2],style:'stroke-width:2.2;stroke-dasharray:14 9'});
       E('circle',{'class':'dot',cx:c[0],cy:Y0,r:4});Tx(c[6],c[2]-11,c[5],'middle','font-style:italic')});
     E('path',{'class':'ln',d:'M998,702 L1068,362 Q1080,302 1125,302',style:'fill:none;stroke-width:2.2;stroke-dasharray:14 9'});E('circle',{'class':'dot',cx:998,cy:Y0,r:4});Tx(1175,290,'S5-U-Linie','middle','font-style:italic');
-    E('circle',{cx:714,cy:549,r:8,style:'fill:var(--acc)'});E('line',{'class':'ln',x1:693,y1:398,x2:708,y2:530});E('polygon',{'class':'dot',points:'710,540 703,527 713,526'});
+    E('circle',{cx:714,cy:549,r:8,style:'fill:var(--acc)'});(function(){var ax=693,ay=398,bx=714,by=549,dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,tx=bx-ux*11,ty=by-uy*11,px=-uy,py=ux;
+      E('line',{'class':'ln',x1:ax,y1:ay,x2:tx-ux*10,y2:ty-uy*10});E('polygon',{'class':'dot',points:[[tx,ty],[tx-ux*13+px*4.5,ty-uy*13+py*4.5],[tx-ux*13-px*4.5,ty-uy*13-py*4.5]].map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')})})();
     Tx(655,362,'Erstes Konzept','start');Tx(655,387,'einer SPS','start');
     Tx(312,740,'Lieferbeginn:','start');[[531,'1958'],[645,'1964'],[788,'1971–73'],[910,'1979'],[996,'1985'],[1150,'1995']].forEach(function(t){Tx(t[0],740,t[1])});
     E('line',{'class':'ln',x1:488,y1:786,x2:540,y2:786});Tx(657,792,'Systeme für VPS');E('line',{'class':'ln',x1:770,y1:786,x2:824,y2:786});Ar(832,786,'r');E('line',{'class':'ln',x1:833,y1:772,x2:833,y2:800});
     E('line',{'class':'ln',x1:840,y1:786,x2:922,y2:786});Tx(1034,792,'Systeme für SPS');E('line',{'class':'ln',x1:1145,y1:786,x2:1248,y2:786});Ar(1258,786,'r')};
   // ---------- Ende Ergänzung Bild 4
+  // ---------- Ergänzung: Technische Daten der Schaltkreissysteme SIMATIC C (Bild 44)
+  K.b44=function(s){var NS='http://www.w3.org/2000/svg';
+    function E(t,a,tx){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;s.appendChild(e);return e}
+    function L(p,c,st){var e=E('polyline',{'class':c||'ln',points:p.map(function(q){return q.join(',')}).join(' ')});if(st)e.setAttribute('style',st);return e}
+    function R(x,y,w,h,st){return E('rect',{'class':'bx',x:x,y:y,width:w,height:h,style:st||''})}
+    function Tx(x,y,t,a,fs){return E('text',{x:x,y:y,'text-anchor':a||'middle',style:'font-size:'+(fs||13)+'px'},t)}
+    function down(x,y0,y1){L([[x,y0],[x,y1-6]],'ln','stroke-width:1');E('polygon',{'class':'dot',points:(x-3)+','+(y1-7)+' '+(x+3)+','+(y1-7)+' '+x+','+y1})}
+    function tri(x,y){E('polygon',{'class':'bx',points:(x-6)+','+(y-4)+' '+(x+6)+','+(y-4)+' '+x+','+(y+6),style:'fill:none'})}
+    function fat(x,y,d){E('polygon',{'class':'dot',points:d<0?(x)+','+y+' '+(x+12)+','+(y-9)+' '+(x+12)+','+(y-4)+' '+(x+20)+','+(y-4)+' '+(x+20)+','+(y+4)+' '+(x+12)+','+(y+4)+' '+(x+12)+','+(y+9):(x)+','+y+' '+(x-12)+','+(y-9)+' '+(x-12)+','+(y-4)+' '+(x-20)+','+(y-4)+' '+(x-20)+','+(y+4)+' '+(x-12)+','+(y+4)+' '+(x-12)+','+(y+9)})}
+    function puls(x,y,w,h){L([[x,y+h],[x+w*.3,y+h],[x+w*.3,y],[x+w*.7,y],[x+w*.7,y+h],[x+w,y+h]],'ln','stroke-width:1.2;fill:none')}
+    function bars(x,y){for(var i=0;i<4;i++)L([[x+i*3.5,y],[x+i*3.5,y+10]],'ln','stroke-width:1.1')}
+    function wav(x,y){E('path',{'class':'ln',d:'M'+(x-8)+','+(y+2)+' q4,-7 8,0 t8,0',style:'fill:none;stroke-width:1.2'})}
+    // Symbol 30×30 mit Anschlussstummeln; k: Art
+    function sym(x,y,k,stub){var w=30;R(x,y,w,w,'fill:var(--card);stroke-width:1.3');if(stub!==0){L([[x-5,y+9],[x,y+9]],'ln','stroke-width:1');L([[x-5,y+21],[x,y+21]],'ln','stroke-width:1');L([[x+w,y+15],[x+w+5,y+15]],'ln','stroke-width:1')}
+      var d=function(){L([[x+3,y+w-3],[x+w-3,y+3]],'ln','stroke-width:1.2')};
+      if(k==='und')Tx(x+15,y+20,'&');else if(k==='oder')Tx(x+15,y+20,'≥1');else if(k==='ff')L([[x+3,y+15],[x+w-3,y+15]],'ln','stroke-width:1;stroke-dasharray:3 2');
+      else if(k==='zeit')puls(x+5,y+8,20,14);else if(k==='pz'){d();puls(x+3,y+4,11,7);bars(x+15,y+16)}
+      else if(k==='sp'){E('rect',{x:x,y:y,width:7,height:7,'class':'dot'})}else if(k==='xy'){d();Tx(x+9,y+12,'x','middle',10);Tx(x+21,y+25,'y','middle',10)}
+      else if(k==='vgl'){Tx(x+15,y+14,'≥','middle',12);Tx(x+15,y+26,'≤','middle',12)}else if(k==='ad'){d();L([[x+4,y+8],[x+12,y+8]],'ln','stroke-width:1.2');bars(x+15,y+16)}
+      else if(k==='da'){d();bars(x+4,y+4);L([[x+17,y+23],[x+25,y+23]],'ln','stroke-width:1.2')}else if(k==='mx'){E('rect',{x:x,y:y,width:7,height:7,'class':'dot'});for(var i=1;i<3;i++){L([[x+4,y+i*10],[x+26,y+i*10]],'ln','stroke-width:1');L([[x+i*10,y+4],[x+i*10,y+26]],'ln','stroke-width:1')}}
+      else if(k==='add'){Tx(x+15,y+14,'+','middle',12);Tx(x+15,y+26,'−','middle',12)}else if(k==='sw'){d();bars(x+4,y+4);E('circle',{'class':'bub',cx:x+17,cy:y+24,r:2});E('circle',{'class':'bub',cx:x+26,cy:y+24,r:2});L([[x+18,y+22],[x+25,y+18]],'ln','stroke-width:1')}}
+    // SIMATIC C1
+    var x0=150,y0=120;R(x0,y0,400,110,'stroke-width:1.6');L([[x0,y0+88],[x0+400,y0+88]],'ln','stroke-width:1.3');tri(x0+130,y0+99);tri(x0+300,y0+99);
+    [0,1,2,3,4,5].forEach(function(i){down(x0+40+i*64,y0-40,y0)});[0,1,2].forEach(function(i){down(x0+55+i*150,y0+110,y0+150)});
+    ['und','oder','ff','zeit','pz'].forEach(function(k,i){sym(x0+22+i*76,y0+30,k)});fat(x0-24,y0+45,-1);Tx(x0-30,y0+50,'Schütze','end',14);
+    // Verbindung zu C2
+    (function(){var xa=x0+400,xb=610-12,y=y0+45;L([[xa+8,y],[xb-8,y]],'ln','stroke-width:1');E('polygon',{'class':'dot',points:xa+','+y+' '+(xa+9)+','+(y-3.5)+' '+(xa+9)+','+(y+3.5)});E('polygon',{'class':'dot',points:xb+','+y+' '+(xb-9)+','+(y-3.5)+' '+(xb-9)+','+(y+3.5)})})();
+    // SIMATIC C2
+    var c2=610,t2=60;R(c2,t2,170,250,'stroke-width:1.6');L([[c2,t2+22],[c2+170,t2+22]],'ln','stroke-width:1.3');L([[c2,t2+226],[c2+170,t2+226]],'ln','stroke-width:1.3');wav(c2+85,t2+11);tri(c2+60,t2+237);tri(c2+115,t2+237);
+    R(c2-12,y0+10,18,72,'fill:var(--card);stroke-width:1.3');wav(c2-3,y0+46);
+    [0,1,2,3].forEach(function(i){down(c2+40+i*30,t2-40,t2)});[0,1,2].forEach(function(i){down(c2+40+i*45,t2+250,t2+290)});
+    [['pz','sp'],['xy','vgl'],['ad','da']].forEach(function(r,j){sym(c2+35,t2+40+j*62,r[0]);sym(c2+105,t2+40+j*62,r[1])});
+    // SIMATIC C3
+    var c3=815,t3=30;R(c3,t3,130,300,'stroke-width:1.6');L([[c3,t3+22],[c3+130,t3+22]],'ln','stroke-width:1.3');L([[c3,t3+276],[c3+130,t3+276]],'ln','stroke-width:1.3');wav(c3+35,t3+11);
+    L([[c3+88,t3+16],[c3+96,t3+16],[c3+98,t3+7],[c3+106,t3+7]],'ln','stroke-width:1.2;fill:none');tri(c3+35,t3+287);tri(c3+95,t3+287);
+    [0,1,2,3].forEach(function(i){down(c3+22+i*29,t3-30,t3)});[0,1,2].forEach(function(i){down(c3+25+i*40,t3+300,t3+330)});
+    [['pz','sp'],['mx','add'],['xy','ad'],['da','sw']].forEach(function(r,j){sym(c3+18,t3+36+j*60,r[0]);sym(c3+82,t3+36+j*60,r[1])});
+    fat(c3+152,t3+140,1);[['Prozess-',0],['rechner,',14],['System',28],['300',42]].forEach(function(t){Tx(c3+156,t3+118+t[1],t[0],'start',13)})};
+  // ---------- Ende Ergänzung Bild 44
   $$('svg.k3s').forEach(function(s){var g=K[s.dataset.k];if(g)g(s)});
 })();
 
